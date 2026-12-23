@@ -84,7 +84,7 @@ latexmk -r ../../../latexmkrc completeness
 - [शुरू करने से पहले](pehle/README.md) वाले पन्ने, दिसंबर 2026: Claude Opus 5.6 (Anthropic, effort extra high और max)। इन पर किसी का कोई हक नहीं है (CC0 1.0)।
 - तालमेल: Floris Alderliefste।
 
-अंग्रेज़ी टेक्स्ट का जो रूप यहाँ है, वह revision `dd0d6454` है।
+अंग्रेज़ी टेक्स्ट का जो रूप यहाँ है, वह revision `ebb82a3a` है।
 
 लाइसेंस: [क्रिएटिव कॉमन्स एट्रिब्यूशन 4.0 इंटरनेशनल](https://creativecommons.org/licenses/by/4.0/deed.hi)। [तस्वीरों](https://github.com/OpenLogicProject/photos) की अपनी शर्तें हैं; वे किताब के आखिर में लिखी हैं। फॉन्ट SIL Open Font License के तहत हैं (`fonts/OFL.txt`)।
 
