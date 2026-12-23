@@ -31,8 +31,8 @@
   ]
 ]
 \end{oltableau}
-अब बारी लाइन~$2$ की है। हम $\TRule{\True}{\lexists}$ लगाते हैं। इसके लिए एक नया !!{constant} चाहिए। अभी तक कोई !!{constant}
-आया ही नहीं है, इसलिए हम कोई भी चुन सकते हैं, जैसे~$a$।
+अब बारी लाइन~$2$ की है। हम $\TRule{\True}{\lexists}$ लगाते हैं। इसके लिए एक नया !!{constant} चाहिए। जो भी !!{constant}
+$!A(x)$ में न आता हो, उससे काम चल जाएगा, जैसे~$a$।
 \begin{oltableau}
 [\sFmla{\False}{\lexists[x][\lnot \formula{A}(x)]\lif \lnot
     \lforall[x][\formula{A}(x)]}, just=\TAss, checked
@@ -201,7 +201,7 @@ $\TRule{\True}{\land}$ लगाइए:
 \begin{ex}
 हम इस सेट का एक !!{tableau} बनाते हैं:
 \[
-\sFmla{\True}{\lforall[x][!A(x)]}, \sFmla{\True}{\lforall[x][!A(x)] 
+\sFmla{\True}{\lforall[x][!A(x)]}, \sFmla{\True}{\lforall[x][!A(x)]
   \lif \lexists[y][!B(y)]}, \sFmla{\True}{\lnot\lexists[y][!B(y)]}.
 \]
 यहाँ भी सबसे पहले हम असंपशन लिख लेते हैं:
@@ -261,7 +261,7 @@ $\TRule{\True}{\land}$ लगाइए:
     ]
   ]
 \end{oltableau}
-शाखाएँ बंद करने के लिए हमें लाइन $1$ और~$3$ के !![obl]{signed formula}s से काम लेना होगा। उनके नियमों (\TRule{\True}{\lforall}
+शाखाएँ बंद करने के लिए हमें लाइन $1$ और~$4$ के !![obl]{signed formula}s से काम लेना होगा। उनके नियमों (\TRule{\True}{\lforall}
 और \TRule{\False}{\lexists}) पर आइगनवेरिएबल की शर्त नहीं है, इसलिए हम जो टर्म ठीक बैठें, वही चुन सकते हैं। यहाँ पहले के लिए वह
 $b$ है और दूसरे के लिए~$c$।
 \begin{oltableau}

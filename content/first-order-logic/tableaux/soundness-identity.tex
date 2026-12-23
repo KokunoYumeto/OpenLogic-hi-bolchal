@@ -11,7 +11,7 @@
 \olsection{बराबरी जोड़ने पर भी सिस्टम भरोसेमंद है}
 
 \begin{prop}
-बराबरी के नियम जोड़ने के बाद भी !!{tableau}s भरोसेमंद हैं: कोई भी बंद !!{tableau} खरा नहीं उतर सकता।
+बराबरी के नियम जोड़ने के बाद भी !!{tableau}s भरोसेमंद हैं: अगर !![obl]{signed formula}s के किसी सेट~$\Gamma$ का कोई बंद !!{tableau} है, तो $\Gamma$ खरा नहीं उतर सकता।
 \end{prop}
 
 \begin{proof}
@@ -22,7 +22,7 @@
 मान लीजिए शाखा को~$\eq$ से आगे बढ़ाया गया है, यानी उसमें निशान वाला !!{formula}~$\sFmla{\True}{\eq[t][t]}$ जोड़ा गया है।
 $\Sat{M}{\eq[t][t]}$ तो अपने आप सही है, इसलिए $\Gamma \cup \{\sFmla{\True}{\eq[t][t]}\}$ भी $\Struct{M}$ में खरा उतरता है।
 
-अगर शाखा को $\TRule{\True}{\eq}$ से आगे बढ़ाया गया है, तो हम निशान वाला एक !!{formula}~$\sFmla{S}{!A(t_2)}$ जोड़ते हैं, और $\Gamma$ में~$\sFmla{\True}{\eq[t_1][t_2]}$ और $\sFmla{\True}{!A(t_1)}$ दोनों पहले से हैं। इस तरह $\Sat{M}{\eq[t_1][t_2]}$
+अगर शाखा को $\TRule{\True}{\eq}$ से आगे बढ़ाया गया है, तो हम निशान वाला एक !!{formula}~$\sFmla{\True}{!A(t_2)}$ जोड़ते हैं, और $\Gamma$ में~$\sFmla{\True}{\eq[t_1][t_2]}$ और $\sFmla{\True}{!A(t_1)}$ दोनों पहले से हैं। इस तरह $\Sat{M}{\eq[t_1][t_2]}$
 और $\Sat{M}{!A(t_1)}$ हैं। मान लीजिए $s$ ऐसा वेरिएबल असाइनमेंट है कि $s(x) = \Value{t_1}{M}$।
 \olref[syn][ass]{prop:sentence-sat-true} से $\Sat{M}{!A(t_1)}[s]$। $\varAssign{s}{s}{x}$ है, इसलिए
 \olref[syn][ext]{prop:ext-formulas} से $\Sat{M}{!A(x)}[s]$। $\Sat{M}{\eq[t_1][t_2]}$ है, इसलिए $\Value{t_1}{M} =

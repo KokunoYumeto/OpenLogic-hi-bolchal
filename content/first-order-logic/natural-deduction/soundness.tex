@@ -72,7 +72,7 @@
     \UnaryInfC{$!A$}
   \end{prooftree}
   इंडक्शन के असंपशन से $!A \land !B$ डेरिवेशन~$\delta_1$ के !!{undischarged} असंपशनों~$\Gamma$
-  का लॉजिकल नतीजा है। कोई भी !!{structure}~\iftag{FOL}{$\Struct{M}$}{$\pAssign{v}$} लीजिए। हमें दिखाना है कि अगर $\iftag{FOL}{\Sat{M}}{\pSat{v}}{\Gamma}$, तो
+  का लॉजिकल नतीजा है। कोई भी \iftag{FOL}{!!{structure}~$\Struct{M}$}{!!{valuation}~$\pAssign{v}$} लीजिए। हमें दिखाना है कि अगर $\iftag{FOL}{\Sat{M}}{\pSat{v}}{\Gamma}$, तो
   $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!A}$। मान लीजिए $\iftag{FOL}{\Sat{M}}{\pSat{v}}{\Gamma}$। इंडक्शन के असंपशन ($\Gamma \Entails !A \land !B$) से हमें पता
   है कि $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!A \land !B}$। और परिभाषा से, $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!A \land !B}$ तभी और सिर्फ तभी जब $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!A}$ और $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!B}$
   दोनों हों। (जिस केस में $!A \land !B$ से $!B$ निकाला गया है, वह भी ऐसे ही चलता है।)
@@ -137,7 +137,7 @@
   $\Sat{M}{\lforall[x][!A(x)]}$। $\lforall[x][!A(x)]$ !!{sentence} है, इसलिए इसका मतलब है कि हमें
   हर वेरिएबल असाइनमेंट~$s$ के लिए $\Sat{M}{!A(x)}[s]$ दिखाना है
   (\olref[syn][ass]{prop:sat-quant})। $\Gamma$ में सब के सब वाक्य ही हैं, इसलिए
-  \olref[syn][sat]{defn:satisfaction} से हर $!B \in \Gamma$ के लिए $\Sat{M}{!B}[s]$ है। मान
+  \olref[syn][ass]{defn:sat} और \olref[syn][ass]{defn:satisfaction} से हर $!B \in \Gamma$ के लिए $\Sat{M}{!B}[s]$ है। मान
   लीजिए $\Struct{M'}$ हूबहू $\Struct{M}$ जैसा है, बस उसमें $\Assign{a}{M'} = s(x)$ है। $a$
   सेट~$\Gamma$ में कहीं नहीं आता, इसलिए \olref[syn][ext]{cor:extensionality-sent} से
   $\Sat{M'}{\Gamma}$। $\Gamma \Entails !A(a)$ है, इसलिए $\Sat{M'}{!A(a)}$। $!A(a)$
@@ -154,7 +154,7 @@
 }{}
 \end{enumerate}
 
-अब उन नियमों को देखते हैं जिनके एक से ज़्यादा आधार होते हैं: \Elim{\lor}, \Intro{\land}, \iftag{FOL}{\Elim{\lif} और
+अब उन नियमों को देखते हैं जिनके एक से ज़्यादा आधार होते हैं: \Elim{\lor}, \Intro{\land}, \Elim{\lnot}, \iftag{FOL}{\Elim{\lif} और
   \Elim{\lexists}}{और \Elim{\lif}}।
 \begin{enumerate}
 

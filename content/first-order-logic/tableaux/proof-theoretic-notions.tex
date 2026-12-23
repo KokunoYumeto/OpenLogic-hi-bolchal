@@ -89,10 +89,13 @@ $\Gamma$ का हर फाइनाइट सबसेट~$\Delta$ का भ
 \begin{align*}
 \{\sFmla{\False}{!B}, & \sFmla{\True}{!A}, \sFmla{\True}{!C_1},
 \dots, \sFmla{\True}{!C_n}\}
-\intertext{अगर $\Gamma \Proves !A$ है, तो ऐसे $!D_1$, \dots, $!D_m \subseteq \Gamma$ हैं कि इस सेट का भी एक बंद !!{tableau} है:}
+\intertext{अगर $\Gamma \Proves !A$ है, तो ऐसे $!D_1$, \dots, $!D_m \in \Gamma$ हैं कि इस सेट का भी एक बंद !!{tableau} है:}
 \{\sFmla{\False}{!A}, & \sFmla{\True}{!D_1},
 \dots, \sFmla{\True}{!D_m}\}
 \end{align*}
+\iftag{FOL}{हम मान सकते हैं कि इनमें से किसी !![obl]{tableau} में आइगनवेरिएबल की तरह इस्तेमाल हुआ कोई !!{constant} दूसरे के असंपशनों
+में नहीं आता। (अगर आता हो, तो उसे अपने !![obl]{tableau} में हर जगह किसी नए !![obl]{constant} से बदल दीजिए। इससे उस
+!![obl]{tableau} के असंपशन नहीं बदलते, क्योंकि आइगनवेरिएबल की शर्त की वजह से वह उनमें है ही नहीं।)}{}
 
 अब उस !![obl]{tableau} को देखिए जिसके असंपशन ये हैं:
 \[

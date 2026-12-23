@@ -49,9 +49,9 @@ $\lforall$ के नियमों में $t$ एक बंद टर्म
 किसी ऐसे असंपशन में जो इन दो आधारों पर खत्म होने वाले !![obl]{derivation}s में !!{undischarged} हो ($!A(a)$ वाले असंपशनों को
 छोड़कर)। $a$ को हम \Elim{\lexists} नियम का \emph{आइगनवेरिएबल} कहते हैं।
 
-यह शर्त कि आइगनवेरिएबल न आधारों में आए, न किसी ऐसे असंपशन में जो \Intro{\lforall} या \Elim{\lexists} नियम के आधारों तक पहुँचने
-वाले !![obl]{derivation}s में !!{undischarged} हो, \emph{आइगनवेरिएबल की शर्त} (eigenvariable condition) कहलाती है।
 
+\Intro{\lforall} और \Elim{\lexists} नियम लगाते समय~$a$ पर जो ये पाबंदियाँ हैं, उन्हें \emph{आइगनवेरिएबल की शर्त} (eigenvariable
+condition) कहते हैं।
 \begin{explain}
 याद कीजिए कि हमारे यहाँ रिवाज यह है: जब $!A$ ऐसा !!{formula} हो जिसमें !!{variable}~$x$ खुला है, तो यह दिखाने के लिए हम
 उसे~$!A(x)$ लिखते हैं। तब उसी जगह $!A(t)$ असल में~$\Subst{!A}{t}{x}$ का छोटा रूप है। इसलिए $\Intro\lexists$ नियम को हम यूँ भी
@@ -79,7 +79,7 @@ $t$~जहाँ-जहाँ आता है, उनमें से एक �
   \AxiomC{$\Discharge{!A(a)}{1}$}
   \RightLabel{*\Intro{\lforall}}
   \UnaryInfC{$\lforall[x][!A(x)]$}
-  \RightLabel{\Elim{\lexists}}
+  \DischargeRule{\Elim{\lexists}}{1}
   \BinaryInfC{$\lforall[x][!A(x)]$}
 \end{prooftree}
 जबकि $\lexists[x][!A(x)] \Entails/ \lforall[x][!A(x)]$।

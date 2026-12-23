@@ -73,8 +73,8 @@ $\iftag{FOL}{\Sat/{M}}{\pSat/{v}}{!A}$ हो, या कम से कम ए�
   इंडक्शन के असंपशन से $\Gamma \Sequent \Delta$ वैलिड है, यानी हर \iftag{FOL}{!![obl]{structure}~$\Struct{M}$}{!![obl]{valuation}~$\pAssign{v}$} के लिए या तो ऐसा कोई
   $!C \in \Gamma$ है कि $\iftag{FOL}{\Sat/{M}}{\pSat/{v}}{!C}$, या ऐसा कोई $!C \in \Delta$ है कि $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!C}$।
   
-  अगर कम से कम एक $!C \in \Gamma$ के लिए $\iftag{FOL}{\Sat/{M}}{\pSat/{v}}{!C}$ है, तो $\Theta = !A, \Gamma$ होने से
-  $!C \in \Theta$ भी है, और इसलिए कम से कम एक $!C \in \Theta$ के लिए $\iftag{FOL}{\Sat/{M}}{\pSat/{v}}{!C}$ है। इसी तरह, अगर
+  अगर कम से कम एक $!C \in \Gamma$ के लिए $\iftag{FOL}{\Sat/{M}}{\pSat/{v}}{!C}$ है, तो $!C \in \Theta$ भी है, क्योंकि बाईं तरफ की वीकनिंग में $\Theta = !A, \Gamma$ है और दाईं तरफ की वीकनिंग में $\Theta = \Gamma$।
+इसलिए कम से कम एक $!C \in \Theta$ के लिए $\iftag{FOL}{\Sat/{M}}{\pSat/{v}}{!C}$ है। इसी तरह, अगर
   कम से कम एक $!C \in \Delta$ के लिए $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!C}$ है, तो $!C \in \Xi$ होने से कम से कम एक $!C \in
   \Xi$ के लिए $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!C}$ है। इसलिए $\Theta \Sequent \Xi$ वैलिड है।
 \item आखिरी नियम \LeftR{\lnot} है। तब आखिरी नियम का आधार $\Gamma \Sequent

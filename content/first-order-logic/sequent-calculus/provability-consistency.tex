@@ -45,21 +45,21 @@ $\Gamma \Proves !A$ तभी और सिर्फ तभी जब $\Gamma \c
 \end{prop}
 
 \begin{proof}
-पहले मान लीजिए $\Gamma \Proves !A$, यानी $\Gamma \Sequent !A$ का एक !!{derivation}~$\pi_0$ है। उसके नीचे $\LeftR{\lnot}$ नियम
-लगा दें, तो हमें~$\lnot !A, \Gamma \Sequent \quad$ का !!{derivation} मिल जाता है, यानी $\Gamma \cup \{\lnot !A\}$ टकराव वाला
+पहले मान लीजिए $\Gamma \Proves !A$, यानी कम से कम एक फाइनाइट $\Gamma_0 \subseteq \Gamma$ के लिए $\Gamma_0 \Sequent !A$ का एक !!{derivation}~$\pi_0$ है। उसके नीचे $\LeftR{\lnot}$ नियम
+लगा दें, तो हमें~$\lnot !A, \Gamma_0 \Sequent \quad$ का !!{derivation} मिल जाता है, यानी $\Gamma \cup \{\lnot !A\}$ टकराव वाला
 है।
 
-अब अगर $\Gamma \cup \{\lnot !A\}$ टकराव वाला है, तो $\lnot !A, \Gamma \Sequent \quad$ का एक !!{derivation}~$\pi_1$ है। तब यह
-$\Gamma \Sequent !A$ का !!{derivation} है:
+अब अगर $\Gamma \cup \{\lnot !A\}$ टकराव वाला है, तो कम से कम एक फाइनाइट $\Gamma_0 \subseteq \Gamma$ के लिए $\lnot !A, \Gamma_0 \Sequent \quad$ का एक !!{derivation}~$\pi_1$ है। तब यह
+$\Gamma_0 \Sequent !A$ का !!{derivation} है:
 \begin{prooftree}
   \Axiom$!A \fCenter !A$
   \RightLabel{\RightR{\lnot}}
   \UnaryInf$\fCenter !A, \lnot !A$
   \AxiomC{}
   \RightLabel{$\pi_1$}
-  \Deduce$\lnot !A, \Gamma \fCenter$
+  \Deduce$\lnot !A, \Gamma_0 \fCenter$
   \RightLabel{\Cut}
-  \BinaryInf$\Gamma \fCenter !A$
+  \BinaryInf$\Gamma_0 \fCenter !A$
 \end{prooftree}
 \end{proof}
 
