@@ -77,6 +77,7 @@ latexmk -r ../../../latexmkrc completeness
 
 - अनुवाद, सीधे अंग्रेज़ी से, दिसंबर 2026: Claude Opus 5.6 (Anthropic, effort extra high)।
 - क्लास और किताबों की हिंदी से उदाहरण और शब्द ढूँढना: Claude Opus 5.6 (Anthropic, effort high)।
+- अंग्रेज़ी के साथ रखकर, एक-एक वाक्य का मिलान: Claude Opus 5.6 (Anthropic, effort extra high)।
 - नमूने का अध्याय, सारे हिस्सों को जोड़ना, टाइपसेटिंग और जाँच: Claude Opus 5.6 (Anthropic, effort max)।
 - टाइपसेटिंग की फाइलें औपचारिक हिंदी वाले एडिशन से चली हैं: GPT-5.6 Sol (OpenAI, reasoning effort ultra) और Claude Opus 5.5 (Anthropic, effort max)।
 - [शुरू करने से पहले](pehle/README.md) वाले पन्ने, दिसंबर 2026: Claude Opus 5.6 (Anthropic, effort extra high और max)। इन पर किसी का कोई हक नहीं है (CC0 1.0)।

@@ -32,12 +32,12 @@
 \colorlet{OLPdkcolor}{OLPcolor}
 
 
-% the title in a size at which its longest word fits
-\renewcommand*{\OLPtitlecoverfont}{\fontsize{65pt}{70pt}\sffamily\bfseries}
-
 % the two names on the spine in a size at which they stay clear of the title
 \usepackage{etoolbox}
 \patchcmd{\OLPprintcover}{\OLPauthor\hfil}{{\fontsize{13.5pt}{19pt}\selectfont\OLPauthor}\hfil}{}{\PackageError{OpenLogic}{The spine has another form}{}}
+
+% the title in a size at which its longest word fits
+\renewcommand*{\OLPtitlecoverfont}{\fontsize{65pt}{70pt}\sffamily\bfseries}
 
 \begin{document}
 
