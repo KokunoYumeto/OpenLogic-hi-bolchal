@@ -1,6 +1,8 @@
 # बॉक्स और डायमंड
 
-मोडल लॉजिक का एक खुला परिचय. यह रिचर्ड ज़ाक की किताब _[Boxes and Diamonds](https://bd.openlogicproject.org/)_ है, बोलचाल की हिंदी में।
+[![बॉक्स और डायमंड](https://github.com/KokunoYumeto/OpenLogic-hi-bolchal/releases/latest/download/bd-hi-bolchal.png)](https://github.com/KokunoYumeto/OpenLogic-hi-bolchal/releases/latest/download/bd-screen-hi-bolchal.pdf)
+
+मोडल लॉजिक का एक खुला परिचय। यह रिचर्ड ज़ाक की किताब _[Boxes and Diamonds](https://bd.openlogicproject.org/)_ है, बोलचाल की हिंदी में।
 
 मोडल लॉजिक, यानी "ज़रूर होगा" और "हो सकता है" के लॉजिक की किताब: मुमकिन दुनियाओं वाले मॉडल, डेरिवेशन, कंप्लीटनेस, फिल्ट्रेशन और टैब्लो; और उसके बाद इंट्यूशनिस्टिक लॉजिक, काउंटरफैक्चुअल, और वक्त और जानकारी के लॉजिक।
 
@@ -29,4 +31,14 @@ latexmk -r ../../latexmkrc bd-screen.tex
 
 अनुवाद AI ने किया है, और किसी इंसान ने इसे जाँचा नहीं है। किसने क्या किया, यह [मुख्य पेज](https://github.com/KokunoYumeto/OpenLogic-hi-bolchal) पर लिखा है।
 
-लाइसेंस: [क्रिएटिव कॉमन्स एट्रिब्यूशन 4.0 इंटरनेशनल](https://creativecommons.org/licenses/by/4.0/deed.hi)।
+लाइसेंस: [क्रिएटिव कॉमन्स एट्रिब्यूशन 4.0 इंटरनेशनल](https://creativecommons.org/licenses/by/4.0/deed.hi)। अंग्रेज़ी किताब पर भी यही लाइसेंस है। कवर और किताब के अंदर के चित्र [मैथ्यू लीडबीटर](http://mattleadbeater.com) ने बनाए हैं (CC BY-NC 4.0); फोटो की अपनी शर्तें हैं, जो किताब के आखिर में लिखी हैं।
+
+---
+title: 'बॉक्स और डायमंड: मोडल लॉजिक का एक खुला परिचय'
+lang: hi
+author:
+- Richard Zach
+- Open Logic Project
+description: |
+  रिचर्ड ज़ाक की किताब Boxes and Diamonds, बोलचाल की हिंदी में। अनुवाद AI ने किया है। मोडल लॉजिक, यानी "ज़रूर होगा" और "हो सकता है" के लॉजिक की किताब: मुमकिन दुनियाओं वाले मॉडल, डेरिवेशन, कंप्लीटनेस, फिल्ट्रेशन और टैब्लो; और उसके बाद इंट्यूशनिस्टिक लॉजिक, काउंटरफैक्चुअल, और वक्त और जानकारी के लॉजिक।
+---

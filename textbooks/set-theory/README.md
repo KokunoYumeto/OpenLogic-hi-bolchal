@@ -1,6 +1,8 @@
 # सेट थ्योरी
 
-एक खुला परिचय. यह टिम बटन की किताब _[Set Theory](https://st.openlogicproject.org/)_ है, बोलचाल की हिंदी में।
+[![सेट थ्योरी](https://github.com/KokunoYumeto/OpenLogic-hi-bolchal/releases/latest/download/settheory-hi-bolchal.png)](https://github.com/KokunoYumeto/OpenLogic-hi-bolchal/releases/latest/download/settheory-screen-hi-bolchal.pdf)
+
+एक खुला परिचय। यह टिम बटन की किताब _[Set Theory](https://st.openlogicproject.org/)_ है, बोलचाल की हिंदी में।
 
 सेट थ्योरी को उसके एक्सियमों से कदम-दर-कदम खड़ा करने वाली किताब: सीधे-सादे सेटों से ZFC तक, ऑर्डिनल, कार्डिनल और चुनने के एक्सियम के साथ। हर एक्सियम पर यह किताब पूछती है कि हम इसे मानें तो क्यों मानें।
 
@@ -29,4 +31,14 @@ latexmk -r ../../latexmkrc settheory-screen.tex
 
 अनुवाद AI ने किया है, और किसी इंसान ने इसे जाँचा नहीं है। किसने क्या किया, यह [मुख्य पेज](https://github.com/KokunoYumeto/OpenLogic-hi-bolchal) पर लिखा है।
 
-लाइसेंस: [क्रिएटिव कॉमन्स एट्रिब्यूशन 4.0 इंटरनेशनल](https://creativecommons.org/licenses/by/4.0/deed.hi)।
+लाइसेंस: [क्रिएटिव कॉमन्स एट्रिब्यूशन 4.0 इंटरनेशनल](https://creativecommons.org/licenses/by/4.0/deed.hi)। अंग्रेज़ी किताब पर भी यही लाइसेंस है। कवर और किताब के अंदर के चित्र [मैथ्यू लीडबीटर](http://mattleadbeater.com) ने बनाए हैं (CC BY-NC 4.0); फोटो की अपनी शर्तें हैं, जो किताब के आखिर में लिखी हैं।
+
+---
+title: 'सेट थ्योरी: एक खुला परिचय'
+lang: hi
+author:
+- Tim Button
+- Open Logic Project
+description: |
+  टिम बटन की किताब Set Theory, बोलचाल की हिंदी में। अनुवाद AI ने किया है। सेट थ्योरी को उसके एक्सियमों से कदम-दर-कदम खड़ा करने वाली किताब: सीधे-सादे सेटों से ZFC तक, ऑर्डिनल, कार्डिनल और चुनने के एक्सियम के साथ। हर एक्सियम पर यह किताब पूछती है कि हम इसे मानें तो क्यों मानें।
+---

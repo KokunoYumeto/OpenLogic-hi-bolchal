@@ -1,6 +1,8 @@
 # यूँ होता तो क्या होता?
 
-नॉन-क्लासिकल लॉजिकों का एक खुला परिचय. यह ऑड्री याप और रिचर्ड ज़ाक की किताब _[What If?](https://builds.openlogicproject.org/textbooks/what-if/)_ है, बोलचाल की हिंदी में।
+[![यूँ होता तो क्या होता?](https://github.com/KokunoYumeto/OpenLogic-hi-bolchal/releases/latest/download/wi-hi-bolchal.png)](https://github.com/KokunoYumeto/OpenLogic-hi-bolchal/releases/latest/download/wi-screen-hi-bolchal.pdf)
+
+नॉन-क्लासिकल लॉजिकों का एक खुला परिचय। यह ऑड्री याप और रिचर्ड ज़ाक की किताब _[What If?](https://builds.openlogicproject.org/textbooks/what-if/)_ है, बोलचाल की हिंदी में।
 
 उन लॉजिकों की किताब जो क्लासिकल लॉजिक से अलग रास्ता लेते हैं या उससे आगे जाते हैं: कई वैल्युओं वाले, मोडल, काउंटरफैक्चुअल, इंट्यूशनिस्टिक और टकराव झेलने वाले लॉजिक।
 
@@ -29,4 +31,15 @@ latexmk -r ../../latexmkrc wi-screen.tex
 
 अनुवाद AI ने किया है, और किसी इंसान ने इसे जाँचा नहीं है। किसने क्या किया, यह [मुख्य पेज](https://github.com/KokunoYumeto/OpenLogic-hi-bolchal) पर लिखा है।
 
-लाइसेंस: [क्रिएटिव कॉमन्स एट्रिब्यूशन 4.0 इंटरनेशनल](https://creativecommons.org/licenses/by/4.0/deed.hi)।
+लाइसेंस: [क्रिएटिव कॉमन्स एट्रिब्यूशन 4.0 इंटरनेशनल](https://creativecommons.org/licenses/by/4.0/deed.hi)। अंग्रेज़ी किताब पर भी यही लाइसेंस है। कवर और किताब के अंदर के चित्र [मैथ्यू लीडबीटर](http://mattleadbeater.com) ने बनाए हैं (CC BY-NC 4.0); फोटो की अपनी शर्तें हैं, जो किताब के आखिर में लिखी हैं।
+
+---
+title: 'यूँ होता तो क्या होता? नॉन-क्लासिकल लॉजिकों का एक खुला परिचय'
+lang: hi
+author:
+- Audrey Yap
+- Richard Zach
+- Open Logic Project
+description: |
+  ऑड्री याप और रिचर्ड ज़ाक की किताब What If?, बोलचाल की हिंदी में। अनुवाद AI ने किया है। उन लॉजिकों की किताब जो क्लासिकल लॉजिक से अलग रास्ता लेते हैं या उससे आगे जाते हैं: कई वैल्युओं वाले, मोडल, काउंटरफैक्चुअल, इंट्यूशनिस्टिक और टकराव झेलने वाले लॉजिक।
+---
