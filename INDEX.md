@@ -19,6 +19,7 @@ Open Logic Text [कई भाषाओं](https://builds.openlogicproject.org/
 
 - [स्क्रीन के लिए (PDF)](https://github.com/KokunoYumeto/OpenLogic-hi-bolchal/releases/latest/download/slc-screen-hi-bolchal.pdf)
 - [छापने के लिए (PDF)](https://github.com/KokunoYumeto/OpenLogic-hi-bolchal/releases/latest/download/slc-print-hi-bolchal.pdf)
+- [EPUB](https://github.com/KokunoYumeto/OpenLogic-hi-bolchal/releases/latest/download/slc-hi-bolchal.epub)
 - [GitHub](https://github.com/KokunoYumeto/OpenLogic-hi-bolchal/tree/main/textbooks/sets-logic-computation/)
 
 ### [*इनकंप्लीटनेस और कंप्यूटेबिलिटी (Incompleteness and Computability)*](textbooks/incompleteness-computability/)
@@ -27,6 +28,7 @@ Open Logic Text [कई भाषाओं](https://builds.openlogicproject.org/
 
 - [स्क्रीन के लिए (PDF)](https://github.com/KokunoYumeto/OpenLogic-hi-bolchal/releases/latest/download/ic-screen-hi-bolchal.pdf)
 - [छापने के लिए (PDF)](https://github.com/KokunoYumeto/OpenLogic-hi-bolchal/releases/latest/download/ic-print-hi-bolchal.pdf)
+- [EPUB](https://github.com/KokunoYumeto/OpenLogic-hi-bolchal/releases/latest/download/ic-hi-bolchal.epub)
 - [GitHub](https://github.com/KokunoYumeto/OpenLogic-hi-bolchal/tree/main/textbooks/incompleteness-computability/)
 
 ### [*आगे का लॉजिक (Intermediate Logic)*](textbooks/intermediate-logic/)
@@ -35,6 +37,7 @@ Open Logic Text [कई भाषाओं](https://builds.openlogicproject.org/
 
 - [स्क्रीन के लिए (PDF)](https://github.com/KokunoYumeto/OpenLogic-hi-bolchal/releases/latest/download/il-screen-hi-bolchal.pdf)
 - [छापने के लिए (PDF)](https://github.com/KokunoYumeto/OpenLogic-hi-bolchal/releases/latest/download/il-print-hi-bolchal.pdf)
+- [EPUB](https://github.com/KokunoYumeto/OpenLogic-hi-bolchal/releases/latest/download/il-hi-bolchal.epub)
 - [GitHub](https://github.com/KokunoYumeto/OpenLogic-hi-bolchal/tree/main/textbooks/intermediate-logic/)
 
 ### [*सेट थ्योरी (Set Theory)*](textbooks/set-theory/)
@@ -43,6 +46,7 @@ Open Logic Text [कई भाषाओं](https://builds.openlogicproject.org/
 
 - [स्क्रीन के लिए (PDF)](https://github.com/KokunoYumeto/OpenLogic-hi-bolchal/releases/latest/download/settheory-screen-hi-bolchal.pdf)
 - [छापने के लिए (PDF)](https://github.com/KokunoYumeto/OpenLogic-hi-bolchal/releases/latest/download/settheory-print-hi-bolchal.pdf)
+- [EPUB](https://github.com/KokunoYumeto/OpenLogic-hi-bolchal/releases/latest/download/settheory-hi-bolchal.epub)
 - [GitHub](https://github.com/KokunoYumeto/OpenLogic-hi-bolchal/tree/main/textbooks/set-theory/)
 
 ### [*बॉक्स और डायमंड (Boxes and Diamonds)*](textbooks/boxes-and-diamonds/)
@@ -51,6 +55,7 @@ Open Logic Text [कई भाषाओं](https://builds.openlogicproject.org/
 
 - [स्क्रीन के लिए (PDF)](https://github.com/KokunoYumeto/OpenLogic-hi-bolchal/releases/latest/download/bd-screen-hi-bolchal.pdf)
 - [छापने के लिए (PDF)](https://github.com/KokunoYumeto/OpenLogic-hi-bolchal/releases/latest/download/bd-print-hi-bolchal.pdf)
+- [EPUB](https://github.com/KokunoYumeto/OpenLogic-hi-bolchal/releases/latest/download/bd-hi-bolchal.epub)
 - [GitHub](https://github.com/KokunoYumeto/OpenLogic-hi-bolchal/tree/main/textbooks/boxes-and-diamonds/)
 
 ### [*यूँ होता तो क्या होता? (What If?)*](textbooks/what-if/)
@@ -59,6 +64,7 @@ Open Logic Text [कई भाषाओं](https://builds.openlogicproject.org/
 
 - [स्क्रीन के लिए (PDF)](https://github.com/KokunoYumeto/OpenLogic-hi-bolchal/releases/latest/download/wi-screen-hi-bolchal.pdf)
 - [छापने के लिए (PDF)](https://github.com/KokunoYumeto/OpenLogic-hi-bolchal/releases/latest/download/wi-print-hi-bolchal.pdf)
+- [EPUB](https://github.com/KokunoYumeto/OpenLogic-hi-bolchal/releases/latest/download/wi-hi-bolchal.epub)
 - [GitHub](https://github.com/KokunoYumeto/OpenLogic-hi-bolchal/tree/main/textbooks/what-if/)
 
 ### [*सीक्वेंट, सबूत, टाइप (Sequents, Proofs, Types)*](textbooks/sequents-proofs-types/)
@@ -67,4 +73,5 @@ Open Logic Text [कई भाषाओं](https://builds.openlogicproject.org/
 
 - [स्क्रीन के लिए (PDF)](https://github.com/KokunoYumeto/OpenLogic-hi-bolchal/releases/latest/download/spt-screen-hi-bolchal.pdf)
 - [छापने के लिए (PDF)](https://github.com/KokunoYumeto/OpenLogic-hi-bolchal/releases/latest/download/spt-print-hi-bolchal.pdf)
+- [EPUB](https://github.com/KokunoYumeto/OpenLogic-hi-bolchal/releases/latest/download/spt-hi-bolchal.epub)
 - [GitHub](https://github.com/KokunoYumeto/OpenLogic-hi-bolchal/tree/main/textbooks/sequents-proofs-types/)
