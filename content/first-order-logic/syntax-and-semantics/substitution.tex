@@ -1,0 +1,115 @@
+% Part: first-order-logic
+% Chapter: syntax-and-semantics
+% Section: substitution
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[hi-bolchal]{fol}{syn}{sub}
+
+\olsection{वेरिएबल की जगह टर्म रखने के नियम}
+
+\begin{defn}[टर्म के अंदर एक की जगह दूसरा रखना]
+$s$ में~$x$ की हर जगह पर $t$ \emph{रख देने} से जो मिलता है, उसे $\Subst{s}{t}{x}$ लिखते हैं। इसकी रिकर्सिव परिभाषा यह
+है:
+\begin{enumerate}
+\item \indcase{s}{c}{$\Subst{\indfrm}{t}{x}$ बस $s$ ही है।}
+
+\item \indcase{s}{y}{$\Subst{\indfrm}{t}{x}$ यहाँ भी बस~$s$ ही है,
+  बशर्ते $y$ कोई वेरिएबल हो और $y \not\ident x$।}
+
+\item \indcase{s}{x}{$\Subst{\indfrm}{t}{x}$ है~$t$।}
+
+\item\indcase{s}{\Atom{f}{t_1, \dots, t_n}}{$\Subst{\indfrmp}{t}{x}$ है
+  $\Atom{f}{\Subst{t_1}{t}{x}, \dots, \Subst{t_n}{t}{x}}$।}
+\end{enumerate}
+\end{defn}
+
+\begin{defn}
+टर्म~$t$ फॉर्मूले $!A$ में $x$ के लिए \emph{!!{free for}} (free for) है, अगर $!A$ में~$x$ की कोई भी खुली जगह किसी ऐसे
+क्वांटिफायर के दायरे में न आती हो जो~$t$ के किसी वेरिएबल को बाँधता है।
+\end{defn}
+
+\begin{ex} ~
+\begin{enumerate}
+\item $\Obj v_8$ फॉर्मूले $\lexists[\Obj
+  v_3]\Atom{\Obj A^2_4}{\Obj v_3,\Obj v_1}$ में $\Obj v_1$ के लिए खुला है
+
+\item $\Obj f^2_1(\Obj v_1, \Obj v_2)$ फॉर्मूले $\lforall[\Obj v_2]\Atom{\Obj A^2_4}{\Obj v_0,\Obj v_2}$
+  में $\Obj v_0$ के लिए खुला \emph{नहीं} है
+\end{enumerate}
+\end{ex}
+
+\begin{defn}[फॉर्मूले के अंदर एक की जगह दूसरा रखना]
+अगर $!A$ !!{formula} है, $x$~कोई !!{variable} है, और $t$~ऐसा टर्म है जो~$!A$ में~$x$ के लिए !!{free for} है,
+तो~$!A$ में~$x$ की सारी खुली जगहों पर $t$ रख देने से $\Subst{!A}{t}{x}$ मिलता है।
+\begin{enumerate}
+\tagitem{prvFalse}{\indcase{!A}{\lfalse}{$\Subst{\indfrm}{t}{x}$ है
+    $\lfalse$।}}{}
+
+\tagitem{prvTrue}{\indcase{!A}{\ltrue}{$\Subst{\indfrm}{t}{x}$ है
+    $\ltrue$।}}{}
+
+\item \indcase{!A}{\Atom{P}{t_1,\dots,
+    t_n}}{$\Subst{\indfrm}{t}{x}$ है $\Atom{P}{\Subst{t_1}{t}{x},
+    \dots, \Subst{t_n}{t}{x}}$।}
+
+\item \indcase{!A}{\eq[t_1][t_2]}{$\Subst{\indfrmp}{t}{x}$ है
+  $\Subst{t_1}{t}{x} = \Subst{t_2}{t}{x}$।}
+
+\tagitem{prvNot}{\indcase{!A}{\lnot !B}{$\Subst{\indfrmp}{t}{x}$ है
+    $\lnot \Subst{!B}{t}{x}$।}}{}
+
+\tagitem{prvAnd}{\indcase{!A}{(!B \land
+    !C)}{$\Subst{\indfrmp}{t}{x}$ है $(\Subst{!B}{t}{x} \land
+    \Subst{!C}{t}{x})$।}}{}
+
+\tagitem{prvOr}{\indcase{!A}{(!B \lor
+    !C)}{$\Subst{\indfrmp}{t}{x}$ है $(\Subst{!B}{t}{x} \lor
+    \Subst{!C}{t}{x})$।}}{}
+
+\tagitem{prvIf}{\indcase{!A}{(!B \lif
+    !C)}{$\Subst{\indfrmp}{t}{x}$ है $(\Subst{!B}{t}{x} \lif
+    \Subst{!C}{t}{x})$।}}{}
+
+\tagitem{prvIff}{\indcase{!A}{(!B \liff
+    !C)}{$\Subst{\indfrmp}{t}{x}$ है $(\Subst{!B}{t}{x} \liff
+    \Subst{!C}{t}{x})$।}}{}
+
+\tagitem{prvAll}{
+\indcase{!A}{\lforall[y][!B]}{$\Subst{\indfrmp}{t}{x}$ है
+    $\lforall[y][\Subst{!B}{t}{x}]$, बशर्ते $y$ कोई ऐसा वेरिएबल हो
+    जो $x$ न हो; नहीं तो $\Subst{\indfrmp}{t}{x}$
+    बस $\indfrm$ ही है।}}{}
+
+\tagitem{prvEx}{
+\indcase{!A}{\lexists[y][!B]}{$\Subst{\indfrmp}{t}{x}$ है
+    $\lexists[y][\Subst{!B}{t}{x}]$, बशर्ते $y$ कोई ऐसा वेरिएबल हो
+    जो $x$ न हो; नहीं तो $\Subst{\indfrmp}{t}{x}$
+    बस $\indfrm$ ही है।}}{}
+\end{enumerate}
+\end{defn}
+
+\begin{explain}
+ध्यान दीजिए कि ऐसा भी हो सकता है कि रखने से कुछ बदले ही नहीं: अगर $x$ फॉर्मूले $!A$ में आता ही न हो, तो
+$\Subst{!A}{t}{x}$ बस~$!A$ ही है।
+
+यह शर्त कि $t$ को~$!A$ में~$x$ के लिए !!{free for} होना चाहिए, इसलिए ज़रूरी है कि इस तरह के केस बाहर रहें। अगर $!A
+\ident \lexists[y][x < y]$ और $t \ident y$, तो $\Subst{!A}{t}{x}$ यह होता: $\lexists[y][y < y]$। यहाँ खुला वेरिएबल
+$y$ जैसे ही रखा गया, क्वांटिफायर $\lexists[y]$ ने उसे ``पकड़ लिया'', और यह हमें नहीं चाहिए। जैसे, हम तो चाहेंगे कि जब
+भी $\lforall[x][!B]$ सही हो, तब $\Subst{!B}{t}{x}$ भी सही हो। लेकिन $\lforall[x][\lexists[y][x < y]]$ को देखिए
+(यहाँ $!B$ है $\lexists[y][x < y]$)। मसलन, नेचुरल नंबरों के बारे में यह वाक्य सच है: हर नंबर~$x$ के लिए उससे
+बड़ा कोई नंबर~$y$ है। अगर हम~$x$ की जगह $y$ रखने की छूट दे देते, तो आखिर में हमें $\Subst{!B}{y}{x} \ident
+\lexists[y][y < y]$ मिलता, जो झूठ है। इसे रोकने के लिए ही हम यह शर्त रखते हैं कि~$t$ का कोई खुला वेरिएबल~$!A$ के
+किसी क्वांटिफायर से न बँध जाए।
+\end{explain}
+
+लिखावट भारी न हो जाए, इसलिए हम अक्सर यह रिवाज अपनाते हैं: अगर $!A$ ऐसा !!{formula} है जिसमें !!{variable}~$x$ खुला आ
+सकता है, तो यह जताने के लिए हम उसे~$!A(x)$ भी लिखते हैं। जब साफ हो कि कौन-सा $!A$ और कौन-सा~$x$ हमारे मन में है, और
+$t$ कोई टर्म हो (यह मानते हुए कि वह $!A(x)$ में $x$ के लिए खुला है), तो $\Subst{!A}{t}{x}$ को हम छोटे में $!A(t)$
+लिखते हैं। तो हम, जैसे, कह सकते हैं: ``$!A(t)$ को हम~$\lforall[x][!A(x)]$ का नमूना (instance) कहते हैं।'' इससे हमारा
+मतलब यह है: अगर $!A$~कोई भी !!{formula} है, $x$~कोई !!{variable} है, और $t$~ऐसा टर्म है जो~$!A$ में~$x$ के लिए
+खुला है, तो $\Subst{!A}{t}{x}$ वाक्य~$\lforall[x][!A]$ का नमूना है।
+
+\end{document}

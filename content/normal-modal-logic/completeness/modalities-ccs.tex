@@ -1,0 +1,191 @@
+% Part: normal-modal-logic
+% Chapter: completeness
+% Section: modalities-ccs
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[hi-bolchal]{nml}{com}{mod}
+
+\olsection{मोडैलिटी और कंप्लीट टकराव-मुक्त सेट}
+
+\begin{explain}
+जब हम किसी नॉर्मल मोडल लॉजिक~$\Sigma$ के लिए ऐसा मॉडल~$\mModel{M^\Sigma}$ बनाएँगे जिसकी दुनियाएँ कंप्लीट
+$\Sigma$-टकराव-मुक्त सेट~$\Delta$ हों, तब हमें ऐसी ``दुनियाओं'' के बीच पहुँच का एक रिलेशन~$R^\Sigma$ भी तय करना
+होगा। हम चाहते हैं कि पहुँच का रिलेशन (और वैल्यूएशन $V^\Sigma$) इस तरह तय हो कि $\mSat{M^\Sigma}{!A}[\Delta]$ तभी
+और सिर्फ तभी जब $!A \in \Delta$। यह कैसे करें?
+
+पहुँच का रिलेशन एक बार तय हो जाए, तो किसी दुनिया में सच होने की परिभाषा यह पक्का कर देती है कि
+\iftag{prvBox}{$\mSat{M^\Sigma}{\Box!A}[\Delta]$ तभी और सिर्फ तभी जब $R^\Sigma\Delta\Delta'$ वाले हर $\Delta'$ के
+  लिए $\mSat{M^\Sigma}{!A}[\Delta']$ हो}{$\mSat{M^\Sigma}{\Diamond!A}[\Delta]$ तभी और सिर्फ तभी जब
+  $R^\Sigma\Delta\Delta'$ वाले कम से कम एक $\Delta'$ के लिए $\mSat{M^\Sigma}{!A}[\Delta']$ हो}।
+$\mSat{M^\Sigma}{!A}[\Delta]$ तभी और सिर्फ तभी जब $!A \in \Delta$, इसे साबित करने के लिए ज़रूरी है कि यह बात खास तौर पर
+उन !![obl]{formula}s के लिए भी सही हो जो मोडल ऑपरेटर से शुरू होते हैं, यानी
+\iftag{prvBox}{$\mSat{M^\Sigma}{\Box!A}[\Delta]$ तभी और सिर्फ तभी जब $\Box !A
+  \in \Delta$}{$\mSat{M^\Sigma}{\Diamond!A}[\Delta]$ तभी और सिर्फ तभी जब $\Diamond !A
+  \in \Delta$}। इस ज़रूरत को \iftag{prvBox}{$\Box !A$}{$\Diamond !A$} के किसी दुनिया में सच होने की परिभाषा से
+मिला दें, तो यह मिलता है:
+\[
+\iftag{prvBox}{
+  \Box!A \in \Delta \text{ तभी और सिर्फ तभी जब } R^\Sigma\Delta\Delta' \text{ वाले हर $\Delta'$ के लिए } !A \in \Delta'}{
+  \Diamond!A \in \Delta \text{ तभी और सिर्फ तभी जब } R^\Sigma\Delta\Delta' \text{ वाले कम से कम एक } \Delta' \text{ के लिए } !A \in \Delta'}
+\]
+\iftag{prvBox}{बाएँ से दाएँ वाली दिशा देखिए। वह कहती है: अगर $\Box !A \in \Delta$, तो $!A$ कोई भी हो, और
+  $R^\Sigma\Delta\Delta'$ वाला $\Delta'$ कोई भी हो, $!A \in \Delta'$। अगर हम यह तय कर दें कि
+  $R^\Sigma\Delta\Delta'$ तभी और सिर्फ तभी जब हर $\Box!A \in \Delta$ के लिए $!A \in \Delta'$ हो, तो यह बात सही हो जाती
+  है। ``तभी और सिर्फ तभी जब'' के दाईं तरफ वाली शर्त को हम और थोड़े में ऐसे लिख सकते हैं:
+  $\Setabs{!A}{\Box!A \in \Delta} \subseteq \Delta'$।}{दाएँ से बाएँ वाली दिशा देखिए। वह कहती है: $!A$ कोई भी हो, और
+  $R^\Sigma\Delta\Delta'$ वाला $\Delta'$ कोई भी हो, अगर $!A \in \Delta'$, तो $\Diamond!A \in \Delta$। अगर हम यह तय
+  कर दें कि जब भी हर $!A \in \Delta'$ के लिए $\Diamond!A \in \Delta$ हो, तब $R^\Sigma\Delta\Delta'$ भी हो, तो यह बात सही
+  हो जाती है। ``तभी और सिर्फ तभी जब'' के दाईं तरफ वाली शर्त को हम और थोड़े में ऐसे लिख सकते हैं:
+  $\Setabs{\Diamond!A}{!A \in \Delta'} \subseteq \Delta$।}
+
+तो सवाल यह है: क्या $R^\Sigma$ की इस परिभाषा से सचमुच पक्का हो जाता है कि \iftag{prvBox}{$\Box !A \in \Delta$ तभी और
+  सिर्फ तभी जब $\mSat{M^\Sigma}{\Box !A}[\Delta]$? \iftag{prvDiamond}{क्या इससे यह भी पक्का हो जाता है कि
+  }{}}{}\iftag{prvDiamond}{$\Diamond !A \in \Delta$ तभी और सिर्फ तभी जब
+  $\mSat{M^\Sigma}{\Diamond !A}[\Delta]$?}{} आगे के कुछ नतीजे यही दिखाएँगे।
+\end{explain}
+
+\begin{defn}
+  अगर $\Gamma$ !![obl]{formula}s का सेट है, तो हम यह लिखेंगे:
+  \begin{align*}
+    \Box\Gamma & = \Setabs{\Box !B}{!B \in \Gamma}\\
+    \Diamond\Gamma & = \Setabs{\Diamond !B}{!B \in \Gamma}\\
+    \intertext{और}
+    \Box^{-1}\Gamma & = \Setabs{!B}{\Box !B \in \Gamma}\\
+    \Diamond^{-1}\Gamma & = \Setabs{!B}{\Diamond !B \in \Gamma}\\
+  \end{align*}
+\end{defn}
+
+दूसरे शब्दों में, $\Box\Gamma$ वही $\Gamma$ है, बस~$\Gamma$ के हर !![obl]{formula} के आगे $\Box$ लगा दिया गया है;
+$\Box^{-1}\Gamma$ में~$\Gamma$ के वे सारे !!{formula}s हैं जो $\Box$ वाले हैं, पर शुरू का $\Box$ हटाकर। यह परिभाषा अपने
+आप में कोई बहुत अहम चीज़ नहीं है, लेकिन इससे लिखना काफी आसान हो जाएगा।
+
+ध्यान दीजिए कि $\Box\Box^{-1}\Gamma \subseteq \Gamma$:
+\[
+\Box\Box^{-1}\Gamma = \Setabs{\Box!B}{\Box!B \in \Gamma}
+\]
+यानी यह~$\Gamma$ के बस उन !![obl]{formula}s का सेट है जो~$\Box$ से शुरू होते हैं।
+
+\begin{lem}\ollabel{lem:box1}
+  अगर $\Gamma \Proves[\Sigma] !A$, तो $\Box\Gamma \Proves[\Sigma] \Box
+  !A$।
+\end{lem}
+
+\begin{proof}
+  अगर $\Gamma \Proves[\Sigma] !A$, तो ऐसे $!B_1$, \dots, $!B_k \in \Gamma$ हैं कि
+  $\Sigma \Proves !B_1 \lif (!B_2 \lif \cdots
+  (!B_n \lif !A)\cdots)$। $\Sigma$ नॉर्मल है, इसलिए नियम \RK{} से
+  $\Sigma \Proves \Box!B_1 \lif (\Box!B_2 \lif \cdots (\Box!B_n \lif
+  \Box!A)\cdots)$; और ज़ाहिर है, $\Box!B_1$, \dots, $\Box!B_k \in \Box\Gamma$। इसलिए परिभाषा से
+  $\Box\Gamma \Proves[\Sigma] \Box !A$।
+\end{proof}
+
+\begin{lem}\ollabel{lem:box2}
+  अगर $\Box^{-1} \Gamma \Proves[\Sigma] !A$, तो $\Gamma
+  \Proves[\Sigma] \Box!A$।
+\end{lem}
+
+\begin{proof}
+  मान लीजिए $\Box^{-1}\Gamma \Proves[\Sigma] !A$; तब \olref{lem:box1} से $\Box\Box^{-1}\Gamma \Proves \Box!A$।
+  लेकिन $\Box\Box^{-1}\Gamma \subseteq \Gamma$ है, इसलिए मोनोटोनिसिटी से $\Gamma \Proves[\Sigma] \Box!A$ भी।
+\end{proof}
+
+\iftag{prvBox}{
+
+\begin{prop}\ollabel{prop:box}
+  अगर $\Gamma$ कंप्लीट $\Sigma$-टकराव-मुक्त है, तो $\Box !A \in \Gamma$ तभी और सिर्फ तभी जब
+  $\Box^{-1} \Gamma \subseteq \Delta$ वाले हर कंप्लीट $\Sigma$-टकराव-मुक्त $\Delta$ के लिए $!A \in \Delta$ हो।
+\end{prop}
+
+\begin{proof}
+  मान लीजिए $\Gamma$ कंप्लीट $\Sigma$-टकराव-मुक्त है। ``सिर्फ तभी'' वाली दिशा आसान है: मान लीजिए
+  $\Box !A \in \Gamma$ और $\Box^{-1}\Gamma \subseteq \Delta$। $\Box!A \in \Gamma$ है, इसलिए
+  $!A \in \Box^{-1}\Gamma \subseteq \Delta$, और इस तरह $!A \in \Delta$।
+
+  दूसरी दिशा के लिए हम कॉन्ट्रापॉज़िटिव साबित करते हैं: मान लीजिए $\Box!A \notin \Gamma$। $\Gamma$ कंप्लीट
+  $\Sigma$-टकराव-मुक्त है, इसलिए वह डिडक्शन के तहत बंद है, और इसलिए $\Gamma \Proves/[\Sigma] \Box !A$।
+  \olref{lem:box2} से $\Box^{-1}\Gamma \Proves/[\Sigma] !A$।
+  \olref[prf][con]{prop:consistencyfacts}\olref[prf][con]{prop:consistencyfacts-b} से
+  $\Box^{-1}\Gamma \cup \{ \lnot!A \}$ एक $\Sigma$-टकराव-मुक्त सेट है। लिंडेनबाउम के लेमा से ऐसा कंप्लीट
+  $\Sigma$-टकराव-मुक्त सेट~$\Delta$ है कि $\Box^{-1}\Gamma \cup \{ \lnot!A \} \subseteq \Delta$। और $\Delta$
+  टकराव-मुक्त है, इसलिए $!A \notin \Delta$।
+\end{proof}
+}{
+
+\begin{prop}\ollabel{prop:diamond}
+  अगर $\Gamma$ कंप्लीट $\Sigma$-टकराव-मुक्त है, तो $\Diamond !A \in \Gamma$ तभी और सिर्फ तभी जब
+  $\Diamond\Delta \subseteq \Gamma$ वाले किसी कंप्लीट $\Sigma$-टकराव-मुक्त $\Delta$ के लिए $!A \in \Delta$ हो।
+\end{prop}
+
+\begin{proof}
+  मान लीजिए $\Gamma$ कंप्लीट $\Sigma$-टकराव-मुक्त है। दाएँ से बाएँ वाला हिस्सा आसान है: मान लीजिए $\Delta$ ऐसा कंप्लीट
+  $\Sigma$-टकराव-मुक्त सेट है कि $\Diamond\Delta \subseteq \Gamma$ और $!A \in \Delta$। तब
+  $\Diamond!A \in \Diamond\Delta \subseteq \Gamma$, यानी $\Diamond!A \in \Gamma$।
+
+  बाएँ से दाएँ वाली दिशा के लिए मान लीजिए $\Diamond !A \in \Gamma$। हमें दिखाना है कि ऐसा कंप्लीट
+  $\Sigma$-टकराव-मुक्त $\Delta$ है जिसके लिए $!A \in \Delta$ और $\Diamond\Delta \subseteq \Gamma$ हों।
+  $\Diamond !A \in \Gamma$ है और $\Gamma$ एक $\Sigma$-टकराव-मुक्त सेट है, इसलिए $\Box\lnot !A \notin \Gamma$। $\Gamma$
+  कंप्लीट $\Sigma$-टकराव-मुक्त है, इसलिए वह डिडक्शन के तहत बंद है, और इस तरह
+  $\Gamma \Proves/[\Sigma] \Box\lnot !A$। \olref{lem:box2} से $\Box^{-1}\Gamma \Proves/[\Sigma] \lnot !A$।
+  \olref[prf][con]{prop:consistencyfacts}\olref[prf][con]{prop:consistencyfacts-b} से
+  $\Box^{-1}\Gamma \cup \{ !A \}$ एक $\Sigma$-टकराव-मुक्त सेट है। लिंडेनबाउम के लेमा से ऐसा कंप्लीट $\Sigma$-टकराव-मुक्त
+  सेट~$\Delta$ है कि $\Box^{-1}\Gamma \cup \{ !A \} \subseteq \Delta$। साफ है कि $!A \in \Delta$।
+  $\Diamond\Delta \subseteq \Gamma$ देखने के लिए मान लीजिए कि ऐसा नहीं है: किसी $!B \in \Delta$ के लिए
+  $\Diamond !B \notin \Gamma$। तब $\Box\lnot !B \in \Gamma$, क्योंकि $\Gamma$ कंप्लीट $\Sigma$-टकराव-मुक्त है।
+  लेकिन तब $\lnot !B \in \Box^{-1}\Gamma \subseteq \Delta$ भी होता, और इससे $\Delta$ टकराव वाला हो जाता।
+\end{proof}
+}
+
+\begin{lem}\ollabel{lem:box-iff-diamond}
+  मान लीजिए $\Gamma$ और $\Delta$ दोनों कंप्लीट $\Sigma$-टकराव-मुक्त हैं। तब $\Box^{-1}\Gamma \subseteq \Delta$ तभी और
+  सिर्फ तभी जब $\Diamond\Delta \subseteq \Gamma$।
+\end{lem}
+
+\begin{proof}
+  ``सिर्फ तभी'' वाली दिशा: मान लीजिए $\Box^{-1}\Gamma \subseteq \Delta$, और $\Diamond!A \in \Diamond\Delta$ (यानी
+  $!A \in \Delta$)। $\Diamond!A \in \Gamma$ दिखाने के लिए $\Box\lnot!A \notin \Gamma$ दिखाना काफी है, क्योंकि तब
+  मैक्सिमल होने से $\lnot\Box\lnot !A \in \Gamma$। अब अगर $\Box\lnot!A \in \Gamma$ होता, तो, हमने जो
+  माना है उससे, $\lnot!A \in \Delta$ होता, और यह $\Delta$ के टकराव-मुक्त होने के खिलाफ है (क्योंकि $!A \in \Delta$ है)। इसलिए
+  $\Box\lnot!A \notin \Gamma$, और यही दिखाना था।
+
+  दूसरी दिशा: मान लीजिए $\Diamond\Delta \subseteq \Gamma$। हम कॉन्ट्रापॉज़िटिव से चलते हैं: मान लेते हैं कि
+  $!A \notin \Delta$, और दिखाते हैं कि $\Box!A \notin \Gamma$। अगर $!A \notin \Delta$, तो मैक्सिमल होने से
+  $\lnot!A \in \Delta$, और इसलिए, हमने जो माना है उससे, $\Diamond\lnot!A \in \Gamma$। लेकिन नॉर्मल मोडल लॉजिक में
+  $\Diamond\lnot!A$ और $\lnot\Box !A$ इक्विवेलेंट हैं, और अगर दूसरा $\Gamma$ में है, तो टकराव-मुक्त होने की वजह से
+  $\Box!A \notin\Gamma$, और यही दिखाना था।
+\end{proof}
+
+\iftag{prvBox}{
+  \iftag{prvDiamond}{
+
+\begin{prop}\ollabel{prop:diamond}
+  अगर $\Gamma$ कंप्लीट $\Sigma$-टकराव-मुक्त है, तो $\Diamond !A \in \Gamma$ तभी और सिर्फ तभी जब
+  $\Diamond\Delta \subseteq \Gamma$ वाले किसी कंप्लीट $\Sigma$-टकराव-मुक्त $\Delta$ के लिए $!A \in \Delta$ हो।
+\end{prop}
+
+\begin{proof}
+मान लीजिए $\Gamma$ कंप्लीट $\Sigma$-टकराव-मुक्त है। \Dual{} से, और डिडक्शन के तहत बंद होने से, $\Diamond!A \in \Gamma$
+तभी और सिर्फ तभी जब $\lnot\Box\lnot !A \in \Gamma$। $\Gamma$ कंप्लीट $\Sigma$-टकराव-मुक्त है, इसलिए
+\olref[ccs]{prop:ccs-properties}\olref[ccs]{prop:ccs-lnot} से $\lnot\Box\lnot !A \in \Gamma$ तभी और सिर्फ तभी जब
+$\Box\lnot !A \notin \Gamma$। \olref{prop:box} से $\Box\lnot !A \notin \Gamma$ तभी और सिर्फ तभी जब
+$\Box^{-1}\Gamma \subseteq \Delta$ वाले किसी कंप्लीट $\Sigma$-टकराव-मुक्त $\Delta$ के लिए
+$\lnot!A \notin \Delta$ हो। अब ऐसा कोई भी~$\Delta$ लीजिए। \olref{lem:box-iff-diamond} से
+$\Box^{-1}\Gamma \subseteq \Delta$ तभी और सिर्फ तभी जब $\Diamond\Delta \subseteq \Gamma$। और
+\olref[ccs]{prop:ccs-properties}\olref[ccs]{prop:ccs-lnot} से $\lnot !A \notin \Delta$ तभी और सिर्फ तभी जब
+$!A \in \Delta$। इसलिए $\Diamond!A \in \Gamma$ तभी और सिर्फ तभी जब $\Diamond\Delta \subseteq \Gamma$ वाले किसी कंप्लीट
+$\Sigma$-टकराव-मुक्त $\Delta$ के लिए $!A \in \Delta$ हो।
+\end{proof}
+
+}{}}{}
+
+\begin{prob}
+  दिखाइए कि अगर $\Gamma$ कंप्लीट $\Sigma$-टकराव-मुक्त है, तो
+  \iftag{prvBox}{$\Diamond !A \in \Gamma$ तभी और सिर्फ तभी जब ऐसा कंप्लीट $\Sigma$-टकराव-मुक्त $\Delta$ हो जिसके लिए
+    $\Box^{-1}\Gamma \subseteq \Delta$ और $!A \in \Delta$ हों।}{$\Box !A \in \Gamma$ तभी और सिर्फ तभी जब
+    $\Box^{-1} \Gamma \subseteq \Delta$ वाले हर कंप्लीट $\Sigma$-टकराव-मुक्त $\Delta$ के लिए $!A \in \Delta$ हो।}
+  \emph{यह \olref[nml][com][mod]{lem:box-iff-diamond} के बिना कीजिए}।
+\end{prob}
+
+\end{document}

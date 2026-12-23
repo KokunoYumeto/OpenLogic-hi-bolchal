@@ -1,0 +1,113 @@
+% Part: normal-modal-logic
+% Chapter: syntax-and-semantics
+% Section: truth-at-w
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[hi-bolchal]{nml}{syn}{trw}
+
+\olsection{किसी दुनिया में सच होना}
+
+हर मोडल मॉडल यह तय कर देता है कि कौन-से मोडल !!{formula}s उसकी किन दुनियाओं में सच गिने जाएँगे। ``मॉडल
+$\mModel{M}$ में !!{formula}~$!A$ दुनिया~$w$ में सच है'': यही रिलेशन पूरी रिलेशनल सिमेंटिक्स की जड़ में है। इसकी
+परिभाषा इंडक्शन से दी जाती है, और जो ऑपरेटर मोडल नहीं हैं, उनके लिए यह सच-झूठ की टेबलों वाली जानी-पहचानी शर्तों से मेल
+खाती है।
+
+\begin{defn}\ollabel{defn:mmodels}
+  \emph{मॉडल~$\mModel M$ में !!{formula}~$!A$ दुनिया~$w$ में सच है}, सिंबलों में $\mSat{M}{!A}[w]$: इसकी परिभाषा
+  इंडक्शन से यह है:
+  \begin{enumerate}
+  \tagitem{prvFalse}{\indcase{!A}{\lfalse}{$\mSat{M}{\lfalse}[w]$ कभी नहीं}।}{}
+  \tagitem{prvTrue}{\indcase{!A}{\ltrue}{$\mSat{M}{\ltrue}[w]$ हमेशा}।}{}
+  \item $\mSat{M}{p}[w]$ तभी और सिर्फ तभी जब $w \in V(p)$।
+  \tagitem{prvNot}{\indcase{!A}{\lnot !B}{$\mSat{M}{\indfrm}[w]$ तभी और सिर्फ तभी जब
+    $\mSat/{M}{!B}[w]$}।}{}
+  \tagitem{prvAnd}{\indcase{!A}{(!B \land !C)}{$\mSat{M}{\indfrm}[w]$ तभी और सिर्फ तभी जब
+    $\mSat{M}{!B}[w]$ और $\mSat{M}{!C}[w]$, दोनों हों}।}{}
+  \tagitem{prvOr}{\indcase{!A}{(!B \lor !C)}{$\mSat{M}{\indfrm}[w]$ तभी और सिर्फ तभी जब
+    $\mSat{M}{!B}[w]$ या $\mSat{M}{!C}[w]$} (या दोनों)।}{}
+  \tagitem{prvIf}{\indcase{!A}{(!B \lif !C)}{$\mSat{M}{\indfrm}[w]$ तभी और सिर्फ तभी जब
+    $\mSat/{M}{!B}[w]$ या $\mSat{M}{!C}[w]$}।}{}
+  \tagitem{prvIff}{\indcase{!A}{(!B \liff !C)}{$\mSat{M}{\indfrm}[w]$ तभी और सिर्फ तभी जब
+    या तो $\mSat{M}{!B}[w]$ और $\mSat{M}{!C}[w]$ दोनों हों, या
+    न $\mSat{M}{!B}[w]$ हो, न $\mSat{M}{!C}[w]$}।}{}
+  \item\ollabel{defn:sub:mmodels-box}
+    \indcase{!A}{\Box !B}{$\mSat{M}{\indfrm}[w]$ तभी और सिर्फ तभी जब
+    $Rww'$ वाले हर $w' \in W$ के लिए $\mSat{M}{!B}[w']$ हो।}
+  \item\ollabel{defn:sub:mmodels-diamond}
+    \indcase{!A}{\Diamond !B}{$\mSat{M}{\indfrm}[w]$ तभी और सिर्फ तभी जब
+    $Rww'$ वाले कम से कम एक $w' \in W$ के लिए $\mSat{M}{!B}[w']$ हो।}
+  \end{enumerate}
+\end{defn}
+
+ध्यान दीजिए कि शर्त~\olref{defn:sub:mmodels-box} के हिसाब से, जब $Rww'$ वाला कोई~$w'$ हो ही नहीं, तब
+!!{formula}~$\Box !B$ दुनिया~$w$ में सच होता है। ऐसे में $\Box !B$ दुनिया~$w$ में \emph{खोखला सच} (vacuously true)
+है। यह भी हो सकता है कि $\Box !B$ दुनिया~$w$ में सच हो, लेकिन $!B$ वहाँ सच न हो। $!B$ दुनिया~$w$ में सच हो,
+तो इतने से यह पक्का नहीं होता कि $\Diamond !B$ भी~$w$ में सच है। लेकिन $Rww$ हो, तो यह पक्का है, जैसे जब $R$
+रिफ्लेक्सिव हो। और अगर $Rww'$ वाला कोई $w'$ हो ही नहीं, तो $!A$ कोई भी हो, $\mSat/{M}{\Diamond !A}[w]$।
+
+\begin{prob}
+  \olref[nml][syn][rel]{fig:simple} वाला मॉडल देखिए। इनमें से कौन-कौन सी बातें सही हैं?
+    \begin{enumerate}
+    \item $\mSat{M}{q}[w_1]$;
+    \item $\mSat{M}{\lnot q}[w_3]$;
+    \item $\mSat{M}{p \lor q}[w_1]$;
+    \item $\mSat{M}{\Box (p \lor q)}[w_1]$;
+    \item $\mSat{M}{\Box q}[w_3]$;
+    \item $\mSat{M}{\Box \bot}[w_3]$;
+    \item $\mSat{M}{\Diamond q}[w_1]$;
+    \item $\mSat{M}{\Box q}[w_1]$;
+    \item $\mSat{M}{\lnot \Box\Box \lnot q}[w_1]$।
+    \end{enumerate}
+\end{prob}
+
+\begin{tagblock}{prvDiamond}
+\begin{prop}\ollabel{prop:dual}
+  \begin{enumerate}
+  \item $\mSat{M}{\Box !A}[w]$ तभी और सिर्फ तभी जब $\mSat{M}{\lnot\Diamond\lnot !A}[w]$।
+  \item $\mSat{M}{\Diamond !A}[w]$ तभी और सिर्फ तभी जब $\mSat{M}{\lnot\Box\lnot !A}[w]$।
+  \end{enumerate}
+\end{prop}
+
+\begin{proof}
+  \begin{enumerate}
+    \item $\mSat{M}{}[w]$ की परिभाषा से, $\mSat{M}{\lnot\Diamond\lnot !A}[w]$ तभी और सिर्फ तभी जब
+      $\mSat/{M}{\Diamond\lnot !A}[w]$। और $\mSat{M}{\Diamond\lnot !A}[w]$ तभी और सिर्फ तभी जब $Rww'$ वाले
+      किसी $w'$ के लिए $\mSat{M}{\lnot !A}[w']$ हो। इसलिए $\mSat/{M}{\Diamond\lnot !A}[w]$ तभी और सिर्फ तभी जब
+      $Rww'$ वाले हर $w'$ के लिए $\mSat/{M}{\lnot !A}[w']$ हो। हमें यह भी पता है कि $\mSat/{M}{\lnot
+        !A}[w']$ तभी और सिर्फ तभी जब $\mSat{M}{!A}[w']$। सब मिलाकर, $\mSat{M}{\lnot\Diamond\lnot !A}[w]$ तभी और
+      सिर्फ तभी जब $Rww'$ वाले हर $w'$ के लिए $\mSat{M}{!A}[w']$ हो। और फिर $\mSat{M}{}[w]$ की परिभाषा से, ऐसा
+      तभी और सिर्फ तभी होता है जब $\mSat{M}{\Box !A}[w]$ हो।
+    \item \iftag{probDiamond}{यह सवाल आपके लिए है।}{$\mSat{M}{\lnot\Box\lnot !A}[w]$ तभी और सिर्फ तभी जब
+      $\mSat/{M}{\Box\lnot !A}$। और $\mSat{M}{\Box\lnot !A}[w]$ तभी और सिर्फ तभी जब $Rww'$ वाले हर $w'$ के लिए
+      $\mSat{M}{\lnot !A}[w']$ हो। इसलिए $\mSat/{M}{\Box\lnot !A}[w]$ तभी और सिर्फ तभी जब $Rww'$ वाले किसी $w'$
+      के लिए $\mSat/{M}{\lnot !A}[w']$ हो। हमें यह भी पता है कि $\mSat/{M}{\lnot
+        !A}[w']$ तभी और सिर्फ तभी जब $\mSat{M}{!A}[w']$। सब मिलाकर, $\mSat{M}{\lnot\Box\lnot !A}[w]$ तभी और
+      सिर्फ तभी जब $Rww'$ वाले किसी~$w'$ के लिए $\mSat{M}{!A}[w']$ हो। और फिर $\mSat{M}{}[w]$ की परिभाषा से,
+      ऐसा तभी और सिर्फ तभी होता है जब $\mSat{M}{\Diamond !A}[w]$ हो।}
+  \end{enumerate}
+\end{proof}
+
+\begin{probtag}{probDiamond}
+  \olref[nml][syn][trw]{prop:dual} का सबूत पूरा कीजिए।
+\end{probtag}
+\end{tagblock}
+
+\begin{prob}
+  मान लीजिए $\mModel{M} = \tuple{W, R, V}$ एक मॉडल है, और दुनियाओं $w_1, w_2 \in W$ के लिए ये दोनों बातें सही हैं:
+  \begin{enumerate}
+  \item (हर !![obl]{propositional variable} $p$ के लिए) $w_1 \in V(p)$ तभी और सिर्फ तभी जब $w_2 \in V(p)$; और
+  \item हर $w \in W$ के लिए: $Rw_1w$ तभी और सिर्फ तभी जब $Rw_2w$।
+  \end{enumerate}
+  !![obl]{formula}s पर इंडक्शन से दिखाइए कि हर !![obl]{formula} $!A$ के लिए $\mSat{M}{!A}[w_1]$ तभी और सिर्फ तभी
+  जब $\mSat{M}{!A}[w_2]$।
+\end{prob}
+
+\begin{probtag}{prvDiamond}
+  मान लीजिए $\mModel{M} = \tuple{W, R, V}$। दिखाइए कि $\mSat{M}{\lnot\Diamond !A}[w]$ तभी और सिर्फ तभी जब
+  $\mSat{M}{\Box\lnot!A}[w]$।
+\end{probtag}
+
+\end{document}

@@ -1,0 +1,154 @@
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[hi-bolchal]{sth}{cardinals}{classing}
+\olsection{फाइनाइट, काउंटेबल, अनकाउंटेबल}
+
+कार्डिनलों से हमारी पहचान हो चुकी है, तो अब थोड़ी देर कार्डिनलों की अलग-अलग किस्मों पर बात कर लेनी चाहिए; खास तौर पर फाइनाइट,
+!!{enumerable} और !!{nonenumerable} कार्डिनलों पर।
+
+हमारे पहले दो नतीजों से यह निकलता है कि फाइनाइट कार्डिनल ठीक वही होंगे जो फाइनाइट ऑर्डिनल हैं, और उन्हीं को
+\olref[z][infinity-again]{defnomega} में हमने अपने \emph{नेचुरल नंबर} ठहराया था:
+
+\begin{prop}\ollabel{finitecardisoequal}
+मान लीजिए $n, m \in \omega$। तब $n = m$ तभी और सिर्फ तभी जब $\cardeq{n}{m}$।
+\end{prop}
+
+\begin{proof}
+\emph{बाएँ से दाएँ} तो साफ ही है। \emph{दाएँ से बाएँ} साबित करने के लिए मान लीजिए कि $\cardeq{n}{m}$ है, जबकि $n
+\neq m$। ट्राइकोटॉमी से या तो $n \in m$ है या $m \in n$; कोई एक केस देखना काफी है, तो मान लीजिए $n \in m$ (दूसरे में बस नाम
+बदलेंगे)। तब $n \subsetneq m$ है और एक !!{bijection} $f \colon m \to n$ है, इसलिए $m$ डेडेकिंड-अनंत है, और यह
+\olref[z][infinity-again]{naturalnumbersarentinfinite} से टकराता है।
+\end{proof}
+
+\begin{cor}\ollabel{naturalsarecardinals}
+अगर $n \in \omega$, तो $n$ एक कार्डिनल है।
+\end{cor}
+
+\begin{proof}
+तुरंत मिलता है।
+\end{proof}
+\noindent
+इससे यह भी पता चलता है कि किसी कार्डिनल को ``फाइनाइट'' या ``अनंत'' कहने के जो कई ठीक-ठाक मतलब हो सकते हैं, वे सब एक ही जगह पहुँचते
+हैं:
+\begin{thm}\ollabel{generalinfinitycharacter}सेट $A$ कोई भी हो, ये सारी बातें एक साथ सच या एक साथ झूठ हैं:
+\begin{enumerate}
+	\item\ollabel{card:notinomega} $\card{A} \notin \omega$, यानी $A$ नेचुरल नंबर नहीं है;
+	\item\ollabel{card:omegaplus} $\omega \leq \card{A}$;
+	\item\ollabel{card:infinite} $A$ डेडेकिंड-अनंत है।
+\end{enumerate}
+\end{thm}
+
+\begin{proof}
+\olref[ord-arithmetic][using-addition]{ordinfinitycharacter},
+\olref[cardinals][cardsasords]{lem:CardinalsBehaveRight} और \olref{naturalsarecardinals} से।
+\end{proof}
+
+इससे हमें कुछ ऐसी बातों की \emph{परिभाषा} देने का हक मिल जाता है जिनसे हम \olref[sfr][][]{part} में काफी मोटे ढंग से काम लेते रहे थे:
+
+\begin{defn}\ollabel{defnfinite}
+हम कहते हैं कि $A$ तभी और सिर्फ तभी \emph{फाइनाइट} (finite) है जब $\card{A}$ नेचुरल नंबर हो, यानी $\card{A} \in \omega$।
+नहीं तो हम कहते हैं कि $A$ \emph{अनंत} है।
+\end{defn}
+\noindent
+लेकिन ध्यान दीजिए कि यह परिभाषा $\ZFC$ की ज़मीन पर खड़ी है। आखिर हर सेट का एक कार्डिनल है, इसकी गारंटी के लिए हमें वेल-ऑर्डरिंग का
+एक्सियम चाहिए था। असल में वेल-ऑर्डरिंग का एक्सियम न हो, तो ऐसा सेट भी हो सकता है जो न फाइनाइट हो, न डेडेकिंड-अनंत। इस तरह के सवाल पर
+हम \olref[choice][]{chap} में लौटेंगे। फिलहाल हम वेल-ऑर्डरिंग के एक्सियम का सहारा लेते रहेंगे।
+
+आइए, अब फाइनाइट कार्डिनलों से अनंत कार्डिनलों की तरफ मुड़ें। दो शुरुआती बातें ये हैं:
+
+\begin{cor}\ollabel{omegaisacardinal}
+$\omega$ सबसे छोटा अनंत कार्डिनल है।
+\end{cor}
+
+\begin{proof}
+$\omega$ एक कार्डिनल है। क्योंकि $\omega$ डेडेकिंड-अनंत है, और अगर किसी भी $n \in \omega$ के लिए $\cardeq{\omega}{n}$
+होता, तो $n$ भी डेडेकिंड-अनंत होता, और यह \olref[z][infinity-again]{naturalnumbersarentinfinite} से टकराता है। अब
+परिभाषा से $\omega$ सबसे छोटा अनंत कार्डिनल है।
+\end{proof}
+
+\begin{cor}
+हर अनंत कार्डिनल लिमिट ऑर्डिनल है।
+\end{cor}
+
+\begin{proof}
+मान लीजिए $\alpha$ एक अनंत सक्सेसर ऑर्डिनल है, यानी किसी $\beta$ के लिए $\alpha = \beta \ordplus 1$ है।
+\olref[z][infinity-again]{defnomega} से $\beta$ भी अनंत है, इसलिए
+\olref[ord-arithmetic][using-addition]{ordinfinitycharacter} से $\cardeq{\beta}{\beta \ordplus 1}$। अब
+\olref[cardinals][cardsasords]{lem:CardinalsBehaveRight} से $\card{\beta} = \card{\beta\ordplus 1} =
+\card{\alpha}$, और इस तरह $\alpha \neq \card{\alpha}$।
+\end{proof}
+
+अब, बहुत पहले \olref[sfr][siz][enm-alt]{defn:enumerable} में ही हमने इशारा कर दिया था कि अनंत सेटों में !!{enumerable} और
+!!{nonenumerable} का फर्क किया जा सकता है। उस परिभाषा से सीधे यह मिलता है:
+
+\begin{prop}
+$A$ तभी और सिर्फ तभी !!{enumerable} है जब $\card{A} \leq \omega$, और $A$ तभी और सिर्फ तभी !!{nonenumerable} है जब
+$\omega < \card{A}$।
+\end{prop}
+
+\begin{proof}
+ट्राइकोटॉमी से दोनों दावे एक ही बात कहते हैं, इसलिए इतना साबित करना काफी है कि $A$ तभी और सिर्फ तभी !!{enumerable} है जब
+$\card{A} \leq \omega$। \emph{दाएँ से बाएँ}: अगर $\card{A} \leq \omega$, तो
+\olref[cardinals][cardsasords]{lem:CardinalsBehaveRight} और \olref{omegaisacardinal} से
+$\cardle{A}{\omega}$। \emph{बाएँ से दाएँ}: मान लीजिए $A$ !!{enumerable} है; तब
+\olref[sfr][siz][enm-alt]{defn:enumerable} से तीन केस हो सकते हैं:
+\begin{enumerate}
+	\item अगर $A = \emptyset$, तो \olref{naturalsarecardinals} और
+	\olref[cardinals][cardsasords]{lem:CardinalsBehaveRight} से $\card{A} = 0 \in \omega$।
+	\item अगर $\cardeq{n}{A}$, तो \olref{naturalsarecardinals} और
+	\olref[cardinals][cardsasords]{lem:CardinalsBehaveRight} से $\card{A} = n \in \omega$।
+	\item अगर $\cardeq{\omega}{A}$, तो \olref{omegaisacardinal} से $\card{A} = \omega$।
+\end{enumerate}
+तो हर केस में $\card{A} \leq \omega$।
+\end{proof}
+\noindent
+और तो और, $\omega$ की जगह बिल्कुल खास है। काउंटेबल ऑर्डिनल भले ही बहुत-से हों:
+
+\begin{cor}
+$\omega$ इकलौता !!{enumerable} अनंत कार्डिनल है।
+\end{cor}
+
+\begin{proof}
+मान लीजिए $\cardfont{a}$ एक !!{enumerable} अनंत कार्डिनल है। $\cardfont{a}$ अनंत है, इसलिए $\omega \leq
+\cardfont{a}$। $\cardfont{a}$ एक !!{enumerable} कार्डिनल है, इसलिए $\cardfont{a} = \card{\cardfont{a}} \leq
+\omega$। तो ट्राइकोटॉमी से $\cardfont{a} = \omega$। \end{proof}
+
+ज़ाहिर है, कार्डिनल गिनती में अनंत हैं। तो हम पूछ सकते हैं: \emph{कार्डिनल कितने हैं?} अगले नतीजे दिखाते हैं कि शायद इस सवाल पर ही हमें फिर से
+सोचना चाहिए।
+
+\begin{prop}\ollabel{unioncardinalscardinal}
+अगर $X$ का हर सदस्य कार्डिनल है, तो $\bigcup X$ भी कार्डिनल है।
+\end{prop}
+
+\begin{proof}
+देख सकते हैं कि $\bigcup X$ एक ऑर्डिनल है। मान लीजिए $\alpha \in \bigcup X$ एक ऑर्डिनल है; तब किसी कार्डिनल
+$\cardfont{b}$ के लिए $\alpha \in \cardfont{b} \in X$ है। $\cardfont{b}$ कार्डिनल है, इसलिए
+$\cardless{\alpha}{\cardfont{b}}$। $\cardfont{b} \subseteq \bigcup X$ है, इसलिए
+$\cardle{\cardfont{b}}{\bigcup X}$, और इस तरह $\cardneq{\alpha}{\bigcup X}$। यह हर ऐसे $\alpha$ के लिए सच है, इसलिए $\bigcup X$ एक कार्डिनल है।
+\end{proof}
+
+\begin{thm}\ollabel{lem:NoLargestCardinal}
+सबसे बड़ा कार्डिनल कोई नहीं है।
+\end{thm}
+
+\begin{proof}
+कार्डिनल $\cardfont{a}$ कोई भी हो, कांटोर की थ्योरम (\olref[sfr][siz][car]{thm:cantor}) और
+\olref[cardinals][cardsasords]{lem:CardinalsExist} से $\cardfont{a} < \card{\Pow{\cardfont{a}}}$ मिलता है।
+\end{proof}
+
+\begin{thm}
+सारे कार्डिनलों का सेट होता ही नहीं।
+\end{thm}
+
+\begin{proof}
+उल्टा मानकर चलते हैं: मान लीजिए $C = \Setabs{\cardfont{a}}{\cardfont{a} \text{ एक कार्डिनल है}}$ एक सेट है। अब
+\olref{unioncardinalscardinal} से $\bigcup C$ एक कार्डिनल है, इसलिए \olref{lem:NoLargestCardinal} से कोई ऐसा
+कार्डिनल $\cardfont{b}$ है कि $\cardfont{b} > \bigcup C$। परिभाषा से $\cardfont{b} \in C$, इसलिए $\cardfont{b}
+\subseteq \bigcup{C}$, और इस तरह $\cardfont{b} \leq \bigcup C$, और यह टकराव है।
+\end{proof}
+
+इसे रसेल के पैराडॉक्स और बुराली-फोर्ती, दोनों से मिलाकर देखना चाहिए। 
+
+\end{document}

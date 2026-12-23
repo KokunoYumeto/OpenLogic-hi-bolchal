@@ -1,0 +1,31 @@
+% Part: normal-modal-logic
+% Chapter: completeness
+% Section: canonical-models
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[hi-bolchal]{nml}{com}{cmd}
+
+\olsection{कैनोनिकल मॉडल}
+
+किसी मोडल सिस्टम~$\Sigma$ का \emph{कैनोनिकल मॉडल} (canonical model) एक खास मॉडल~$\mModel{M^\Sigma}$ है, जिसकी
+दुनियाएँ सारे कंप्लीट $\Sigma$-टकराव-मुक्त सेट हैं। उसका पहुँच का रिलेशन~$R^\Sigma$ और वैल्यूएशन $V^\Sigma$ इस तरह
+तय किए जाते हैं कि दुनिया~$\Delta$ में ठीक वही !!{formula}s सच हों जिनसे~$\Delta$ बना है।
+
+\begin{defn}
+  मान लीजिए $\Sigma$ एक नॉर्मल मोडल लॉजिक है। $\Sigma$ का \emph{कैनोनिकल मॉडल}
+  $\mModel{M}^\Sigma = \tuple{W^\Sigma, R^\Sigma, V^\Sigma}$ है, जहाँ:
+  \begin{enumerate}
+  \item $W^\Sigma = \Setabs{ \Delta }{\Delta \text{
+      कंप्लीट $\Sigma$-टकराव-मुक्त है} }$।
+  \item $R^\Sigma \Delta\Delta'$ तभी और सिर्फ तभी सही है जब
+    \iftag{prvBox}{$\Box^{-1}\Delta \subseteq
+      \Delta'$}{$\Diamond\Delta' \subseteq \Delta$} हो।
+  \item $V^\Sigma(p) = \Setabs{\Delta}{p \in \Delta}$।
+  \end{enumerate}
+\end{defn}
+
+
+\end{document}

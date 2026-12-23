@@ -1,0 +1,132 @@
+% Part: first-order-logic
+% Chapter: syntax-and-semantics
+% Section: first-order-languages
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[hi-bolchal]{fol}{syn}{fol}
+
+\olsection{फर्स्ट-ऑर्डर भाषाएँ}
+
+
+फर्स्ट-ऑर्डर लॉजिक के एक्सप्रेशन एक बुनियादी शब्द-भंडार से बनते हैं, जिसमें \emph{!!{variable}s},
+\emph{!!{constant}s}, \emph{!!{predicate}s} और कभी-कभी \emph{!!{function}s} होते हैं। इन्हें लॉजिक के ऑपरेटरों,
+क्वांटिफायरों, और ब्रैकेट और कॉमा जैसे विराम के निशानों के साथ मिलाकर \emph{टर्म} और \emph{!!{formula}s} बनते हैं।
+
+\begin{explain}
+मोटे तौर पर, !!{predicate}s गुणों और रिलेशनों के नाम हैं, !!{constant}s एक-एक चीज़ के नाम हैं, और !!{function}s
+फंक्शनों के नाम। इन सबको, यानी !!{identity} के सिंबल~$\eq$ को छोड़कर बाकी सबको, \emph{लॉजिक से बाहर के सिंबल}
+(non-logical symbols) कहते हैं, और ये सब मिलकर एक भाषा (language) बनाते हैं। कोई भी फर्स्ट-ऑर्डर भाषा~$\Lang L$ लॉजिक से
+बाहर के अपने सिंबलों से तय होती है। ज़्यादा से ज़्यादा यह हो सकता है कि $\Lang L$ में हर तरह के अनंत सिंबल हों।
+\end{explain}
+
+जब कोई खास काम सामने न हो, तो फर्स्ट-ऑर्डर लॉजिक में हम ये सिंबल लेते हैं:
+
+\begin{enumerate}
+\item लॉजिक के सिंबल
+\begin{enumerate}
+\item लॉजिक के ऑपरेटर:
+  \startycommalist
+  \iftag{prvNot}{\ycomma $\lnot$ (नेगेशन)}{}
+  \iftag{prvAnd}{\ycomma $\land$ (और)}{}
+  \iftag{prvOr}{\ycomma $\lor$ (या)}{}
+  \iftag{prvIf}{\ycomma $\lif$ (!!{conditional})}{}
+  \iftag{prvIff}{\ycomma $\liff$ (!!{biconditional})}{}
+  \iftag{prvAll}{\ycomma $\lforall$ (``हर'' वाला क्वांटिफायर, universal quantifier)}{}
+  \iftag{prvEx}{\ycomma $\lexists$ (``कोई'' वाला क्वांटिफायर, existential quantifier)}{}।
+\tagitem{prvFalse}{!!{falsity} का प्रपोज़िशनल कॉन्स्टेंट~$\lfalse$।}{}
+\tagitem{prvTrue}{!!{truth} का प्रपोज़िशनल कॉन्स्टेंट~$\ltrue$।}{}
+\item !!{identity} (identity) का दो जगहों वाला सिंबल~$\eq$।
+\item !![obl]{variable}s का एक !!{denumerable} सेट: $\Obj v_0$, $\Obj v_1$, $\Obj
+  v_2$, \dots
+\end{enumerate}
+\item लॉजिक से बाहर के सिंबल, जिनसे फर्स्ट-ऑर्डर लॉजिक की \emph{स्टैंडर्ड भाषा} (standard language) बनती है
+\begin{enumerate}
+\item हर $n>0$ के लिए $n$ जगहों वाले !![obl]{predicate}s का एक !!{denumerable} सेट: $\Obj
+  A^n_0$, $\Obj A^n_1$, $\Obj A^n_2$, \dots
+\item !![obl]{constant}s का एक !!{denumerable} सेट: $\Obj c_0$, $\Obj c_1$, $\Obj
+  c_2$, \dots
+\item हर $n>0$ के लिए $n$ जगहों वाले !![obl]{function}s का एक !!{denumerable} सेट:
+  $\Obj f^n_0$, $\Obj f^n_1$, $\Obj f^n_2$, \dots
+\end{enumerate}
+\item विराम के निशान: (, ) और कॉमा।
+\end{enumerate}
+
+हमारी ज़्यादातर परिभाषाएँ और नतीजे फर्स्ट-ऑर्डर लॉजिक की पूरी स्टैंडर्ड भाषा के लिए कहे जाएँगे। लेकिन जैसा काम हो,
+उसके हिसाब से हम भाषा को गिने-चुने !![obl]{predicate}s, !![obl]{constant}s और !![obl]{function}s तक सीमित भी कर सकते
+हैं।
+
+\begin{ex}
+अंकगणित की भाषा~$\Lang L_A$ में दो जगहों वाला एक ही !!{predicate}~$<$ है, एक ही !!{constant}~$\Obj 0$, एक जगह वाला एक
+!!{function}~$\prime$, और दो जगहों वाले दो !!{function}s,~$+$ और~$\times$।
+\end{ex}
+
+\begin{ex}
+सेट थ्योरी की भाषा~$\Lang L_Z$ में सिर्फ एक सिंबल है, दो जगहों वाला !!{predicate}~$\in$।
+\end{ex}
+
+\begin{ex}
+ऑर्डरों की भाषा~$\Lang L_\le$ में सिर्फ दो जगहों वाला !!{predicate}~$\le$ है।
+\end{ex}
+
+यहाँ बात बस रिवाज की है: कायदे से देखें, तो ये सिर्फ दूसरे नाम हैं। जैसे, $<$, $\in$ और $\le$ असल में $\Obj A^2_0$
+के दूसरे नाम हैं, सिंबल $\Obj 0$ असल में $\Obj c_0$ है, $\prime$ असल में $\Obj f^1_0$ है, $+$ असल में $\Obj f^2_0$, और
+$\times$ असल में $\Obj f^2_1$।
+
+\iftag{defNot,defOr,defAnd,defIf,defIff,defTrue,defFalse,defEx,defAll}{
+ऊपर बताए गए बुनियादी ऑपरेटरों और
+\iftag{notprvEx,notprvAll}{क्वांटिफायर}{क्वांटिफायरों} के अलावा हम ये सिंबल भी इस्तेमाल करते हैं, जो \emph{परिभाषा से}
+बने हैं:
+\startycommalist
+  \iftag{defNot}{\ycomma $\lnot$ (नेगेशन)}{}
+  \iftag{defAnd}{\ycomma $\land$ (और)}{}
+  \iftag{defOr}{\ycomma $\lor$ (या)}{}
+  \iftag{defIf}{\ycomma $\lif$ (!!{conditional})}{}
+  \iftag{defIff}{\ycomma $\liff$ (!!{biconditional})}{}
+  \iftag{defAll}{\ycomma $\lforall$ (``हर'' वाला क्वांटिफायर, universal quantifier)}{}
+  \iftag{defEx}{\ycomma $\lexists$ (``कोई'' वाला क्वांटिफायर, existential quantifier)}{}
+  \iftag{defFalse}{\ycomma !!{falsity}~$\lfalse$}{}
+  \iftag{defTrue}{\ycomma !!{truth}~$\ltrue$}{}।}{}
+
+\begin{tagblock}{defNot,defOr,defAnd,defIf,defIff,defTrue,defFalse,defEx,defAll}
+\begin{explain}
+परिभाषा से बना सिंबल कायदे से भाषा का हिस्सा नहीं होता। उसे हम बस छोटे में लिखने के लिए ले आते हैं: सिर्फ
+बुनियादी सिंबलों से लिखने पर जो फॉर्मूले काफी लंबे हो जाते, वे इससे छोटे में लिखे जा सकते हैं। यह फायदा तो ज़ाहिर
+है। लेकिन इससे बड़ा फायदा यह है कि सबूत छोटे हो जाते हैं। जो सिंबल बुनियादी हो, उसे सबूतों में अलग से देखना पड़ता
+है। यानी जितने ज़्यादा बुनियादी सिंबल, उतने ही लंबे हमारे सबूत।
+\end{explain}
+\end{tagblock}
+
+
+\begin{intro}
+हो सकता है कि आप इन चीज़ों को दूसरे नामों और दूसरे सिंबलों से जानते हों। लॉजिक की किताबों में (और पढ़ाने वालों के
+यहाँ) ``नेगेशन'' के लिए आम तौर पर $\sim$, $\neg$ या~!\ चलता है, और ``और'' यानी ``कंजंक्शन'' के लिए $\wedge$,
+$\cdot$ या $\&$। ``कंडीशनल'' या ``इम्प्लिकेशन'' के लिए $\rightarrow$, $\Rightarrow$ और $\supset$ आम
+हैं। \iftag{prvIff,defIff}{``बाइकंडीशनल'', ``बाइ-इम्प्लिकेशन'' या ``(मटीरियल) इक्विवेलेंस'' के सिंबल
+  $\leftrightarrow$, $\Leftrightarrow$ और $\equiv$ हैं।}{}
+\iftag{prvFalse,defFalse}{सिंबल $\lfalse$ को कोई ``फॉल्सिटी'' कहता है, कोई ``फाल्सम'', कोई ``एब्सर्डिटी''
+  और कोई ``बॉटम''।}{}
+\iftag{prvTrue,defTrue}{सिंबल $\ltrue$ को कोई ``ट्रुथ'' कहता है, कोई ``वेरम'' और कोई ``टॉप''।}{}
+
+रिवाज यह है कि !![obl]{constant}s के लिए (इन्हें कभी-कभी नाम भी कहते हैं) रोमन वर्णमाला के शुरू के छोटे अक्षर लिए
+जाते हैं (जैसे $a$, $b$, $c$), और !![obl]{variable}s के लिए आखिर के छोटे अक्षर (जैसे $x$, $y$, $z$)। क्वांटिफायर किसी
+!![obl]{variable}, जैसे $x$, के साथ जुड़कर आते हैं। लिखने के ढंग कई हैं: ``हर'' वाले क्वांटिफायर के लिए $\forall x$,
+$(\forall x)$, $(x)$, $\Pi x$, $\bigwedge_x$ मिलते हैं, और ``कोई'' वाले के लिए $\exists x$, $(\exists
+x)$, $(Ex)$, $\Sigma x$, $\bigvee_x$।
+\end{intro}
+
+\begin{explain}
+हम सारे प्रपोज़िशनल ऑपरेटरों को और दोनों क्वांटिफायरों को भाषा के बुनियादी सिंबल मान सकते हैं। इसकी जगह हम थोड़े-से
+बुनियादी सिंबल भी चुन सकते हैं और बाकी !![obl]{operator}s को परिभाषा से बना मान सकते हैं। प्रपोज़िशनल ऑपरेटरों के जिन सेटों से ``सच-झूठ का हर फंक्शन बन जाता है'' (truth functionally complete), उनमें $\{ \lnot, \lor \}$, $\{ \lnot, \land \}$
+और $\{ \lnot, \lif\}$ आते हैं। इनमें से किसी के भी साथ दोनों में से कोई एक क्वांटिफायर मिला दें, तो ऐसी फर्स्ट-ऑर्डर भाषा
+बन जाती है जिसमें वह सब कहा जा सकता है जो पूरी भाषा में (expressively complete)।
+
+हो सकता है आप दो और !![obl]{operator}s को जानते हों: शेफर स्ट्रोक~$|$ (जिसका नाम हेनरी शेफर के नाम पर है), और पियर्स का
+तीर~$\downarrow$, जिसे क्वाइन का डैगर भी कहते हैं। आम तौर पर पहले को ``दोनों एक साथ नहीं'' (nand) पढ़ते हैं। दूसरे को
+``दोनों में से एक भी नहीं'' (nor) पढ़ते हैं। इन मतलबों के साथ दोनों में से कोई एक ही काफी है: अकेले उसी से सच-झूठ का हर फंक्शन बन
+जाता है।
+\end{explain}
+
+\end{document}

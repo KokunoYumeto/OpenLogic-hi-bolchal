@@ -1,0 +1,158 @@
+% Part: proof-theory
+% Chapter: sequent-calculus
+% Section: rules-proofs
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[hi-bolchal]{pt}{seq}{rp}
+
+\olsection{नियम और \usetoken{P}{proof}}
+
+शुरुआत हम कुछ परिभाषाओं से करते हैं, और कुछ शब्द तय कर लेते हैं।
+
+उदाहरण के लिए \Log{G3c} के ये दो नियम देखिए। इनसे हम उन सीक्वेंटों से, जिनमें $!A$ और~$!B$ हैं, ऐसे सीक्वेंट निकाल सकते
+हैं जिनमें $!A \land !B$ है:
+\[
+\Axiom$ !A, !B, \Gamma \fCenter \Delta$
+\RightLabel{\LeftR{\land}}
+\UnaryInf$ !A \land !B, \Gamma \fCenter \Delta$
+\DisplayProof
+\qquad
+\Axiom$\Gamma \fCenter \Delta, !A$
+\Axiom$ \Gamma \fCenter \Delta, !B$
+\RightLabel{\RightR{\land}}
+\BinaryInf$ \Gamma \fCenter \Delta, !A \land !B $
+\DisplayProof
+\]
+लाइन के ऊपर वाले सीक्वेंट नियम के \emph{आधार} (premise) कहलाते हैं। लाइन के नीचे वाला सीक्वेंट उसका \emph{निष्कर्ष}
+(conclusion) है। हर नियम में $\Gamma$ और $\Delta$ के !![obl]{formula}s को \emph{कॉन्टेक्स्ट} (context) या \emph{साथ वाले
+!!{formula}s} कहते हैं। निष्कर्ष का जो !!{formula} कॉन्टेक्स्ट का हिस्सा नहीं है, वह \emph{मुख्य} !!{formula} (principal
+formula) है। और आधारों के जो !!{formula}s कॉन्टेक्स्ट में नहीं हैं, वे \emph{एक्टिव} (या \emph{सहायक}) !!{formula}s (active
+formula) हैं।
+
+क्वांटिफायरों के नियम थोड़े ज़्यादा पेचीदा हैं। जैसे, $\lforall$ के लिए \Log{G1c} के नियम ये हैं:
+\[\Axiom$ !A(t), \Gamma \fCenter \Delta$
+\RightLabel{\LeftR{\lforall}}
+\UnaryInf$ \lforall[x][!A(x)],\Gamma \fCenter \Delta$
+\DisplayProof
+\qquad
+\Axiom$ \Gamma \fCenter \Delta, !A(a) $
+\RightLabel{\RightR{\lforall}}
+\UnaryInf$ \Gamma \fCenter \Delta, \lforall[x][!A(x)]$
+\DisplayProof
+\]
+\LeftR{\lforall} नियम में एक्टिव !!{formula}~$!A(t)$ है, और यहाँ $t$~एक बंद टर्म है, यानी ऐसा टर्म जिसमें कोई वेरिएबल न हो।
+ऐसा कदम (inference) सही है, यानी वह \LeftR{\lforall} नियम के साँचे पर ठीक बैठता है, अगर कोई ऐसा !!{formula}~$!A$, कोई ऐसा
+वेरिएबल~$x$ और कोई ऐसा बंद टर्म~$t$ हो कि निष्कर्ष का मुख्य !!{formula} $\lforall[x][!A]$ हो और आधार का एक्टिव
+!!{formula}~$\Subst{!A}{t}{x}$। \RightR{\lforall} नियम भी ऐसे ही चलता है। फर्क बस यह है कि वहाँ कोई भी टर्म~$t$ नहीं चलेगा:
+आधार का एक्टिव !!{formula}~$\Subst{!A}{a}{x}$ होना चाहिए, और यहाँ $a$ एक !!{constant} है। इस !![obl]{constant} को उस \RightR{\lforall}
+कदम का \emph{आइगनवेरिएबल} (eigenvariable) कहते हैं। यह कदम सिर्फ तभी सही है जब नीचे वाले सीक्वेंट में~$a$ कहीं न हो, यानी जब
+$a$ न $\Gamma$ में आए, न $\Delta$ में, न~$!A$ में। इसे \emph{आइगनवेरिएबल की शर्त} (eigenvariable condition) कहते हैं।
+
+\Log{G1c} और \Log{G3c} जैसे सीक्वेंट सिस्टमों में दो चीज़ें होती हैं: साँचे के रूप में दिए गए ऐसे नियम, और कुछ सीक्वेंट (वे
+भी साँचे के रूप में दिए गए) जो एक्सियम गिने जाते हैं। ऐसे सिस्टम के !!^{proof}s सीक्वेंटों के फाइनाइट पेड़ हैं, जो एक्सियमों
+से शुरू करके, नतीजा निकालने के नियम लगाते हुए, इंडक्शन से बनते हैं। हर पत्ता एक एक्सियम है, और बाकी हर सीक्वेंट सिस्टम का कोई नियम लगाकर ठीक अपने ऊपर वाले
+सीक्वेंटों से निकलता है।
+
+\begin{defn}\ollabel{defn:proof}
+सीक्वेंट सिस्टम के \emph{!!^{proof}s} सीक्वेंटों के फाइनाइट पेड़ हैं, जो इंडक्शन से इस तरह बनते हैं:
+\begin{enumerate}
+  \item\ollabel{defn:prf:axiom} हर एक्सियम !!a{proof} है।
+  \item\ollabel{defn:prf:one-prem} अगर $\pi_1$ ऐसा !!{proof} है जो सीक्वेंट~$S_1$ पर खत्म होता है, और $S$ ऐसा सीक्वेंट है
+  जो एक आधार वाला कोई नियम~$R$ लगाकर~$S_1$ से निकलता है, तो
+  \[
+  \AxiomC{}
+  \RightLabel{$\pi_1$}
+  \DeduceC{$S_1$}
+  \RightLabel{$R$}
+  \UnaryInfC{$S$}
+  \DisplayProof
+  \]
+  भी !!a{proof} है।
+  \item\ollabel{defn:prf:two-prem} अगर $\pi_1$ और $\pi_2$ ऐसे !!{proof}s हैं जो सीक्वेंट~$S_1$ और~$S_2$ पर खत्म होते हैं, और
+  $S$ ऐसा सीक्वेंट है जो दो आधारों वाला कोई नियम~$R$ लगाकर~$S_1$ और $S_2$ से निकलता है, तो
+  \[
+  \AxiomC{}
+  \RightLabel{$\pi_1$}
+  \DeduceC{$S_1$}
+  \AxiomC{}
+  \RightLabel{$\pi_2$}
+  \DeduceC{$S_2$}
+  \RightLabel{$R$}
+  \BinaryInfC{$S$}
+  \DisplayProof
+  \]
+  भी !!a{proof} है।
+\end{enumerate}
+\end{defn}
+
+\Olref{defn:proof} के हिसाब से !!{proof}s सीक्वेंटों के पेड़ हैं। हम सोचते हैं कि ये पेड़ ``ऊपर की तरफ'' बढ़ते हैं। पेड़ के
+सबसे ऊपर वाले नोड (यानी पत्ते) एक्सियम हैं, और इन्हें \emph{शुरुआती सीक्वेंट} (initial sequent) कहते हैं। सबसे नीचे वाला
+सीक्वेंट \emph{आखिरी सीक्वेंट} (end-sequent) कहलाता है। अगर $\pi$ ऐसा !!{proof} है जिसका आखिरी सीक्वेंट~$S$ है, तो हम $\pi
+\Proves S$ भी लिखते हैं। अगर सीक्वेंट~$S$ का !!a{proof} मौजूद है, तो हम $\Proves S$ लिखते हैं। और कभी-कभी $\Proves$~सिंबल की
+बाईं तरफ वह सिस्टम भी लिख देते हैं जिसमें यह !!{proof} है, जैसे $\Log{G1c} \Proves !A, !B \Sequent !A \land !B$।
+शुरुआती सीक्वेंटों को छोड़कर !![obl]{proof} का हर सीक्वेंट किसी ऐसे कदम का \emph{निष्कर्ष} है जिसमें कोई नियम~$R$ लगा है।
+!!a{proof} में किसी सीक्वेंट के ठीक ऊपर जो एक या दो सीक्वेंट होते हैं (यानी उस नोड के पैरेंट), वे उस कदम के \emph{आधार} कहलाते
+हैं।
+
+!![obl]{proof} को इंडक्शन से बनाते हुए जो-जो !!{proof}s काम में आते हैं, वे उसके \emph{सब-!!{proof}s} (subproof) कहलाते हैं।
+जो सब-!!{proof}s किसी कदम के आधारों पर खत्म होते हैं, वे उस कदम के \emph{ठीक ऊपर के सब-!!{proof}s} (immediate subproof)
+कहलाते हैं।
+
+अक्सर !![obl]{proof}s की पेचीदगी को किसी नेचुरल नंबर से नापना पड़ता है। हम बस यह गिन सकते थे कि !![obl]{proof} में कितने
+सीक्वेंट हैं, लेकिन अक्सर उससे ज़्यादा काम की नाप !![obl]{proof} की !!{height} (height) है: आखिरी सीक्वेंट और किसी शुरुआती
+सीक्वेंट के बीच ज़्यादा से ज़्यादा जितने सीक्वेंट हों, वही उसकी !!{height} है। इसकी परिभाषा इंडक्शन से भी दी जा सकती है।
+
+\begin{defn}
+!![obl]{proof}~$\pi$ की \emph{!!{height}}~$\pheight{\pi}$ इंडक्शन से इस तरह तय होती है।
+\begin{enumerate}
+  \item अगर $\pi$ में बस एक एक्सियम है, तो $\pheight{\pi} = 0$।
+  \item अगर $\pi$ एक आधार वाले कदम पर खत्म होता है, और उसके ठीक ऊपर का सब-!!{proof}~$\pi_1$ है, तो $\pheight{\pi} =
+  \pheight{\pi_1} + 1$।
+  \item अगर $\pi$ दो आधारों वाले कदम पर खत्म होता है, और उसके ठीक ऊपर के सब-!!{proof}s~$\pi_1$ और~$\pi_2$ हैं, तो
+  $\pheight{\pi} = \max(\pheight{\pi_1}, \pheight{\pi_2}) + 1$।
+\end{enumerate}
+अगर सीक्वेंट~$S$ का ऐसा !!a{proof} है जिसकी ऊँचाई $\le n$ है, तो हम $\Proves[n] S$ लिखते हैं।
+\end{defn}
+
+\begin{ex}
+\Log{G3c} में $!C, \Gamma \Sequent \Delta, !C$ की शक्ल का हर सीक्वेंट एक्सियम है, बशर्ते $!C$ एटॉमिक हो। मान लीजिए $!D$ और
+$!E$ एटॉमिक वाक्य हैं। तब $!D, !E \Sequent !D$ और $!D, !E \Sequent !E$, दोनों एक्सियम $!C, \Gamma \Sequent \Delta, !C$ के
+नमूने हैं। जैसे, अगर $!C, \Gamma \Sequent \Delta, !C$ में हम $!C \ident !E$, $\Gamma = \{!D\}$ और $\Delta = \emptyset$ लें,
+तो हमें ठीक सीक्वेंट $!D, !E \Sequent !E$ मिलता है। (याद रखिए कि यहाँ बात मल्टी\emph{सेटों} की है, इसलिए $!D, !E
+\Sequent !E$ और $!E, !D \Sequent !D$ एक ही सीक्वेंट हैं।)
+
+सीक्वेंट $!D, !E \Sequent !D$ सिस्टम \Log{G3c} के एक एक्सियम का नमूना है, इसलिए वह अपने आप में~\Log{G3c} का !!a{proof} गिना जाता है। और
+\olref{defn:proof}\olref{defn:prf:axiom} से $!D, !E \Sequent !E$ भी। चलिए, इन्हें $\pi_1$ और~$\pi_2$ कहते हैं।
+\olref{defn:prf:two-prem} के हिसाब से हम ये दोनों !!{proof}s लेकर दो आधारों वाले नियम~$\RightR{\land}$ से एक नया !!{proof}
+($\pi_3$) बना सकते हैं:
+\[
+\Axiom$!D, !E \fCenter !D$
+\Axiom$!D, !E \fCenter !E$
+\RightLabel{\RightR{\land}}
+\BinaryInf$!D, !E  \fCenter !D \land !E $
+\DisplayProof
+\]
+अब $\pi_3$ से हमें !!{proof}~$\pi_4$ मिलता है:
+\[
+\Axiom$!D, !E \fCenter !D$
+\Axiom$!D, !E \fCenter !E$
+\RightLabel{\RightR{\land}}
+\insertBetweenHyps{\hspace{5ex}}
+\BinaryInf$!D, !E  \fCenter !D \land !E $
+\LeftSubproofLabel{$\pi_3$}
+\RightLabel{\LeftR{\land}}
+\UnaryInf$!D \land !E  \fCenter !D \land !E$
+\RightSubproofLabel{$\pi_4$}
+\DisplayProof
+\]
+इसमें एक आधार वाला नियम~$\LeftR{\land}$ लगा है (और \olref{defn:proof}\olref{defn:prf:one-prem} काम में आया है)।~$\pi_4$ के
+आखिरी कदम के ठीक ऊपर का सब-!!{proof}~$\pi_3$ है। $\RightR{\land}$ वाले कदम के ठीक ऊपर के सब-!!{proof}s $\pi_1$ और~$\pi_2$
+हैं। $\pi_4$ के सारे सब-!!{proof}s ये हैं: $\pi_1$, $\pi_2$, $\pi_3$ और खुद $\pi_4$ भी। ऊँचाइयाँ ये हैं: $\pheight{\pi_1} =
+\pheight{\pi_2} = 0$, $\pheight{\pi_3} = 1$ और $\pheight{\pi_4} = 2$। इस तरह हमने दिखा दिया कि एटॉमिक $!D$ और~$!E$ कोई भी
+हों, $\Log{G3c} \Proves[4] !D \land !E  \fCenter !D \land !E$ होता है।
+\end{ex}
+
+\end{document}

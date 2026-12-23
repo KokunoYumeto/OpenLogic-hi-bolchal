@@ -1,0 +1,75 @@
+% Part: turing-machines
+% Chapter: machines-computations
+% Section: disciplined-machines
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[hi-bolchal]{tur}{mac}{dis}
+\olsection{सलीके वाली मशीनें}
+
+\begin{explain}
+सेक्शन \olref[hal]{sec} में हमने ऐसी ट्यूरिंग मशीनें देखी थीं जिनमें रुकने के लिए एक ही स्टेट~$h$ तय है। ऐसी मशीनें अगर रुकती हैं, तो पक्का है कि स्टेट~$h$ में ही रुकती हैं। इस तरह रुकने वाली एक ही स्टेट रखने वाली मशीनों में उससे ज़्यादा ``सलीका'' है जितना हम ट्यूरिंग मशीनों से आम तौर पर माँगते हैं। ट्यूरिंग मशीनों के बर्ताव पर हम और भी
+पाबंदियाँ लगा सकते हैं। जैसे, हमने ट्यूरिंग मशीनों को इससे भी नहीं रोका कि वे कभी खाने~$0$ वाला टेप के सिरे का निशान मिटा दें, या खाने~$0$ से बाईं तरफ जाने की कोशिश करें। (हमारी परिभाषा कहती है कि ऐसे में हेड बस खाने~$0$ पर ही रहता है; दूसरी परिभाषाओं में मशीन रुक जाती है।) इसी तरह कभी-कभी अच्छा रहता है अगर हम मान सकें कि
+ट्यूरिंग मशीन रुकती है, तो खाने~$1$ पर ही रुकती है।
+\end{explain}
+
+\begin{defn}\ollabel{defn:disciplined}
+ट्यूरिंग मशीन~$M$ तभी और सिर्फ तभी \emph{सलीके वाली} (disciplined) है जब
+\begin{enumerate}
+    \item उसमें रुकने के लिए एक ही स्टेट~$h$ तय हो,
+    \item वह अगर रुके, तो खाने~$1$ को देखते हुए ही रुके,
+    \item वह खाने~$0$ का सिंबल $\TMendtape$ कभी न मिटाए, और
+    \item वह खाने~$0$ से बाईं तरफ जाने की कोशिश कभी न करे।
+\end{enumerate}
+\end{defn}
+
+\begin{explain}
+यह बात हम कर चुके हैं कि हर ट्यूरिंग मशीन को ऐसी मशीन में बदला जा सकता है जिसका बर्ताव वही हो, लेकिन जिसमें रुकने के लिए एक स्टेट तय हो। इसके लिए बस एक नई स्टेट~$h$ जोड़नी है, और जिस-जिस जोड़े $\tuple{q,\sigma}$ पर शुरू वाले $\delta$ की वैल्यू नहीं है, उसके लिए निर्देश $\delta(q, \sigma) = \tuple{h, \sigma, N}$ जोड़ देना है। यह भी सच है,
+हालाँकि इसे साबित करना उबाऊ है, कि हर ट्यूरिंग मशीन~$M$ को सलीके वाली ऐसी ट्यूरिंग मशीन~$M'$ में बदला जा सकता है जो उन्हीं इनपुट पर रुके और वही आउटपुट दे। जैसे, अगर ट्यूरिंग मशीन रुकती है और खाने~$1$ पर नहीं है, तो हम कुछ निर्देश जोड़ सकते हैं जिनसे हेड बाईं तरफ चलता जाए जब तक उसे टेप के सिरे का निशान न मिले, फिर एक खाना दाईं तरफ जाए, और फिर
+रुक जाए। बाकी शर्तों से कैसे निपटा जाए, यह हम आपके सोचने के लिए छोड़ते हैं।
+\end{explain}
+
+\begin{ex}
+    \olref{fig:adder-disc} में हम \olref[una]{ex:adder} वाली जोड़ने वाली मशीन को सलीके वाली मशीन बना देते हैं।
+    \begin{figure}
+\[
+\begin{tikzpicture}[->,>=stealth',shorten >=1pt,auto,node distance=2.8cm,
+                    semithick]
+  \tikzstyle{every state}=[fill=none,draw=black,text=black]
+
+  \node[initial,state]         (A)              {$q_0$};
+  \node[state]         (B) [right of=A] {$q_1$};
+  \node[state]         (C) [below right of=B] {$q_2$};
+  \node[state]         (D) [below left of=C] {$q_3$};
+  \node[state]         (H) [left of=D] {$h$};
+
+  \path (A) edge node {\TMtrans{\TMblank}{\TMstroke}{\TMstay}} (B)
+           edge [loop below] node {\TMtrans{\TMstroke}{\TMstroke}{\TMright}} (B)
+        (B) edge [loop below] node {\TMtrans{\TMstroke}{\TMstroke}{\TMright}} (B)
+            edge node {\TMtrans{\TMblank}{\TMblank}{\TMleft}} (C)
+        (C) edge node {\TMtrans{\TMstroke}{\TMblank}{\TMleft}} (D)
+        (D) edge [loop above] node {\TMtrans{\TMstroke}{\TMstroke}{\TMleft}} (D)
+        edge node {\TMtrans{\TMendtape}{\TMendtape}{\TMright}} (H);
+\end{tikzpicture}
+\]
+\caption{सलीके वाली मशीन जो जोड़ती है}
+\ollabel{fig:adder-disc}
+\end{figure}
+\end{ex}
+
+\begin{prop}\ollabel{prop:disciplined} हर ट्यूरिंग मशीन~$M$ के लिए सलीके वाली ऐसी एक ट्यूरिंग मशीन~$M'$ है कि अगर $M$ आउटपुट~$O$ देकर रुकती है, तो वह भी आउटपुट~$O$ देकर रुकती है, और अगर $M$ नहीं रुकती, तो वह भी नहीं रुकती। खास तौर पर, जिस भी फंक्शन $f\colon\Nat^n \to \Nat$ का हिसाब कोई ट्यूरिंग मशीन लगा सकती है, उसका हिसाब सलीके
+वाली कोई ट्यूरिंग मशीन भी लगा सकती है।
+\end{prop}
+
+\begin{prob}\label{tur:mac:dis:prob:disc-succ}
+$f(x) = x+1$ का हिसाब लगाने वाली सलीके वाली एक मशीन दीजिए।
+\end{prob}
+
+
+\begin{prob}\label{tur:mac:dis:prob:copier}
+सलीके वाली एक ऐसी मशीन ढूँढिए जो इनपुट $\TMstroke^n$ पर शुरू करने पर आउटपुट $\TMstroke^n \concat \TMblank \concat \TMstroke^n$ दे।
+\end{prob}
+
+\end{document}

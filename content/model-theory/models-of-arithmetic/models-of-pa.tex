@@ -1,0 +1,200 @@
+% Part: model-theory
+% Chapter: models-of-arithmetic
+% Section: models-of-pa
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[hi-bolchal]{mod}{mar}{mpa}
+\section{$\Th{PA}$ के मॉडल}
+
+\begin{explain}
+$\Th{TA}$ का हर नॉन-स्टैंडर्ड मॉडल~$\Th{PA}$ का भी नॉन-स्टैंडर्ड मॉडल है। हमें पता है कि~$\Th{TA}$ के, और इसलिए~$\Th{PA}$ के भी,
+नॉन-स्टैंडर्ड मॉडल होते हैं। यह भी पता है कि ऐसे नॉन-स्टैंडर्ड मॉडलों में नॉन-स्टैंडर्ड ``नंबर'' होते हैं, यानी डोमेन के ऐसे
+!!{element}s जो सारे स्टैंडर्ड ``नंबरों'' के ``पार'' हैं। लेकिन वे किस तरतीब में हैं? और हैं कितने? हमने देखा कि कमज़ोर थ्योरी~$\Th{Q}$
+के मॉडल में सिर्फ एक नॉन-स्टैंडर्ड नंबर भी हो सकता है। पर ये सीधे-सादे !!{structure}s $\Th{PA}$ या $\Th{TA}$ के मॉडल नहीं हैं।
+
+$\Th{PA}$ या $\Th{TA}$ के मॉडलों की बनावट समझने की कुंजी यह देखना है कि इन थ्योरियों से कौन-सी बातें निकाली जा सकती हैं। जैसे,
+$\Th{PA}$ से ही $\lforall[x][\eq/[x][x']]$ और $\lforall[x][\lforall[y][\eq[(x+y)][(y+x)]]]$ निकल आते हैं। इसलिए जिन
+सीधे-सादे स्ट्रक्चरों में ये !!{sentence}s झूठ हैं, वे~$\Th{PA}$ के मॉडल नहीं हो सकते।
+
+मान लीजिए~$\Struct{M}$ थ्योरी~$\Th{PA}$ का एक मॉडल है। तब अगर $\Th{PA} \Proves !A$ है, तो $\Sat{M}{!A}$ है। फिर से
+$\Assign{\Obj{0}}{M}$ को हम $\nszero$ लिखेंगे, $\Assign{\prime}{M}$ को $\nssucc$, $\Assign{+}{M}$ को $\nsplus$,
+$\Assign{\times}{M}$ को $\nstimes$, और $\Assign{<}{M}$ को $\nsless$। तब $\nszero$, $\nssucc$, $\nsplus$, $\nstimes$ और
+$\nsless$ के बारे में हर !!{sentence}~$!A$ कोई शर्त बताता है, और अगर $\Sat{M}{!A}$ है, तो वह शर्त पूरी होनी ही चाहिए। जैसे,
+अगर $\Sat{M}{!Q_1}$ है, यानी $\Sat{M}{\lforall[x][\lforall[y][(\eq[x'][y'] \lif \eq[x][y])]]}$, तो $\nssucc$ को
+!!{injective} होना पड़ेगा।
+\end{explain}
+
+\begin{prop}
+स्ट्रक्चर $\Struct{M}$ में $\nsless$ एक लीनियर स्ट्रिक्ट ऑर्डर है, यानी उसमें ये बातें सही हैं:
+\begin{enumerate}
+\item ऐसा कोई~$x \in \Domain{M}$ नहीं जिसके लिए $x \nsless x$ हो।
+\item अगर $x \nsless y$ और $y \nsless z$, तो $x \nsless z$।
+\item जब भी $x \neq y$ हो, तब $x \nsless y$ है या $y \nsless x$।
+\end{enumerate}
+\end{prop}
+
+\begin{proof}
+$\Th{PA}$ से ये निकलते हैं:
+\begin{enumerate}
+\item $\lforall[x][\lnot x < x]$
+\item $\lforall[x][\lforall[y][\lforall[z][((x < y \land y < z) \lif x < z)]]]$
+\item $\lforall[x][\lforall[y][((x < y \lor y < x) \lor \eq[x][y])]]$
+\end{enumerate}
+\end{proof}
+
+\begin{prop}
+\ollabel{prop:M-discrete} $\nsless$ के ऑर्डर में $\nszero$ डोमेन~$\Domain{M}$ का सबसे छोटा !!{element} है। हर $x$ के लिए $x
+\nsless x^\nssucc$ है, और $x$ से बड़े !![obl]{element}s में $\nsless$ के हिसाब से $x^\nssucc$ सबसे छोटा !!{element} है। हर $x$
+के लिए ऐसा $y$ है, और एक ही है, कि $y^\nssucc = x$ है। ($y$ को हम~$\Struct{M}$ में~$x$ का ``ठीक पिछला'' (predecessor)
+कहते हैं, और उसे~$^\nssucc x$ लिखते हैं।)
+\end{prop}
+
+\begin{proof}
+यह सवाल आपके लिए है।
+\end{proof}
+
+\begin{prob}
+$\Lang{L_A}$ में ऐसे !!{sentence}s ढूँढिए जो~$\Th{PA}$ से निकाले जा सकें (और इसलिए~$\Struct{N}$ में सच हों), और जो $\nszero$,
+$\nssucc$ और $\nsless$ के उन गुणों की गारंटी दें जो \olref[mod][mar][mpa]{prop:M-discrete} में बताए गए हैं।
+\end{prob}
+
+\begin{prop}
+$\Struct{M}$ का हर स्टैंडर्ड !!{element} हर नॉन-स्टैंडर्ड !![obl]{element} से ($\nsless$ के हिसाब से) छोटा है।
+\end{prop}
+
+\begin{proof}
+$\Value{\num{n}}{M}$ को, जो~$\Struct{M}$ का एक स्टैंडर्ड !!{element} है, हम छोटे में $n$ लिखेंगे। $\Th{Q}$ से ही यह निकल आता है
+कि हर~$n \in \Nat$ के लिए $\lforall[x][(x < \num{n}' \lif (\eq[x][\num{0}] \lor \eq[x][\num{1}] \lor \dots \lor
+\eq[x][\num{n}]))]$। और $\nszero$ से छोटा कोई !!{element} नहीं है। तो अगर $n$ स्टैंडर्ड है और $x$ नॉन-स्टैंडर्ड, तो $x
+\nsless n$ नहीं हो सकता। परिभाषा से, नॉन-स्टैंडर्ड सदस्य वह है जो किसी भी~$n \in \Nat$ के लिए $\Value{\num{n}}{M}$ न हो, इसलिए
+$x \neq n$ भी है। और $\nsless$ लीनियर ऑर्डर है, इसलिए $n \nsless x$ ही होना पड़ेगा।
+\end{proof}
+
+\begin{prop}
+$\Domain{M}$ का हर नॉन-स्टैंडर्ड !!{element}~$x$ इस सबसेट का सदस्य है:
+\[
+\dots ^{\nssucc\nssucc\nssucc}x \nsless ^{\nssucc\nssucc}x \nsless
+^{\nssucc}x \nsless x \nsless x^{\nssucc} \nsless x^{\nssucc\nssucc}
+\nsless x^{\nssucc\nssucc\nssucc} \nsless \dots
+\]
+इस सबसेट को हम \emph{$x$ का ब्लॉक} (block) कहते हैं और $[x]$ लिखते हैं। उसमें न कोई सबसे छोटा !!{element} है, न कोई सबसे बड़ा। उसकी
+पूरी पहचान यह है: वह उन $y \in \Domain{M}$ का सेट है जिनके लिए, किसी स्टैंडर्ड~$n$ को लेकर, $x \nsplus n = y$ हो या $y \nsplus
+n = x$।
+\end{prop}
+
+\begin{proof}
+ज़ाहिर है, ऐसा सेट~$[x]$ हमेशा होता है, क्योंकि $\Domain{M}$ के हर !![obl]{element}~$y$ का ठीक अगला~$y^\nssucc$ एक ही होता है,
+और ठीक पिछला~$^\nssucc y$ भी एक ही। जो दो !!{element}s $y$, $y^\nssucc$ एक के ठीक बाद एक आते हैं, उनमें $y \nsless y^\nssucc$
+है, और~$\Domain{M}$ के जितने !!{element}s $\nsless$ के हिसाब से $y$ से बड़े हैं, उनमें $\nsless$ के हिसाब से सबसे छोटा
+$y^\nssucc$ है। हमेशा $^\nssucc y \nsless y$ और $y \nsless y^\nssucc$ होता है, इसलिए $[x]$ में न कोई सबसे छोटा !!{element} है,
+न सबसे बड़ा। अगर $y \in [x]$ है, तो $x \in [y]$ भी है, क्योंकि तब या तो $y^{\nssucc\dots\nssucc} = x$ है या
+$x^{\nssucc\dots\nssucc} = y$। अगर $y^{\nssucc\dots\nssucc} = x$ है (जिसमें $\nssucc$ कुल $n$ बार आता है), तो $y \nsplus n
+= x$ है, और यह उल्टी दिशा में भी सही है, क्योंकि $\Th{PA} \Proves \lforall[x][\eq[x^{\prime\dots\prime}][(x + \num{n})]]$ (जहाँ
+$\prime$ कुल $n$ बार आता है)।
+\end{proof}
+
+\begin{prop}
+अगर $[x] \neq [y]$ और $x \nsless y$, तो हर $u \in [x]$ और हर $v \in [y]$ के लिए $u \nsless v$।
+\end{prop}
+
+\begin{proof}
+ध्यान दीजिए कि $\Th{PA} \Proves \lforall[x][\lforall[y][(x < y \lif (x' < y \lor x' = y))]]$। इसलिए अगर $u \nsless v$ है,
+तो हर~$n$ के लिए $u \nsplus n^\nssucc \nsless v$ भी है, बशर्ते $[u] \neq [v]$ हो।
+
+हर $u \in [x]$ के लिए $u \nsless y$ है। देखिए क्यों: $x \nsless y$ तो हमने माना ही है। अगर $u \nsless x$ है, तो ट्रांज़िटिव होने से $u
+\nsless y$। और अगर $x \nsless u$ है, पर $u \in [x]$, तो किसी~$n$ के लिए $u = x\nsplus n^\nssucc$ है, और इसलिए अभी-अभी साबित
+हुई बात से $u \nsless y$।
+
+अब मान लीजिए कि $v \in [y]$ है और $v \nsless y$, यानी किसी स्टैंडर्ड~$m$ के लिए $v \nsplus m^\nssucc = y$। तब $v \nsless x$
+नहीं हो सकता, नहीं तो $y = v \nsplus m^\nssucc \nsless x$ होता। ज़ाहिर है, $x \neq v$ भी है, नहीं तो $x \nsplus m^\nssucc =
+v \nsplus m^\nssucc = y$ होता, और हमें $[x] = [y]$ मिलता। तो $x \nsless v$ है। लेकिन तब हर~$n$ के लिए $x \nsplus n^\nssucc
+\nsless v$ भी है। इसलिए अगर $x \nsless u$ और $u \in [x]$ हैं, तो $u \nsless v$ है। और अगर $u \nsless x$ है, तो ट्रांज़िटिव
+होने से $u \nsless v$।
+
+आखिर में, अगर $y \nsless v$ है, तो भी $u \nsless v$ है, क्योंकि जैसा हम दिखा चुके हैं, $u \nsless y$ है और $y \nsless v$ है।
+\end{proof}
+
+\begin{cor}
+अगर $[x] \neq [y]$, तो $[x] \cap [y] = \emptyset$।
+\end{cor}
+
+\begin{proof}
+मान लीजिए $z \in [x]$ और $x \nsless y$। तब हर $u \in [y]$ के लिए $z \nsless u$ है। अगर $z \in [y]$ होता, तो $z \nsless z$
+होता। $y \nsless x$ हो, तो भी यही दलील चलती है।
+\end{proof}
+
+\begin{explain}
+इसका मतलब है कि ब्लॉकों को भी आपस में ऑर्डर में रखा जा सकता है, और वह भी ऐसे कि $\nsless$ के साथ मेल बना रहे: $[x] \nsless [y]$ तभी
+और सिर्फ तभी जब $x \nsless y$, या, जो इसी के बराबर है, जब हर $u \in [x]$ और $v \in [y]$ के लिए $u \nsless v$ हो। ज़ाहिर है,
+स्टैंडर्ड ब्लॉक $[0]$ सबसे छोटा ब्लॉक है। उसमें और किसी नॉन-स्टैंडर्ड ब्लॉक में कोई सदस्य साझा नहीं है, और किन्हीं दो नॉन-स्टैंडर्ड
+ब्लॉकों में भी नहीं। खास तौर पर, बार-बार ठीक अगले या ठीक पिछले पर जाते रहने से आप किसी दूसरे ब्लॉक तक ``पहुँच'' नहीं सकते।
+\end{explain}
+
+\begin{prop}
+अगर $x$ और $y$ नॉन-स्टैंडर्ड हैं, तो $x \nsless x \nsplus y$ और $x \nsplus y \notin [x]$।
+\end{prop}
+
+\begin{proof}
+अगर $y$ नॉन-स्टैंडर्ड है, तो $y \neq \nszero$। और $\Th{PA} \Proves \lforall[x][(y \neq \Obj{0} \lif x < (x+y))]$ है। अब
+मान लीजिए $x \nsplus y \in [x]$। $x \nsless x \nsplus y$ है, इसलिए $x \nsplus n^\nssucc = x \nsplus y$ होता। लेकिन
+$\Th{PA} \Proves \lforall[x][\lforall[y][\lforall[z][(\eq[(x+y)][(x+z)] \lif y = z)]]]$ है (जोड़ में काटने का नियम,
+cancellation law)। इससे किसी स्टैंडर्ड~$n$ के लिए $y = n^\nssucc$ मिलता, जबकि $y$ को हमने नॉन-स्टैंडर्ड माना है।
+\end{proof}
+
+\begin{prop}
+सबसे छोटा नॉन-स्टैंडर्ड ब्लॉक कोई नहीं है।
+\end{prop}
+
+\begin{proof}
+$\Th{PA} \Proves \lforall[x][\lexists[y][(\eq[(y+y)][x] \lor \eq[(y+y)'][x])]]$, यानी हर $x$ में~$2$ का भाग चला जाता है
+(हो सकता है~$1$ बाकी बचे)। अगर $x$ नॉन-स्टैंडर्ड है, तो~$y$ भी है। पिछली प्रपोज़िशन से $y \nsless y \nsplus y$ और $y \nsplus y
+\notin [y]$। तब $y \nsless (y \nsplus y)^\nssucc$ और $(y \nsplus y)^\nssucc \notin [y]$ भी है। लेकिन $x = y \nsplus y$
+है या $x = (y \nsplus y)^\nssucc$, इसलिए $y \nsless x$ और $y \notin [x]$।
+\end{proof}
+
+\begin{prop}
+सबसे बड़ा ब्लॉक कोई नहीं है।
+\end{prop}
+
+\begin{proof}
+इसका सबूत आप खुद दीजिए।
+\end{proof}
+
+\begin{prob}
+दिखाइए कि~$\Th{PA}$ के नॉन-स्टैंडर्ड मॉडल में सबसे बड़ा ब्लॉक कोई नहीं होता।
+\end{prob}
+
+\begin{prop}
+\ollabel{prop:blocks-dense}
+ब्लॉकों का ऑर्डर घना है। यानी अगर $x \nsless y$ और $[x] \neq [y]$, तो इन दोनों के बीच एक ऐसा ब्लॉक $[z]$ है जो दोनों से अलग है।
+\end{prop}
+
+\begin{proof}
+मान लीजिए $x \nsless y$। पहले की तरह, $x \nsplus y$ में दो का भाग चला जाता है (हो सकता है कुछ बाकी बचे): ऐसा $z \in \Domain{M}$
+है कि या तो $x \oplus y = z \oplus z$ है या $x \oplus y = (z \oplus z)^\nssucc$। सदस्य $z$ एक तरह से $x$ और~$y$ का ``औसत'' है,
+और $x \nsless z$ और $z \nsless y$ हैं।
+\end{proof}
+
+\begin{prob}
+\olref[mod][mar][mpa]{prop:blocks-dense} का सबूत पूरे ब्योरे के साथ लिखिए।~$z$ के होने की गारंटी के लिए $\Th{PA}$ से कौन-सा
+!!{sentence} निकलना चाहिए? $x \nsless z$ और $z \nsless y$ क्यों हैं, और $[x] \neq [z]$ और $[z] \neq [y]$ क्यों?
+\end{prob}
+
+\begin{explain}
+तो नॉन-स्टैंडर्ड ब्लॉक वैसे ही लगे हैं जैसे रैशनल नंबर: उनसे बिना सिरों का एक !!{denumerable} घना लीनियर ऑर्डर बनता है। और यह दिखाया
+जा सकता है कि ऐसे कोई भी दो !!{denumerable} ऑर्डर आइसोमॉर्फिक होते हैं। इससे यह मिलता है कि सच्चे अंकगणित (true arithmetic), यानी
+थ्योरी~$\Th{TA}$, के किन्हीं भी दो
+!!{enumerable} नॉन-स्टैंडर्ड मॉडलों $\Struct{M}_1$ और $\Struct{M_2}$ के वे रिडक्ट, जिनकी भाषा में सिर्फ $<$ और $=$ हों, आइसोमॉर्फिक
+हैं। असल में ऐसा एक आइसोमॉर्फिज़्म $h$ हम इस तरह बना भी सकते हैं: $\Struct{M_1}$ और $\Struct{M_2}$ के स्टैंडर्ड हिस्से स्टैंडर्ड मॉडल
+$\Struct{N}$ के साथ आइसोमॉर्फिक हैं, और इसलिए एक-दूसरे के साथ भी। जिन ब्लॉकों से नॉन-स्टैंडर्ड हिस्सा बना है, वे खुद रैशनल नंबरों की
+तरह लगे हैं, और इसलिए आइसोमॉर्फिक हैं। ब्लॉकों के इस आइसोमॉर्फिज़्म को ब्लॉकों के \emph{अंदर} तक बढ़ाया जा सकता है: हर ब्लॉक से कोई भी
+एक सदस्य लेकर उसे सामने वाले ब्लॉक के किसी भी सदस्य से जोड़ दीजिए, और फिर $\Struct{M_1}$ में $x$ के ठीक अगले को $\Struct{M_2}$ में
+उस चीज़ के ठीक अगले पर ले जाइए जिस पर $x$ गया था। ध्यान दीजिए कि इससे यह \emph{नहीं} मिलता कि $\mathfrak{M}_1$ और
+$\mathfrak{M}_2$ अंकगणित की पूरी भाषा में आइसोमॉर्फिक हैं (आइसोमॉर्फिक होना तो हमेशा किसी !![obl]{language} के हिसाब से ही होता
+है), क्योंकि $\Domain{M_1}$ और $\Domain{M_2}$ पर जोड़ और गुणा ऐसे अलग-अलग ढंग से भी तय किए जा सकते हैं जो आइसोमॉर्फिक न हों। (यह
+वॉट की एक मशहूर थ्योरम से भी निकलता है: किसी कंप्लीट थ्योरी के काउंटेबल मॉडलों की गिनती~2 नहीं हो सकती।)
+\end{explain}
+\end{document}

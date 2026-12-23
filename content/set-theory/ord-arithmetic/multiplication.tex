@@ -1,0 +1,97 @@
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[hi-bolchal]{sth}{ord-arithmetic}{mult}
+
+\olsection{ऑर्डिनलों का गुणा}
+
+अब हम ऑर्डिनलों के गुणा पर आते हैं, और यहाँ भी काफी कुछ वैसे ही चलते हैं जैसे ऑर्डिनलों के जोड़ में चले थे। तो मान लीजिए हम $\alpha$
+को~$\beta$ से गुणा करना चाहते हैं। इसके लिए आप एक आयताकार जाली सोच सकते हैं, जिसकी चौड़ाई $\alpha$ और ऊँचाई $\beta$ है;
+$\alpha$ और $\beta$ का गुणनफल अब वह है जो एक लाइन पार करके, फिर अगली लाइन पार करके\ldots\ तब तक चलते जाने से मिलता है जब तक आप
+पूरी जाली पार न कर लें। दूसरे शब्दों में, $\beta$ के \emph{हर एक} सदस्य की जगह $\alpha$ की एक नकल रख दें, तो $\alpha$ और
+$\beta$ का गुणनफल मिल जाता है।
+
+इसे फॉर्मल रूप देने के लिए हम $\alpha$ और $\beta$ के कार्टेशियन प्रोडक्ट पर बस वही उल्टी तरफ से चलने वाला डिक्शनरी का ऑर्डर रख देते
+हैं:
+
+\begin{defn}
+ऑर्डिनल $\alpha, \beta$ कोई भी हों, उनका गुणनफल $\alpha \ordtimes \beta = \ordtype{\alpha \times \beta,
+\rlexless}$ है।
+\end{defn}
+\noindent
+फिर से हमें यह पक्का करना होगा कि यह परिभाषा ठीक से बनी है:
+
+\begin{lem}\ollabel{ordtimeslessiswo}
+ऑर्डिनल $\alpha$ और $\beta$ कोई भी हों, $\tuple{\alpha \times \beta, \rlexless}$ एक वेल-ऑर्डरिंग है।
+\end{lem}
+
+\begin{proof}
+ठीक वैसे ही जैसे \olref[add]{ordsumlessiswo} में।
+\end{proof}
+\noindent
+और यह साबित करना मुश्किल नहीं है कि गुणा ऐसे चलता है:
+
+\begin{lem}\ollabel{ordtimesrecursion}
+ऑर्डिनल $\alpha, \beta$ कोई भी हों:
+\begin{align*}
+	\alpha \ordtimes 0 &= 0\\
+	\alpha \ordtimes (\beta \ordplus 1) &= 
+		(\alpha \ordtimes \beta) \ordplus \alpha\\
+	\alpha  \ordtimes \beta &= 
+		\supstrict_{\delta < \beta}(\alpha \ordtimes \delta) && 
+		\text{जब $\beta$ लिमिट ऑर्डिनल हो}.
+\end{align*}
+\end{lem}
+
+\begin{proof}
+इसका सबूत हम आप पर छोड़ते हैं।
+\end{proof}
+
+असल में ठीक जोड़ की तरह, सीधी परिभाषा देने की जगह हम रिकर्शन के इन्हीं समीकरणों से भी ऑर्डिनलों के गुणा की परिभाषा दे सकते थे। और जोड़
+की ही तरह, यहाँ भी कुछ बातें जानी-पहचानी हैं:
+
+\begin{lem}\ollabel{ordinalmultiplicationisnice}
+अगर $\alpha, \beta, \gamma$ ऑर्डिनल हैं, तो:
+\begin{enumerate}
+	\item\ollabel{ordtimes1} अगर $\alpha \neq 0$ और $\beta < \gamma$, तो $\alpha \ordtimes \beta < \alpha
+	\ordtimes \gamma$;
+	\item\ollabel{ordtimes2} अगर $\alpha \neq 0$ और $\alpha \ordtimes \beta = \alpha\ordtimes\gamma$, तो
+	$\beta = \gamma$;
+	\item\ollabel{ordtimes3}  $\alpha \ordtimes (\beta \ordtimes \gamma) = (\alpha \ordtimes \beta) \ordtimes
+	\gamma$;
+	\item\ollabel{ordtimes4}  अगर $\alpha \leq \beta$, तो $\alpha \ordtimes \gamma \leq \beta \ordtimes
+	\gamma$;
+	\item\ollabel{ordtimes5}  $\alpha \ordtimes (\beta \ordplus \gamma) = (\alpha \ordtimes \beta )\ordplus
+	(\alpha\ordtimes \gamma)$।
+\end{enumerate}
+\end{lem}
+
+\begin{proof}
+इसका सबूत आप खुद दीजिए।
+\end{proof}
+
+और भी नतीजे आप जी भरकर साबित कर सकते हैं (या कहीं देख सकते हैं)। लेकिन \olref[ord-arithmetic][add]{ordsumnotcommute} के
+बाद इस पर आपको हैरानी नहीं होनी चाहिए:
+
+\begin{prop}
+ऑर्डिनलों का गुणा कम्यूटेटिव नहीं है: $2 \ordtimes \omega  = \omega < \omega \ordtimes 2$
+\end{prop}
+
+\begin{proof}
+$2 \ordtimes \omega = \supstrict_{n < \omega}(2\ordtimes  n) = \omega \in \supstrict_{n < \omega}(\omega
+\ordplus n) = \omega \ordplus \omega = \omega \ordtimes 2$।
+\end{proof}
+\noindent
+इसके पीछे की सहज समझ भी काफी आसान है। $2 \ordtimes \omega$ के लिए आप हर नेचुरल नंबर की जगह दो चीज़ें रखते हैं। आपको वही
+ऑर्डर-टाइप मिलेगा अगर आप नेचुरल नंबरों के बीच सारे ``आधे'' नंबर भी घुसा दें, यानी $\Setabs{\nicefrac{n}{2}}{n \in \omega}$
+को उसके आम क्रम में देखें। और बात यूँ रखी जाए, तो साफ है कि यह ऑर्डर-टाइप खुद $\omega$ वाला ही है। लेकिन $\omega \ordtimes 2$
+के लिए आप $\omega$ की दो नकलें रखते हैं, एक के पीछे दूसरी।
+
+\begin{prob}
+\olref[sth][ord-arithmetic][mult]{ordtimeslessiswo},
+\olref[sth][ord-arithmetic][mult]{ordtimesrecursion} और
+\olref[sth][ord-arithmetic][mult]{ordinalmultiplicationisnice} साबित कीजिए।
+\end{prob}
+
+\end{document}

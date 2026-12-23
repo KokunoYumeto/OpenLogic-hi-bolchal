@@ -1,0 +1,66 @@
+% part: intuitionistic-logic
+% chapter: introduction
+% section: syntax
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[hi-bolchal]{int}{int}{syn}
+
+\olsection{इंट्यूशनिस्टिक लॉजिक का सिंटैक्स}
+
+इंट्यूशनिस्टिक लॉजिक का सिंटैक्स वही है जो प्रपोज़िशनल लॉजिक का। क्लासिकल प्रपोज़िशनल लॉजिक में कुछ ऑपरेटरों की परिभाषा दूसरे
+ऑपरेटरों से दी जा सकती है। जैसे, $!A \lif !B$ को $\lnot !A \lor !B$ से बताया जा सकता है, या $!A \lor !B$ को $\lnot(\lnot
+!A \land \lnot !B)$ से। इसलिए क्लासिकल लॉजिक की किताबों में अक्सर कुछ ऑपरेटर बस इन परिभाषाओं को छोटे में लिखने के लिए लाए जाते
+हैं। इंट्यूशनिस्टिक लॉजिक में ऐसा नहीं चलता, और इसके दो ही अपवाद हैं। एक तो $\lnot !A$ को $!A \lif \lfalse$ का छोटा रूप माना
+जा सकता है, और अक्सर माना भी जाता है। ज़ाहिर है, तब खुद $\lfalse$ को किसी परिभाषा से नहीं आना चाहिए!{} दूसरा, $!A \liff
+!B$ को, क्लासिकल लॉजिक की ही तरह, $(!A \lif !B) \land (!B \lif !A)$ से बताया जा सकता है।
+
+इंट्यूशनिस्टिक प्रपोज़िशनल लॉजिक के !!{formula}s \emph{!![obl]{propositional variable}s} और प्रपोज़िशनल
+कॉन्स्टेंट~$\lfalse$ से बनते हैं, और इन्हें आपस में जोड़ने का काम \emph{लॉजिक के ऑपरेटर} करते हैं। हमारे पास ये चीज़ें हैं:
+
+\begin{enumerate}
+\item !![obl]{propositional variable}s $\Obj p_0$,
+  $\Obj p_1$, \dots\ का एक !!{denumerable} सेट~$\PVar$
+  \item !!{falsity} का प्रपोज़िशनल कॉन्स्टेंट~$\lfalse$।
+\item लॉजिक के ऑपरेटर: $\land$
+  (और), $\lor$ (या), $\lif$ (कंडीशनल)
+\item विराम के निशान: (, ), और कॉमा।
+\end{enumerate}
+
+\begin{defn}[फॉर्मूला]
+\ollabel{defn:formulas} इंट्यूशनिस्टिक प्रपोज़िशनल लॉजिक के \emph{!![obl]{formula}s} का सेट~$\Frm[L_0]$ इंडक्शन से इस तरह
+तय होता है:
+\begin{enumerate}
+\item $\lfalse$ एक एटॉमिक !!{formula} है।
+
+\item हर !!{propositional variable}~$\Obj p_i$ एक एटॉमिक
+  !!{formula} है।
+
+\item अगर $!A$ और $!B$ !!{formula}s हैं, तो $(!A \land
+  !B)$ भी !!{formula} है।
+
+\item अगर $!A$ और $!B$ !!{formula}s हैं, तो $(!A \lor !B)$
+  भी !!{formula} है।
+
+\item अगर $!A$ और $!B$ !!{formula}s हैं, तो $(!A \lif !B)$
+  भी !!{formula} है।
+
+\tagitem{limitClause}{इनके सिवा कुछ भी !!{formula} नहीं है।}{}
+\end{enumerate}
+\end{defn}
+
+ऊपर बताए गए बुनियादी ऑपरेटरों के अलावा हम इन सिंबलों से भी काम लेते हैं, जो \emph{परिभाषा से} बने हैं: $\lnot$ (नेगेशन) और $\liff$
+(!!{biconditional})। परिभाषा से बने ऑपरेटरों वाले फॉर्मूलों को इस तरह समझिए:
+\begin{enumerate}
+\item $!A \lif \lfalse$ को छोटे में $\lnot !A$ लिखते हैं।
+
+\item $(!A \lif !B) \land (!B
+  \lif !A)$ को छोटे में $!A \liff !B$ लिखते हैं।
+\end{enumerate}
+
+कायदे से तो $\lnot$ बस छोटे में लिखने का एक तरीका है। फिर भी कभी-कभी हम~$\lnot$ के लिए अलग से नियम देंगे, और परिभाषाओं में उसके
+लिए अलग से शर्त भी, मानो वह बुनियादी हो। ऐसा ज़्यादातर इसलिए, ताकि हम अभ्यास के सवाल दे सकें।
+
+\end{document}

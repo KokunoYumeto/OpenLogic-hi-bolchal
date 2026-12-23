@@ -1,0 +1,131 @@
+% Part: lambda-calculus
+% Chapter: lambda-definability
+% Section: primitive-recursive-functions
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[hi-bolchal]{lam}{ldf}{prf}
+\olsection{प्रिमिटिव रिकर्सिव फंक्शन \usetoken{S}{lambda definable} होते हैं}
+
+याद कीजिए कि प्रिमिटिव रिकर्सिव फंक्शन वे हैं जो बुनियादी फंक्शनों $\Zero$, $\Succ$ और $\Proj{n}{i}$ से कंपोज़िशन और
+प्रिमिटिव रिकर्शन के ज़रिए बन सकें।
+
+\begin{lem}
+  \ollabel{lem:basic}
+  बुनियादी प्रिमिटिव रिकर्सिव फंक्शन, यानी $\Zero$, $\Succ$ और चुनने वाले फंक्शन~$\Proj{n}{i}$, !!{lambda definable}
+  हैं।
+\end{lem}
+
+\begin{proof}
+ये इन टर्मों से लैम्ब्डा में लिखे जाते हैं:
+\begin{align*}
+  \fn{Zero} & \ident \lambd[a][\lambd[fx][x]]\\
+  \fn{Succ} & \ident \lambd[a][\lambd[fx][f (a f x)]] \\
+  \fn{Proj}^n_i & \ident \lambd[x_0\dots x_{n-1}][x_i]
+\end{align*}
+\end{proof}
+
+\begin{lem}
+  \ollabel{lem:comp} मान लीजिए $k$ जगहों वाला फंक्शन~$f$ और $n$ जगहों वाले फंक्शन $g_0$, \dots,~$g_{k-1}$ इसी क्रम में टर्मों $F$, $G_0$, \dots, $G_{k-1}$ से लैम्ब्डा में लिखे जाते हैं, और $h$ इन्हीं के कंपोज़िशन से बना है। तब $h$ भी
+  !!{lambda definable} है।
+\end{lem}
+
+\begin{proof}
+  $h$ इस टर्म से लैम्ब्डा में लिखा जा सकता है:
+  \[
+  H \ident \lambd[x_0 \dots x_{n-1}][F\, (G_0 x_0 \dots
+    x_{n-1}) \dots (G_{k-1} x_0 \dots x_{n-1})]
+  \]
+  यह बात जाँचना हम आपके लिए छोड़ते हैं।
+\end{proof}
+
+\begin{prob}
+  \olref[lam][ldf][prf]{lem:comp} का सबूत पूरा कीजिए। इसके लिए दिखाइए कि $H\num{n_0}\dots\num{n_{n-1}} \red
+  \num{h(n_0, \dots, n_{n-1})}$।
+\end{prob}
+
+ध्यान दीजिए कि \olref{lem:comp} में ऐसी कोई शर्त नहीं है कि $f$ और $g_0$, \dots,~$g_{k-1}$ प्रिमिटिव रिकर्सिव हों; शर्त सिर्फ यह है कि वे टोटल और !!{lambda definable} हों।
+
+\begin{lem}\ollabel{lem:prim}
+  मान लीजिए $f$ में $n$ जगहें हैं और~$g$ में $n+2$, दोनों फंक्शन टर्मों $F$ और~$G$ से लैम्ब्डा में लिखे जाते हैं, और फंक्शन~$h$ इन्हीं $f$ और $g$ से प्रिमिटिव रिकर्शन के ज़रिए बना है। तब $h$ भी
+  !!{lambda definable} है।
+\end{lem}
+
+\begin{proof}
+  याद कीजिए कि $h$ इस तरह बनता है:
+  \begin{align*}
+    h(x_1, \dots, x_n, 0) &= f(x_1, \dots, x_n)\\
+    h(x_1, \dots, x_n, y+1) & = g(x_1, \dots, x_n, y, h(x_1, \dots, x_n, y)).
+  \end{align*}
+  मोटे तौर पर कहें, तो प्रिमिटिव रिकर्शन वाली परिभाषा फंक्शन $g$ को $y$ बार दोहराती है, और शुरुआत $f(x_1, \dots, x_n)$
+  से करती है। यह बात चर्च न्यूमरलों की परिभाषा की याद दिलाती है, क्योंकि वे भी दोहराने वाले हैं।
+
+  बात सीधी रहे, इसलिए परिभाषा और सबूत हम उस केस के लिए देते हैं जिसमें एक ही इनपुट~$x$ अलग से हो। फंक्शन $h$ इस टर्म से लैम्ब्डा में लिखा जाता है:
+  \begin{align*}
+    H \ident & \lambd[x][\lambd[y][\fn{Snd} (y
+        D \tuple{\num{0}, F x})]]
+    \intertext{यहाँ }
+    D \ident & \lambd[p][\tuple{\fn{Succ} (\fn{Fst}\, p), (G x
+          (\fn{Fst}\, p) (\fn{Snd}\, p))}]
+  \end{align*}
+  दोहराते समय हम हर कदम पर एक जोड़ा सँभालकर रखते हैं: उसका पहला सदस्य इस समय का $y$ है, और दूसरा सदस्य उसके लिए~$h$
+  की वैल्यू। दोहराने के हर कदम पर हम $y$ और $h$ की नई वैल्युओं का जोड़ा बनाते हैं; और जब दोहराना पूरा हो जाए, तो जोड़े
+  का दूसरा सदस्य लौटा देते हैं, और वही $h$ की आखिरी वैल्यू है। अब साबित करते हैं कि यह सचमुच प्रिमिटिव रिकर्शन ही है।
+
+  हमें साबित करना है कि $n$ और $m$ कोई भी हों, $H\,\num{n}\,\num{m} \red \num{h(n,m)}$। इसके लिए पहले हम दिखाएँगे कि
+  अगर $D_n \ident \Subst{D}{\num{n}}{x}$, तो $D_n^m \tuple{\num{0}, F\, \num{n}} \red \tuple{\num{m}, \num{h(n,
+  m)}}$। यह हम~$m$ पर इंडक्शन से करते हैं।
+
+  अगर $m=0$, तो हमें चाहिए कि $D_n^0 \tuple{\num{0}, F\, \num{n}} \red \tuple{\num{0}, \num{h(n, 0)}}$। लेकिन $D_n^0
+  \tuple{\num{0}, F\, \num{n}}$ तो बस $\tuple{\num{0}, F\, \num{n}}$ ही है। फंक्शन~$f$ टर्म $F$ से लैम्ब्डा में लिखा जाता है, इसलिए यह रिड्यूस होकर $\tuple{\num{0}, \num{f(n)}}$ बनता है, और क्योंकि $f(n) = h(n, 0)$, यह
+  $\tuple{\num{0}, \num{h(n,0)}}$ है।
+
+  अब मान लीजिए कि $D_n^m \tuple{\num{0}, F\, \num{n}} \red \tuple{\num{m}, \num{h(n, m)}}$। हमें दिखाना है कि
+  $D_n^{m+1} \tuple{\num{0}, F\, \num{n}} \red \tuple{\num{m+1}, \num{h(n, m+1)}}$।
+  \begin{align*}
+    D_n^{m+1} \tuple{\num{0}, F\, \num{n}}
+    & \ident D_n(D_n^{m} \tuple{\num{0}, F\, \num{n}})\\
+    & \red D_n\,\tuple{\num{m}, \num{h(n, m)}} \text{\qquad (इंडक्शन के असंपशन से)}\\
+    & \ident (\lambd[p][
+      \tuple{
+        \fn{Succ} (\fn{Fst}\, p), (G \, \num{n} (\fn{Fst}\, p) (\fn{Snd}\, p))
+    }]) \tuple{\num{m}, \num{h(n,m)}}\\
+    & \redone
+    \tuple{\fn{Succ} (\fn{Fst}\, \tuple{\num{m}, \num{h(n,m)}}),\\
+      & \qquad (G \, \num{n} (\fn{Fst}\, \tuple{\num{m}, \num{h(n,m)}}) (\fn{Snd}\, \tuple{\num{m}, \num{h(n,m)}}))}\\
+    & \red 
+    \tuple{\fn{Succ}\, \num{m}, (G \, \num{n} \,\num{m} \, \num{h(n,m)})}\\
+    & \red \tuple{\num{m+1}, \num{g(n, m, h(n, m))}}
+  \end{align*}
+  क्योंकि $g(n, m, h(n, m)) = h(n, m+1)$, इसलिए यह हिस्सा पूरा हुआ।
+
+  आखिर में, यह देखिए:
+  \begin{align*}
+    H\,\num n\,\num m &\ident \lambd[x][\lambd[y][\fn{Snd} (y
+        (\lambd[p].\tuple{\fn{Succ} (\fn{Fst}\, p), (G\, x\,
+          (\fn{Fst}\, p)\, (\fn{Snd}\, p))}) \tuple{\num{0}, F x})]]\\
+    & \qquad\,\num n\, \num m\\
+    & \red \fn{Snd} (\num m \,
+    \underbrace{(\lambd[p].\tuple{\fn{Succ} (\fn{Fst}\, p), (G \,\num n\,
+      (\fn{Fst}\, p) (\fn{Snd}\, p))})}_{D_n} \tuple{\num{0}, F \num n})\\
+    & \ident \fn{Snd} (\num m \, D_n\, \tuple{\num{0}, F \num n})\\
+    & \red \fn{Snd} \,(D_n^m  \tuple{\num{0}, F \num n})\\
+    & \red \fn{Snd} \,\tuple{\num{m}, \num{h(n, m)}} \\
+    & \red \num{h(n,m)}. 
+  \end{align*}
+\end{proof}
+
+
+\begin{prop}
+  हर प्रिमिटिव रिकर्सिव फंक्शन !!{lambda definable} है।
+\end{prop}
+
+\begin{proof}
+  \olref{lem:basic} से सारे बुनियादी फंक्शन !!{lambda definable} हैं, और \olref{lem:comp} और \olref{lem:prim} से
+  !!{lambda definable} फंक्शन कंपोज़िशन और प्रिमिटिव रिकर्शन के तहत बंद हैं।
+\end{proof}
+
+\end{document}
+

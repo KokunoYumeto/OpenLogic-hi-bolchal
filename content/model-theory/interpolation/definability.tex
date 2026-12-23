@@ -1,0 +1,107 @@
+% Part: model-theory
+% Chapter: interpolation
+% Section: definability
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[hi-bolchal]{mod}{int}{def}
+
+\olsection{परिभाषा पर बेथ की थ्योरम}
+
+बीच के वाक्य की थ्योरम कई जगह काम आती है, और उनमें से एक अहम जगह है परिभाषा पर बेथ की थ्योरम का सबूत। $n$ जगहों वाले रिलेशन~$R$ की परिभाषा देने के
+लिए हम $n$ खुले वेरिएबल वाला एक ऐसा !!{formula}~$!C$ दे सकते हैं जिसमें~$R$ न आए। यह $!C$ के सहारे~$R$ की \emph{सीधी} परिभाषा
+(explicit definition) होगी। फिर हम यह भी कह सकते हैं: मान लीजिए किसी !![obl]{language} में $n$ जगहों वाला !!{predicate}~$P$ है।
+उस भाषा की थ्योरी~$\Sigma(P)$ सिंबल~$P$ की सीधी परिभाषा देती है, अगर उसमें फॉर्मल शक्ल में एक सीधी परिभाषा हो (या कम से कम उससे
+निकलती हो), यानी
+\[
+\Sigma(P) \Entails \lforall[x_1][\dots
+  \lforall[x_n][(\Atom{P}{x_1,\dots, x_n} \liff !C(x_1, \dots,
+    x_n))]].
+\]
+लेकिन परिभाषा देने का, मतलब रिलेशन को पूरी तरह तय कर देने का, सीधी परिभाषा बस एक तरीका है। थ्योरी ऐसी भी हो सकती है कि उसके हर मॉडल
+में बाकी !![obl]{language} का मतलब तय होते ही~$P$ का मतलब भी तय हो जाए। बेथ की थ्योरम कहती है: जब भी थ्योरी इस तरह~$P$ का मतलब तय
+कर देती है, यानी जब भी वह~$P$ की \emph{छिपी हुई परिभाषा देती है} (implicitly defines), तब वह उसकी सीधी परिभाषा भी देती है।
+
+\begin{defn}
+मान लीजिए $\Lang{L}$ ऐसी !!{language} है जिसमें !!{predicate}~$P$ नहीं है। $\Lang{L} \cup \{P\}$ के
+!![obl]{sentence}s का सेट $\Sigma(P)$ तभी और सिर्फ तभी सिंबल~$P$ की \emph{सीधी परिभाषा देता है} (explicitly defines) जब
+$\Lang{L}$ का ऐसा कोई !!{formula}~$!C(x_1, \dots, x_n)$ हो कि
+\[
+\Sigma(P) \Entails \lforall[x_1][\dots
+  \lforall[x_n][(\Atom{P}{x_1,\dots, x_n} \liff !C(x_1, \dots,
+    x_n))]].
+\]
+\end{defn}
+
+\begin{defn}
+मान लीजिए $\Lang{L}$ ऐसी !!{language} है जिसमें !!{predicate}s~$P$ और~$P'$ नहीं हैं। $\Lang{L} \cup \{P\}$ के
+!![obl]{sentence}s का सेट $\Sigma(P)$ तभी और सिर्फ तभी सिंबल~$P$ की \emph{छिपी हुई परिभाषा देता है} जब
+\[
+\Sigma(P) \cup \Sigma(P') \Entails \lforall[x_1][\dots
+  \lforall[x_n][(\Atom{P}{x_1,\dots, x_n} \liff \Atom{P'}{x_1,\dots,
+      x_n})]],
+\]
+यहाँ $\Sigma(P')$ वह सेट है जो $\Sigma(P)$ में हर जगह $P$ की जगह $P'$ रखने से मिलता है।
+\end{defn}
+
+दूसरे शब्दों में, मॉडल $\Struct{M}$ और रिलेशन $R, R' \subseteq \Domain{M}^n$ चाहे जो हों, अगर $\Expan{M}{R} \Entails
+\Sigma(P)$ है और $\Expan{M}{R'} \Entails \Sigma(P')$ भी, तो $R=R'$ है। यहाँ $\Expan{M}{R}$ वह
+!!{structure}~$\Struct{M'}$ है जो $\Lang{L}$ को बढ़ाकर $\Lang{L} \cup \{P\}$ करने पर मिलता है और जिसमें $\Assign{P}{M'}
+= R$ है, और $\Expan{M}{R'}$ का मतलब भी इसी तरह है।
+
+\begin{thm}[परिभाषा पर बेथ की थ्योरम] $\Lang{L} \cup\{P\}$ के !![obl]{formula}s का सेट $\Sigma(P)$ तभी और सिर्फ तभी
+  सिंबल~$P$ की छिपी हुई परिभाषा देता है जब $\Sigma(P)$ सिंबल~$P$ की सीधी परिभाषा देता हो।
+\end{thm}
+
+\begin{proof}
+अगर $\Sigma(P)$ सिंबल~$P$ की सीधी परिभाषा देता है, तो ये दोनों बातें सही हैं:
+\begin{align*}
+  \Sigma(P) & \Entails & \lforall[x_1][\dots \lforall[x_n]
+    [(\Atom{P}{x_1,\dots, x_n} \liff !C(x_1,\dots,x_n))]]\\
+  \Sigma(P') & \Entails & \lforall[x_1][\dots \lforall[x_n]
+    [(\Atom{P'}{x_1,\dots, x_n} \liff !C(x_1,\dots,x_n))]]
+\end{align*}
+और नतीजा इन्हीं से निकल आता है। अब दूसरी तरफ से: मान लीजिए कि $\Sigma(P)$ सिंबल~$P$ की छिपी हुई परिभाषा देता है। पहले हम $\Lang{L}$
+में !!{constant}s $c_1$, \dots,~$c_n$ जोड़ते हैं। तब
+\[
+\Sigma(P) \cup \Sigma(P') \Entails
+\Atom{P}{c_1, \dots, c_n} \to  \Atom{P'}{c_1, \dots, c_n}.
+\]
+कॉम्पैक्टनेस से ऐसे फाइनाइट सेट $\Delta_0 \subseteq \Sigma(P)$ और $\Delta_1 \subseteq \Sigma(P')$ हैं कि
+\[
+\Delta_0 \cup \Delta_1 \Entails
+\Atom{P}{c_1, \dots, c_n} \to \Atom{P'}{c_1, \dots, c_n}.
+\]
+मान लीजिए $!D(P)$ उन सारे !![obl]{sentence}s $!A(P)$ को ``और'' से जोड़कर बना है जिनके लिए या तो $!A(P) \in \Delta_0$ है या
+$!A(P') \in \Delta_1$। और $!D(P')$ उन सारे !![obl]{sentence}s $!A(P')$ को ``और'' से जोड़कर बना है जिनके लिए या तो $!A(P)
+\in \Delta_0$ है या $!A(P') \in \Delta_1$। तब $!D(P) \land !D(P') \Entails \Atom{P}{c_1, \dots, c_n} \to
+P'c_1\dots c_n$। इसे हम इस तरह आगे-पीछे कर सकते हैं कि हर !!{predicate} $\Entails$ के एक ही तरफ आए:
+\[
+!D(P) \land \Atom{P}{c_1, \dots, c_n} \Entails
+!D(P') \to \Atom{P'}{c_1, \dots, c_n}.
+\]
+क्रेग की थ्योरम से ऐसा एक !!{sentence} $!C(c_1,\dots, c_n)$ है जिसमें न $P$ आता है, न $P'$, और जिसके लिए ये बातें सही हैं:
+\begin{align*}
+  !D(P) \land \Atom{P}{c_1, \dots, c_n} & \Entails !C(c_1,\dots, c_n); \\
+  !C(c_1,\dots, c_n) & \Entails !D(P') \to \Atom{P'}{c_1, \dots, c_n}.
+\end{align*}
+इन दोनों में से पहली बात से हमें यह मिलता है: $!D(P) \Entails \Atom{P}{c_1,\dots, c_n} \lif !C(c_1,\dots, c_n)$। अब दूसरी
+बात। $\Lang{L} \cup \{P\}$ के मॉडल के लिए $\Expan{M}{R} \Entails !A(P)$ तभी और सिर्फ तभी होता है जब उससे जुड़े $\Lang{L}
+\cup \{P'\}$ के मॉडल के लिए $\Expan{M}{R} \models !A(P')$ हो। इसलिए हमें $!C(c_1,\dots, c_n) \Entails !D(P) \lif
+\Atom{P}{c_1,\dots, c_n}$ मिलता है, और उससे:
+\[
+!D(P) \Entails !C(c_1,\dots,c_n) \to \Atom{P}{c_1,\dots, c_n}.
+\]
+दोनों को मिला दें, तो $!D(P) \Entails \Atom{P}{c_1,\dots, c_n} \liff !C(c_1, \dots, c_n)$ है। और मोनोटोनिसिटी और ``हर'' तक
+पहुँचने के नियम से यह भी:
+\[
+\Sigma(P) \Entails
+\lforall[x_1][\dots\lforall[x_n][(\Atom{P}{x_1,\dots, x_n} \liff
+    !C(x_1,\dots, x_n))]].
+\]
+\end{proof}
+
+\end{document}
+

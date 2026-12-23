@@ -1,0 +1,95 @@
+% Part: first-order-logic
+% Chapter: sequent-calculus
+% Section: proving-things-quant
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[hi-bolchal]{fol}{seq}{prq}
+
+\olsection{क्वांटिफायरों वाले डेरिवेशन}
+
+\begin{ex}
+सीक्वेंट $\lexists[x][\lnot !A(x)] \Sequent \lnot \lforall[x][!A(x)]$ का एक $\Log{LK}$-!!{derivation} दीजिए।
+
+क्वांटिफायर हों, तो हमें ध्यान रखना पड़ता है कि आइगनवेरिएबल की शर्त न टूटे, और कभी-कभी इसके लिए नियम लगाने के क्रम से थोड़ा खेलना
+पड़ता है। ज़्यादातर इससे मदद मिलती है कि जिन नियमों पर आइगनवेरिएबल की शर्त लागू होती है, उन्हें पहले निपटाने की कोशिश करें (पूरे बने
+डेरिवेशन में वे नीचे की तरफ होंगे)। यह भी अच्छा रहता है कि थोड़ा आगे देखें, और अंदाज़ा लगाने की कोशिश करें कि शुरुआती सीक्वेंट
+कैसा दिख सकता है। हमारे मामले में उसे कुछ $!A(a) \Sequent !A(a)$ जैसा होना पड़ेगा। इसका मतलब यह है कि जब हम क्वांटिफायरों के
+नियमों को ``उल्टा'' चलाएँगे, तब $\lforall$ और $\lexists$ दोनों के नियम के लिए हमें एक ही टर्म चुनना होगा; उसे हम $a$ कहेंगे। हर
+नियम के लिए अलग टर्म चुनते, तो आखिर में कुछ $!A(a) \Sequent !A(b)$ जैसा हाथ आता, और ज़ाहिर है कि वह निकाला नहीं जा सकता।
+
+हमेशा की तरह सबसे पहले हम यह लिखते हैं:
+\begin{prooftree}
+\AxiomC{}
+\UnaryInf$\lexists[x][\lnot !A(x)] \fCenter \lnot \lforall[x][!A(x)]$
+\end{prooftree}
+हम या तो \LeftR{\exists} नियम लगा सकते हैं या \RightR{\lnot}। \LeftR{\exists} नियम पर आइगनवेरिएबल की शर्त लागू होती है, इसलिए
+अच्छा यही है कि उसे टालने के बजाय जल्दी निपटा दें। तो पहले वही लगाते हैं।
+\begin{prooftree}
+\AxiomC{}
+\UnaryInf$ \lnot !A(a) \fCenter \lnot \lforall[x][!A(x)]$
+\RightLabel{\LeftR{\lexists}}
+\UnaryInf$ \lexists[x][\lnot !A(x)] \fCenter \lnot \lforall[x][!A(x)]$
+\end{prooftree}
+अब \LeftR{\lnot} और \RightR{\lnot} नियम उल्टी तरफ से लगाएँ, तो हमें मिलता है:
+\begin{prooftree}
+\AxiomC{}
+\UnaryInf$\lforall[x][!A(x)] \fCenter !A(a)$
+\RightLabel{\LeftR{\lnot}}
+\UnaryInf$\lnot !A(a), \lforall[x][!A(x)] \fCenter $
+\RightLabel{\LeftR{\Exchange}}
+\UnaryInf$\lforall[x][!A(x)], \lnot !A(a) \fCenter $
+\RightLabel{\RightR{\lnot}}
+\UnaryInf$ \lnot !A(a) \fCenter \lnot \lforall[x] !A(x)$
+\RightLabel{\LeftR{\lexists}}
+\UnaryInf$ \lexists[x] \lnot !A(x) \fCenter \lnot \lforall[x] !A(x)$
+\end{prooftree}
+यहाँ पहुँचकर हमारे पास एक ही रास्ता है: \LeftR{\forall} नियम लगाना। इस नियम पर आइगनवेरिएबल की पाबंदी नहीं है, इसलिए हमें कोई
+खतरा नहीं। याद रखिए, हम एक शुरुआती सीक्वेंट तक पहुँचना चाहते हैं (जो $!A(a) \Sequent !A(a)$ की शक्ल का हो)। इसलिए नियम लगाते
+समय $!A$ में रखने के लिए हमें $a$ ही चुनना चाहिए।
+\begin{prooftree}
+\Axiom$!A(a) \fCenter !A(a)$
+\RightLabel{\LeftR{\lforall}}
+\UnaryInf$\lforall[x][!A(x)] \fCenter !A(a)$
+\RightLabel{\LeftR{\lnot}}
+\UnaryInf$\lnot !A(a), \lforall[x][!A(x)] \fCenter $
+\RightLabel{\LeftR{\Exchange}}
+\UnaryInf$\lforall[x][!A(x)], \lnot !A(a) \fCenter $
+\RightLabel{\RightR{\lnot}}
+\UnaryInf$ \lnot !A(a) \fCenter \lnot \lforall[x][!A(x)]$
+\RightLabel{\LeftR{\lexists}}
+\UnaryInf$ \lexists[x][ \lnot !A(x)] \fCenter \lnot \lforall[x][!A(x)]$
+\end{prooftree}
+यहाँ आकर, और खास तौर पर जब क्वांटिफायर हों, एक बार फिर जाँच लेना ज़रूरी है कि आइगनवेरिएबल की शर्त कहीं टूटी तो नहीं। हमने जो नियम
+लगाए, उनमें आइगनवेरिएबल की शर्त सिर्फ \LeftR{\exists} पर लागू होती है। और उसका आइगनवेरिएबल~$a$ उसके नीचे वाले सीक्वेंट में (यानी
+आखिरी सीक्वेंट में) नहीं आता। इसलिए यह सही !!{derivation} है।
+\end{ex}
+
+\begin{prob}
+इन सीक्वेंटों के !!{derivation}s दीजिए:
+\begin{enumerate}
+\item $\Sequent (\lforall[x][!A(x)] \land \lforall[y][!B(y)]) \lif
+\lforall[z][(!A(z) \land !B(z))]$।
+\item $\Sequent (\lexists[x][!A(x)] \lor \lexists[y][!B(y)]) \lif
+\lexists[z][(!A(z) \lor !B(z))]$।
+\item $\lforall[x][(!A(x) \lif !B)] \Sequent \lexists[y][!A(y)] \lif !B$।
+\item $\lforall[x][\lnot !A(x)] \Sequent \lnot\lexists[x][!A(x)]$।
+\item $\Sequent \lnot\lexists[x][!A(x)] \lif \lforall[x][\lnot !A(x)]$।
+\item $\Sequent \lnot\lexists[x][\lforall[y][((!A(x,y) \lif \lnot
+!A(y,y)) \land (\lnot !A(y,y) \lif !A(x,y)))]]$।
+\end{enumerate}
+\end{prob}
+
+\begin{prob}
+इन सीक्वेंटों के !!{derivation}s दीजिए:
+\begin{enumerate}
+\item $\Sequent \lnot\lforall[x][!A(x)] \lif \lexists[x][\lnot!A(x)]$।
+\item $(\lforall[x][!A(x)] \lif !B) \Sequent \lexists[y][(!A(y) \lif !B)]$।
+\item $\Sequent \lexists[x][(!A(x) \lif \lforall[y][!A(y)])]$।
+\end{enumerate}
+(इन सबमें $\RightR{\Contraction}$~नियम की ज़रूरत पड़ती है।)
+\end{prob}
+
+\end{document}

@@ -1,0 +1,85 @@
+% Part: normal-modal-logic
+% Chapter: completeness
+% Section: lindenbaums-lemma
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[hi-bolchal]{nml}{com}{lin}
+
+\olsection{लिंडेनबाउम का लेमा}
+
+लिंडेनबाउम का लेमा यह पक्का करता है कि !![obl]{formula}s का हर $\Sigma$-टकराव-मुक्त सेट कम से कम एक \emph{कंप्लीट}
+$\Sigma$-टकराव-मुक्त सेट के अंदर आ जाता है। हम कैनोनिकल मॉडल जिस तरह बनाएँगे, उससे दिखेगा कि हर कंप्लीट
+$\Sigma$-टकराव-मुक्त सेट~$\Delta$ के लिए कैनोनिकल मॉडल में एक ऐसी दुनिया है जिसमें~$\Delta$ के सारे !!{formula}s सच
+हैं, और उनके सिवा कोई नहीं। इसलिए लिंडेनबाउम के लेमा से यह पक्का हो जाता है कि हर $\Sigma$-टकराव-मुक्त सेट कैनोनिकल
+मॉडल की किसी न किसी दुनिया में सच है।
+
+\begin{thm}[लिंडेनबाउम का लेमा]\ollabel{thm:lindenbaum}
+  अगर $\Gamma$ एक $\Sigma$-टकराव-मुक्त सेट है, तो~$\Gamma$ को बढ़ाकर ऐसा सेट $\Delta$ बनाया जा सकता है जो कंप्लीट
+  $\Sigma$-टकराव-मुक्त हो।
+\end{thm}
+
+\begin{proof}
+मान लीजिए $!A_0$, $!A_1$, \dots{} भाषा के सारे फॉर्मूलों की ऐसी लिस्ट है जिसमें कोई छूटा न हो (कोई फॉर्मूला एक से ज़्यादा
+बार आए, तो चलेगा)। जैसे, शुरू में $\Obj p_0$ लिखिए, और हर चरण $n \ge 1$ पर लंबाई~$n$ के वे सारे फॉर्मूले लिख दीजिए
+जिनमें $\Obj p_0$, \dots,~$\Obj p_n$ के सिवा कोई वेरिएबल न आता हो; ऐसे फॉर्मूलों की गिनती फाइनाइट ही है। हम~$n$ पर इंडक्शन से
+!![obl]{formula}s के सेट $\Delta_n$ बनाते हैं, और फिर $\Delta = \bigcup_n \Delta_n$ लेते हैं। पहले
+$\Delta_0 = \Gamma$ रखिए। मान लीजिए $\Delta_n$ बन चुका है; तब $\Delta_{n+1}$ यह है:
+\[
+\Delta_{n+1} =
+\begin{cases}
+  \Delta_n \cup \{!A_n\}, & \text{अगर $\Delta_n \cup \{ !A_n\}$ एक $\Sigma$-टकराव-मुक्त सेट हो;} \\
+  \Delta_n \cup \{ \lnot !A_n\}, & \text{नहीं तो।}
+\end{cases}
+\]
+अब $\Delta = \bigcup_{n=0}^\infty \Delta_n$ लीजिए।
+
+हमें दिखाना है कि इस परिभाषा से सचमुच ऐसा सेट $\Delta$ मिलता है जिसमें वे गुण हैं जो हमें चाहिए, यानी
+$\Gamma \subseteq \Delta$ है और $\Delta$ कंप्लीट $\Sigma$-टकराव-मुक्त है।
+
+$\Gamma \subseteq \Delta$ तो साफ ही है, क्योंकि हमने $\Delta$ बनाया ही ऐसे है कि $\Delta_0 \subseteq \Delta$, और
+$\Delta_0 = \Gamma$। असल में हर~$n$ के लिए $\Delta_n \subseteq \Delta$, क्योंकि $\Delta$ सारे~$\Delta_n$ का यूनियन है।
+(बनाते समय हर कदम पर हम पहले से बने सेट में एक !!{formula} जोड़ते हैं, इसलिए $\Delta_n \subseteq \Delta_{n+1}$। और
+$\subseteq$ ट्रांज़िटिव है, इसलिए जब भी $n \le m$ हो, तब $\Delta_n \subseteq \Delta_{m}$।) हर चरण पर हम या तो
+$!A_n$ जोड़ते हैं या $\lnot !A_n$, और हर !!{formula} सारे~$!A_n$ की लिस्ट में (कम से कम एक बार) आता है। इसलिए हर
+$!A$ के लिए या तो $!A \in \Delta$, या $\lnot !A \in \Delta$, और इस तरह परिभाषा से $\Delta$ कंप्लीट है।
+
+आखिर में हमें दिखाना है कि $\Delta$ एक $\Sigma$-टकराव-मुक्त सेट है। इसके लिए हम दो बातें दिखाते हैं: (a) अगर $\Delta$ एक
+$\Sigma$-टकराव-मुक्त सेट न होता, तो कोई न कोई $\Delta_n$ भी $\Sigma$-टकराव-मुक्त न होता; और (b) हर $\Delta_n$ एक
+$\Sigma$-टकराव-मुक्त सेट है।
+
+तो मान लीजिए $\Delta$ एक $\Sigma$-टकराव-मुक्त सेट नहीं है। तब $\Delta \Proves[\Sigma] \lfalse$, यानी ऐसे $!A_1$,
+\dots,~$!A_k \in \Delta$ हैं कि $\Sigma \Proves !A_1 \lif (!A_2 \lif \cdots (!A_k
+\lif \lfalse)\dots)$। $\Delta = \bigcup_{n=0}^\infty \Delta_n$ है, इसलिए हर $!A_i$ के लिए कोई~$n_i$ ऐसा है कि
+$!A_i \in \Delta_{n_i}$। मान लीजिए $n$ इनमें सबसे बड़ा है। $n_i \le n$ है, इसलिए $\Delta_{n_i} \subseteq \Delta_n$।
+तो सारे $!A_i$ एक ही~$\Delta_n$ में हैं। इसका मतलब हुआ कि $\Delta_n \Proves[\Sigma] \lfalse$, यानी $\Delta_n$ एक
+$\Sigma$-टकराव-मुक्त सेट नहीं है।
+
+हर $\Delta_n$ एक $\Sigma$-टकराव-मुक्त सेट है, यह हम~$n$ पर एक सीधे-सादे इंडक्शन से दिखाते हैं। $\Delta_0 = \Gamma$ है, और हमने
+माना था कि $\Gamma$ एक $\Sigma$-टकराव-मुक्त सेट है। तो $n = 0$ के लिए दावा सही है। अब मान लीजिए कि वह $n$ के लिए सही है,
+यानी $\Delta_n$ एक $\Sigma$-टकराव-मुक्त सेट है। $\Delta_{n+1}$ या तो $\Delta_n \cup \{!A_n\}$ है, अगर यह सेट
+$\Sigma$-टकराव-मुक्त हो; नहीं तो वह $\Delta_n \cup \{\lnot!A_n\}$ है। पहले केस में साफ है कि $\Delta_{n+1}$ एक
+$\Sigma$-टकराव-मुक्त सेट है। और
+\olref[prf][con]{prop:consistencyfacts}\olref[prf][con]{prop:consistencyfacts-c} से $\Delta_n \cup \{!A_n\}$ और
+$\Delta_n \cup \{\lnot!A_n\}$ में से कम से कम एक टकराव-मुक्त होता ही है, इसलिए दूसरे केस में भी $\Delta_{n+1}$
+टकराव-मुक्त है।
+\end{proof}
+
+\begin{cor}\ollabel{cor:provability-characterization}
+  $\Gamma \Proves[\Sigma] !A$ तभी और सिर्फ तभी जब~$\Gamma$ को बढ़ाकर मिलने वाले हर कंप्लीट $\Sigma$-टकराव-मुक्त सेट
+  $\Delta$ के लिए $!A \in \Delta$ हो (यह तब भी सही है जब $\Gamma = \emptyset$ हो, और तब हमें मोडल सिस्टम $\Sigma$ की
+  एक और पूरी पहचान मिल जाती है)।
+\end{cor}
+
+\begin{proof}
+  मान लीजिए $\Gamma \Proves[\Sigma] !A$, और $\Delta$ ऐसा कोई भी कंप्लीट $\Sigma$-टकराव-मुक्त सेट है
+  जो~$\Gamma$ को बढ़ाकर मिला हो। अगर $!A \notin \Delta$, तो मैक्सिमल होने से $\lnot!A \in \Delta$। तब (मोनोटोनिसिटी से)
+  $\Delta \Proves[\Sigma] !A$ और (रिफ्लेक्सिव होने से) $\Delta \Proves[\Sigma] \lnot!A$, और इस तरह $\Delta$ टकराव
+  वाला हो जाता है। अब दूसरी दिशा: अगर $\Gamma \Proves/[\Sigma] !A$, तो $\Gamma \cup \{ \lnot!A\}$ एक
+  $\Sigma$-टकराव-मुक्त सेट है, और लिंडेनबाउम के लेमा से $\Gamma \cup \{ \lnot!A \}$ को बढ़ाकर एक कंप्लीट टकराव-मुक्त सेट
+  $\Delta$ मिल जाता है। वह टकराव-मुक्त है, इसलिए $!A \notin \Delta$।
+\end{proof}
+
+\end{document}

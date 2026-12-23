@@ -1,0 +1,90 @@
+% Part: second-order-logic
+% Chapter: syntax-and-semantics
+% Section: size-of-domain
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[hi-bolchal]{sol}{syn}{siz}
+
+\olsection{अनंत और \usetoken{S}{enumerable} डोमेन की पहचान}
+
+सेट~$M$ (डेडेकिंड के मतलब में) अनंत है, तभी और सिर्फ तभी जब ऐसा कोई !!{injective} फंक्शन~$f\colon M
+\to M$ हो जो !!{surjective} न हो, यानी जिसमें $\ran{f} \neq M$ हो। फर्स्ट-ऑर्डर लॉजिक में हम एक जगह वाला !!{function}~$f$ लेकर कह सकते हैं कि !!{structure}~$\Struct{M}$ में उसे मिला फंक्शन~$\Assign{f}{M}$ !!{injective} है और $\ran{f} \neq
+\Domain{M}$ है:
+\[
+\lforall[x][\lforall[y][(\eq[f(x)][f(y)] \to \eq[x][y])]] \land
+\lexists[y][\lforall[x][\eq/[y][f(x)]]].
+\]
+अगर यह !!{sentence} $\Struct{M}$ में सच है, तो $\Assign{f}{M}:
+\Domain{M} \to \Domain{M}$ !!{injective} है, और इसलिए $\Domain{M}$ अनंत ही होगा। और अगर $\Domain{M}$ अनंत है, और इसलिए ऐसा फंक्शन है, तो $\Assign{f}{M}$ को हम वही फंक्शन बना सकते हैं, और तब यह !!{sentence} $\Struct{M}$ में सच होगा। लेकिन इसके लिए ज़रूरी है कि हमारी भाषा में लॉजिक से बाहर का सिंबल~$f$ हो, जिसे हम इस काम में लगा सकें। सेकंड-ऑर्डर लॉजिक में हम बस इतना कह सकते हैं कि ऐसा फंक्शन \emph{है}।
+अब~$f$ की ज़रूरत नहीं रहती, और हमें खालिस सेकंड-ऑर्डर लॉजिक का यह !!{sentence} मिल जाता है:
+\[
+\fn{Inf} \ident \lexists[u][(\lforall[x][\lforall[y][(\eq[u(x)][u(y)]
+      \lif \eq[x][y])]] \land \lexists[y][\lforall[x][\eq/[y][u(x)]]])].
+\]
+$\Sat{M}{\fn{Inf}}$ तभी और सिर्फ तभी जब $\Domain{M}$ अनंत है। फिर हम $\fn{Fin} \ident \lnot \fn{Inf}$ की परिभाषा दे सकते हैं; $\Sat{M}{\fn{Fin}}$ तभी और सिर्फ तभी जब $\Domain{M}$ फाइनाइट है। खालिस फर्स्ट-ऑर्डर लॉजिक का कोई अकेला !!{sentence} यह नहीं कह सकता कि !!{domain} अनंत है, हालाँकि ऐसे वाक्यों का एक अनंत सेट यह कह सकता है। और खालिस फर्स्ट-ऑर्डर लॉजिक के !![obl]{sentence}s का ऐसा कोई सेट नहीं है जो किसी
+!![obl]{structure} में तभी और सिर्फ तभी सच हो जब उसका डोमेन फाइनाइट हो।
+
+\begin{prop}
+$\Sat{M}{\fn{Inf}}$ तभी और सिर्फ तभी जब $\Domain{M}$ अनंत है।
+\end{prop}
+
+\begin{proof}
+$\Sat{M}{\fn{Inf}}$ तभी और सिर्फ तभी जब किसी~$s$ के लिए $\Sat{M}{\lforall[x][\lforall[y][(\eq[u(x)][u(y)] \lif \eq[x][y])]]
+    \land \lexists[y][\lforall[x][\eq/[y][u(x)]]]}[s]$। अगर यह सही है, तो $s(u)$ !!a{injective} फंक्शन है, और कोई $y
+  \in \Domain{M}$ फंक्शन~$s(u)$ की रेंज में नहीं है। अब दूसरी दिशा: अगर ऐसा कोई !!{injective} $f\colon \Domain{M} \to \Domain{M}$ है जिसमें $\ran{f}
+  \neq \Domain{M}$, तो जिस वेरिएबल असाइनमेंट में $s(u) = f$ हो, वह ठीक वैसा है जैसा हमें चाहिए।
+\end{proof}
+
+सेट $M$ !!{enumerable} है, अगर उसके !![obl]{element}s की एक लिस्ट
+\[
+m_0, m_1, m_2, \dots
+\]
+हो (जिसमें कोई दोहराव न हो, और जो फाइनाइट भी हो सकती है)। ऐसी लिस्ट तभी और सिर्फ तभी होती है जब ऐसा !!a{element} $z \in M$ और ऐसा एक फंक्शन $f\colon M \to M$ हो कि $z$, $f(z)$, $f(f(z))$, \dots{} ही~$M$ के सारे !!{element}s हों। देखिए: अगर लिस्ट है, तो $z = m_0$ और $f(m_k) = m_{k+1}$ (या $f(m_k) = m_k$, अगर $m_k$ लिस्ट का आखिरी !!{element} है) वही !!{element} और फंक्शन हैं जो हमें चाहिए। दूसरी तरफ, अगर ऐसे
+$z$ और $f$ हैं, तो $z$, $f(z)$, $f(f(z))$, \dots{} $M$ की एक लिस्ट है, और $M$ !!{enumerable} है। ऐसे $z$ और~$f$ हैं, यह बात हम सेकंड-ऑर्डर लॉजिक में कह सकते हैं, और इससे एक ऐसा !!{sentence} बनता है जो किसी !![obl]{structure} में तभी और सिर्फ तभी सच है जब वह !!{structure} !!{enumerable} हो:
+\[
+\fn{Count} \ident
+\lexists[z][\lexists[u][\lforall[X][((X(z) \land
+      \lforall[x][(X(x) \lif X(u(x)))]) \lif \lforall[x][X(x)])]]]
+\]
+
+\begin{prop}
+$\Sat{M}{\fn{Count}}$ तभी और सिर्फ तभी जब $\Domain{M}$ !!{enumerable} है।
+\end{prop}
+
+\begin{proof}
+मान लीजिए $\Domain{M}$ !!{enumerable} है, और $m_0$, $m_1$, \dots{} उसकी एक लिस्ट है। दोहराव हटाकर हम पक्का कर सकते हैं कि कोई $m_k$ दो बार न आए। $f(m_k) = m_{k+1}$ से $f$ की परिभाषा दीजिए, और $s(z) = m_0$ और $s(u) = f$ रखिए। हम दिखाते हैं कि
+\[
+\Sat{M}{\lforall[X][((X(z) \land \lforall[x][(X(x) \lif X(u(x)))])
+    \lif \lforall[x][X(x)])]}[s]
+\]
+मान लीजिए $M \subseteq \Domain{M}$ कुछ भी है। यह भी मान लीजिए कि $\Sat{M}{(X(z) \land \lforall[x][(X(x) \lif
+X(u(x)))])}[\Subst{s}{M}{X}]$। तब $\Subst{s}{M}{X}(z) \in M$ है, और जब भी $x \in M$ हो, तब $(\Subst{s}{M}{X}(u))(x) \in M$ भी है। दूसरे शब्दों में, क्योंकि $\varAssign{\Subst{s}{M}{X}}{s}{X}$ है, इसलिए $m_0 \in M$, और अगर $x \in M$ तो $f(x) \in M$; तो $m_0 \in M$, $m_1 = f(m_0) \in M$, $m_2 = f(f(m_0)) \in M$, वगैरह। इस तरह $M = \Domain{M}$, और इसलिए
+$\Sat{M}{\lforall[x][X(x)]}[\Subst{s}{M}{X}]$। $M \subseteq
+\Domain{M}$ कुछ भी हो सकता था, इसलिए बात पूरी हुई: $\Sat{M}{\fn{Count}}$।
+
+अब मान लीजिए कि $\Sat{M}{\fn{Count}}$, यानी किसी~$s$ के लिए 
+\[
+\Sat{M}{\lforall[X][((X(z) \land \lforall[x][(X(x) \lif X(u(x)))])
+    \lif \lforall[x][X(x)])]}[s]
+\]
+मान लीजिए $m = s(z)$ और $f = s(u)$, और $M = \{m,
+f(m), f(f(m)), \dots\}$ को देखिए। ज़ाहिर है, इस तरह बना $M$ !!{enumerable} है। तब, जैसा हमने माना है,
+\[
+\Sat{M}{(X(z) \land \lforall[x][(X(x) \lif X(u(x)))])
+    \lif \lforall[x][X(x)]}[\Subst{s}{M}{X}]
+\]
+साथ ही, $\Sat{M}{X(z)}[\Subst{s}{M}{X}]$, क्योंकि $M \ni m =
+\Subst{s}{M}{X}(z)$ है, और $\Sat{M}{\lforall[x][(X(x) \lif
+X(u(x)))]}[\Subst{s}{M}{X}]$ भी, क्योंकि जब भी $x \in M$ हो, तब $f(x) \in
+M$ भी होता है। तो कंडीशनल का पहला हिस्सा और खुद कंडीशनल, दोनों खरे उतरते हैं, इसलिए दूसरे हिस्से को भी खरा उतरना होगा: $\Sat{M}{\lforall[x][X(x)]}[\Subst{s}{M}{X}]$। लेकिन इसका मतलब है कि $M = \Domain{M}$, और $M$ परिभाषा से ही !!{enumerable} है, इसलिए $\Domain{M}$ भी !!{enumerable} है।
+\end{proof}
+
+\begin{prob}
+!!^{sentence} $\fn{Inf} \land \fn{Count}$ सारे !!{denumerable} डोमेनों में सच है, और सिर्फ उन्हीं में। $\fn{Count}$ की परिभाषा में ऐसा फेरबदल कीजिए कि वह एक दूसरा !!{sentence} बन जाए, जो सीधे-सीधे कहे कि डोमेन !!{denumerable} है; और साबित कीजिए कि वह यही कहता है।
+\end{prob}
+
+\end{document}
+

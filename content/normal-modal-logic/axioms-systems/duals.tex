@@ -1,0 +1,38 @@
+% Part: normal-modal-logic
+% Chapter: axioms-systems
+% Section: duals
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[hi-bolchal]{nml}{prf}{dua}
+
+\olsection{जोड़ीदार फॉर्मूले}
+
+\begin{defn}\ollabel{def:duals}
+  \Ax{T}, \Ax{B}, \Ax{4} और \Ax{5} में से हर !![obl]{formula} का एक \emph{जोड़ीदार} (dual) है, जिसे हम नाम के नीचे
+  छोटा-सा $\Diamond$ लगाकर लिखते हैं:
+  \begin{align}
+    \tag{\Ax{T_\Diamond}} p & \lif \Diamond p\\
+    \tag{\Ax{B_\Diamond}} \Diamond\Box p & \lif p\\
+    \tag{\Ax{4_\Diamond}} \Diamond\Diamond p & \lif \Diamond p\\
+    \tag{\Ax{5_\Diamond}} \Diamond\Box p & \lif \Box p
+    \end{align}
+\end{defn}
+
+ऊपर का हर जोड़ीदार !!{formula} अपने !![obl]{formula} से ऐसे मिलता है: $p$ की जगह $\lnot p$ रखिए, कॉन्ट्रापॉज़िटिव
+लीजिए, $\lnot\Box\lnot$ की जगह $\Diamond$ रखिए, और $\lnot\Diamond\lnot$ की जगह~$\Box$। इस मायने में \Ax{D}, यानी
+$\Box!A \lif \Diamond!A$, अपना जोड़ीदार आप ही है।
+
+\begin{prop}\ollabel{prop:dualsys}
+  \olref[nml][prf][dua]{def:duals} के हर !![obl]{formula}~$!A$ के लिए $\Log{K}!A = \Log{K}!A_{\Diamond}$।
+\end{prop}
+\begin{proof}
+  यह सवाल आपके लिए है।
+\end{proof}
+\begin{prob}
+  \olref[nml][prf][dua]{prop:dualsys} साबित कीजिए।
+\end{prob}
+
+\end{document}

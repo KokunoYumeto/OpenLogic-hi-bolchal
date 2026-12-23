@@ -1,0 +1,82 @@
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[hi-bolchal]{sfr}{infinite}{card-sb}
+
+\olsection{अलग से: श्रोडर--बर्नस्टीन का सबूत}
+
+सीधी-सादी सेट थ्योरी से विदा लेने से पहले एक आखिरी सीधा-सादा (पर पहुँचा हुआ!) सबूत देखना बाकी है। यह श्रोडर--बर्नस्टीन
+(\olref[sfr][siz][sb]{thm:schroder-bernstein}) का सबूत है: अगर $\cardle{A}{B}$ और $\cardle{B}{A}$, तो
+$\cardeq{A}{B}$; यानी !!{injection}s $f \colon A \to B$ और $g \colon B \to A$ दिए हों, तो कोई !!{bijection} $h
+\colon A \to B$ भी होता है।
+
+इस अध्याय में हमने डेडेकिंड की \emph{क्लोज़र} (closure) वाली सूझ से काम लिया। असल में डेडेकिंड ने इसी सूझ से श्रोडर--बर्नस्टीन
+का एक बड़ा प्यारा सबूत दिया था, और वही हम यहाँ रखेंगे। यह सबूत \citet[pp.~157--8]{Potter2004} के बहुत करीब चलता है; थोड़ा
+अलग, पर असल में मिलता-जुलता ढंग देखना हो, तो वहाँ देखिए। ज़रा-सा गूगल करेंगे, तो आपको भी यकीन हो जाएगा कि यह उन थ्योरमों में से है
+(कुछ-कुछ $\sqrt{2}$ के इर्रैशनल होने की तरह) जिनके \emph{बहुत-से} दिलचस्प और अलग-अलग सबूत मौजूद हैं।
+
+लिखने का ढंग \olref[sfr][infinite][dedekind]{Closure} जैसा ही रखते हैं। मान लीजिए हर सेट $B$ और हर फंक्शन~$f$ के लिए
+\[
+\Closureofunder{f}{B} = \bigcap \Setabs{X}{B \subseteq X 
+\text{ और $f$ के तहत $X$ बंद है}}
+\]
+इस परिभाषा से, जितने सेट $f$ के तहत बंद हैं और जिनमें~$B$ समाया है, उनमें $\Closureofunder{f}{B}$ सबसे छोटा है। मतलब यह:
+
+\begin{lem}\ollabel{Closureprops}
+	कोई भी फंक्शन $f$ और कोई भी $B$ लें:
+	\begin{enumerate}
+		\item\ollabel{Closurehaselem} $B \subseteq \Closureofunder{f}{B}$; और
+		\item\ollabel{Closureclosed} $\Closureofunder{f}{B}$ फंक्शन $f$ के तहत बंद है; और
+		\item\ollabel{Closuresmallest} अगर $X$ फंक्शन $f$ के तहत बंद है और $B \subseteq X$, तो
+		$\Closureofunder{f}{B} \subseteq X$।
+	\end{enumerate}
+\end{lem}
+
+\begin{proof}
+ठीक वैसे ही जैसे \olref[sfr][infinite][dedekind]{closureproperties} में।
+\end{proof}
+
+श्रोडर--बर्नस्टीन तक पहुँचने के लिए एक आखिरी बात और चाहिए:
+
+\begin{prop}\ollabel{sbhelper}
+अगर $A \subseteq B \subseteq C$ और $\cardeq{A}{C}$, तो $\cardeq{A}{B}$ और~$\cardeq{}{C}$।
+\end{prop}
+
+\begin{proof}
+कोई !!{bijection}  $f \colon C \to A$ दिया है। मान लीजिए $F = \Closureofunder{f}{C \setminus B}$, और एक फंक्शन $g$ की परिभाषा, जिसका डोमेन $C$ हो, ऐसे दीजिए:
+\[
+	g(x) = 
+	\begin{cases}
+			f(x) &\text{अगर $x \in F$ हो}\\
+			x & \text{नहीं तो}
+		\end{cases}
+\]
+हम दिखाएँगे कि $g$ एक !!{bijection} $C \to B$ है (यानी $\cardeq{B}{C}$)। इससे यह मिल जाएगा कि $\comp{f^{-1}}{g}
+\colon A \to B$ भी एक !!{bijection} है, और सबूत पूरा हो जाएगा ($\cardeq{A}{B}$)।
+
+पहले हमारा दावा यह है कि अगर $x \in F$ हो लेकिन $y\notin F$, तो $g(x) \neq g(y)$ है। उल्टा मानकर चलते हैं: मान लीजिए ऐसा
+नहीं है, तो $y = g(y) = g(x) = f(x)$ हुआ। $x \in F$ है, और \olref{Closureprops} से $F$ फंक्शन $f$ के तहत बंद है, इसलिए $y =
+f(x) \in F$, और यह टकराव है।
+
+अब मान लीजिए $g(x) = g(y)$। तो ऊपर वाली बात से, $x \in F$ तभी और सिर्फ तभी जब $y \in F$। अगर $x, y \in F$ हों, तो $f(x) =
+g (x) = g(y) = f(y)$, और इसलिए $x = y$, क्योंकि $f$ एक !!{bijection} है। अगर  $x, y \notin F$ हों, तो $x = g(x) =
+g(y) = y$। इसलिए $g$ एक !!{injection} है।
+
+अब यह दिखाना बचा है कि $\ran{g} = B$। तो कोई भी $x \in B \subseteq C$ लीजिए। अगर $x \notin F$, तो $g(x) = x$। अगर $x
+\in F$, तो किसी $y \in F$ के लिए $x = f(y)$ है। वरना $F \setminus \{x\}$ भी $f$ के तहत बंद होता और $C\setminus B$ उसमें
+समाया रहता, जो \olref{Closureprops} से हो नहीं सकता। और अब $g(y) = f(y) = x$।
+\end{proof}
+
+आखिर में, हमारे खास नतीजे का सबूत। याद कीजिए कि फंक्शन $h$ और सेट $D$ दिए हों, तो $\funimage{h}{D} = \Setabs{h(x)}{x \in
+D}$ होता है।
+
+\begin{proof}[श्रोडर--बर्नस्टीन का सबूत] मान लीजिए $f \colon A \to B$ और $g \colon B \to A$ !!{injection}s हैं।
+$\funimage{f}{A} \subseteq B$ है, इसलिए $\funimage{g}{\funimage{f}{A}} \subseteq g[B] \subseteq A$। साथ ही,
+$\comp{f}{g} \colon A \to \funimage{g}{\funimage{f}{A}}$ एक !!{injection} है, क्योंकि $g$ और $f$ दोनों हैं; असल में $\comp{f}{g}$ तो !!{bijection} है, क्योंकि उसका कोडोमेन हमने रखा ही ऐसा है। तो
+$\cardeq{\funimage{g}{\funimage{f}{A}}}{A}$, और इसलिए \olref{sbhelper} से कोई !!{bijection} $h \colon A \to
+\funimage{g}{B}$ है। इतना ही नहीं, $g^{-1}$ भी एक !!{bijection} $\funimage{g}{B} \to B$ है। इसलिए
+$\comp{h}{g^{-1}} \colon A \to B$ एक !!{bijection} है।
+\end{proof}
+
+\end{document}

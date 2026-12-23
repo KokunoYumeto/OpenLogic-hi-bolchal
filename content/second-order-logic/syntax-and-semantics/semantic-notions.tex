@@ -1,0 +1,29 @@
+% Part: second-order-logic
+% Chapter: syntax-and-semantics
+% Section: semantic-notions
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[hi-bolchal]{sol}{syn}{sem}
+\olsection{वैलिड होना, लॉजिकल नतीजा, और खरा उतर सकना}
+
+\begin{explain}
+लॉजिक की सबसे अहम बातें, यानी \emph{वैलिड होना}, \emph{लॉजिकल नतीजा होना} और \emph{खरा उतर सकना}, सेकंड-ऑर्डर लॉजिक में वैसे ही परिभाषित हैं जैसे फर्स्ट-ऑर्डर लॉजिक में; फर्क बस यह है कि यहाँ बात सेकंड-ऑर्डर !![obl]{formula}s के खरे उतरने की है। और ज़ाहिर है, सेकंड-ऑर्डर !!{sentence} वह !!{formula} है जिसमें सारे वेरिएबल, यानी रिलेशन वेरिएबल और फंक्शन वेरिएबल भी, बँधे हों।
+\end{explain}
+
+\begin{defn}[वैलिड होना]
+वाक्य $!A$ तभी और सिर्फ तभी \emph{वैलिड} (valid) है जब हर !!{structure}~$\Struct M$ के लिए $\Sat{M}{!A}$ हो। इसे हम $\Entails !A$ लिखते हैं।
+\end{defn}
+
+\begin{defn}[लॉजिकल नतीजा]
+वाक्य~$!A$ तभी और सिर्फ तभी वाक्यों के सेट~$\Gamma$ का \emph{लॉजिकल नतीजा} (entailment) है जब हर उस !![obl]{structure}~$\Struct M$ के लिए जिसमें $\Sat{M}{\Gamma}$ है, $\Sat{M}{!A}$ भी हो। इसे हम $\Gamma
+\Entails !A$ लिखते हैं।
+\end{defn}
+
+\begin{defn}[खरा उतर सकना]
+वाक्यों का सेट~$\Gamma$ \emph{खरा उतर सकता है} (satisfiable), अगर किसी !!{structure}~$\Struct M$ के लिए $\Sat{M}{\Gamma}$ हो। अगर ऐसा नहीं है, तो हम कहते हैं कि $\Gamma$ \emph{कहीं खरा नहीं उतर सकता} (unsatisfiable)।
+\end{defn}
+
+\end{document}

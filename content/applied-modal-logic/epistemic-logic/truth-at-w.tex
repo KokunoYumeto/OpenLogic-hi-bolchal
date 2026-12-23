@@ -1,0 +1,102 @@
+% Part: applied-modal-logic
+% Chapter: epistemic-logic
+% Section: truth-at-w
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[hi-bolchal]{aml}{el}{trw}
+
+\olsection{किसी दुनिया में सच होना}
+
+नॉर्मल मोडल लॉजिक की तरह ही, हर एपिस्टेमिक मॉडल तय कर देता है कि उसकी किस दुनिया में कौन-कौन से !!{formula}s सच गिने
+जाएँगे। रिलेशनल सिमेंटिक्स की इस बुनियादी बात को हम यहाँ भी वैसे ही लिखते हैं: ``मॉडल $\mModel{M}$ में !!{formula}~$!A$
+दुनिया~$w$ में सच है''। इसकी परिभाषा इंडक्शन से दी जाती है, और जो ऑपरेटर मोडल नहीं हैं, उन सबके लिए वह हूबहू नॉर्मल
+मोडल लॉजिक वाली ही है।
+
+\begin{defn}\ollabel{defn:mmodels}
+  \emph{मॉडल~$\mModel M$ में !!{formula}~$!A$ दुनिया~$w$ में सच है}, सिंबलों में $\mSat{M}{!A}[w]$: इसकी परिभाषा
+  इंडक्शन से यह है:
+  \begin{enumerate}
+  \tagitem{prvFalse}{\indcase{!A}{\lfalse}{$\mSat{M}{\lfalse}[w]$ कभी नहीं}।}{}
+  \tagitem{prvTrue}{\indcase{!A}{\ltrue}{$\mSat{M}{\ltrue}[w]$ हमेशा}।}{}
+  \item $\mSat{M}{p}[w]$ तभी और सिर्फ तभी जब $w \in V(p)$।
+  \tagitem{prvNot}{\indcase{!A}{\lnot !B}{$\mSat{M}{\indfrm}[w]$ तभी और सिर्फ तभी जब
+    $\mSat/{M}{!B}[w]$}।}{}
+  \tagitem{prvAnd}{\indcase{!A}{(!B \land !C)}{$\mSat{M}{\indfrm}[w]$ तभी और सिर्फ तभी जब
+    $\mSat{M}{!B}[w]$ और $\mSat{M}{!C}[w]$, दोनों हों}।}{}
+  \tagitem{prvOr}{\indcase{!A}{(!B \lor !C)}{$\mSat{M}{\indfrm}[w]$ तभी और सिर्फ तभी जब
+    $\mSat{M}{!B}[w]$ या $\mSat{M}{!C}[w]$} (या दोनों)।}{}
+  \tagitem{prvIf}{\indcase{!A}{(!B \lif !C)}{$\mSat{M}{\indfrm}[w]$ तभी और सिर्फ तभी जब
+    $\mSat/{M}{!B}[w]$ या $\mSat{M}{!C}[w]$}।}{}
+  \tagitem{prvIff}{\indcase{!A}{(!B \liff !C)}{$\mSat{M}{\indfrm}[w]$ तभी और सिर्फ तभी जब
+    या तो $\mSat{M}{!B}[w]$ और $\mSat{M}{!C}[w]$ दोनों हों, या
+    न $\mSat{M}{!B}[w]$ हो, न $\mSat{M}{!C}[w]$}।}{}
+  \item\ollabel{defn:sub:mmodels-box}
+    \indcase{!A}{\Knows_a !B}{$\mSat{M}{\indfrm}[w]$ तभी और सिर्फ तभी जब
+    $R_a ww'$ वाले हर $w' \in W$ के लिए $\mSat{M}{!B}[w']$ हो।}
+  \end{enumerate}
+\end{defn}
+
+लेकिन यहीं हमें पहुँच के रिलेशनों पर शर्तें लगाने के बारे में सोचना पड़ता है। आखिर शर्त~\olref{defn:sub:mmodels-box} के हिसाब
+से, जब $R_a ww'$ वाला कोई~$w'$ हो ही नहीं, तब !!{formula}~$\Knows_a !B$ दुनिया~$w$ में सच होता है। यह वही शर्त है जो नॉर्मल मोडल
+लॉजिक में थी: जिस दुनिया से आगे कहीं पहुँच न हो, वहाँ $\Box$ वाले सारे फॉर्मूले खोखले सच होते हैं। अगर हम $\Knows$ को
+\emph{जानकारी} का ऑपरेटर समझें, तो यह बात गले नहीं उतरती। आखिर हम तो यही सोचते हैं कि ऐसी \emph{कोई} सूरत नहीं जिसमें
+किसी को एक ही वक्त पर $!A$ भी पता हो और $\lnot !A$ भी।
+
+एक हल यह है कि एपिस्टेमिक लॉजिक में हम पहुँच के रिलेशन को हमेशा \emph{रिफ्लेक्सिव} रखें। यह मोटे तौर पर इस विचार से मेल खाता है कि
+असली दुनिया किसी की जानकारी से टकराती नहीं। असल में एपिस्टेमिक लॉजिकों में आम तौर पर S5 से काम लिया जाता है, लेकिन कुछ लोग
+उससे कमज़ोर सिस्टम भी लेते हैं; यह इस पर टिका है कि वे रिलेशन $\Knows_a$ से ठीक-ठीक क्या दिखाना चाहते हैं।
+
+\begin{figure}
+  \begin{center}
+    \begin{tikzpicture}[modal]
+      \node[world] (w1) [label={[align=right]right:\mTrue{p}\\ \mFalse{q}}]{$w_1$}; 
+      \node[world] (w2) [label={[align=right]right:\mTrue{p}\\ \mTrue{q}},
+        above right=of w1]{$w_2$}; 
+      \node[world] (w3) [label={[align=right]right:\mFalse{p}\\ \mFalse{q}},
+        below right=of w1] {$w_3$};
+      \draw[<->] (w1) to node {$a$} (w2);
+      \draw[->,loop left] (w1) to node {$a,b$} (w1);
+      \draw[<->] (w1) to [swap] node {$b$} (w3);
+      \draw[->,loop above] (w2) to node {$a,b$} (w2) ;
+      \draw[->,loop below] (w3) to node {$a,b$} (w3) ;
+    \end{tikzpicture}
+  \end{center}
+  \caption{एक सीधा-सादा एपिस्टेमिक मॉडल।}
+  \ollabel{fig:simple}
+\end{figure}
+
+\begin{prob}
+  \olref[aml][el][trw]{fig:simple} वाला मॉडल देखिए। इनमें से कौन-कौन सी बातें सही हैं?
+  \begin{enumerate}
+    \item $\mSat{M}{\lnot q}[w_1]$;
+    \item $\mSat{M}{\Knows_a \lnot q}[w_1]$;
+    \item $\mSat{M}{\Knows_b \lnot q}[w_1]$;
+    \item $\mSat{M}{\Knows_b q \lor \Knows_b \lnot q}[w_2]$;
+    \item $\mSat{M}{\Knows_a( \Knows_b q \lor \Knows_b \lnot q)}[w_2]$;
+    \item $\mSat{M}{\EKnows_{\{a,b\}} \lnot q}[w_3]$।
+    \end{enumerate}
+\end{prob}
+
+किसी दुनिया में सच होने की बुनियादी परिभाषा हमने दे दी। नॉर्मल मोडल लॉजिक की सिमेंटिक्स की बाकी चीज़ें, जैसे मोडल लॉजिक में वैलिड
+होना, और यह कि कौन-सी बात किसका लॉजिकल नतीजा है, यहाँ सीधे चली आती हैं; बस मोडल ऑपरेटरों का मतलब अब हम इस नए ढंग से लेते हैं।
+
+अब हम साझी जानकारी के ऑपरेटर~$\CKnows_G$ वाले !![obl]{formula}s के सच होने की शर्तें भी दे सकते हैं। \olref[sfr][rel][ops]{sec} से याद कीजिए कि किसी
+रिलेशन~$R$ के \emph{ट्रांज़िटिव क्लोज़र}~$R^+$ की परिभाषा यह है:
+\begin{align*}
+  R^+ &= \bigcup_{ n \in \mathbb{N}} R^n, 
+\intertext{जहाँ}
+  R^0 & = R \text{ और}\\ 
+  R^{n+1} & = \Setabs{\tuple{x, z}}{\exists y (R^n xy \land Ryz)}.
+\end{align*}
+अब, जब $G$ लोगों का एक ग्रुप हो, तब हम $R_G = ( \bigcup_{b \in G} R_b )^+$ रखते हैं, यानी सारे लोगों के पहुँच के
+रिलेशनों के यूनियन का ट्रांज़िटिव क्लोज़र।
+
+\begin{defn}
+अगर $G' \subseteq G$, तो हम तय करते हैं कि $\mSat{M}{\CKnows_{G'} !A}[ w]$ तभी और सिर्फ तभी जब $R_{G'} w w'$ वाले हर $w'$
+के लिए $\mSat{M}{!A}[w']$ हो।
+\end{defn}
+
+\end{document}

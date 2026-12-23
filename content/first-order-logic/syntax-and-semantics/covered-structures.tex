@@ -1,0 +1,64 @@
+% Part: first-order-logic
+% Chapter: syntax-and-semantics
+% Section: covered-structures
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[hi-bolchal]{fol}{syn}{cov}
+
+\olsection{नामों वाले स्ट्रक्चर}
+
+\begin{explain}
+याद कीजिए कि टर्म \emph{बंद} तब है जब उसमें एक भी !!{variable} न हो।
+\end{explain}
+
+\begin{defn}[बंद टर्मों की वैल्यू]
+अगर $t$ भाषा~$\Lang L$ का बंद टर्म है और $\Struct M$ भाषा~$\Lang L$ का !!{structure}, तो टर्म~$t$ की
+\emph{!!{value}}~$\Value{t}{M}$ इस तरह तय होती है:
+\begin{enumerate}
+\item अगर $t$ बस !!{constant}~$c$ है, तो $\Value{c}{M} = \Assign{c}{M}$।
+\item अगर $t$ की शक्ल $\Atom{f}{t_1, \ldots, t_n}$ है, तो
+  \[
+  \Value{t}{M} = \Assign{f}{M}(\Value{t_1}{M}, \ldots,
+  \Value{t_n}{M}).
+  \]
+\end{enumerate}
+\end{defn}
+
+\begin{defn}[नामों वाला स्ट्रक्चर]
+!!{structure} \emph{नामों वाला} (covered) है, अगर डोमेन का हर सदस्य किसी न किसी बंद टर्म की !!{value} हो।
+\end{defn}
+
+\begin{ex}
+मान लीजिए ~$\Lang L$ वह भाषा है जिसमें !!{constant}s $\Obj{zero}$, $\Obj{one}$, $\Obj{two}$, \dots\ हैं, दो जगहों
+वाला !!{predicate}~$<$ है, और दो जगहों वाले !!{function}s $+$ और $\times$ हैं। तब भाषा~$\Lang L$ का एक
+!!{structure}~$\Struct M$ वह है जिसका डोमेन $\Domain M = \{0, 1, 2, \ldots \}$ है, और जिसमें
+$\Assign{\Obj{zero}}{M} = 0$, $\Assign{\Obj{one}}{M} = 1$, $\Assign{\Obj{two}}{M} = 2$, और इसी तरह आगे। दो जगहों वाले
+रिलेशन सिंबल $<$ के लिए सेट $\Assign{<}{M}$ उन सारे जोड़ों $\tuple{c_1, c_2} \in \Domain{M}^2$ का सेट है जिनमें
+$c_1$ नंबर~$c_2$ से छोटा है। जैसे, $\tuple{1, 3} \in \Assign{<}{M}$ सही है, लेकिन $\tuple{2, 2} \notin
+\Assign{<}{M}$। दो जगहों वाले !!{function} $+$ के लिए $\Assign{+}{M}$ वही रखिए जो आम तौर पर होता है: जैसे,
+$\Assign{+}{M}(2,3)$ की वैल्यू~$5$ है। दो जगहों वाले !!{function}~$\times$ के साथ भी यही कीजिए। इसलिए $\Obj{four}$ की
+!!{value} बस~$4$ है, और $\times(\Obj{two}, +(\Obj{three},\Obj{zero}))$ की !!{value} (सिंबल को बीच में रखकर लिखें, तो
+$\Obj{two} \times (\Obj{three} + \Obj{zero})$ की) यह है:
+\begin{multline*}
+\Value{\times(\Obj{two}, +(\Obj{three},\Obj{zero}))}{M} =\\
+\begin{aligned}
+& =\Assign{\times}{M}(\Value{\Obj{two}}{M}, \Value{+(\Obj{three}, \Obj{zero})}{M})\\
+& = \Assign{\times}{M}(\Value{\Obj{two}}{M}, \Assign{+}{M}(\Value{\Obj{three}}{M},
+\Value{\Obj{zero}}{M})) \\
+& = \Assign{\times}{M}(\Assign{\Obj{two}}{M}, \Assign{+}{M}(\Assign{\Obj{three}}{M},
+\Assign{\Obj{zero}}{M})) \\
+& = \Assign{\times}{M}(2, \Assign{+}{M}(3, 0)) \\
+& = \Assign{\times}{M}(2, 3) \\
+& = 6
+\end{aligned}
+\end{multline*}
+\end{ex}
+
+\begin{prob}
+क्या अंकगणित का स्टैंडर्ड मॉडल $\Struct N$ नामों वाला है? समझाइए।
+\end{prob}
+
+\end{document}

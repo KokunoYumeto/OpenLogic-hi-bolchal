@@ -1,0 +1,49 @@
+% Part: lambda-calculus
+% Chapter: lambda-definability
+% Section: pairs
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[hi-bolchal]{lam}{ldf}{pai}
+\olsection{जोड़े और पिछला नंबर}
+
+\begin{defn}
+$M$ और $N$ का जोड़ा (जिसे $\tuple{M,N}$ लिखते हैं) यह है:
+\[
+\tuple{M,N} \ident \lambd[f][fMN].
+\]
+\end{defn}
+
+यूँ समझिए कि यह एक फंक्शन है जो कोई फंक्शन लेता है और उसे जोड़े के दोनों सदस्यों पर लगा देता है। इसी सोच से हमें
+जोड़ा बनाने वाला टर्म मिलता है, जो दो टर्म लेता है और उनका जोड़ा लौटाता है:
+\[
+  \fn{Pair} \ident \lambd[mn][\lambd[f][fmn]]
+\]
+जोड़ा हाथ में हो, तो उसके सदस्य वापस भी चाहिए होंगे। इसके लिए दो फंक्शन चाहिए, जो इनपुट में जोड़ा लें और उसका पहला या
+दूसरा सदस्य लौटा दें:
+\begin{align*}
+  \fn{Fst} & \ident \lambd[p][p(\lambd[mn][m])]\\
+  \fn{Snd} & \ident \lambd[p][p(\lambd[mn][n])]
+\end{align*}
+
+\begin{prob}
+  समझाइए कि सदस्य निकालने वाले फंक्शन $\fn{Fst}$ और $\fn{Snd}$ काम क्यों करते हैं।
+\end{prob}
+
+अब जोड़े आ गए, तो पिछला नंबर देने वाला फंक्शन (predecessor function) भी लैम्ब्डा में लिखा जा सकता है:
+\[
+  \fn{Pred} \ident \lambd[n][\fn{Fst}(n (\lambd[p][\tuple{\fn{Snd}\, {p}, \fn{Succ}(\fn{Snd}\, {p})}]) \tuple{\num 0, \num 0})]
+\]
+याद कीजिए कि $\num n\, f x$ रिड्यूस होकर $f^{n}(x)$ बनता है। यहाँ $f$ वह फंक्शन है जो एक जोड़ा $p$ लेता है और एक नया
+जोड़ा लौटाता है, जिसमें पहले $p$ का दूसरा सदस्य है और फिर उस दूसरे सदस्य का अगला नंबर; और $x$ जोड़ा $\tuple{0,0}$
+है। इस तरह $n=0$ हो, तो $\tuple{0,0}$ मिलता है, और नहीं तो $\tuple{\num{n-1}, \num n}$। फिर $\fn{Pred}$ उसका पहला
+सदस्य लौटा देता है।
+
+घटाने का मतलब है $a$ पर $\fn{Pred}$ को $b$ बार लगाना:
+\[
+\fn{Sub} \ident \lambd[ab][b \fn{Pred}\, a].
+\]
+    
+\end{document}

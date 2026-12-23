@@ -1,0 +1,88 @@
+% Part: first-order-logic
+% Chapter: syntax-and-semantics
+% Section: Structures
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[hi-bolchal]{fol}{syn}{str}
+
+\olsection{फर्स्ट-ऑर्डर भाषाओं के स्ट्रक्चर}
+
+\begin{explain}
+फर्स्ट-ऑर्डर भाषाएँ अपने आप में \emph{मतलब से खाली} (uninterpreted) होती हैं: !!{constant}s, !!{function}s और
+!![obl]{predicate}s के साथ कोई खास मतलब जुड़ा नहीं होता। मतलब तब मिलता है जब हम एक \emph{!!{structure}} बताते हैं।
+!!{structure} \emph{डोमेन} बताता है, यानी वे चीज़ें जिनकी तरफ !!{constant}s इशारा करते हैं, जिन पर !!{function}s काम
+करते हैं, और जिन पर क्वांटिफायर चलते हैं। इसके अलावा वह यह भी बताता है कि कौन-सा !!{constant} किस चीज़ की तरफ इशारा करता
+है, !!{function} किस चीज़ को किस चीज़ पर ले जाता है, और !!{predicate}s किन चीज़ों पर लागू होते हैं। लॉजिक में
+\emph{सिमेंटिक्स} की सारी बातें !![obl]{structure}s पर ही खड़ी हैं, जैसे लॉजिकल नतीजा, वैलिड होना, और खरा उतर सकना।
+किताबों और लेखों में इनके अलग-अलग नाम मिलते हैं: कहीं ``स्ट्रक्चर'', कहीं ``इंटरप्रिटेशन'', कहीं ``मॉडल''।
+\end{explain}
+
+\begin{defn}[स्ट्रक्चर]
+फर्स्ट-ऑर्डर लॉजिक की किसी भाषा $\Lang{L}$ का \emph{!!{structure}}~$\Struct M$ इन चीज़ों से बनता है:
+\begin{enumerate}
+\item \emph{डोमेन:} एक सेट $\Domain M$, जो खाली न हो
+\item \emph{!![obl]{constant}s का मतलब} (interpretation): भाषा $\Lang{L}$ के हर !![obl]{constant}~$c$ के लिए
+  एक !!{element} $\Assign{c}{M} \in \Domain M$
+\item \emph{!![obl]{predicate}s का मतलब:} भाषा $\Lang{L}$ के हर $n$ जगहों वाले !![obl]{predicate}~$R$ के लिए
+  ($\eq$ को छोड़कर) $n$ जगहों वाला एक रिलेशन $\Assign{R}{M} \subseteq \Domain{M}^n$
+\item \emph{!![obl]{function}s का मतलब:} भाषा $\Lang{L}$ के हर $n$ जगहों वाले !![obl]{function}~$f$ के लिए
+  $n$ जगहों वाला एक फंक्शन $\Assign{f}{M}
+  \colon \Domain{M}^n \to \Domain{M}$
+\end{enumerate}
+\end{defn}
+
+\begin{ex}
+अंकगणित की भाषा का !!{structure}~$\Struct M$ इन चीज़ों से बनता है: एक सेट; $\Domain M$ का एक सदस्य $\Assign{\Obj
+0}{M}$, जो !!{constant}~$\Obj 0$ का मतलब है; एक जगह वाला फंक्शन $\Assign{\Obj \prime}{M} \colon \Domain{M} \to
+\Domain M$; दो जगहों वाले दो फंक्शन $\Assign{\Obj +}{M}$ और $\Assign{\Obj \times}{M}$, दोनों $\Domain M^2 \to
+\Domain M$; और दो जगहों वाला एक रिलेशन $\Assign{\Obj <}{M} \subseteq \Domain{M}^2$।
+
+ऐसे स्ट्रक्चर का जो उदाहरण सबसे पहले सूझता है, वह यह है:
+\begin{enumerate}
+\item $\Domain N = \Nat$
+\item $\Assign{\Obj 0}{N} = 0$
+\item $\Assign{\Obj \prime}{N}(n) = n + 1$, हर $n \in \Nat$ के लिए
+\item $\Assign{\Obj +}{N}(n, m) = n + m$, सभी $n, m \in \Nat$ के लिए
+\item $\Assign{\Obj \times}{N}(n, m) = n\cdot m$, सभी $n, m \in \Nat$ के लिए
+\item $\Assign{\Obj <}{N} = \Setabs{\tuple{n, m}}{n \in \Nat, m \in
+  \Nat, n < m}$
+\end{enumerate}
+भाषा $\Lang L_A$ का इस तरह तय हुआ स्ट्रक्चर~$\Struct N$ \emph{अंकगणित का स्टैंडर्ड मॉडल} (standard model) कहलाता है,
+क्योंकि यह~$\Lang L_A$ के लॉजिक से बाहर के सिंबलों को ठीक वही मतलब देता है जिसकी आप उम्मीद करेंगे।
+
+लेकिन~$\Lang L_A$ के और भी बहुत-से !!{structure}s हो सकते हैं। जैसे, हम डोमेन के तौर पर~$\Nat$ की जगह पूर्णांकों का
+सेट~$\Int$ ले सकते हैं, और $\Obj 0$, $\Obj \prime$, $\Obj +$, $\Obj \times$, $\Obj <$ के मतलब उसी हिसाब से तय कर
+सकते हैं। लेकिन हम~$\Lang L_A$ के ऐसे स्ट्रक्चर भी बना सकते हैं जिनका नंबरों से दूर-दूर तक कोई वास्ता न हो।
+\end{ex}
+
+\begin{ex}
+सेट थ्योरी की भाषा~$\Lang L_Z$ के स्ट्रक्चर~$\Struct M$ के लिए बस एक सेट और दो जगहों वाला एक रिलेशन चाहिए। तो
+तकनीकी तौर पर देखें, तो सारे इंसानों का सेट, और साथ में रिलेशन ``$x$ उम्र में $y$ से बड़ा है'', यह भी भाषा $\Lang
+L_Z$ का !!{structure} हो सकता है। और $\Nat$ के साथ $n, m \in \Nat$ के लिए रिलेशन $n \ge m$ लें, तो वह भी।
+
+भाषा $\Lang L_Z$ का एक खास तौर पर दिलचस्प !!{structure} वह है जिसमें डोमेन के !!{element}s सचमुच सेट हैं, और $\Obj
+\in$ का मतलब भी सचमुच यही रिलेशन है: ``$x$ सेट~$y$ का !!{element} है''। यह \emph{अंदर तक फाइनाइट सेटों} (hereditarily
+finite sets) का !!{structure}~$\Struct{{HF}}$ है:
+\begin{enumerate}
+\item $\Domain{{{HF}}} = \emptyset \cup \Pow{\emptyset} \cup
+  \Pow{\Pow{\emptyset}} \cup \Pow{\Pow{\Pow{\emptyset}}} \cup \dots$;
+\item $\Assign{\Obj \in}{{{HF}}} = \Setabs{\tuple{x, y}}{x, y \in
+  \Domain{{{HF}}}, x \in y}$।
+\end{enumerate}
+\end{ex}
+
+\begin{digress}
+हम किसे !!{structure} मानेंगे, इस पर हम जो शर्तें रखते हैं, उनका असर हमारे लॉजिक पर पड़ता है। जैसे, हमने तय
+किया कि डोमेन खाली नहीं हो सकता। क्वांटिफायर वाले वाक्यों के खरे उतरने (या सच होने) का मतलब वही रखें जो आम तौर पर रखा
+जाता है, तो इस शर्त से यह पक्का हो जाता है कि $\lexists[x][(!A(x) \lor \lnot !A(x))]$ वैलिड है, यानी लॉजिक के हिसाब
+से ही सच। और यह शर्त कि हर !!{constant} डोमेन की किसी चीज़ का नाम हो, यह पक्का करती है कि ``कोई'' तक पहुँचने का नियम
+(existential generalization) नतीजा निकालने का भरोसेमंद ढंग है: $!A(a)$, इसलिए $\lexists[x][!A(x)]$। अगर हम नामों को
+यह छूट दे दें कि वे डोमेन से बाहर की किसी चीज़ के नाम हों, या किसी भी चीज़ के नाम न हों, तो हम \emph{फ्री लॉजिक} (free
+logic) की राह पर चल पड़ेंगे। उसमें ``कोई'' तक पहुँचने के लिए एक आधार और चाहिए होता है: $!A(a)$ और
+$\lexists[x][\eq[x][a]]$, इसलिए $\lexists[x][!A(x)]$।
+\end{digress}
+
+\end{document}

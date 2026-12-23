@@ -1,0 +1,128 @@
+% Part: lambda-calculus
+% Chapter: lambda-definability
+% Section: arithmetical-functions
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[hi-bolchal]{lam}{rep}{arf}
+\olsection{अंकगणित के फंक्शन जो लैम्ब्डा में लिखे जा सकते हैं}
+
+\begin{prop}
+  \ollabel{prop:succ-ld}
+  अगला नंबर देने वाला फंक्शन~$\Succ$ !!{lambda definable} है।
+\end{prop}
+
+\begin{proof}
+अगला नंबर देने वाला फंक्शन इस टर्म से लैम्ब्डा में लिखा जाता है:
+\begin{align*}
+  \fn{Succ} & \ident \lambd[a][\lambd[fx][f ({a} f x)]].
+  \intertext{यह छोटा रूप है; लिखने के हमारे तय तरीके से पूरा टर्म यह है:}
+  \fn{Succ} & \ident \lambd[a][\lambd[f][\lambd[x][(f (({a} f) x))]]].
+  \intertext{$\fn{Succ}$ ऐसा फंक्शन है जो इनपुट में कोई नंबर~$a$ लेता है और एक दूसरा फंक्शन देता है, $\lambd[fx][f ({a} f x)]$। यह फंक्शन खुद चर्च न्यूमरल नहीं है। लेकिन अगर इनपुट $a$ चर्च न्यूमरल हो, तो यह रिड्यूस होकर चर्च न्यूमरल बन जाता है। देखिए:}
+   (\lambd[a][\lambd[fx][f ({a} f x)]])\,\num{n} & \redone
+   \lambd[fx][f ({\num{n}} f x)].
+   \intertext{अंदर बैठा टर्म $\num{n}fx$ एक रेडेक्स है, क्योंकि $\num{n}$ टर्म $\lambd[fx][f^nx]$ है। तो $\num{n}fx \redone f^nx$, और इसलिए पूरे टर्म के लिए हमें मिलता है}
+   \fn{Succ}\, \num n & \red \lambd[fx][f(f^n(x))],
+\end{align*}
+यानी $\num{n+1}$।
+\end{proof}
+
+\begin{ex}
+  देखते हैं कि $\fn{Succ}$ को~$\num{0}$ पर, यानी $\lambd[fx][x]$ पर, लगाने से क्या होता है। टर्मों को हम पूरा-पूरा
+  लिखेंगे:
+  \begin{align*}
+    \fn{Succ}\, \num{0} & \ident (\lambd[a][\lambd[f][\lambd[x][(f (({a} f) x))]]])(\lambd[f][\lambd[x][x]])\\
+    & \redone \lambd[f][\lambd[x][(f (({(\lambd[f][\lambd[x][x]])} f) x))]] \\
+    & \redone \lambd[f][\lambd[x][(f ({(\lambd[x][x])} x))]] \\
+    & \redone \lambd[f][\lambd[x][(f x)]] \ident \num{1}\\
+  \end{align*}
+\end{ex}
+
+\begin{prob}
+  अगला नंबर देने वाला फंक्शन इस टर्म से भी लैम्ब्डा में लिखा जाता है:
+  \begin{align*}
+    \fn{Succ}' & \ident \lambd[{n}][\lambd[fx][{n} f (f x)]]
+  \end{align*}
+  समझाइए कि क्यों।
+\end{prob}
+
+\begin{prop}
+  \ollabel{prop:add-ld}
+  जोड़ का फंक्शन~$\Add$ !!{lambda definable} है।
+\end{prop}
+
+\begin{proof}
+जोड़ का फंक्शन इन टर्मों से लैम्ब्डा में लिखा जाता है:
+\begin{align*}
+  \fn{Add} & \ident \lambd[{a}{b}][\lambd[fx][{a} f ({b} f x)]]
+\intertext{या फिर इस तरह:}
+  \fn{Add}' & \ident \lambd[{a}{b}][{a}\, \fn{Succ} \, {b}].
+\intertext{जोड़ का पहला टर्म ऐसे काम करता है: $\fn{Add}$ पहले दो नंबर ${a}$ और ${b}$ लेता है। इससे एक फंक्शन मिलता है जो $f$ और $x$ लेता है और $af(bfx)$ लौटाता है। अगर $a$ और $b$ चर्च न्यूमरल $\num{n}$ और $\num{m}$ हों, तो यह रिड्यूस होकर $f^{n+m}(x)$ बनता है, जो हूबहू $f^{n}(f^{m}(x))$ है। या धीरे-धीरे देखें, तो:}
+  (\lambd[{a}{b}][\lambd[fx][{a} f ({b} f x)]])\num n\,\num m & \redone
+  \lambd[fx][\num{n}\, f (\num {m}\, f x)] \\
+  & \redone \lambd[fx][\num{n}\, f (f^m x)] \\
+  & \redone \lambd[fx][f^n (f^m x)] \ident \num {n+m}.
+\intertext{जोड़ का दूसरा टर्म $\fn{Add'}$ अलग ढंग से काम करता है। उसे दो चर्च न्यूमरलों $\num{n}$ और $\num{m}$ पर लगाएँ, तो}
+\fn{Add}' \num n \,\num m
+& \redone \num{n}\, \fn{Succ}\, \num{m}.
+\intertext{लेकिन $\num{n} f x$ हमेशा रिड्यूस होकर $f^n(x)$ बनता है। तो}
+  \num{n}\,  \fn{Succ}\, \num{m} & \red \fn{Succ}^n(\num{m}).
+\end{align*}
+$\fn{Succ}$ से अगला नंबर देने वाला फंक्शन लैम्ब्डा में लिखा जाता है, और इस फंक्शन को~$m$ पर $n$ बार लगाने से $n+m$ मिलता है। इसलिए यह भी आगे रिड्यूस होकर~$\num{n+m}$ बन जाता है।
+\end{proof}
+
+\begin{prop}
+  \ollabel{prop:mult-ld}
+  गुणा भी !!{lambda definable} है, और उसका टर्म यह है:
+  \[
+  \fn{Mult} \ident \lambd[ab][\lambd[fx][a (b f) x]]
+  \]
+\end{prop}
+
+\begin{proof}
+  यह काम कैसे करता है, यह देखने के लिए मान लीजिए कि हम $\fn{Mult}$ को चर्च न्यूमरलों $\num{n}$ और $\num{m}$ पर लगाते
+  हैं: $\fn{Mult} \, \num{n} \, \num{m}$ रिड्यूस होकर $\lambd[fx][\num{n}(\num{m}\, f)x]$ बनता है। टर्म $\num{m} f$
+  एक ऐसा फंक्शन है जो अपने इनपुट पर $f$ को $m$ बार लगाता है। इसलिए $\num{n} (\num{m} f) x$ ``$f$ को $m$ बार लगाओ''
+  वाले इसी फंक्शन को~$x$ पर $n$ बार लगाता है। दूसरे शब्दों में, हम $x$ पर $f$ को $n\cdot m$ बार लगाते हैं। लेकिन इससे
+  जो नॉर्मल टर्म मिलता है, वह तो चर्च न्यूमरल $\num{nm}$ ही है।
+\end{proof}
+
+\begin{editorial}
+असल में $\eta$-रिडक्शन से इस टर्म को और भी सरल किया जा सकता है:
+\[
+  \fn{Mult} \ident \lambd[ab][\lambd[f][a (b f)]].
+\]
+
+लेकिन तब पहले $\eta$-रिडक्शन समझाना पड़ेगा।
+\end{editorial}
+
+\begin{prop}\ollabel{prop:mult-exp-ld}
+गुणा और घात इन टर्मों से लैम्ब्डा में लिखे जा सकते हैं:
+\begin{align*}
+  \fn{Mult}' & \ident \lambd[ab][a (\fn{Add}\, b) \num{0}] \text{ और}\\
+  \fn{Exp}'  & \ident \lambd[be][e (\fn{Mult}\, b) \num{1}].
+\end{align*}
+\end{prop}
+
+\begin{proof}
+  इसका सबूत आप खुद दीजिए।
+\end{proof}
+
+\begin{prob}
+  समझाइए कि \olref{prop:mult-exp-ld} में गुणा और घात की जो परिभाषाएँ दी गई हैं, वे काम क्यों करती हैं।
+\end{prob}
+
+\begin{editorial}
+घात का एक $\lambd$-टर्म इतना सीधा है कि हैरानी होती है:
+\[
+  \fn{Exp} \ident \lambd[be][e b].
+\]
+पहला इनपुट $b$ आधार है और दूसरा~$e$ घात। यूँ समझिए कि नंबरों को हमने जिस तरह लिखा है, उसमें $e b$ ही $b^e$ है। लेकिन
+$\eta$-रिडक्शन के बिना यह घात~$0$ के लिए काम नहीं करता।
+\end{editorial}
+
+चर्च न्यूमरलों पर पिछला नंबर निकालना और घटाना उतना आसान नहीं है जितना लगता है: उसके लिए दो चीज़ों के जोड़े भी टर्मों में लिखने पड़ते हैं।
+
+\end{document}

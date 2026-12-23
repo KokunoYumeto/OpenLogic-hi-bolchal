@@ -1,0 +1,45 @@
+% Part: second-order-logic
+% Chapter: sol-and-set-theory
+% Section: cardinalities
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[hi-bolchal]{sol}{set}{crd}
+
+\olsection{सेट कितने बड़े हैं}
+
+\begin{explain}
+जैसे हम कह सकते हैं कि डोमेन फाइनाइट है या अनंत, !!{enumerable} है या !!{nonenumerable}, वैसे ही हम~$\Domain{M}$ के किसी सबसेट के बारे में भी फॉर्मूले से बता सकते हैं कि वह फाइनाइट है या अनंत, और !!{enumerable} है या !!{nonenumerable}।
+\end{explain}
+
+\begin{prop}
+फॉर्मूला $\fn{Inf}(X) \ident$
+\begin{multline*}
+\lexists[u][(\lforall[x][\lforall[y][(\eq[u(x)][u(y)] \lif 
+      \eq[x][y])]] \land {} \\\lexists[y][(X(y) \land \lforall[x][(X(x)
+      \lif \eq/[y][u(x)])]])]
+\end{multline*}
+वेरिएबल असाइनमेंट~$s$ पर तभी और सिर्फ तभी खरा उतरता है जब $s(X)$ अनंत हो।
+\end{prop}
+
+\begin{prop}
+फॉर्मूला $\fn{Count}(X) \ident $
+\begin{multline*}
+\lexists[z][\lexists[u][(X(z) \land 
+    \lforall[x][(X(x) \lif X(u(x)))] \land {} \\ \lforall[Y][((Y(z) \land
+      \lforall[x][(Y(x) \lif Y(u(x)))]) \lif X = Y])]])
+\end{multline*}
+वेरिएबल असाइनमेंट~$s$ पर तभी और सिर्फ तभी खरा उतरता है जब $s(X)$ !!{enumerable} हो।
+\end{prop}
+
+कांटोर की थ्योरम से हमें पता है कि !!{nonenumerable} सेट होते हैं, और असल में यह भी कि अनंत साइज़ों की सीढ़ियाँ भी अनंत हैं, सब अलग-अलग। सेट थ्योरी में सेटों के साइज़ का पूरा का पूरा अंकगणित बनाया जाता है, और अनंत सेटों को अनंत कार्डिनल नंबर (cardinal number) दिए जाते हैं। फाइनाइट सेटों का साइज़ नापने वाले कार्डिनल नंबर नेचुरल नंबर ही हैं। !!{denumerable} सेटों का कार्डिनल सबसे पहला अनंत कार्डिनल है, जिसका नाम~$\aleph_0$ है
+(पढ़िए ``आलेफ-नॉट'' या ``आलेफ-ज़ीरो'')। उसके बाद का अनंत साइज़~$\aleph_1$ है। यह वह सबसे छोटा साइज़ है जो किसी सेट का हो सकता है जब वह काउंटेबल न हो (यानी साइज़~$\aleph_0$ का न हो)। ``$X$ का साइज़ $\aleph_0$ है'', इसकी परिभाषा यूँ दी जा सकती है: $\fn{Aleph}_0(X) \liff \fn{Inf}(X) \land \fn{Count}(X)$। $X$ का साइज़ $\aleph_1$ है, तभी और सिर्फ तभी जब उसका हर सबसेट या तो फाइनाइट हो या साइज़~$\aleph_0$ का, लेकिन वह
+खुद साइज़~$\aleph_0$ का न हो। इसलिए यह बात हम इस फॉर्मूले से कह सकते हैं: $\fn{Aleph_1}(X) \ident \lforall[Y][(Y \subseteq X \lif
+  (\lnot\fn{Inf}(Y) \lor \fn{Aleph}_0(Y)))] \land \lnot
+\fn{Aleph}_0(X)$। साइज़ $\aleph_2$ का होना भी इसी तरह परिभाषित होता है, और इसी तरह आगे।
+
+एक साइज़ में लोगों की खास दिलचस्पी है: उसे कंटीन्यूअम का कार्डिनल कहते हैं। यह $\Pow{\Nat}$ का साइज़ है, या, जो एक ही बात है,~$\Real$ का साइज़। कोई सेट कंटीन्यूअम के साइज़ का है, यह भी सेकंड-ऑर्डर लॉजिक में कहा जा सकता है, लेकिन इसमें थोड़ी और मेहनत लगती है।
+
+\end{document}

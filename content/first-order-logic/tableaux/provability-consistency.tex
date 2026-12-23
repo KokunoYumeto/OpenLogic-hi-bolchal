@@ -1,0 +1,125 @@
+% Part: first-order-logic
+% Chapter: tableaux
+% Section: provability-consistency
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\iftag{FOL}
+      {\olfileid[hi-bolchal]{fol}{tab}{prv}}
+      {\olfileid[hi-bolchal]{pl}{tab}{prv}}
+
+\olsection{निकाला जा सकना और टकराव-मुक्त होना}
+
+``किससे क्या निकाला जा सकता है'' वाले रिलेशन के कुछ गुण अब हम साबित करेंगे। वे अपने आप में भी दिलचस्प हैं, लेकिन कंप्लीटनेस थ्योरम के
+सबूत में इनमें से हर एक का अपना काम होगा।
+
+\begin{prop}\ollabel{prop:provability-contr}
+  अगर $\Gamma \Proves !A$ और $\Gamma \cup \{!A\}$ टकराव वाला है, तो
+  $\Gamma$ टकराव वाला है।
+\end{prop}
+
+\begin{proof}
+ऐसे फाइनाइट $\Gamma_0 = \{!B_1, \dots, !B_n\}$ और $\Gamma_1
+  =\{!C_1, \dots, !C_n\} \subseteq \Gamma$ हैं कि इन दोनों सेटों के बंद !!{tableau}s हैं:
+  \begin{align*}
+    \{\sFmla{\False}{!A}, &
+    \sFmla{\True}{!B_1}, \dots, \sFmla{\True}{!B_n}\} \\
+    \{\sFmla{\True}{!A}, &
+    \sFmla{\True}{!C_1}, \dots, \sFmla{\True}{!C_m}\}
+  \end{align*}
+  $!A$ को लेकर \Cut{} नियम लगाएँ, तो इन दोनों को जोड़कर हम एक ही बंद !!{tableau} बना सकते हैं,
+  जो दिखाता है कि $\Gamma_0 \cup \Gamma_1$ टकराव वाला है। $\Gamma_0 \subseteq \Gamma$ और
+  $\Gamma_1 \subseteq \Gamma$ हैं, इसलिए $\Gamma_0 \cup \Gamma_1 \subseteq \Gamma$ है, और इस
+  तरह $\Gamma$~टकराव वाला है।
+\end{proof}
+
+\begin{prop}
+\ollabel{prop:prov-incons}
+$\Gamma \Proves !A$ तभी और सिर्फ तभी जब $\Gamma \cup \{\lnot !A\}$ टकराव वाला हो।
+\end{prop}
+
+\begin{proof}
+पहले मान लीजिए $\Gamma \Proves !A$, यानी इस सेट का एक बंद !!{tableau} है:
+\[
+\{\sFmla{\False}{!A},
+\sFmla{\True}{!B_1}, \dots, \sFmla{\True}{!B_n}\}
+\]
+$\TRule{\True}{\lnot}$ नियम के सहारे इसे हम इस सेट के बंद !![obl]{tableau} में बदल सकते हैं:
+\[
+\{\sFmla{\True}{\lnot !A},
+\sFmla{\True}{!B_1}, \dots, \sFmla{\True}{!B_n}\}.
+\]
+
+दूसरी तरफ, अगर इस बाद वाले सेट का कोई बंद !!{tableau} है, तो उसे हम पहले वाले सेट के बंद !![obl]{tableau} में बदल सकते हैं। पहले
+असंपशन~$\sFmla{\True}{\lnot !A}$ पर \TRule{\True}{\lnot} लगाने से जो भी फॉर्मूला मिला हो, उसे हटा दीजिए; उस असंपशन को भी हटा
+दीजिए; और असंपशन $\sFmla{\False}{!A}$ जोड़ दीजिए। ऐसा क्यों चलेगा? अगर कोई शाखा पहले इसलिए बंद थी कि उसमें
+$\sFmla{\True}{\lnot !A}$ पर \TRule{\True}{\lnot} लगाने का निष्कर्ष था, यानी $\sFmla{\False}{!A}$, तो नए !![obl]{tableau}
+में उससे मेल खाने वाली शाखा भी बंद है। और अगर पुराने टैब्लो की कोई शाखा इसलिए बंद थी कि उसमें असंपशन $\sFmla{\True}{\lnot !A}$ भी था और
+$\sFmla{\False}{\lnot !A}$ भी, तो $\sFmla{\False}{\lnot !A}$ पर $\TRule{\False}{\lnot}$ लगाकर हम उसे भी बंद शाखा में बदल
+सकते हैं: इससे $\sFmla{\True}{!A}$ मिलता है। और शाखा बंद हो जाती है, क्योंकि $\sFmla{\False}{!A}$ को हमने असंपशन के तौर पर जोड़
+रखा है।
+\end{proof}
+
+\begin{prob}
+साबित कीजिए कि $\Gamma \Proves \lnot !A$ तभी और सिर्फ तभी जब $\Gamma \cup \{!A\}$ टकराव वाला हो।
+\end{prob}
+
+\begin{prop}\ollabel{prop:explicit-inc}
+  अगर $\Gamma \Proves !A$ और $\lnot !A \in \Gamma$, तो $\Gamma$ टकराव वाला है।
+\end{prop}
+
+\begin{proof}
+  मान लीजिए $\Gamma \Proves !A$ और $\lnot !A \in \Gamma$। तब ऐसे $!B_1$, \dots, $!B_n
+  \in \Gamma$ हैं कि इस सेट का एक बंद टैब्लो है:
+  \[
+  \{\sFmla{\False}{!A}, \sFmla{\True}{!B_1}, \dots, \sFmla{\True}{!B_n}\}
+  \]
+  असंपशन \sFmla{\False}{!A} की जगह \sFmla{\True}{\lnot !A} रख दीजिए, और असंपशनों के ठीक बाद
+  \sFmla{\False}{!A} पर \TRule{\True}{\lnot} लगाने का निष्कर्ष लिख दीजिए। !![obl]{tableau} का
+  जो भी !!{sentence} पुराने !![obl]{tableau} की लाइन~$1$ के सहारे जायज़ था, वह अब लाइन~$n+1$ के
+  सहारे जायज़ है। तो अगर पुराना !!{tableau} बंद था, तो नया भी बंद है। सारे असंपशन~$\Gamma$ में हैं,
+  इसलिए यह दिखाता है कि $\Gamma$ टकराव वाला है।
+\end{proof}
+
+\begin{prop}\ollabel{prop:provability-exhaustive}
+  अगर $\Gamma \cup \{!A\}$ और $\Gamma \cup \{\lnot !A\}$ दोनों
+  टकराव वाले हैं, तो $\Gamma$ टकराव वाला है।
+\end{prop}
+
+\begin{proof}
+  मान लीजिए ऐसे $!B_1$, \dots, $!B_n \in \Gamma$ और $!C_1$, \dots,
+  $!C_m \in \Gamma$ हैं कि इन दोनों सेटों के बंद !!{tableau}s हैं:
+  \begin{align*}
+    \{\sFmla{\True}{!A}, &
+    \sFmla{\True}{!B_1}, \dots, \sFmla{\True}{!B_n}\} \text{ और}\\
+    \{\sFmla{\True}{\lnot !A}, &
+    \sFmla{\True}{!C_1}, \dots, \sFmla{\True}{!C_m}\}
+  \end{align*}
+  तब हम दोनों को जोड़कर एक ही !!{tableau} बना सकते हैं, जो दिखाता है कि $\Gamma$ टकराव वाला है।
+  असंपशन के तौर पर $\sFmla{\True}{!B_1}$, \dots, $\sFmla{\True}{!B_n}$ लीजिए, और साथ में
+  $\sFmla{\True}{!C_1}$, \dots, $\sFmla{\True}{!C_m}$, और उसके बाद \Cut{} नियम लगाइए। इससे दो
+  शाखाएँ बनती हैं: एक $\sFmla{\True}{!A}$ से शुरू होती है, दूसरी $\sFmla{\False}{!A}$ से।
+  
+  बाईं तरफ पहले !![obl]{tableau} का वह हिस्सा लगा दीजिए जो उसके असंपशनों के नीचे है। यहाँ हर नियम अब भी सही
+  लगा है, क्योंकि पहले !![obl]{tableau} का हर असंपशन, $\sFmla{\True}{!A}$ भी, यहाँ मौजूद है। इसलिए
+  $\sFmla{\True}{!A}$ के नीचे की हर शाखा बंद हो जाती है।
+  
+  दाईं तरफ दूसरे !![obl]{tableau} का वह हिस्सा लगा दीजिए जो उसके असंपशन के नीचे है, लेकिन $\sFmla{\True}{\lnot
+  !A}$ पर~$\TRule{\True}{\lnot}$ लगाने से जहाँ-जहाँ जो मिला हो, उसे हटाकर। $\sFmla{\True}{\lnot
+  !A}$ पर $\TRule{\True}{\lnot}$ का निष्कर्ष $\sFmla{\False}{!A}$ है, और वह फिर भी यहाँ मौजूद है,
+  क्योंकि जोड़े हुए !![obl]{tableau} की दाईं तरफ \Cut{} नियम का निष्कर्ष वही है।
+
+  हो सकता है दूसरे टैब्लो की कोई शाखा इसलिए बंद रही हो कि उसमें असंपशन $\sFmla{\True}{\lnot !A}$ था (जो जोड़े
+  हुए !![obl]{tableau} में अब असंपशन के तौर पर नहीं आता) और साथ में $\sFmla{\False}{\lnot !A}$ भी। तब हम
+  $\sFmla{\False}{\lnot !A}$ पर $\TRule{\False}{\lnot}$ लगाकर $\sFmla{\True}{!A}$ पा सकते हैं।
+  अब जोड़े हुए !![obl]{tableau} में उससे मेल खाने वाली शाखा भी बंद हो जाती है, क्योंकि उसमें \Cut{} नियम का दाईं
+  तरफ वाला निष्कर्ष है, $\sFmla{\False}{!A}$। और अगर दूसरे !![obl]{tableau} की कोई शाखा किसी और वजह से
+  बंद थी, तो जोड़े हुए !![obl]{tableau} में उससे मेल खाने वाली शाखा भी बंद होती है। वजह यह कि
+  $\sFmla{\True}{\lnot !A}$ को छोड़कर जो भी !!{signed formula}s पुराने, यानी दूसरे
+  !![obl]{tableau} की उस शाखा पर आते हैं, वे जोड़े हुए !![obl]{tableau} में उससे मेल खाने वाली शाखा पर भी
+  आते हैं।
+  \end{proof}
+
+\end{document}

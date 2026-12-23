@@ -1,0 +1,75 @@
+% Part: lambda-calculus
+% Chapter: syntax
+% Section: eta
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[hi-bolchal]{lam}{syn}{eta}
+\olsection{$\eta$-कन्वर्ज़न}
+
+$\lambda$-टर्मों के बीच एक और रिलेशन है। \olref[fv]{sec} में हमने $\lambd[x][(fx)]$ का उदाहरण लिया था, जो एक इनपुट
+लेता है और उस पर $f$ को लगा देता है। यानी यह वही फंक्शन है जो~$f$ है: $\lambd[x][(fx)]N$ और $fN$ दोनों रिड्यूस
+होकर~$fN$ ही बनते हैं। इसी बात को सटीक रूप देने के लिए $\eta$-रिडक्शन (और $\eta$-एक्सटेंशन) है।
+
+\begin{defn}[$\eta$-कॉन्ट्रैक्शन, $\eredone$]
+  \ollabel{defn:beredone}
+  \emph{$\eta$-कॉन्ट्रैक्शन} ($\eredone$) टर्मों के बीच का सबसे छोटा कम्पैटिबल रिलेशन है जो यह शर्त पूरी करता है:
+  \[
+    \lambd[x][M x] \eredone M \text{ बशर्ते } x \notin FV(M)
+  \]
+\end{defn}
+
+\begin{defn}[$\beta\eta$-रिडक्शन, $\bered$] \ollabel{defn:bered}
+  \emph{$\beta\eta$-रिडक्शन} ($\bered$) टर्मों के बीच का सबसे छोटा रिफ्लेक्सिव और ट्रांज़िटिव रिलेशन है जिसमें
+  $\bredone$ और $\eredone$ दोनों शामिल हैं। यानी रिफ्लेक्सिव और ट्रांज़िटिव होने के नियमों के साथ ये दो नियम और हैं:
+  \begin{enumerate}
+  \item अगर $M \bredone N$, तो $M \bered N$। \ollabel{defn:bered3}
+  \item अगर $M \eredone N$, तो $M \bered N$। \ollabel{defn:bered4}
+  \end{enumerate}
+
+\end{defn}
+
+\begin{defn}
+  इक्विवेलेंस रिलेशन $\equal$ में हम $\eta$-कन्वर्ज़न का नियम जोड़ते हैं:
+  \[
+  \lambd[x][f x] \equal f
+  \]
+  और इस तरह बढ़ाए हुए रिलेशन को $\equal[\eta]$ लिखते हैं।
+\end{defn}
+
+$\eta$-इक्विवेलेंस इसलिए अहम है कि उसका रिश्ता इस बात से है कि लैम्ब्डा टर्मों की पहचान उनकी वैल्युओं से होती है:
+
+\begin{defn}[वैल्युओं से पहचान]
+  इक्विवेलेंस रिलेशन $\equal$ में हम वैल्युओं से पहचान (extensionality) का नियम (\ext) जोड़ते हैं:
+  \begin{center}
+  अगर $Mx \equal Nx$, तो $M \equal N$, बशर्ते $x \notin FV(MN)$।
+  \end{center}
+  और इस तरह बढ़ाए हुए रिलेशन को $\equal[\ext]$ लिखते हैं।
+\end{defn}
+
+मोटे तौर पर यह नियम कहता है कि दो टर्मों को फंक्शन की तरह देखें, और एक ही इनपुट पर दोनों एक ही काम करें, तो उन्हें
+बराबर मानना चाहिए।
+
+अब हम साबित करते हैं कि $\eta$ नियम से ठीक यही वैल्युओं वाली पहचान मिलती है, और इसके सिवा कुछ नहीं।
+
+\begin{thm}
+  $M \equal[\ext] N$ तभी और सिर्फ तभी जब $M \equal[\eta] N$।
+\end{thm}
+
+\begin{proof}
+  पहले हम साबित करते हैं कि $\equal[\eta]$ वैल्युओं से पहचान के नियम के तहत बंद है। यानी $ext$ नियम से $\equal[\eta]$
+  में कुछ भी नया नहीं जुड़ता। तब $\equal[\ext]$ पूरा का पूरा $\equal[\eta]$ में शामिल है, और अगर $M \equal[\ext] N$,
+  तो $M \equal[\eta] N$।
+
+  $\equal[\eta]$ नियम \ext\ के तहत बंद है, यह साबित करने के लिए ध्यान दीजिए: जब भी $M \equal N$ नियम \ext{} से निकाला
+  गया हो, तो उसका आधार $Mx \equal[\eta] Nx$ है। तब $\equal$ के एक नियम से $\lambd[x][Mx] \equal[\eta] \lambd[x][Nx]$,
+  और दोनों तरफ $\eta$ लगाने से हमें $M \equal[\eta] N$ मिलता है।
+
+  इसी तरह हम साबित करते हैं कि $\eta$ नियम $\equal[ext]$ में शामिल है। $\lambd[x][Mx]$ और $M$ कोई भी हों जिनके लिए $x
+  \notin FV(M)$, हमें $(\lambd[x][Mx])x \equal[\ext] Mx$ मिलता है, और इससे नियम \ext{} से $\lambd[x][Mx] \equal[\ext]
+  M$ मिल जाता है।
+\end{proof}
+
+\end{document}

@@ -1,0 +1,176 @@
+% Part: computability
+% Chapter: recursive-functions
+% Section: examples
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[hi-bolchal]{cmp}{rec}{exa}
+\olsection{प्रिमिटिव रिकर्सिव फंक्शनों के उदाहरण}
+
+
+प्रिमिटिव रिकर्सिव फंक्शनों के कुछ उदाहरण हमारे पास पहले से हैं: जोड़ और गुणा वाले फंक्शन, यानी~$\Add$ और $\Mult$।
+जो मिले वही लौटा देने वाला फंक्शन $\fn{id}(x) = x$ (identity function) प्रिमिटिव रिकर्सिव है, क्योंकि वह
+बस~$\Proj{1}{0}$ ही तो है। हर इनपुट पर वही एक वैल्यू देने वाले कॉन्स्टेंट फंक्शन (constant function)
+$\fn{const}_n(x) = n$ भी प्रिमिटिव रिकर्सिव हैं, क्योंकि $\Zero$ और $\Succ$ का बार-बार कंपोज़िशन करके उन्हें बनाया
+जा सकता है। प्रिमिटिव रिकर्सिव परिभाषाओं में कॉन्स्टेंट लाने हों, तो यह बात काम आती है। जैसे, अगर हमें फंक्शन $f(x) =
+2 \cdot x$ चाहिए, तो वह $\fn{const}_n(x)$ और गुणा के कंपोज़िशन से मिल जाता है: $f(x) = \Mult(\fn{const}_2(x),
+\Proj{1}{0}(x))$। आगे से हम इस तरकीब का इस्तेमाल करते रहेंगे।
+
+\begin{prop}
+  पावर वाला फंक्शन $\fn{exp}(x, y) = x^y$ प्रिमिटिव रिकर्सिव है।
+\end{prop}
+
+\begin{proof}
+  $\fn{exp}$ की प्रिमिटिव रिकर्सिव परिभाषा हम ऐसे दे सकते हैं:
+\begin{align*}
+    \fn{exp}(x, 0) & = 1\\
+    \fn{exp}(x, y+1) & = \Mult(x, \fn{exp}(x,y)).
+    \intertext{ठीक-ठीक देखें, तो यह प्रिमिटिव रिकर्सिव फंक्शनों से दी गई रिकर्सिव परिभाषा नहीं है। लेकिन बाकायदा वह यह है:}
+    \fn{exp}(x, 0) & = f(x)\\
+    \fn{exp}(x, y+1) & = g(x, y, \fn{exp}(x,y)).
+    \intertext{जहाँ}
+    f(x) & = \Succ(\Zero(x)) = 1\\
+    g(x, y, z) & = \Mult(\Proj{3}{0}(x, y, z), \Proj{3}{2}(x, y, z)) = x \cdot z
+  \end{align*}
+  यानी $f$ और $g$ प्रिमिटिव रिकर्सिव फंक्शनों के कंपोज़िशन से बने हैं।
+\end{proof}
+
+\begin{prop}
+  पिछला नंबर देने वाला फंक्शन (predecessor function) $\fn{pred}(y)$, जिसकी परिभाषा
+\[
+  \fn{pred}(y) = \begin{cases}
+    0 & \text{अगर $y=0$}\\
+    y-1 & \text{नहीं तो}
+  \end{cases}
+  \]
+  है, प्रिमिटिव रिकर्सिव है।
+\end{prop}
+
+\begin{proof}
+ ध्यान दीजिए कि
+\begin{align*}
+   \fn{pred}(0) & = 0 \text{ और}\\
+   \fn{pred}(y+1) & = y.
+ \end{align*}
+ यह लगभग एक प्रिमिटिव रिकर्सिव परिभाषा है। लेकिन ठीक-ठीक देखें, तो यह प्रिमिटिव रिकर्शन वाली परिभाषा के ढर्रे में नहीं
+ बैठती, क्योंकि उस ढर्रे में कम से कम एक और इनपुट~$x$ होना चाहिए। यह इस मायने में भी अजीब है कि $\fn{pred}(y+1)$
+ की परिभाषा में $\fn{pred}(y)$ असल में काम आता ही नहीं। लेकिन हम पहले $\fn{pred}'(x, y)$ की परिभाषा यूँ दे सकते हैं:
+\begin{align*}
+   \fn{pred}'(x, 0) & = \Zero(x) = 0,\\
+   \fn{pred}'(x, y+1) & = \Proj{3}{1}(x, y, \fn{pred'}(x, y)) = y.
+ \end{align*}
+और फिर उससे कंपोज़िशन करके $\fn{pred}$ बना सकते हैं, जैसे $\fn{pred}(x) = \fn{pred}'(\Zero(x), \Proj{1}{0}(x))$।
+\end{proof}
+
+\begin{prop}
+  फैक्टोरियल (factorial) फंक्शन $\fn{fac}(x) = \fact{x} = 1 \cdot 2 \cdot 3 \cdot \dots \cdot x$ प्रिमिटिव
+  रिकर्सिव है।
+\end{prop}
+
+\begin{proof}
+  जो प्रिमिटिव रिकर्सिव परिभाषा तुरंत सूझती है, वह यह है:
+\begin{align*}
+    \fn{fac}(0) &= 1\\
+    \fn{fac}(y+1) & = \fn{fac}(y) \cdot (y+1).
+    \intertext{बाकायदा, हमें पहले दो जगहों वाला एक फंक्शन $h$ बनाना होगा:}
+    h(x, 0) & = \fn{const}_1(x)\\
+    h(x, y+1) & = g(x, y, h(x, y))
+    \intertext{यहाँ $g(x, y, z) = \Mult(\Proj{3}{2}(x, y, z), \Succ(\Proj{3}{1}(x, y, z)))$ है। और फिर हम लेते हैं:}
+    \fn{fac}(y) & = h(\Proj{1}{0}(y), \Proj{1}{0}(y)) = h(y,y).
+  \end{align*}
+  आगे से हम थोड़ी ढील से काम लेंगे, और कंपोज़िशन और प्रिमिटिव रिकर्शन वाली बाकायदा परिभाषाएँ नहीं देंगे।
+\end{proof}
+
+\begin{prop}
+  शून्य पर रुकने वाला घटाव (truncated subtraction) $x \tsub y$, जिसकी परिभाषा
+\[
+  x \tsub y = \begin{cases}
+    0 & \text{अगर $x < y$}\\
+    x-y & \text{नहीं तो}
+  \end{cases}
+  \]
+  है, प्रिमिटिव रिकर्सिव है।
+\end{prop}
+
+\begin{proof}
+  यह देखिए:
+\begin{align*}
+    x \tsub 0 & = x\\
+    x \tsub (y+1) & = \fn{pred}(x \tsub y) 
+  \end{align*}
+\end{proof}
+
+\begin{prop}
+ $x$ और $y$ के बीच की दूरी, यानी $\left|x-y\right|$, प्रिमिटिव रिकर्सिव है।
+\end{prop}
+
+\begin{proof}
+  $\left| x-y \right| = (x \tsub y) + (y \tsub x)$ है, इसलिए दूरी $+$ और $\tsub$ के कंपोज़िशन से बन जाती है, और ये
+  दोनों प्रिमिटिव रिकर्सिव हैं।
+\end{proof}
+
+\begin{prop}
+  $x$ और $y$ में से बड़ा नंबर, यानी $\fn{max}(x,y)$, प्रिमिटिव रिकर्सिव है।
+\end{prop}
+
+\begin{proof}
+  $\fn{max}(x,y)$ को हम $+$ और $\tsub$ के कंपोज़िशन से ऐसे बना सकते हैं:
+\[
+  \fn{max}(x,y) \defis x + (y \tsub x).
+  \]
+  अगर बड़ा $x$ है, यानी $x \ge y$, तो $y \tsub x = 0$, इसलिए $x + (y \tsub x) = x + 0 = x$। अगर बड़ा $y$ है,
+  तो $y \tsub x = y - x$, और इसलिए $x + (y \tsub x) = x + (y - x) = y$।
+\end{proof}
+
+\begin{prop}
+  \ollabel{prop:min-pr}
+  $x$ और $y$ में से छोटा नंबर, यानी $\fn{min}(x,y)$, प्रिमिटिव रिकर्सिव है।
+\end{prop}
+
+\begin{proof}
+  इसका सबूत आप खुद दीजिए।
+\end{proof}
+
+\begin{prob}
+  \olref[cmp][rec][exa]{prop:min-pr} साबित कीजिए।
+\end{prob}
+
+\begin{prob}
+दिखाइए कि यह फंक्शन प्रिमिटिव रिकर्सिव है: \[
+f(x, y) =
+2^{(2^{\iddots^{2^{x}}})}\raisebox{1ex}{\bigg\rbrace}
+\raisebox{1ex}{\text {$y$ बार $2$}}\]
+\end{prob}
+
+\begin{prob}
+दिखाइए कि पूर्णांकों वाला भाग $d(x, y) = \lfloor x/y \rfloor$ (यानी वह भाग जिसमें दशमलव के बाद का सब कुछ छोड़ दिया
+जाता है) प्रिमिटिव रिकर्सिव है। $y = 0$ हो, तो हम तय कर लेते हैं कि $d(x, y) = 0$। प्रिमिटिव रिकर्शन और कंपोज़िशन
+से~$d$ की सीधी परिभाषा दीजिए।
+\end{prob}
+
+\begin{prop}
+प्रिमिटिव रिकर्सिव फंक्शनों का सेट इन दो ऑपरेशनों के तहत बंद है:
+\begin{enumerate}
+\item फाइनाइट जोड़: अगर $f(\vec x, z)$ प्रिमिटिव रिकर्सिव है, तो यह फंक्शन भी है:
+\[
+g(\vec x, y) \defis \sum_{z = 0}^y f(\vec x, z).
+\]
+\item फाइनाइट गुणनफल: अगर $f(\vec x, z)$ प्रिमिटिव रिकर्सिव है, तो यह फंक्शन भी है:
+\[
+h(\vec x, y) \defis \prod_{z = 0}^y f(\vec x, z).
+\]
+\end{enumerate}
+\end{prop}
+
+\begin{proof}
+जैसे, फाइनाइट जोड़ की रिकर्सिव परिभाषा इन समीकरणों से मिलती है:
+\begin{align*}
+  g(\vec x, 0) & = f(\vec x, 0)\\
+  g(\vec x, y+1) & = g(\vec x, y) + f(\vec x, y+1).
+\end{align*}
+\end{proof}
+
+
+\end{document}

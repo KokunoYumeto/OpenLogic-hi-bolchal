@@ -1,0 +1,187 @@
+% Part: normal-modal-logic
+% Chapter: completeness
+% Section: frame-completeness
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[hi-bolchal]{nml}{com}{fra}
+
+\olsection{फ्रेमों के हिसाब से कंप्लीटनेस}
+
+\Log{K} की कंप्लीटनेस थ्योरम को दूसरे मोडल सिस्टमों तक भी ले जाया जा सकता है, बस एक बार यह दिखा दें कि उस लॉजिक के
+कैनोनिकल मॉडल में उससे मेल खाता फ्रेम का गुण है।
+
+\begin{thm}\ollabel{thm:completeframeprops}
+  अगर किसी नॉर्मल मोडल लॉजिक $\Sigma$ में \olref{tab:correspondencetable} की बाईं तरफ का कोई !!{formula} है,
+  तो~$\Sigma$ के कैनोनिकल मॉडल में दाईं तरफ उसके सामने लिखा गुण है।
+\end{thm}
+
+\begin{table}[htp]
+  \centering
+    \begin{tabular}{| l || l |}
+      \hline
+      \emph{अगर $\Sigma$ में \dots\ है,} & \emph{तो $\Sigma$ का कैनोनिकल मॉडल \dots\ है:} \\
+      \hline \hline
+      \Ax{D}:\;\; $\Box!A \lif \Diamond !A$ & \quad सीरियल; \\
+      \hline
+      \Ax{T}:\;\; $\Box!A \lif !A$ &\quad  रिफ्लेक्सिव;\\
+      \hline
+      \Ax{B}: \;\;$!A \lif \Box\Diamond!A$ &\quad  सिमेट्रिक; \\
+      \hline
+      \Ax{4}: \;\; $\Box!A \lif \Box\Box!A$ & \quad ट्रांज़िटिव; \\
+      \hline 
+      \Ax{5}: \;\; $\Diamond !A \lif \Box\Diamond!A$& \quad यूक्लिडियन।\\
+      \hline
+    \end{tabular}
+    \caption{फॉर्मूले और गुण के मेल की बुनियादी बातें।}
+    \ollabel{tab:correspondencetable}
+\end{table}
+
+\begin{proof}
+  हम इन्हें एक-एक करके लेते हैं।
+
+  मान लीजिए $\Sigma$ में \Ax{D} है, और $\Delta \in W^\Sigma$। हमें दिखाना है कि ऐसा कोई $\Delta'$ है जिसके लिए
+  $R^\Sigma \Delta\Delta'$ हो। इसके लिए इतना दिखाना काफी है कि $\Box^{-1}\Delta$ एक $\Sigma$-टकराव-मुक्त सेट है। वजह यह है
+  कि तब लिंडेनबाउम के लेमा से एक कंप्लीट $\Sigma$-टकराव-मुक्त सेट $\Delta' \supseteq \Box^{-1}\Delta$ मिल जाता है, और
+  $R^\Sigma$ की परिभाषा \iftag{prvBox}{}{और \olref[mod]{lem:box-iff-diamond} }से $R^\Sigma \Delta\Delta'$। तो हम
+  उल्टा मानकर चलते हैं: मान लीजिए $\Box^{-1}\Delta$ एक $\Sigma$-टकराव-मुक्त सेट \emph{नहीं} है, यानी
+  $\Box^{-1}\Delta \Proves[\Sigma] \lfalse$। \olref[mod]{lem:box2} से $\Delta \Proves[\Sigma] \Box\lfalse$, और
+  $\Sigma$ में \Ax{D} है, इसलिए $\Delta \Proves[\Sigma] \Diamond\lfalse$ भी। लेकिन $\Sigma$ नॉर्मल है, इसलिए
+  $\Sigma \Proves \lnot\Diamond \lfalse$ (\olref[prf][nor]{prop:notDiamondBot}), और तब
+  $\Delta \Proves[\Sigma] \lnot\Diamond \lfalse$ भी। यह~$\Delta$ के टकराव-मुक्त होने के खिलाफ है।
+
+  अब मान लीजिए $\Sigma$ में \Ax{T} है, और $\Delta \in W^\Sigma$। हम दिखाना चाहते हैं कि $R^\Sigma \Delta\Delta$,
+  यानी\iftag{prvBox}{}{ \olref[mod]{lem:box-iff-diamond} से} $\Box^{-1}\Delta \subseteq \Delta$। लेकिन अगर
+  $\Box!A \in \Delta$, तो \Ax{T} से $!A \in \Delta$ भी, और यही हमें चाहिए था।
+
+  अब मान लीजिए $\Sigma$ में \Ax{B} है, और $\Delta$, $\Delta' \in W^\Sigma$ के लिए $R^\Sigma \Delta\Delta'$। हमें
+  दिखाना है कि $R^\Sigma \Delta'\Delta$, यानी\iftag{prvBox}{ $\Box^{-1}\Delta' \subseteq \Delta$।
+    \olref[mod]{lem:box-iff-diamond} से यह इसी के बराबर है कि}{} $\Diamond\Delta \subseteq \Delta'$। तो मान लीजिए
+  $!A \in \Delta$। \Ax{B} से $\Box\Diamond!A \in \Delta$ भी। हमने माना है कि
+  $R^\Sigma \Delta\Delta'$\iftag{prvBox}{। इससे}{; इससे और \olref[mod]{lem:box-iff-diamond} से} हमें
+  $\Box^{-1}\Delta \subseteq \Delta'$ मिलता है, और इसलिए $\Diamond!A \in \Delta'$, और यही दिखाना था।
+
+  अब मान लीजिए $\Sigma$ में \Ax{4} है, और $R^\Sigma \Delta_1\Delta_2$ और $R^\Sigma \Delta_2\Delta_3$, दोनों सही
+  हैं। हमें दिखाना है कि $R^\Sigma \Delta_1\Delta_3$। इन दोनों असंपशनों से\iftag{prvBox}{}{ और
+    \olref[mod]{lem:box-iff-diamond} से} हमें $\Box^{-1}\Delta_1 \subseteq \Delta_2$ भी मिलता है और
+  $\Box^{-1}\Delta_2 \subseteq \Delta_3$ भी। $R^\Sigma \Delta_1\Delta_3$ दिखाने के लिए
+  $\Box^{-1}\Delta_1 \subseteq \Delta_3$ दिखाना काफी है। तो मान लीजिए $!B \in \Box^{-1}\Delta_1$, यानी
+  $\Box!B \in \Delta_1$। \Ax{4} से $\Box\Box!B \in \Delta_1$ भी। अब उन्हीं असंपशनों से पहले तो
+  $\Box!B \in \Delta_2$ मिलता है, और फिर $!B \in \Delta_3$, और यही हमें चाहिए था।
+
+  अब मान लीजिए $\Sigma$ में \Ax{5} है, और $R^\Sigma \Delta_1\Delta_2$ और $R^\Sigma \Delta_1\Delta_3$, दोनों सही
+  हैं। हमें दिखाना है कि $R^\Sigma \Delta_2\Delta_3$। पहले असंपशन से\iftag{prvBox}{}{, और
+    \olref[mod]{lem:box-iff-diamond} से,} हमें $\Box^{-1}\Delta_1 \subseteq \Delta_2$ मिलता है। और दूसरा
+  असंपशन\iftag{prvBox}{ \olref[mod]{lem:box-iff-diamond} से}{} इसी के बराबर है कि
+  $\Diamond\Delta_3 \subseteq \Delta_1$। $R^\Sigma \Delta_2\Delta_3$ दिखाने के लिए\iftag{prvBox}{
+    (\olref[mod]{lem:box-iff-diamond} की वजह से) इतना दिखाना काफी है:}{ हमें यह दिखाना है:}
+  $\Diamond\Delta_3 \subseteq \Delta_2$। तो मान लीजिए $\Diamond!A \in \Diamond\Delta_3$, यानी $!A \in \Delta_3$।
+  दूसरे असंपशन से $\Diamond!A \in \Delta_1$, और \Ax{5} से $\Box\Diamond!A \in \Delta_1$ भी। लेकिन अब पहले असंपशन से
+  $\Diamond!A \in \Delta_2$ मिलता है, और यही हमें चाहिए था।
+  \end{proof}
+
+इससे हमें कई सिस्टमों की कंप्लीटनेस सीधे-सीधे मिल जाती है। जैसे, अब हमें पता है कि
+$\Log{S5} = \Log{KT5} = \Log{KTB4}$ सारे रिफ्लेक्सिव और यूक्लिडियन मॉडलों की क्लास के हिसाब से कोई नतीजा नहीं छोड़ता।
+और यह वही क्लास है जिसमें सारे रिफ्लेक्सिव, सिमेट्रिक और ट्रांज़िटिव मॉडल हैं।
+
+\begin{thm}\ollabel{thm:generaldet}
+  मान लीजिए $\mClass{C}_\Ax{D}$, $\mClass{C}_\Ax{T}$, $\mClass{C}_\Ax{B}$, $\mClass{C}_\Ax{4}$ और
+  $\mClass{C}_\Ax{5}$ इसी क्रम में सारे सीरियल, रिफ्लेक्सिव, सिमेट्रिक, ट्रांज़िटिव और यूक्लिडियन मॉडलों की क्लासें हैं।
+  तब \Ax{D}, \Ax{T}, \Ax{B}, \Ax{4} और \Ax{5} में से हम कोई भी साँचे $!A_1$, \dots, $!A_n$ लें, सिस्टम
+  $\Log{K}!A_1 \dots !A_n$ मॉडलों की क्लास
+  $\mClass{C} = \mClass{C}_{!A_1} \cap \dots \cap \mClass{C}_{!A_n}$ से तय होता है।
+\end{thm}
+
+\begin{prop}
+  मान लीजिए $\Sigma$ एक नॉर्मल मोडल लॉजिक है। तब:
+  \begin{enumerate}
+  \item\ollabel{prop:anotherfive-a}
+    अगर $\Sigma$ में साँचा $\Diamond!A \lif \Box
+    !A$ है, तो $\Sigma$ का कैनोनिकल मॉडल पार्शियल फंक्शन वाला है।
+  \item अगर $\Sigma$ में साँचा $\Diamond!A \liff \Box
+    !A$ है, तो $\Sigma$ का कैनोनिकल मॉडल फंक्शन वाला है।
+  \item अगर $\Sigma$ में साँचा $\Box\Box!A \lif \Box
+    !A$ है, तो $\Sigma$ का कैनोनिकल मॉडल कमज़ोर मायने में घना है।
+  \end{enumerate}
+(फ्रेमों के इन गुणों की परिभाषाएँ \olref[frd][acc]{tab:anotherfive} में हैं।)
+\end{prop}
+
+\begin{proof}
+  \begin{enumerate}
+  \item मान लीजिए $\Sigma$ में साँचा $\Diamond !A \lif
+    \Box !A$ है। $R^\Sigma$ पार्शियल फंक्शन वाला है, यह दिखाने के लिए हमें यह साबित करना है: $\Delta_1$, $\Delta_2$,
+    $\Delta_3 \in W^\Sigma$ कोई भी हों, अगर $R^\Sigma \Delta_1\Delta_2$ और $R^\Sigma \Delta_1\Delta_3$, तो
+    $\Delta_2=\Delta_3$। $R^\Sigma \Delta_1\Delta_2$ है, इसलिए $\Box^{-1}\Delta_1 \subseteq \Delta_2$; और
+    $R^\Sigma \Delta_1\Delta_3$ है, इसलिए $\Box^{-1}\Delta_1 \subseteq \Delta_3$ भी\iftag{prvBox}{}{ (दोनों
+      \olref[mod]{lem:box-iff-diamond} से)}। अगर हम $\Delta_2 \subseteq \Delta_3$ और
+    $\Delta_3 \subseteq \Delta_2$, दोनों पक्के कर दें, तो $\Delta_2=\Delta_3$ मिल जाएगा। पहले के लिए मान लीजिए
+    $!A \in \Delta_2$; तब $\Diamond!A \in \Delta_1$। साँचे से, और $\Delta_1$ के डिडक्शन के तहत बंद होने से,
+    $\Box!A \in \Delta_1$ भी। और हमने माना है कि $R^\Sigma \Delta_1\Delta_3$, इसलिए $!A \in \Delta_3$। दूसरे के
+    लिए भी यही दलील है।
+
+  \item यह हिस्से~\olref{prop:anotherfive-a} से, और \olref{thm:completeframeprops} में सीरियल होने के सबूत से, तुरंत
+    मिल जाता है।
+
+  \item मान लीजिए $\Sigma$ में साँचा $\Box\Box!A \lif \Box!A$ है। $R^\Sigma$ कमज़ोर मायने में घना है, यह दिखाने के लिए मान
+    लीजिए $R^\Sigma \Delta_1\Delta_2$। हमें दिखाना है कि ऐसा एक कंप्लीट $\Sigma$-टकराव-मुक्त सेट $\Delta_3$ है जिसके
+    लिए $R^\Sigma \Delta_1\Delta_3$ भी हो और $R^\Sigma \Delta_3\Delta_2$ भी। मान लीजिए:
+    \[
+    \Gamma = \Box^{-1}\Delta_1 \cup \Diamond\Delta_2.
+    \]
+    इतना दिखाना काफी है कि $\Gamma$ एक $\Sigma$-टकराव-मुक्त सेट है। तब लिंडेनबाउम के लेमा से उसे बढ़ाकर ऐसा कंप्लीट
+    $\Sigma$-टकराव-मुक्त सेट~$\Delta_3$ मिल जाता है कि $\Box^{-1}\Delta_1 \subseteq \Delta_3$ और
+    $\Diamond\Delta_2 \subseteq \Delta_3$, यानी $R^\Sigma \Delta_1\Delta_3$\iftag{prvBox}{}{
+      (\olref[mod]{lem:box-iff-diamond} से)} और $R^\Sigma \Delta_3\Delta_2$\iftag{prvBox}{
+      (\olref[mod]{lem:box-iff-diamond} से)}{}।
+
+    हम उल्टा मानकर चलते हैं: मान लीजिए $\Gamma$ टकराव-मुक्त नहीं है। तब ऐसे !!{formula}s $\Box!A_1$, \dots,
+    $\Box!A_n \in \Delta_1$ और $!B_1$, \dots,~$!B_m \in \Delta_2$ हैं कि
+    \[!A_1, \dots,
+    !A_n, \Diamond!B_1, \dots, \Diamond!B_m \Proves[\Sigma]
+    \lfalse.\]
+    $\Diamond (!B_1 \land \dots \land !B_m) \to
+    (\Diamond!B_1 \land \dots \land \Diamond!B_m)$ हर नॉर्मल मोडल लॉजिक में !!{derivable} है। इसलिए हम नीचे की दलील
+    दे सकते हैं, और वह~$\Delta_2$ के टकराव-मुक्त होने के खिलाफ जाती है:
+    \begin{align*}
+      !A_1, \dots, !A_n, & \Diamond!B_1, \dots,
+      \Diamond!B_m \Proves[\Sigma] \lfalse \\
+      !A_1, \dots,!A_n & \Proves[\Sigma] (\Diamond!B_1 \land
+      \dots \land \Diamond!B_m) \lif \lfalse\\
+      & \qquad\text{डिडक्शन थ्योरम से}\\
+      & \qquad\text{(\olref[prf][prp]{prop:derivabilityfacts}\olref[prf][prp]{prop:derivabilityfacts-deduction}), और \Taut{} से} \\
+      !A_1, \dots,!A_n & \Proves[\Sigma]
+      \Diamond(!B_1 \land
+      \dots \land !B_m) \lif \lfalse\\
+      & \qquad \text{क्योंकि $\Sigma$ नॉर्मल है} \\
+      !A_1, \dots,!A_n & \Proves[\Sigma]
+      \lnot\Diamond (!B_1 \land \dots \land !B_m)\\
+      & \qquad\text{\PL{} से} \\
+      !A_1, \dots,!A_n & \Proves[\Sigma]
+      \Box\lnot (!B_1 \land \dots \land !B_m)\\
+      & \qquad\text{$\lnot\Diamond$ की जगह $\Box\lnot$} \\
+      \Box!A_1, \dots,\Box!A_n
+      & \Proves[\Sigma] \Box\Box \lnot (!B_1 \land \dots \land !B_m)\\
+      & \qquad\text{\olref[mod]{lem:box1} से} \\
+      \Box!A_1, \dots,\Box!A_n
+      & \Proves[\Sigma]
+      \Box\lnot (!B_1 \land \dots \land !B_m)\\
+      &\qquad\text{साँचे $\Box\Box!A \lif \Box!A$ से} \\
+      \Delta_1 & \Proves[\Sigma]
+      \Box\lnot (!B_1 \land \dots \land !B_m)\\
+      &\qquad\text{मोनोटोनिसिटी से, \olref[prf][prp]{prop:derivabilityfacts}\olref[prf][prp]{prop:derivabilityfacts-monotonicity}} \\
+      & \Box\lnot (!B_1 \land \dots \land !B_m) \in \Delta_1\\
+      &\qquad\text{डिडक्शन के तहत बंद होने से}; \\
+      & \lnot (!B_1 \land \dots \land !B_m) \in \Delta_2\\
+      &\qquad \text{क्योंकि }
+      R^\Sigma \Delta_1\Delta_2. 
+    \end{align*}
+  \end{enumerate}
+\end{proof}
+
+इन उदाहरणों के बल पर कोई सोच सकता है कि मोडल लॉजिक का हर सिस्टम~$\Sigma$ ऐसा है जो \emph{कोई नतीजा नहीं छोड़ता}, इस मायने में:
+जिन फ्रेमों में $\Sigma$ की हर थ्योरम वैलिड है, उन सबमें जो भी फॉर्मूला वैलिड हो, वह उस सिस्टम से निकाला जा सकता है।
+अफसोस, ऐसे सिस्टम बहुत हैं जो इस मायने में कुछ नतीजे छोड़ देते हैं।
+
+\end{document}

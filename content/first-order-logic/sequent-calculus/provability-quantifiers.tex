@@ -1,0 +1,53 @@
+% Part: first-order-logic
+% Chapter: sequent-calculus
+% Section: provability-quantifiers
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[hi-bolchal]{fol}{seq}{qpr}
+\olsection{निकाला जा सकना और क्वांटिफायर}
+
+\begin{explain}
+  कंप्लीटनेस थ्योरम के लिए यह भी ज़रूरी है कि सीक्वेंट कैलकुलस के नियमों से~$\Proves$ के बारे
+  में वे बातें मिलें जो हम इस सेक्शन में साबित कर रहे हैं।
+\end{explain}
+
+\begin{thm}
+\ollabel{thm:strong-generalization} अगर $c$ ऐसा कॉन्स्टेंट है जो न $\Gamma$ में आता है, न $!A(x)$ में, और $\Gamma \Proves
+!A(c)$, तो $\Gamma \Proves \lforall[x][!A(x)]$।
+\end{thm}
+
+\begin{proof}
+मान लीजिए किसी फाइनाइट $\Gamma_0 \subseteq \Gamma$ के लिए $\pi_0$ सीक्वेंट $\Gamma_0 \Sequent !A(c)$ का
+$\Log{LK}$-!!{derivation} है। उसके नीचे $\RightR{\lforall}$ नियम लगा दें, तो हमें $\Gamma_0 \Sequent \lforall[x][!A(x)]$ का
+!!{derivation} मिल जाता है। $c$ न $\Gamma$ में आता है, न $!A(x)$ में, इसलिए आइगनवेरिएबल की शर्त पूरी होती है।
+\end{proof}
+
+\begin{prop}
+\ollabel{prop:provability-quantifiers}
+\begin{tagenumerate}{prvEx,prvAll}
+\tagitem{prvEx}{$!A(t) \Proves \lexists[x][!A(x)]$।}{}
+\tagitem{prvAll}{$\lforall[x][!A(x)] \Proves !A(t)$।}{}
+\end{tagenumerate}
+\end{prop}
+
+\begin{proof}
+\begin{tagenumerate}{prvEx,prvAll}
+\tagitem{prvEx}{सीक्वेंट $!A(t) \Sequent \lexists[x][!A(x)]$ निकाला जा सकता है:
+  \begin{prooftree}
+    \Axiom$!A(t) \fCenter !A(t)$
+    \RightLabel{\RightR{\lexists}}
+    \UnaryInf$!A(t) \fCenter \lexists[x][!A(x)]$
+    \end{prooftree}}{}
+\tagitem{prvAll}{सीक्वेंट $\lforall[x][!A(x)] \Sequent !A(t)$ निकाला जा सकता है:
+  \begin{prooftree}
+    \Axiom$!A(t) \fCenter !A(t)$
+    \RightLabel{\LeftR{\lforall}}
+    \UnaryInf$\lforall[x][!A(x)] \fCenter !A(t)$
+    \end{prooftree}}{}
+\end{tagenumerate}
+\end{proof}
+
+\end{document}

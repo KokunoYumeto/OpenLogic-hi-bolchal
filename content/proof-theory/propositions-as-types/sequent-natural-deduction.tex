@@ -1,0 +1,116 @@
+% part: intuitionistic-logic
+% chapter: propositions-as-types
+% section: sequent-natural-deduction
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[hi-bolchal]{int}{pty}{snd}
+
+\olsection{सीक्वेंटों वाला नेचुरल डिडक्शन}
+
+अगर नेचुरल डिडक्शन का कोई ऐसा !!{derivation} है जिसके !!{undischarged} असंपशन $\Gamma$ हैं और निष्कर्ष $!A$, तो हम $\Gamma
+\Sequent !A$ लिखेंगे; और अगर $\Gamma$ खाली है, तो $\Sequent !A$।
+
+$\Gamma \cup \{!A_1, \dots, !A_n\}$ के लिए हम $\Gamma, !A_1, \dots, !A_n$ लिखते हैं, और $\Gamma \cup \Delta$ के लिए
+$\Gamma, \Delta$।
+
+गौर कीजिए: मान लीजिए $\Gamma \Sequent !A \land !A$ है, यानी हमारे पास ऐसा !!{derivation} है जिसके !!{undischarged} असंपशन
+$\Gamma$ हैं और आखिरी !!{formula} $!A \land !A$ है। तब उसके नीचे $\Elim{\land}$ लगाकर हमें ऐसा !!{derivation} मिल सकता है
+जिसके !!{undischarged} असंपशन वही हैं और निष्कर्ष $!A$ है। दूसरे शब्दों में, अगर $\Gamma \Sequent !A \land !B$, तो $\Gamma
+\Sequent !A$।
+\begin{prooftree}
+  \Axiom$\Gamma \fCenter !A \land !B$
+  \RightLabel{$\Elim{\land}$}
+  \UnaryInf$\Gamma \fCenter !A$
+  \DisplayProof\qquad\bottomAlignProof
+  \Axiom$\Gamma \fCenter !A \land !B$
+  \RightLabel{$\Elim{\land}$}
+  \UnaryInf$\Gamma \fCenter !B$
+\end{prooftree}
+लेबल $\Elim{\land}$ इशारा करता है कि इसका रिश्ता नेचुरल डिडक्शन के उसी नाम वाले नियम से है।
+
+इसी तरह, मान लीजिए $\Gamma, !A \Sequent !B$ है, यानी हमारे पास ऐसा !!{derivation} है जिसके !!{undischarged} असंपशन $\Gamma,
+!A$ हैं और आखिरी !!{formula}~$!B$ है। अगर हम $\Intro{\lif}$ नियम लगाएँ, तो हमें ऐसा !!{derivation} मिलता है जिसके
+!!{undischarged} असंपशन $\Gamma$ हैं और आखिरी !!{formula} $!A \lif !B$ है, यानी $\Gamma \Sequent !A \lif !B$। ध्यान दीजिए, इस तरह लिखने से असंपशनों का निपटना और साफ दिखने लगा है।
+\begin{prooftree}
+  \Axiom $\Gamma, !A \fCenter !B$
+  \RightLabel{$\Intro{\lif}$}
+  \UnaryInf $\Gamma \fCenter !A \lif !B$
+\end{prooftree}
+
+इसी ढंग से हम दूसरे नियमों से भी निष्कर्ष तक पहुँच सकते हैं। पूरा लिखें, तो वे ये हैं:
+\begin{gather*}
+  \Axiom $\Gamma \fCenter !A$
+  \Axiom $\Delta \fCenter !B$
+  \RightLabel{$\Intro{\land}$}
+  \BinaryInf $\Gamma,\Delta \fCenter !A \land !B$
+  \DisplayProof\\
+  \Axiom $\Gamma \fCenter !A \land !B$
+  \RightLabel{$\Elim{\land}_1$}
+  \UnaryInf $\Gamma \fCenter !A$
+  \DisplayProof
+  \qquad
+  \Axiom $\Gamma \fCenter !A \land !B$
+  \RightLabel{$\Elim{\land}_2$}
+  \UnaryInf $\Gamma \fCenter !B$
+  \DisplayProof
+  \\
+  \Axiom $\Gamma \fCenter !A$
+  \RightLabel{$\Intro{\lor}_1$}
+  \UnaryInf $\Gamma \fCenter !A \lor !B$
+  \DisplayProof\qquad
+  \Axiom $\Gamma \fCenter !B$
+  \RightLabel{$\Intro{\lor}_2$}
+  \UnaryInf $\Gamma \fCenter !A \lor !B$
+  \DisplayProof\\
+  \Axiom $\Gamma \fCenter !A \lor !B$
+  \Axiom $\Delta, !A \fCenter !C$
+  \Axiom $\Delta', !B \fCenter !C$
+  \RightLabel{$\Elim{\lor}$}
+  \TrinaryInf $\Gamma, \Delta, \Delta' \fCenter !C$
+  \DisplayProof
+  \\
+  \Axiom $\Gamma, !A \fCenter !B$
+  \RightLabel{$\Intro{\lif}$}
+  \UnaryInf $\Gamma \fCenter !A \lif !B$
+  \DisplayProof
+  \qquad
+  \Axiom $\Delta \fCenter !A \lif !B$
+  \Axiom $\Gamma \fCenter !A$
+  \RightLabel{$\Elim{\lif}$}
+  \BinaryInf $\Gamma, \Delta \fCenter !B$
+  \DisplayProof
+  \\
+  \Axiom $\Gamma \fCenter \lfalse$
+  \RightLabel{$\FalseInt$}
+  \UnaryInf $\Gamma \fCenter !A$
+  \DisplayProof
+\end{gather*}
+
+हर असंपशन~$!A$ अकेला ही एक !!{derivation} है, जो~$!A$ से शुरू होता है और $!A$ पर ही खत्म, यानी $!A \Sequent !A$ हमेशा सही है।
+
+\begin{prooftree}
+  \AxiomC{$ $}
+  \UnaryInfC{$!A \fCenter !A$}
+\end{prooftree}
+
+ये सारे नियम मिलकर एक ऐसा कैलकुलस माने जा सकते हैं जो बताता है कि नेचुरल डिडक्शन के कौन-कौन से !!{derivation}s होते हैं। इन्हें
+नेचुरल डिडक्शन को लिखने का एक दूसरा ढंग भी माना जा सकता है, जिसमें हर कदम पर सिर्फ वही !!{formula} दर्ज नहीं होता जो निकाला गया,
+वे !!{undischarged} असंपशन भी दर्ज होते हैं जिनसे वह निकाला गया।
+
+\begin{prooftree}
+  \Axiom$!A \fCenter !A$
+  \UnaryInf $!A \fCenter !A \lor (!A \lif \lfalse)$
+  \Axiom $!B \fCenter !B$
+  \BinaryInf$!A, !B\lif \fCenter \lfalse$
+  \UnaryInf$(!B \fCenter !A \lif \lfalse$
+  \UnaryInf$( !B \fCenter !A \lor (!A \lif \lfalse)$
+  \Axiom$(!B \fCenter !B$
+  \BinaryInf$(!B \fCenter \lfalse$
+  \UnaryInf$\fCenter !B \lif \lfalse$
+\end{prooftree}
+यहाँ $(!A \lor (!A \lif \lfalse))\lif \lfalse$ को छोटे में $!B$ लिखा है।
+
+\end{document}

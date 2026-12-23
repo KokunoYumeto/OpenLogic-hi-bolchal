@@ -1,0 +1,85 @@
+% part: intuitionistic-logic
+% chapter: propositions-as-types
+% section: terms-to-proofs
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[hi-bolchal]{int}{pty}{tp}
+
+\olsection{प्रूफ टर्म से वापस \usetoken{P}{derivation} तक}
+
+अब दूसरी दिशा देखते हैं: प्रूफ टर्म~$N$ का वापस \Log{N2i} के !![obl]{proof} में अनुवाद। हर टर्म के लिए यह तभी हो सकता है जब साथ
+में एक कॉन्टेक्स्ट भी हो, जिसमें दिए हुए प्रूफ टर्म के हर खुले वेरिएबल~$x$ के लिए एक जोड़ी $x : !A$ हो। लेकिन शुरू हम ऐसे उदाहरण
+से करते हैं जिसमें कोई खुला वेरिएबल नहीं है, यानी इस टर्म से:
+\[
+\lambd[\typeof{x}{!A \land
+  !B}][\pair{\proj{2}{x}}{\proj{1}{x}}]
+\]
+इसकी शक्ल $\lambd[\typeof{x}{!A \land !B}][N_1]$ है। \Log{tN2i} में ऐसी शक्ल का टर्म सिर्फ एक ही नियम से बनता
+है,~\Intro{\lif} से। इसलिए हम जानते हैं कि~$N$ जिस !![obl]{proof} का कोड है, उसे~\Intro{\lif} पर ही खत्म होना है, यानी उसका आखिरी हिस्सा यह है:
+  \[
+  \Axiom$x : !A\land !B \fCenter \pair{\proj{2}{x}}{\proj{1}{x}} : 
+    !C$
+  \RightLabel{\Intro\lif}
+  \UnaryInf$\fCenter \lambd[\typeof{x}{!A \land
+  !B}][\pair{\proj{2}{x}}{\proj{1}{x}}] : (!A \land !B) \lif !C$
+  \DisplayProof
+  \]
+$!C$ क्या है, यह हम अभी नहीं जानते। लेकिन इतना जानते हैं कि पहला हिस्सा $!A \land !B$ है, और आधार के कॉन्टेक्स्ट में $x:!A
+\land !B$ होना ही चाहिए।
+
+अब आधार के साथ वाला प्रूफ टर्म तो पहले से तय है: $\pair{\proj{2}{x}}{\proj{1}{x}}$। \emph{वह} जिस !![obl]{proof} का कोड है,
+उसे \Intro{\land} पर खत्म होना है। $!C$ क्या है, यह हम अब भी नहीं जानते, लेकिन वह~\Intro{\land} का निष्कर्ष है, इसलिए वह
+``और'' वाला फॉर्मूला ही होगा, यानी $!C \ident (!C_1 \land !C_2)$। चलिए, आगे खड़ा करते हैं:
+  \[
+  \Axiom$x : !A\land !B \fCenter \proj{2}{x} : !C_1$
+  \Axiom$x : !A\land !B \fCenter \proj{1}{x} : !C_2$
+  \RightLabel{\Intro\land}
+  \BinaryInf$x : !A\land !B \fCenter \pair{\proj{2}{x}}{\proj{1}{x}} : 
+    !C_1 \land !C_2$
+  \RightLabel{\Intro\lif}
+  \UnaryInf$\fCenter \lambd[\typeof{x}{!A \land
+  !B}][\pair{\proj{2}{x}}{\proj{1}{x}}] : (!A \land !B) \lif (!C_1 \land !C_2)$
+  \DisplayProof
+  \]
+प्रूफ टर्म $\pi_2(x)$ का मतलब है कि बाईं तरफ का सबसे ऊपर वाला सीक्वेंट \Elim{\land}[2] से मिला था, यानी उसके आधार की शक्ल $!D
+\land !C_1$ है। दाईं तरफ हम यह तय कर सकते हैं कि $!C_2$ तक पहुँचाने वाला कदम \Elim{\land}[1] ही है, और उसके आधार की शक्ल
+$!C_2 \land !E$ है।
+  \[
+  \Axiom$x : !A\land !B \fCenter x: !D\land !C_1$
+  \RightLabel{\Elim\land[2]}
+  \UnaryInf$x : !A\land !B \fCenter \proj{2}{x} : !C_1$
+  \Axiom$x : !A\land !B \fCenter x: !C_2\land !E$
+  \RightLabel{\Elim\land[1]}
+  \UnaryInf$x : !A\land !B \fCenter \proj{1}{x} : !C_2$
+  \RightLabel{\Intro\land}
+  \BinaryInf$x : !A\land !B \fCenter \pair{\proj{2}{x}}{\proj{1}{x}} : 
+    !C_1 \land !C_2$
+  \RightLabel{\Intro\lif}
+  \UnaryInf$\fCenter \lambd[\typeof{x}{!A \land
+  !B}][\pair{\proj{2}{x}}{\proj{1}{x}}] : (!A \land !B) \lif (!C_1 \land !C_2)$
+  \DisplayProof
+  \]
+सबसे ऊपर के सीक्वेंटों के प्रूफ टर्म अब वेरिएबल हैं, इसलिए हम जानते हैं कि ये सीक्वेंट एक्सियम ही होंगे। इससे $!C_1$, $!C_2$,
+$!D$ और $!E$ तय हो जाते हैं: $!D \ident !A$ और $!C_1 \ident !B$, वरना बाईं तरफ का सीक्वेंट एक्सियम नहीं है; और $!C_2
+\ident !A$ और $!E \ident !B$, वरना दाईं तरफ का नहीं है। लीजिए, पूरा !!{proof} वापस मिल गया:
+  \[
+  \Axiom$x : !A\land !B \fCenter x: !A\land !B$
+  \RightLabel{\Elim\land[2]}
+  \UnaryInf$x : !A\land !B \fCenter \proj{2}{x} : !B$
+  \Axiom$x : !A\land !B \fCenter x: !A\land !B$
+  \RightLabel{\Elim\land[1]}
+  \UnaryInf$x : !A\land !B \fCenter \proj{1}{x} : !A$
+  \RightLabel{\Intro\land}
+  \BinaryInf$x : !A\land !B \fCenter \pair{\proj{2}{x}}{\proj{1}{x}} : 
+    !B \land !A$
+  \RightLabel{\Intro\lif}
+  \UnaryInf$\fCenter \lambd[\typeof{x}{!A \land
+  !B}][\pair{\proj{2}{x}}{\proj{1}{x}}] : (!A \land !B) \lif (!B \land !A)$
+  \DisplayProof
+  \]
+
+
+\end{document}

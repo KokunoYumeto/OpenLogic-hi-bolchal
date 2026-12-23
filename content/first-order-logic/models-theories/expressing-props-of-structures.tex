@@ -1,0 +1,51 @@
+% Part: first-order-logic
+% Chapter: models-theories
+% Section: expressing-props-of-structures
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[hi-bolchal]{fol}{mat}{exs}
+
+\olsection{स्ट्रक्चरों के गुण वाक्यों में कहना}
+
+\begin{explain}
+फंक्शनों और रिलेशनों पर शर्तें लिख पाना, या यूँ कहें कि यह कह पाना कि किसी स्ट्रक्चर के फंक्शन और रिलेशन ये शर्तें पूरी
+करते हैं, अक्सर काम का भी होता है और अहम भी। जैसे, भाषा के कुछ !!{structure}s ऐसे हैं जो उस ``मतलब'' को ``पकड़ते'' हैं
+जो हम !![obl]{predicate}s को देना चाहते हैं, और कुछ नहीं पकड़ते। हम चाहेंगे कि इन दोनों में फर्क करने का कोई तरीका हमारे
+पास हो। बेशक, हमें पूरी छूट है कि हम जिन !![obl]{structure}s को चाहें, अपने ``मनचाहे'' ठहरा दें। हम कह सकते हैं कि
+!!{predicate}~$\le$ का मतलब कोई ऑर्डर ही हो, या यह कि हमें~$\Lang L$ के सिर्फ उन मतलबों में दिलचस्पी है जिनमें डोमेन
+सेटों से बना हो और $\Obj \in$ का मतलब ``का !!{element} है'' वाला रिलेशन हो। लेकिन क्या यह काम हम खुद भाषा के
+!![obl]{sentence}s से ले सकते हैं? दूसरे शब्दों में, !!{structure}~$\Struct M$ पर कौन-सी शर्तें हम~$\Struct M$ की भाषा
+के एक !![obl]{sentence} से (या शायद !![obl]{sentence}s के एक सेट से) कह सकते हैं? कुछ शर्तें ऐसी हैं जो हम नहीं कह
+पाएँगे। जैसे,~$\Lang L_A$ में ऐसा कोई वाक्य नहीं है जो !!{structure}~$\Struct M$ में सिर्फ तभी सच हो जब $\Domain M =
+\Nat$ हो। ``डोमेन में सिर्फ नेचुरल नंबर हैं'', यह हम नहीं कह सकते। लेकिन !![obl]{structure}s की ``बनावट के कुछ गुण''
+ऐसे हैं जो शायद हम कह सकें। !![obl]{structure}s के कौन-से गुण हम !![obl]{sentence}s से कह सकते हैं? या इसी सवाल को
+यूँ पूछिए: !![obl]{structure}s के कौन-से संग्रह ऐसे हैं जिन्हें हम यह कहकर बता सकें कि इनमें फलाँ !!{sentence} (या
+!![obl]{sentence}s का फलाँ सेट) सच है?
+\end{explain}
+
+\begin{defn}[सेट का मॉडल]
+मान लीजिए $\Gamma$ भाषा~$\Lang L$ के !![obl]{sentence}s का एक सेट है। हम कहते हैं कि !!{structure}~$\Struct M$
+\emph{सेट~$\Gamma$ का मॉडल है}, अगर हर $!A \in \Gamma$ के लिए $\Sat{M}{!A}$ हो।
+\end{defn}
+
+\begin{ex}
+वाक्य $\lforall[x][x \le x]$ स्ट्रक्चर~$\Struct M$ में तभी और सिर्फ तभी सच है जब $\Assign{\le}{M}$ रिफ्लेक्सिव
+रिलेशन हो। वाक्य $\lforall[x][\lforall[y][((x \le y \land y \le x) \lif x = y)]]$ स्ट्रक्चर~$\Struct M$ में तभी और
+सिर्फ तभी सच है जब $\Assign{\le}{M}$ एंटी-सिमेट्रिक हो। वाक्य $\lforall[x][\lforall[y][\lforall[z][((x \le y \land
+y \le z) \lif x \le z)]]]$ स्ट्रक्चर~$\Struct M$ में तभी और सिर्फ तभी सच है जब $\Assign{\le}{M}$ ट्रांज़िटिव हो। तो
+इन तीनों का सेट लीजिए:
+\begin{align*}
+\{\quad &\lforall[x][x \le x], \\
+   & \lforall[x][\lforall[y][((x \le y \land y \le
+    x) \lif x = y)]], \\
+   &\lforall[x][\lforall[y][\lforall[z][((x \le y
+      \land y \le z) \lif x \le z)]]] \quad \}
+\end{align*}
+इसके मॉडल ठीक वे स्ट्रक्चर हैं जिनमें~$\Assign{\le}{M}$ रिफ्लेक्सिव, एंटी-सिमेट्रिक और ट्रांज़िटिव हो, यानी पार्शियल
+ऑर्डर हो। इसलिए इन वाक्यों को हम \emph{पार्शियल ऑर्डरों की फर्स्ट-ऑर्डर थ्योरी} के एक्सियम मान सकते हैं।
+\end{ex}
+
+\end{document}

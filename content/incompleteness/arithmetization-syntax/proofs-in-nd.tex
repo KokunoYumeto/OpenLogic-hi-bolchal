@@ -1,0 +1,221 @@
+% Part: incompleteness
+% Chapter: arithmetization-syntax
+% Section: proofs-in-nd
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[hi-bolchal]{inc}{art}{pnd}
+\olsection{नेचुरल डिडक्शन में \usetoken{P}{derivation}, नंबरों की शक्ल में}
+
+\begin{explain}
+!![obl]{derivation}s को अंकगणित में लाना है, तो उन्हें नंबरों से दिखाना होगा। अब !!{derivation}s !![obl]{formula}s के पेड़ हैं, और उनमें जहाँ-जहाँ नियम लगता है वहाँ एक या दो लेबल भी लिखे होते हैं। इसलिए सबसे सीधा रास्ता यह है कि उन्हें रिकर्सिव ढंग से दिखाया जाए: !!{derivation} को हम एक टपल से दिखाते हैं, जिसके हिस्से
+ये हैं: आखिरी नियम के आधारों तक ले जाने वाले सीधे सब-!![obl]{derivation}s (यानी अंदर के छोटे !![obl]{derivation}s) की गिनती, इन सब-!![obl]{derivation}s के कोड, आखिरी !!{formula}, आखिरी नियम पर लगा निपटाने का लेबल, और एक नंबर जो बताता है कि आखिरी नियम किस किस्म का है।
+\end{explain}
+
+\begin{defn}
+  अगर $\delta$ नेचुरल डिडक्शन का !!a{derivation} है, तो $\Gn{\delta}$ की परिभाषा इंडक्शन से ऐसे दी जाती है:
+  \begin{enumerate}
+  \item 
+    अगर $\delta$ में सिर्फ असंपशन~$!A$ है, तो $\Gn{\delta}$ की वैल्यू $\tuple{0, \Gn{!A}, n}$ है। असंपशन !!{undischarged} हो तो नंबर~$n$ की वैल्यू~$0$ है, और नहीं तो उसका लेबल, जो एक नंबर होता है।
+  \item 
+    अगर $\delta$ के आखिर में ऐसा नियम लगा है जिसके शून्य, एक, दो या तीन आधार हैं, तो $\Gn{\delta}$ यह है (आधारों की गिनती के इसी क्रम में):
+    \begin{align*}
+      & \tuple{0, \Gn{!A}, n, k}, \\
+      & \tuple{1, \Gn{\delta_1}, \Gn{!A}, n, k}, \\
+      & \tuple{2, \Gn{\delta_1}, \Gn{\delta_2}, \Gn{!A}, n, k}, \text{ या}\\
+      & \tuple{3, \Gn{\delta_1}, \Gn{\delta_2}, \Gn{\delta_3}, \Gn{!A}, n,
+        k},
+    \end{align*}
+    यहाँ $\delta_1$, $\delta_2$, $\delta_3$ वे सब-!!{derivation}s हैं जिनके आखिर में $\delta$ के आखिरी नियम के आधार हैं; $!A$ इस आखिरी नियम का निष्कर्ष है; $n$ उस पर लगा निपटाने का लेबल है (और अगर वह नियम कोई असंपशन नहीं निपटाता, तो $0$); और $k$~नीचे की टेबल से मिलता है, इस हिसाब से कि आखिर में कौन-सा नियम लगा।
+  
+    \begin{tabular}{lccccccc}
+      \text{नियम:} & \Intro{\land} & \Elim{\land} & \Intro{\lor} & \Elim{\lor} \\
+      $k$: & 1 & 2 & 3 & 4  \\[1.5ex]
+      \text{नियम:} &  \Intro{\lif} & \Elim{\lif} & \Intro{\lnot} & \Elim{\lnot} \\
+      $k$: & 5 & 6 & 7 & 8 \\[1.5ex]
+      \text{नियम:}  &  \FalseInt & \FalseCl & \Intro{\lforall} & \Elim{\lforall} \\
+      $k$: & 9 & 10 & 11 & 12 \\[1.5ex]
+      \text{नियम:} & \Intro{\lexists} & \Elim{\lexists} & \Intro{\eq} & \Elim{\eq} \\
+      $k$: & 13 & 14 & 15 & 16 
+    \end{tabular}
+  \end{enumerate}
+\end{defn}
+
+\begin{ex}
+  यह बहुत सीधा-सादा !!{derivation} देखिए:
+  \begin{prooftree}
+    \AxiomC{$\Discharge{!A \land !B}{1}$}
+    \RightLabel{\Elim{\land}}
+    \UnaryInfC{$!A$}
+    \DischargeRule{\Intro{\lif}}{1}
+    \UnaryInfC{$(!A \land !B) \lif !A$}
+  \end{prooftree}
+  यहाँ असंपशन का ग्योडेल नंबर $d_0 = \tuple{0, \Gn{!A \land !B}, 1}$ होगा। जो !!{derivation}~$\Elim{\land}$ के निष्कर्ष पर खत्म होता है, उसका ग्योडेल नंबर $d_1 = \tuple{1, d_0, \Gn{!A}, 0, 2}$ होगा ($1$ इसलिए कि $\Elim{\land}$ का एक आधार है, फिर निष्कर्ष~$!A$ का ग्योडेल नंबर, $0$ इसलिए कि कोई असंपशन नहीं निपटा,
+  और $2$ वह नंबर है जो $\Elim{\land}$ का कोड है)। तब पूरे !![obl]{derivation} का ग्योडेल नंबर $\tuple{1, d_1, \Gn{((!A \land !B) \lif !A)}, 1, 5}$ है, यानी
+  \[
+  \tuple{1, \tuple{1, \tuple{0, \Gn{(!A \land !B)}, 1}, \Gn{!A}, 0, 2},
+    \Gn{((!A \land !B) \lif !A)}, 1, 5}.
+  \]
+\end{ex}
+
+\begin{explain}
+!![obl]{derivation}s को नंबरों से दिखाने का तरीका तय हो गया। अब हमें यह भी दिखाना है कि ऐसे !![obl]{derivation}s के ग्योडेल नंबरों के साथ हम प्रिमिटिव रिकर्सिव ढंग से काम कर सकते हैं, और उनके अहम गुण और रिलेशन कह सकते हैं। कुछ ऑपरेशन सीधे-सादे हैं: जैसे, !!{derivation} का ग्योडेल नंबर~$d$ दिया हो, तो $\fn{EndFmla}(d) =
+(d)_{(d)_0+1}$ हमें उसके आखिरी !![obl]{formula} का ग्योडेल नंबर दे देता है, $\fn{DischargeLabel}(d) = (d)_{(d)_0 + 2}$ निपटाने का लेबल दे देता है, और $\fn{LastRule}(d) = (d)_{(d)_0 + 3}$ वह नंबर जो आखिरी नियम की किस्म बताता है। कुछ और बातें इससे कहीं मुश्किल हैं। लेकिन उनका खाका तो हम खींच ही देंगे। हमारी मंज़िल यह दिखाना है कि
+``$\delta$ एक ऐसा !!{derivation} है जो~$\Gamma$ से~$!A$ तक पहुँचता है'', यह $\delta$ और~$!A$ के ग्योडेल नंबरों के बीच एक प्रिमिटिव रिकर्सिव रिलेशन है।
+\end{explain}
+
+\begin{prop}
+  ये रिलेशन प्रिमिटिव रिकर्सिव हैं:
+  \begin{enumerate}
+  \item !![obl]{derivation}~$\delta$ में $!A$ लेबल~$n$ वाले असंपशन के तौर पर आता है।
+  \item $\delta$ में लेबल~$n$ वाले सारे असंपशन~$!A$ ही हैं (यानी~$\delta$ में लेबल~$n$ से हम असंपशन~$!A$ को निपटा सकते हैं)।
+  \end{enumerate}
+\end{prop}
+
+\begin{proof}
+  हमें दिखाना है कि !![obl]{formula}s के ग्योडेल नंबरों और !![obl]{derivation}s के ग्योडेल नंबरों के बीच इनसे जुड़े रिलेशन प्रिमिटिव रिकर्सिव हैं।
+  \begin{enumerate}
+  \item हम दिखाना चाहते हैं कि $\fn{Assum}(x, d, n)$ प्रिमिटिव रिकर्सिव है। वह तब सही है जब $x$ ग्योडेल नंबर~$d$ वाले !![obl]{derivation} के किसी ऐसे असंपशन का ग्योडेल नंबर हो जिसका लेबल~$n$ है। यह बात तब होती है जब ग्योडेल नंबर~$\tuple{0, x, n}$ वाला !!{derivation}~$d$ का सब-!!{derivation} हो। ध्यान दीजिए कि
+    !![obl]{derivation}s के कोड का हमारा तरीका पेड़ों के उसी कोड का एक खास केस है जो \olref[cmp][rec][tre]{sec} में आया था। इसलिए प्रिमिटिव रिकर्सिव फंक्शन $\fn{SubtreeSeq}(d)$ हमें~$d$ के सारे सब-!![obl]{derivation}s के ग्योडेल नंबरों का एक सीक्वेंस दे देता है (जिसकी लंबाई ज़्यादा से ज़्यादा $d$ है)। तो परिभाषा यूँ दी जा
+सकती है:
+    \[
+    \fn{Assum}(x, d, n) \defiff \bexists{i<d}{(\fn{SubtreeSeq}(d))_i =
+      \tuple{0, x, n}}.
+    \]
+  \item हम दिखाना चाहते हैं कि $\fn{Discharge}(x, d, n)$ प्रिमिटिव रिकर्सिव है। वह तब सही है जब ग्योडेल नंबर~$d$ वाले !![obl]{derivation} में लेबल~$n$ वाले सारे असंपशन वही !!{formula} हों जिसका ग्योडेल नंबर~$x$ है। लेकिन यह रिलेशन तभी और सिर्फ तभी सही है जब $\bforall{y<d}{(\fn{Assum}(y, d, n) \lif y
+      = x)}$।
+  \end{enumerate}
+\end{proof}
+
+\begin{prop}
+  \ollabel{prop:followsby}
+  गुण $\fn{Correct}(d)$, जो तभी और सिर्फ तभी सही है जब ग्योडेल नंबर~$d$ वाले !!{derivation}~$\delta$ का आखिरी नियम सही लगा हो, प्रिमिटिव रिकर्सिव है।
+\end{prop}
+
+\begin{proof}
+  यहाँ हमें दिखाना है कि नतीजा निकालने के हर नियम~$R$ के लिए रिलेशन $\fn{FollowsBy}_R(d)$ प्रिमिटिव रिकर्सिव है। $\fn{FollowsBy}_R(d)$ तभी और सिर्फ तभी सही है जब $d$ किसी !!{derivation}~$\delta$ का ग्योडेल नंबर हो, और~$\delta$ का आखिरी !!{formula}~$\delta$ के सीधे सब-!![obl]{derivation}s से नियम~$R$ को सही ढंग से लगाने पर निकलता
+हो।
+
+  एक सीधा-सादा केस नियम \Intro{\land} का है। अगर $\delta$ के आखिर में $\Intro{\land}$ सही लगा है, तो वह ऐसा दिखता है:
+  \begin{prooftree}
+    \AxiomC{}
+    \RightLabel{$\delta_1$}
+    \DeduceC{$!A$}
+    
+    \AxiomC{}
+    \RightLabel{$\delta_2$}
+    \DeduceC{$!B$}
+
+    \RightLabel{\Intro\land}
+    \BinaryInfC{$!A \land !B$}
+  \end{prooftree}
+  तब~$\delta$ का ग्योडेल नंबर~$d$ यह है: $\tuple{2, d_1, d_2, \Gn{(!A \land !B)}, 0, k}$, जहाँ $\fn{EndFmla}(d_1) = \Gn{!A}$, $\fn{EndFmla}(d_2) = \Gn{!B}$, $n=0$ और $k=1$। तो $\fn{FollowsBy}_{\Intro\land}(d)$ की परिभाषा यूँ दी जा सकती है:
+  \begin{multline*}
+    (d)_0 = 2 \land \fn{DischargeLabel}(d) = 0 \land \fn{LastRule}(d) = 1 \land {}\\
+    \fn{EndFmla}(d) = {}\\
+    \Gn{(} \concat \fn{EndFmla}((d)_1) \concat \Gn{\land}
+    \concat \fn{EndFmla}((d)_2) \concat \Gn{)}.
+  \end{multline*}
+
+  एक और सीधा-सादा उदाहरण नियम $\Intro\eq$ है। इसका कोई आधार नहीं है, इसलिए असंपशनों की तरह यहाँ भी $(d)_0 = 0$ है। इसमें निपटाने का लेबल भी नहीं है, यानी $n=0$। लेकिन $!A$ को किसी बंद टर्म~$t$ के लिए $\eq[t][t]$ की शक्ल का होना चाहिए। यहाँ प्रिमिटिव रिकर्सिव परिभाषा यह है:
+  \begin{multline*}
+    (d)_0 = 0 \land \fn{DischargeLabel}(d) = 0 \land {}\\
+    \bexists{t<d}{(\fn{ClTerm}(t) \land 
+      \fn{EndFmla}(d) = {}\\
+      \Gn{{\eq}(} \concat t \concat \Gn{,} \concat t \concat \Gn{)})}.
+  \end{multline*}
+
+  अब एक ज़्यादा पेचीदा उदाहरण। $\fn{FollowsBy}_{\Intro{\lif}}(d)$ तभी और सिर्फ तभी सही है जब~$\delta$ का आखिरी !!{formula} $(!A \lif !B)$ की शक्ल का हो, जहाँ $\delta_1$ का आखिरी !!{formula}~$!B$ है, और~$\delta$ में लेबल~$n$ वाला हर असंपशन~$!A$ की शक्ल का हो। इसे हम प्रिमिटिव रिकर्सिव ढंग से ऐसे कह सकते हैं:
+  \begin{multline*}
+    (d)_0 = 1 \land {}\\
+    \bexists{a<d}{(\fn{Discharge}(a, (d)_1, \fn{DischargeLabel}(d)) \land {}}\\
+      \fn{EndFmla}(d) = (\Gn{(} \concat a \concat \Gn{\lif}
+      \concat \fn{EndFmla}((d)_1) \concat \Gn{)}))
+  \end{multline*}
+  ($a$ को~$!A$ का ग्योडेल नंबर समझिए।)
+
+  एक और उदाहरण के लिए \Intro{\lexists} को देखिए। यहाँ~$\delta$ का आखिरी नियम सही लगा है, तभी और सिर्फ तभी जब ऐसा !!{formula}~$!A$, ऐसा बंद टर्म~$t$ और ऐसा !!{variable}~$x$ हो कि $\Subst{!A}{t}{x}$ !!{derivation}~$\delta_1$ का आखिरी !!{formula} हो और $\lexists[x][!A]$ आखिरी नियम का निष्कर्ष। तो
+  $\fn{FollowsBy}_{\Intro{\lexists}}(d)$ तभी और सिर्फ तभी सही है जब
+  \begin{multline*}
+    (d)_0 = 1 \land \fn{DischargeLabel}(d) = 0 \land {} \\
+    \bexists{a < d}{\bexists{x<d}{\bexists{t<d}{
+          (\fn{ClTerm}(t) \land \fn{Var}(x)  \land {}}}}\\
+    \fn{Subst}(a,t,x) = \fn{EndFmla}((d)_1) \land
+    \fn{EndFmla}(d) = (\Gn{\lexists} \concat x \concat a)).
+  \end{multline*}
+
+  फिर $\fn{Correct}(d)$ की परिभाषा ऐसे दी जाती है:
+  \begin{multline*}
+    \fn{Sent}(\fn{EndFmla}(d)) \land {}\\
+    (\fn{LastRule}(d) = 1 \land
+    \fn{FollowsBy}_{\Intro\land}(d)) \lor \dots \lor {}\\
+    (\fn{LastRule}(d) = 16 \land \fn{FollowsBy}_{\Elim\eq}(d)) \lor {}\\
+    \bexists{n<d}{\bexists{x<d}{(d = \tuple{0, x, n})}}.
+  \end{multline*}
+  पहली लाइन यह पक्का करती है कि~$d$ का आखिरी !!{formula} वाक्य है। आखिरी लाइन उस केस के लिए है जिसमें $d$ बस एक असंपशन है।
+\end{proof}
+
+\begin{prob}
+  \olref[inc][art][pnd]{prop:followsby} की तरह इन गुणों की परिभाषाएँ दीजिए:
+  \begin{enumerate}
+  \item $\fn{FollowsBy}_{\Elim{\lif}}(d)$,
+  \item $\fn{FollowsBy}_{\Elim{\eq}}(d)$,
+  \item $\fn{FollowsBy}_{\Elim{\lor}}(d)$,
+  \item $\fn{FollowsBy}_{\Intro{\lforall}}(d)$।
+  \end{enumerate}
+  आखिरी वाले के लिए आपको यह भी दिखाना होगा कि प्रिमिटिव रिकर्सिव ढंग से जाँचा जा सकता है कि ग्योडेल नंबर~$d$ वाले !![obl]{derivation} का आखिरी नियम आइगनवेरिएबल की शर्त पूरी करता है या नहीं, यानी कि नियम $\Intro{\lforall}$ का आइगनवेरिएबल~$a$ न तो~$d$ के आखिरी !![obl]{formula} में आता है और न~$d$ के किसी चालू असंपशन में। इसके लिए
+  आप \olref[inc][art][pnd]{prop:openassum} वाले प्रिमिटिव रिकर्सिव प्रेडिकेट $\fn{OpenAssum}$ से काम ले सकते हैं।
+\end{prob}
+
+\begin{prop}
+  \ollabel{prop:deriv}
+  रिलेशन $\fn{Deriv}(d)$, जो तब सही है जब $d$ किसी सही !!{derivation}~$\delta$ का ग्योडेल नंबर हो, प्रिमिटिव रिकर्सिव है।
+\end{prop}
+
+\begin{proof}
+  !!^a{derivation}~$\delta$ सही है, अगर उसमें हर जगह नियम सही ढंग से लगा हो, यानी अगर उसके हर सब-!![obl]{derivation} के आखिर में नियम सही लगा हो। तो $\fn{Deriv}(d)$ तभी और सिर्फ तभी सही है जब
+  \[
+  \bforall{i<\len{\fn{SubtreeSeq}(d)}}{\fn{Correct}((\fn{SubtreeSeq}(d))_i)}.
+  \]
+\end{proof}
+
+\begin{prop}
+  \ollabel{prop:openassum} रिलेशन $\fn{OpenAssum}(z, d)$, जो तब सही है जब $z$ ग्योडेल नंबर~$d$ वाले !!{derivation}~$\delta$ के किसी !!{undischarged} असंपशन~$!A$ का ग्योडेल नंबर हो, प्रिमिटिव रिकर्सिव है।
+\end{prop}
+
+\begin{proof}
+  असंपशन किसी जगह पर !!{discharged} है, अगर उस जगह उसका लेबल~$n$ हो और वह~$\delta$ के किसी ऐसे सब-!![obl]{derivation} में हो जिसके आखिर में निपटाने के लेबल~$n$ का नियम लगा है। तो $!A$ को~$\delta$ का !!{undischarged} असंपशन कहेंगे, अगर वह~$\delta$ में कम से कम एक जगह !!{discharged} न हो। यहाँ सँभलकर चलना होगा: हो सकता है कि $\delta$ में~$!A$
+  कहीं !!{discharged} हो और कहीं !!{undischarged}।
+
+  एक सीक्वेंस $\delta_0$, \dots, $\delta_k$ देखिए जिसमें $\delta_0 = \delta$ है, $\delta_k$ (किसी~$n$ के लिए) असंपशन $\Discharge{!A}{n}$ है, और $\delta_{i+1}$ सब-डेरिवेशन~$\delta_i$ का सीधा सब-!!{derivation} है। अगर ऐसा कोई सीक्वेंस है जिसमें एक भी $\delta_i$ के आखिर में निपटाने के लेबल~$n$ का नियम नहीं लगा,  तो $!A$ सचमुच~$\delta$ का !!{undischarged} असंपशन है।
+
+  प्रिमिटिव रिकर्सिव फंक्शन $\fn{SubtreeSeq}(d)$ हमें~$\delta$ के सारे सब-!![obl]{derivation}s के ग्योडेल नंबरों का एक सीक्वेंस देता है।~$\delta$ के सब-!![obl]{derivation}s के ग्योडेल नंबरों का हर सीक्वेंस इसी का सब-सीक्वेंस है। सब-सीक्वेंस होना एक प्रिमिटिव रिकर्सिव रिलेशन है: $\fn{Subseq}(s, s')$ तभी और सिर्फ तभी सही
+  है जब $\bforall{i<\len{s}}{\lexists[j<\len{s'}][(s)_i = (s')_j]}$। सीधा सब-!!{derivation} होना भी ऐसा ही है: $\fn{Subderiv}(d, d')$ तभी और सिर्फ तभी जब $\bexists{j<(d')_0}{d = (d')_j}$। तो $\fn{OpenAssum}(z, d)$ की परिभाषा यूँ दी जा सकती है:
+  \begin{multline*}
+    \bexists{s<\fn{SubtreeSeq}(d)}{(\fn{Subseq}(s, \fn{SubtreeSeq}(d))
+      \land (s)_0 = d \land {}} \\
+    \bexists{n<d}{((s)_{\len{s} \tsub 1} = \tuple{0, z, n} \land {}}\\
+      \bforall{i<(\len{s} \tsub 1)}{(\fn{Subderiv}((s)_{i+1}, (s)_i) \land {}}\\
+      \fn{DischargeLabel}((s)_i) \neq n))).
+  \end{multline*}
+\end{proof}
+
+\begin{prop}
+  \ollabel{prop:prf-prim-rec}
+  मान लीजिए $\Gamma$ !![obl]{sentence}s का प्रिमिटिव रिकर्सिव सेट है। तब रिलेशन $\Prf[\Gamma](x, y)$ प्रिमिटिव रिकर्सिव है। वह यह कहता है: ``$x$ फॉर्मूले~$!A$ के ऐसे !!{derivation}~$\delta$ का कोड है जिसके सारे !!{undischarged} असंपशन~$\Gamma$ में हैं, और $y$ फॉर्मूले~$!A$ का ग्योडेल नंबर है''।
+\end{prop}
+
+\begin{proof}
+  मान लीजिए प्रिमिटिव रिकर्सिव प्रेडिकेट~$R_\Gamma(y)$ बताता है कि ``$y \in \Gamma$'' कब सही है। $\Prf[\Gamma](x, y)$ तभी और सिर्फ तभी सही है जब $y$ किसी वाक्य~$!A$ का ग्योडेल नंबर हो और $x$~नेचुरल डिडक्शन के ऐसे !![obl]{derivation} का कोड हो जिसका आखिरी !!{formula}~$!A$ है और जिसके सारे !!{undischarged}
+  असंपशन~$\Gamma$ में हैं। हमें दिखाना है कि यह रिलेशन प्रिमिटिव रिकर्सिव है।
+
+  \olref{prop:deriv} से गुण $\fn{Deriv}(x)$, जो तभी और सिर्फ तभी सही है जब $x$ नेचुरल डिडक्शन के किसी सही !!{derivation}~$\delta$ का ग्योडेल नंबर हो, प्रिमिटिव रिकर्सिव है। इस तरह $\Prf[\Gamma](x, y)$ की परिभाषा यूँ दी जा सकती है:
+  \begin{align*}
+    & \fn{Deriv}(x) \land \fn{EndFmla}(x) = y \land {} \\
+    & \bforall{z < x}{(\fn{OpenAssum}(z, x) \lif R_\Gamma(z))}.
+  \end{align*}
+\end{proof}
+
+\end{document}

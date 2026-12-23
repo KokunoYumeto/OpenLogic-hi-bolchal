@@ -1,0 +1,53 @@
+% Part: first-order-logic
+% Chapter: natural-deduction
+
+\documentclass[../../../include/open-logic-chapter]{subfiles}
+
+\begin{document}
+
+\iftag{FOL}
+      {\olchapter{fol}{ntd}{नेचुरल डिडक्शन}}
+      {\olchapter{pl}{ntd}{नेचुरल डिडक्शन}}
+
+\begin{editorial}
+इस अध्याय में नेचुरल डिडक्शन का एक सिस्टम है, गेंट्सेन और प्रावित्स के ढंग का।
+  
+नेचुरल डिडक्शन को डेरिवेशन सिस्टम मानकर लिखी बातें रखनी हों या हटानी हों, तो ``prfND'' टैग इस्तेमाल कीजिए।
+\end{editorial}
+
+\olimport{rules-and-proofs}
+
+\olimport{propositional-rules}
+
+\iftag{FOL}{
+  \olimport{quantifier-rules}
+}{}
+
+\olimport{derivations}
+
+\olimport{proving-things}
+
+\iftag{FOL}{
+  \olimport{proving-things-quant}
+}{}
+
+\olimport{proof-theoretic-notions}
+
+\olimport{provability-consistency}
+
+\olimport{provability-propositional}
+
+\iftag{FOL}{
+  \olimport{provability-quantifiers}
+}{}
+
+\olimport{soundness}
+
+\iftag{FOL}{
+  \olimport{identity}
+  \olimport{soundness-identity}
+}{}
+
+\OLEndChapterHook
+
+\end{document}

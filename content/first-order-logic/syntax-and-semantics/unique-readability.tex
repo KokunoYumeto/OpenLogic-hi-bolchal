@@ -1,0 +1,175 @@
+% Part: first-order-logic
+% Chapter: syntax-and-semantics
+% Section: unique-readability
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[hi-bolchal]{fol}{syn}{unq}
+
+\olsection{हर फॉर्मूला एक ही तरह से पढ़ा जाता है}
+
+\begin{explain}
+हमने !!{formula}s जिस तरह तय किए हैं, उससे यह पक्का हो जाता है कि हर !![obl]{formula} को \emph{पढ़ने का एक ही तरीका}
+(unique reading) है। यानी बनाने के हमारे नियमों से उसे असल में एक ही तरह से बनाया जा सकता है, और उसका ``मतलब
+लगाने'' का भी एक ही तरीका है। अगर ऐसा न होता, तो हमारे यहाँ दोमुँहे !!{formula}s होते, यानी ऐसे !!{formula}s जिन्हें
+एक से ज़्यादा तरह से पढ़ा या समझा जा सके। ज़ाहिर है, इससे हम बचना चाहते हैं। लेकिन इससे भी बड़ी बात यह है कि इस गुण
+के बिना आगे की ज़्यादातर परिभाषाएँ और सबूत चलेंगे ही नहीं।
+
+इसे साफ करने का सबसे अच्छा तरीका शायद यह देखना है कि अगर हमने !!{formula}s बनाने के ऐसे खराब नियम दिए होते जिनसे यह पक्का
+न होता, तो क्या होता। जैसे, ऑपरेटरों वाले नियमों में हम ब्रैकेट लगाना भूल सकते थे और इसकी छूट दे सकते थे:
+\begin{quote}
+अगर $!A$ और $!B$ !!{formula}s हैं, तो $!A \lif !B$ भी है।
+\end{quote}
+तब एक एटॉमिक फॉर्मूले $!D$ से शुरू करके हम $!D \lif !D$ बना सकते। इससे, और साथ में $!D$ लेकर, हमें $!D \lif !D \lif
+!D$ मिलता। लेकिन यह दो तरह से हो सकता है:
+\begin{enumerate}
+\item हम $!A$ की जगह $!D$ लेते हैं और $!B$ की जगह $!D \lif !D$।
+\item हम $!A$ की जगह $!D \lif !D$ लेते हैं और $!B$ की जगह~$!D$।
+\end{enumerate}
+इसी हिसाब से !![obl]{formula}~$!D \lif !D \lif !D$ को ``पढ़ने'' के भी दो तरीके हैं। उसकी शक्ल $!B \lif !C$ है, जहाँ
+$!B$ है $!D$ और $!C$ है $!D \lif !D$। लेकिन उसकी शक्ल $!B \lif !C$ \emph{इस तरह भी} है कि $!B$ है $!D \lif !D$ और
+$!C$ है~$!D$।
+
+ऐसा हो जाए, तो हमारी परिभाषाएँ हर बार काम नहीं करेंगी। जैसे, फॉर्मूले का !!{main operator} तय करते समय हम कहते हैं:
+$!B \lif !C$ की शक्ल के फॉर्मूले में !!{main operator} वही $\lif$ है जो यहाँ दिख रहा है। लेकिन अगर फॉर्मूला $!D \lif
+!D \lif !D$ ऊपर बताए दोनों तरीकों से $!B \lif !C$ से मेल खा सकता है, तो एक केस में !!{main operator} पहला $\lif$
+होगा, और दूसरे केस में दूसरा। लेकिन हम तो चाहते हैं कि !!{main operator} !![obl]{formula} का \emph{फंक्शन} हो, यानी
+हर !![obl]{formula} में !!{main operator} की जगह ठीक एक ही हो।
+\end{explain}
+
+\begin{lem}
+!![obl]{formula}~$!A$ में जितने बाएँ ब्रैकेट होते हैं, उतने ही दाएँ ब्रैकेट होते हैं।
+\end{lem}
+
+\begin{proof}
+यह हम इंडक्शन से साबित करते हैं, और इंडक्शन इस पर चलता है कि $!A$ बना कैसे है। इसके लिए दो काम करने हैं। (a) पहले हमें साबित करना है कि
+सारे एटॉमिक फॉर्मूलों में यह गुण है; यह पहला कदम (induction basis) है। (b) फिर हमें साबित करना है कि जब हम दिए हुए
+फॉर्मूलों से नए फॉर्मूले बनाते हैं, तो नए फॉर्मूलों में भी यह गुण होता है, बशर्ते पुराने फॉर्मूलों में हो।
+
+मान लीजिए~$!A$ में बाएँ ब्रैकेटों की गिनती $l(!A)$ है और दाएँ ब्रैकेटों की $r(!A)$। इसी तरह, टर्म~$t$ में बाएँ और
+दाएँ ब्रैकेटों की गिनती $l(t)$ और $r(t)$ है।
+
+\begin{prob}
+    साबित कीजिए कि हर टर्म~$t$ के लिए $l(t) = r(t)$।
+\end{prob}
+
+\begin{enumerate}
+\tagitem{prvFalse}{\indcase{!A}{\lfalse}{$\indfrm$ में $0$ बाएँ और $0$ दाएँ
+    ब्रैकेट हैं।}}{}
+
+\tagitem{prvTrue}{\indcase{!A}{\ltrue}{$\indfrm$ में $0$ बाएँ और $0$ दाएँ
+    ब्रैकेट हैं।}}{}
+
+\item \indcase{!A}{\Atom{R}{t_1,\dots,t_n}}{$l(\indfrm) = 1 + l(t_1) +
+  \dots + l(t_n) = 1 + r(t_1) + \dots + r(t_n) = r(\indfrm)$। यहाँ हमने इस बात से काम लिया है कि हर टर्म~$t$ के लिए $l(t) = r(t)$ है;
+  इसका सबूत ऊपर के सवाल में आपसे माँगा गया है।}
+
+\item \indcase{!A}{\eq[t_1][t_2]}{$l(\indfrm) = l(t_1) + l(t_2) =
+  r(t_1) + r(t_2) = r(\indfrm)$।}
+
+\tagitem{prvNot}{\indcase{!A}{\lnot !B}{इंडक्शन के असंपशन से
+    $l(!B) = r(!B)$। इसलिए $l(\indfrm) = l(!B) = r(!B) =
+    r(\indfrm)$।}}{}
+
+\item \indcase{!A}{(!B \ast !C)}{इंडक्शन के असंपशन से $l(!B) =
+  r(!B)$ और $l(!C) = r(!C)$। इसलिए $l(\indfrm) = 1 + l(!B) + l(!C) =
+  1 + r(!B) + r(!C) = r(\indfrm)$।}
+
+\tagitem{prvAll}{\indcase{!A}{\lforall[x][!B]}{इंडक्शन के
+    असंपशन से $l(!B) = r(!B)$। इसलिए $l(\indfrm) = l(!B) = r(!B) =
+    r(\indfrm)$।}}{}
+
+\tagitem{prvAll,notprvEx}{}{\indcase{!A}{\lexists[x][!B]}{इंडक्शन के
+    असंपशन से $l(!B) = r(!B)$। इसलिए $l(\indfrm) = l(!B) = r(!B) =
+    r(\indfrm)$।}}
+
+\tagitem{notprvAll,notprvEx}{}{\indcase{!A}{\lexists[x][!B]}{इसी तरह।}}
+\end{enumerate}
+\end{proof}
+
+\begin{defn}[शुरू का प्रॉपर हिस्सा]
+सिंबलों की स्ट्रिंग $!B$ सिंबलों की स्ट्रिंग~$!A$ के \emph{शुरू का प्रॉपर हिस्सा} (proper prefix) है, अगर $!B$ के
+पीछे सिंबलों की कोई ऐसी स्ट्रिंग जोड़ने पर जो खाली न हो, $!A$ मिल जाए।
+\end{defn}
+
+\begin{lem}\ollabel{lem:no-prefix}
+अगर $!A$ !!{formula} है, और $!B$ स्ट्रिंग $!A$ के शुरू का प्रॉपर हिस्सा है, तो $!B$ !!{formula} नहीं है।
+\end{lem}
+
+\begin{proof}
+इसका सबूत आप पर छोड़ते हैं।
+\end{proof}
+
+\begin{prob}
+\olref[fol][syn][unq]{lem:no-prefix} साबित कीजिए।
+\end{prob}
+
+\begin{prop}
+\ollabel{prop:unique-atomic}
+अगर $!A$ एटॉमिक !!{formula} है, तो वह इनमें से एक शर्त पूरी करता है, और सिर्फ एक।
+\begin{enumerate}
+\tagitem{prvFalse}{$!A \ident \lfalse$।}{}
+\tagitem{prvTrue}{$!A \ident \ltrue$।}{}
+\item $!A \ident \Atom{R}{t_1,\dots,t_n}$, जहाँ $R$ एक $n$ जगहों वाला
+  !!{predicate} है, $t_1$, \dots, $t_n$ टर्म हैं, और $R$,
+  $t_1$, \dots, $t_n$, ये सब एक ही तरह से तय होते हैं।
+\item $!A \ident \eq[t_1][t_2]$, जहाँ $t_1$ और $t_2$ ऐसे टर्म हैं जो एक ही तरह से तय
+  होते हैं।
+\end{enumerate}
+\end{prop}
+
+\begin{proof}
+इसका सबूत आप खुद दीजिए।
+\end{proof}
+
+\begin{prob}
+\olref[fol][syn][unq]{prop:unique-atomic} साबित कीजिए। (इशारा: \olref[fol][syn][unq]{lem:no-prefix} जैसी एक बात
+टर्मों के लिए लिखिए और साबित कीजिए।)
+\end{prob}
+
+\begin{prop}[एक ही तरह से पढ़ा जाना]
+हर !!{formula} इनमें से एक शर्त पूरी करता है, और सिर्फ एक।
+\begin{enumerate}
+\item $!A$ एटॉमिक है।
+
+\tagitem{prvNot}{$!A$ की शक्ल $\lnot !B$ है।}{}
+
+\tagitem{prvAnd}{$!A$ की शक्ल $(!B \land !C)$ है।}{}
+
+\tagitem{prvOr}{$!A$ की शक्ल $(!B \lor !C)$ है।}{}
+
+\tagitem{prvIf}{$!A$ की शक्ल $(!B \lif !C)$ है।}{}
+
+\tagitem{prvIff}{$!A$ की शक्ल $(!B \liff !C)$ है।}{}
+
+\tagitem{prvAll}{$!A$ की शक्ल $\lforall[x][!B]$ है।}{}
+
+\tagitem{prvEx}{$!A$ की शक्ल $\lexists[x][!B]$ है।}{}
+\end{enumerate}
+इतना ही नहीं, हर केस में $!B$, या $!B$ और $!C$ दोनों, एक ही तरह से तय होते हैं। इसका मतलब है कि, जैसे, ऐसे दो अलग
+जोड़े $!B$, $!C$ और $!B'$, $!C'$ नहीं हो सकते कि $!A$ की शक्ल
+\iftag{prvIf}{$(!B \lif !C)$ भी हो और $(!B' \lif !C')$ भी।}{
+    \iftag{prvOr}{$(!B \lor !C)$ भी हो और $(!B' \lor !C')$ भी।}{
+      \iftag{prvAnd}{$(!B \land !C)$ भी हो और $(!B' \land !C')$ भी।}{}}}
+\end{prop}
+
+\begin{proof}
+बनाने के नियमों के हिसाब से, जो !!{formula} एटॉमिक नहीं है, उसे इनमें से किसी एक से शुरू होना ही पड़ता है: खुलने वाला
+ब्रैकेट~(, \iftag{prvNot}{$\lnot$,}{} या कोई क्वांटिफायर। दूसरी तरफ, जो !!{formula} आगे गिनाए गए सिंबलों में से किसी से शुरू हो, उसे एटॉमिक होना ही पड़ता है: कोई !!{predicate}, कोई !!{function}, कोई
+!!{constant}\iftag{prvFalse}{, $\lfalse$}{}\iftag{prvTrue}{, $\ltrue$}{}।
+
+तो हमें असल में बस इतना दिखाना है: अगर $!A$ की शक्ल $(!B \ast
+!C)$ भी है और $(!B' \mathbin{\ast'} !C')$ भी, तो $!B \ident
+!B'$, $!C \ident !C'$, और $\ast = {\ast'}$।
+
+तो मान लीजिए कि $!A \ident (!B \ast !C)$ और $!A \ident (!B' \mathbin{\ast'} !C')$, दोनों सही हैं। तब या तो $!B \ident
+!B'$ है, या नहीं है। अगर है, तो ज़ाहिर है कि $\ast = {\ast'}$ और $!C \ident !C'$, क्योंकि तब ये $!A$ के अंदर एक ही
+जगह से शुरू होने वाली और बराबर लंबाई की स्ट्रिंगें हैं। दूसरा केस यह है कि $!B \not\ident !B'$। $!B$ और $!B'$, दोनों
+$!A$ के अंदर एक ही जगह से शुरू होने वाली स्ट्रिंगें हैं, इसलिए उनमें से एक को दूसरी के शुरू का प्रॉपर हिस्सा होना
+पड़ेगा। लेकिन \olref{lem:no-prefix} से यह हो नहीं सकता।
+\end{proof}
+
+
+\end{document}

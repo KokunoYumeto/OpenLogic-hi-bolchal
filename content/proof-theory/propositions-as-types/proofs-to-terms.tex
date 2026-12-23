@@ -1,0 +1,80 @@
+% part: intuitionistic-logic
+% chapter: propositions-as-types
+% section: proofs-to-terms
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[hi-bolchal]{int}{pty}{pt}
+
+\olsection{\usetoken{P}{derivation} से प्रूफ टर्म तक}
+
+नेचुरल डिडक्शन के !![obl]{proof}s को प्रूफ टर्मों में बदलना, यानी~\Log{N2i} के !![obl]{proof}s का अनुवाद~\Log{tN2i} के
+!![obl]{proof}s में करना, बिल्कुल सीधा काम है। बस इतना करना है कि !![obl]{derivation} में हर सीक्वेंट की दाईं तरफ के
+!![obl]{formula} के बाईं ओर एक प्रूफ टर्म लिख दें। इससे सीक्वेंटों की शक्ल $\Gamma \Sequent M : !A$ हो जाती है। तब हम कहेंगे
+कि कॉन्टेक्स्ट~$\Gamma$ में $M$ !![obl]{formula}~$!A$ की \emph{गवाही देता है} (witnesses)। कौन-सा प्रूफ टर्म लिखना है, यह पूरी तरह
+\Log{tN2i} के नियमों से तय होता है।
+
+\begin{prop}
+\Log{N2i} में $\Gamma \Sequent !A$ का हर !!{proof}~$\delta$ \Log{tN2i} में $\Gamma \Sequent N : !A$ के किसी
+!![obl]{proof}~$\delta'$ से मेल खाता है। प्रूफ टर्म $N$ इसी~$\delta$ से तय होता है, और एक ही होता है।
+\end{prop}
+
+\begin{proof}
+हम~$\delta$ की ऊँचाई पर इंडक्शन से चलते हैं। अगर $\delta$ एक्सियम $x:!A \Sequent !A$ है, तो $\delta'$ एक्सियम~$x:!A \Sequent
+x:!A$ है। अगर $\delta$ के आखिर में कोई नियम लगा है, तो इंडक्शन के असंपशन से हमें हर आधार के लिए एक प्रूफ टर्म मिलता है। साथ में हर आधार से मेल खाने वाले उस सीक्वेंट का \Log{tN2i}-!!{proof} भी मिलता है जिसमें यह प्रूफ टर्म लगा है। अब हम \Log{tN2i} का वही नियम लगाते हैं; उसके साथ कौन-सा प्रूफ टर्म आएगा, यह \Log{tN2i} के उस नियम से ही तय है।
+\end{proof}
+
+\begin{ex}
+  \Log{N1i} में $(!A \land !B) \lif (!B \land !A)$ का यह बहुत सीधा-सादा !!{proof} देखिए:
+  \[
+  \AxiomC{$\Discharge{!A\land !B}{x}$}
+  \RightLabel{\Elim\land[2]}
+  \UnaryInfC{$!B$}
+  \AxiomC{$\Discharge{!A\land !B}{x}$}
+  \RightLabel{\Elim\land[1]}
+  \UnaryInfC{$!A$}
+  \RightLabel{\Intro\land}
+  \BinaryInfC{$!B \land !A$}
+  \DischargeRule{\Intro\lif}{x}
+  \UnaryInfC{$(!A \land !B) \lif (!B \land !A)$}
+  \DisplayProof
+  \]
+  \Log{N2i} में वह ऐसा दिखता है:
+  \[
+  \Axiom$x : !A\land !B \fCenter !A\land !B$
+  \RightLabel{\Elim\land[2]}
+  \UnaryInf$x : !A\land !B \fCenter !B$
+  \Axiom$x : !A\land !B \fCenter !A\land !B$
+  \RightLabel{\Elim\land[1]}
+  \UnaryInf$x : !A\land !B \fCenter !A$
+  \RightLabel{\Intro\land}
+  \BinaryInf$x : !A\land !B \fCenter !B \land !A$
+  \RightLabel{\Intro\lif}
+  \UnaryInf$\fCenter (!A \land !B) \lif (!B \land !A)$
+  \DisplayProof
+  \]
+  प्रूफ टर्म हम ऊपर से शुरू करके नीचे की ओर देते जाते हैं। एक्सियमों का प्रूफ टर्म वही वेरिएबल है जो कॉन्टेक्स्ट में है, यानी~$x$। फिर $\Elim\land[i]$ के साथ वाले प्रूफ टर्म तय हो जाते हैं: $\proj{2}{x}$ और~$\proj{1}{x}$। जब हम \Intro{\land}
+  लगाते हैं, तब इन दोनों प्रूफ टर्मों को जोड़ देते हैं: $\pair{\proj{2}{x}}{\proj{1}{x}}$। आखिर में \Intro{\lif} नियम एक
+  $\lambd$-एब्स्ट्रैक्शन लगाता है, जो~$x$ को बाँध लेता है और यह भी दर्ज कर देता है कि $x$ असंपशन~$!A \land !B$ का लेबल था:
+  $\lambd[\typeof{x}{!A \land !B}][\pair{\proj{2}{x}}{\proj{1}{x}}]$। तो \Log{tN2i} में !!{proof} यह है:
+  \[
+  \Axiom$x : !A\land !B \fCenter x: !A\land !B$
+  \RightLabel{\Elim\land[2]}
+  \UnaryInf$x : !A\land !B \fCenter \proj{2}{x} : !B$
+  \Axiom$x : !A\land !B \fCenter x: !A\land !B$
+  \RightLabel{\Elim\land[1]}
+  \UnaryInf$x : !A\land !B \fCenter \proj{1}{x} : !A$
+  \RightLabel{\Intro\land}
+  \BinaryInf$x : !A\land !B \fCenter \pair{\proj{2}{x}}{\proj{1}{x}} : 
+    !B \land !A$
+  \RightLabel{\Intro\lif}
+  \UnaryInf$\fCenter \lambd[\typeof{x}{!A \land
+  !B}][\pair{\proj{2}{x}}{\proj{1}{x}}] : (!A \land !B) \lif (!B \land !A)$
+  \DisplayProof
+  \]
+\end{ex}
+
+
+\end{document}

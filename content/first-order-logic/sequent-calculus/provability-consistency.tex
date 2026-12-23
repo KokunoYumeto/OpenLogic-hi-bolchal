@@ -1,0 +1,118 @@
+% Part: first-order-logic
+% Chapter: sequent-calculus
+% Section: provability-consistency
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\iftag{FOL}
+      {\olfileid[hi-bolchal]{fol}{seq}{prv}}
+      {\olfileid[hi-bolchal]{pl}{seq}{prv}}
+
+\olsection{निकाला जा सकना और टकराव-मुक्त होना}
+
+``किससे क्या निकाला जा सकता है'' वाले रिलेशन के कुछ गुण अब हम साबित करेंगे। वे अपने आप में भी दिलचस्प हैं, लेकिन कंप्लीटनेस थ्योरम के
+सबूत में इनमें से हर एक का अपना काम होगा।
+
+\begin{prop}\ollabel{prop:provability-contr}
+  अगर $\Gamma \Proves !A$ और $\Gamma \cup \{!A\}$ टकराव वाला है, तो
+  $\Gamma$ टकराव वाला है।
+\end{prop}
+
+\begin{proof}
+ऐसे फाइनाइट $\Gamma_0$ और $\Gamma_1 \subseteq \Gamma$ हैं कि $\Log{LK}$ में $\Gamma_0 \Sequent !A$ भी निकाला जा सकता है और
+$!A, \Gamma_1 \Sequent \quad$ भी। मान लीजिए $\Gamma_0 \Sequent !A$ का $\Log{LK}$-!!{derivation}~$\pi_0$ है और $\Gamma_1, !A
+\Sequent \quad$ का $\Log{LK}$-!!{derivation}~$\pi_1$। तब हम यह निकाल सकते हैं:
+\begin{prooftree}
+\AxiomC{}
+\RightLabel{$\pi_0$}
+\Deduce$ \Gamma_0 \fCenter !A $
+\AxiomC{}
+\RightLabel{$\pi_1$}
+\Deduce$!A, \Gamma_1 \fCenter $
+\RightLabel{\Cut}
+\BinaryInf$ \Gamma_0,\Gamma_1 \fCenter $
+\end{prooftree}
+
+$\Gamma_0 \subseteq \Gamma$ और $\Gamma_1 \subseteq \Gamma$ हैं, इसलिए $\Gamma_0 \cup \Gamma_1 \subseteq \Gamma$ है, और इस
+तरह $\Gamma$~टकराव वाला है।
+\end{proof}
+
+\begin{prop}
+\ollabel{prop:prov-incons}
+$\Gamma \Proves !A$ तभी और सिर्फ तभी जब $\Gamma \cup \{\lnot !A\}$ टकराव वाला हो।
+\end{prop}
+
+\begin{proof}
+पहले मान लीजिए $\Gamma \Proves !A$, यानी $\Gamma \Sequent !A$ का एक !!{derivation}~$\pi_0$ है। उसके नीचे $\LeftR{\lnot}$ नियम
+लगा दें, तो हमें~$\lnot !A, \Gamma \Sequent \quad$ का !!{derivation} मिल जाता है, यानी $\Gamma \cup \{\lnot !A\}$ टकराव वाला
+है।
+
+अब अगर $\Gamma \cup \{\lnot !A\}$ टकराव वाला है, तो $\lnot !A, \Gamma \Sequent \quad$ का एक !!{derivation}~$\pi_1$ है। तब यह
+$\Gamma \Sequent !A$ का !!{derivation} है:
+\begin{prooftree}
+  \Axiom$!A \fCenter !A$
+  \RightLabel{\RightR{\lnot}}
+  \UnaryInf$\fCenter !A, \lnot !A$
+  \AxiomC{}
+  \RightLabel{$\pi_1$}
+  \Deduce$\lnot !A, \Gamma \fCenter$
+  \RightLabel{\Cut}
+  \BinaryInf$\Gamma \fCenter !A$
+\end{prooftree}
+\end{proof}
+
+\begin{prob}
+साबित कीजिए कि $\Gamma \Proves \lnot !A$ तभी और सिर्फ तभी जब $\Gamma \cup \{!A\}$ टकराव वाला हो।
+\end{prob}
+
+\begin{prop}\ollabel{prop:explicit-inc}
+  अगर $\Gamma \Proves !A$ और $\lnot !A \in \Gamma$, तो $\Gamma$ टकराव वाला है।
+\end{prop}
+
+\begin{proof}
+  मान लीजिए $\Gamma \Proves !A$ और $\lnot !A \in \Gamma$। तब किसी सीक्वेंट
+  $\Gamma_0 \Sequent !A$ का एक !!{derivation}~$\pi$ है। सीक्वेंट
+  $\lnot !A, \Gamma_0 \Sequent \quad$ भी निकाला जा सकता है:
+  \begin{prooftree}
+    \AxiomC{}
+    \RightLabel{$\pi$}
+    \Deduce$\Gamma_0 \fCenter !A$
+    \Axiom$!A \fCenter !A$
+    \RightLabel{\LeftR{\lnot}}
+    \UnaryInf$\lnot !A, !A \fCenter$
+    \RightLabel{\LeftR{\Exchange}}
+    \UnaryInf$!A, \lnot !A \fCenter$
+    \RightLabel{\Cut}
+    \BinaryInf$\Gamma_0, \lnot !A \fCenter$
+  \end{prooftree}
+  $\lnot !A \in \Gamma$ और $\Gamma_0 \subseteq \Gamma$ हैं, इसलिए यह
+  दिखाता है कि $\Gamma$ टकराव वाला है।
+\end{proof}
+
+\begin{prop}\ollabel{prop:provability-exhaustive}
+  अगर $\Gamma \cup \{!A\}$ और $\Gamma \cup \{\lnot !A\}$ दोनों
+  टकराव वाले हैं, तो $\Gamma$ टकराव वाला है।
+\end{prop}
+
+\begin{proof}
+ऐसे फाइनाइट सेट $\Gamma_0 \subseteq \Gamma$ और $\Gamma_1 \subseteq \Gamma$ हैं, और ऐसे $\Log{LK}$-!!{derivation}s $\pi_0$ और
+$\pi_1$, कि पहला $!A, \Gamma_0 \Sequent \quad$ का है और दूसरा $\lnot !A, \Gamma_1 \Sequent \quad$ का। तब हम यह निकाल सकते हैं:
+\begin{prooftree}
+\AxiomC{}
+\RightLabel{$\pi_0$}
+\Deduce$ !A, \Gamma_0 \fCenter $
+\RightLabel{\RightR{\lnot}}
+\UnaryInf$ \Gamma_0 \fCenter \lnot !A$
+\AxiomC{}
+\RightLabel{$\pi_1$}
+\Deduce$\lnot !A, \Gamma_1 \fCenter  $
+\RightLabel{\Cut}
+\BinaryInf$ \Gamma_0, \Gamma_1 \fCenter $
+\end{prooftree}
+$\Gamma_0 \subseteq \Gamma$ और $\Gamma_1 \subseteq \Gamma$ हैं, इसलिए $\Gamma_0 \cup \Gamma_1 \subseteq \Gamma$ है। इस तरह
+$\Gamma$ टकराव वाला है।
+\end{proof}
+
+\end{document}

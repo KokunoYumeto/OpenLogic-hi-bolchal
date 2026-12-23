@@ -1,0 +1,43 @@
+% Part: incompleteness
+% Chapter: theories-computability
+% Section: inseparability
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[hi-bolchal]{inc}{tcp}{ins}
+
+\olsection{$\Th{Q}$ जिन वाक्यों को साबित करती है और जिन्हें झुठलाती है, उन्हें कंप्यूटेबल ढंग से अलग नहीं किया जा सकता}
+
+
+मान लीजिए $\Th{\bar Q}$ उन वाक्यों का सेट है जिनके {\em नेगेशन} $\Th{Q}$ में निकाले जा सकते हैं, यानी $\Th{\bar Q} = \Setabs{!A}{\Th{Q} \Proves
+  \lnot !A}$। याद कीजिए: डिसजॉइंट सेट $A$ और $B$ कंप्यूटेबल ढंग से अलग नहीं किए जा सकते (computably inseparable), अगर ऐसा कोई कंप्यूटेबल सेट $C$ न हो कि $A
+\subseteq C$ और $B \subseteq \Complement{C}$।
+
+\begin{lem}
+$\Th{Q}$ और $\Th{\bar Q}$ कंप्यूटेबल ढंग से अलग नहीं किए जा सकते। 
+\end{lem}
+
+\begin{proof}
+मान लीजिए $C$ ऐसा एक कंप्यूटेबल सेट है कि $\Th{Q} \subseteq C$ और $\Th{\bar Q} \subseteq \Complement{C}$। मान लीजिए $R(x,y)$ यह रिलेशन है:
+\begin{quote}
+$x$ किसी फॉर्मूले $!D(u)$ का कोड है, और $!D(\num y)$ सेट $C$ में है।
+\end{quote}
+हम दिखाएँगे कि $R(x,y)$ एक यूनिवर्सल कंप्यूटेबल रिलेशन है, और इससे टकराव निकल आएगा।
+
+मान लीजिए $S(y)$ कंप्यूटेबल है, और $\Th{Q}$ में उसे $!D_S(u)$ दर्शाता है। तब
+\begin{eqnarray*}
+S(\num n) & \lif & \Th{Q} \Proves !D_S(\num n) \\
+& \lif & !D_S(\num n) \in C
+\end{eqnarray*}
+और 
+\begin{eqnarray*}
+\lnot S(\num n) & \lif & \Th{Q} \Proves \lnot !D_S(\num n) \\
+& \lif & !D_S(\num n) \in \Th{\bar Q} \\
+& \lif & !D_S(\num n) \not\in C
+\end{eqnarray*}
+तो $S(y)$ और $R(\#(!D_S(\num u)),y)$ एक ही बात हैं। 
+\end{proof}
+
+\end{document}

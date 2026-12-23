@@ -1,0 +1,126 @@
+% Part: proof-theory
+% Chapter: sequent-calculus
+% Section: quantifiers
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[hi-bolchal]{pt}{seq}{qua}
+
+\olsection{रेगुलर डेरिवेशन, और कॉन्स्टेंट की जगह टर्म रखना}
+
+क्वांटिफायरों के नियमों से कुछ पेचीदगियाँ आ जाती हैं। इनकी वजह वे ``आइगनवेरिएबल की शर्तें'' हैं जो \LeftR{\lexists}
+और~\RightR{\lforall} नियमों पर लगती हैं। अगर हम पक्का कर लें कि इन कदमों का !!{constant}~$a$ कभी दोबारा इस्तेमाल न हो, तो
+इनमें से ज़्यादातर पेचीदगियाँ सुलझ जाती हैं। इसके लिए यह परिभाषा ले आते हैं।
+
+\begin{defn}
+\Log{G1c} या \Log{G3c} का !!^a{proof}~$\pi$ \emph{रेगुलर} (regular) है, अगर
+\begin{enumerate}
+  \item कोई भी आइगनवेरिएबल~$a$ एक से ज़्यादा \LeftR{\lexists} या~\RightR{\lforall} कदमों का आइगनवेरिएबल न हो, और
+  \item जब भी $a$ किसी \LeftR{\lexists} या~\RightR{\lforall} कदम का आइगनवेरिएबल हो, तब वह~$\pi$ में सिर्फ उस कदम के ऊपर आए।
+\end{enumerate}
+\end{defn}
+
+\begin{lem}\ollabel{lem:subst-regular} मान लीजिए $\pi$ रेगुलर है और $\Gamma \Sequent \Delta$ पर खत्म होता है, $c$ ऐसा !!{constant} है
+जो~$\pi$ में आइगनवेरिएबल का काम नहीं करता, और $t$~ऐसा टर्म है जिसमें~$\pi$ का कोई आइगनवेरिएबल नहीं है।~$\pi$ में जहाँ-जहाँ~$c$ आता
+है, वहाँ~$t$ रख दीजिए। इससे जो $\Subst{\pi}{t}{c}$ बनता है, वह भी एक रेगुलर !!{proof} है। $\Subst{\pi}{t}{c}$ का आखिरी सीक्वेंट
+$\Subst{\Gamma}{t}{c} \Sequent \Subst{\Delta}{t}{c}$ है, और यहाँ $\Subst{\Gamma}{t}{c} = \Setabs{!A(t)}{!A(c) \in \Gamma}$।
+\end{lem}
+
+\begin{proof}
+  $\pheight{\pi}$ पर इंडक्शन से। अगर $\pheight{\pi} = 0$ है, तो $\pi$ में बस एक एक्सियम है। तब $\Subst{\pi}{t}{c}$ भी एक्सियम है,
+  क्योंकि उसका हर !!{formula}~$!A(c)$ बदलकर $!A(t)$ हो जाता है।
+
+  अगर $\pheight{\pi} > 0$ है, तो हम~$\pi$ के आखिरी कदम के हिसाब से केस बाँटते हैं। जिन केसों में आखिरी नियम स्ट्रक्चरल है (\Log{G1c} में) या किसी ऑपरेटर का
+लॉजिक वाला नियम है, वे आसान हैं, और इन्हें हम आपके लिए छोड़ देते हैं। हम वे केस देखते हैं जिनमें $\pi$ किसी क्वांटिफायर वाले कदम पर खत्म
+  होता है।
+  \begin{enumerate}
+    \item अगर आखिरी कदम $\RightR{\lforall}$ है, तो $\pi$ की शक्ल यह है:
+    \[
+    \AxiomC{}
+    \RightLabel{$\pi'$}
+    \Deduce$\Gamma(c) \fCenter \Delta'(c), !A(a,c)$
+    \RightLabel{\RightR{\lforall}}
+    \UnaryInf$\Gamma(c) \fCenter \Delta'(c), \lforall[x][!A(x,c)]$
+    \DisplayProof
+    \]
+    इंडक्शन के असंपशन से !!{proof}~$\Subst{\pi'}{t}{c}$ रेगुलर है, और वह सीक्वेंट $\Gamma(t) \fCenter \Delta'(t), !A(a,t)$ का है। $a$
+    तो~$\pi$ का एक आइगनवेरिएबल है, इसलिए टर्म~$t$ में $a$ नहीं आता। इसलिए $\Subst{\pi}{t}{c}$ का आखिरी कदम, यानी
+    \[
+    \AxiomC{}
+    \RightLabel{$\Subst{\pi'}{t}{c}$}
+    \Deduce$\Gamma(t) \fCenter \Delta'(t), !A(a,t)$
+    \RightLabel{\RightR{\lforall}}
+    \UnaryInf$\Gamma(t) \fCenter \Delta'(t), \lforall[x][!A(x,t)]$
+    \DisplayProof
+    \]
+    सही है: उसके निष्कर्ष में~$a$ नहीं है।
+    \item अगर आखिरी कदम \Log{G3c} का $\LeftR{\lforall}$ है, तो $\pi$ की शक्ल यह है:
+    \[
+    \AxiomC{}
+    \RightLabel{$\pi'$}
+    \Deduce$!A(s(c),c), \lforall[x][!A(x,c)], \Gamma(c) \fCenter \Delta'(c)$
+    \RightLabel{\RightR{\lforall}}
+    \UnaryInf$\lforall[x][!A(x,c)], \Gamma(c) \fCenter \Delta'(c)$
+    \DisplayProof
+    \]
+    इंडक्शन के असंपशन से !!{proof}~$\Subst{\pi'}{t}{c}$ रेगुलर है, और वह सीक्वेंट
+    $!A(s(t),t), \lforall[x][!A(x,t)], \Gamma(t) \fCenter \Delta'(t)$ का है। $\Subst{\pi}{t}{c}$ का आखिरी कदम, यानी
+    \[
+    \AxiomC{}
+    \RightLabel{$\Subst{\pi'}{t}{c}$}
+    \Deduce$!A(s(t),t), \lforall[x][!A(x,t)], \Gamma(t) \fCenter \Delta'(t)$
+    \RightLabel{\RightR{\lforall}}
+    \UnaryInf$\lforall[x][!A(x,t)], \Gamma(t) \fCenter \Delta'(t)$
+    \DisplayProof
+    \]
+    सही है।~\Log{G1c} के \LeftR{\lforall} वाला केस ऐसा ही है, बस थोड़ा कम पेचीदा।
+    \item आखिरी कदम \RightR{\lexists} या \LeftR{\lexists} है: इन केसों को हम आप पर छोड़ते हैं।
+  \end{enumerate}
+  हर केस में हमने किसी रेगुलर !![obl]{proof} के (या, दो आधारों वाले नियमों में, दो रेगुलर !![obl]{proof}s के) आखिर में एक सीक्वेंट
+  जोड़ा। नया सीक्वेंट $\pi$ के आखिरी सीक्वेंट से सिर्फ इस बात में अलग है कि $c$ की जगह टर्म~$t$ आ गया है। इसके अलावा, $\pi$ और
+  $\Subst{\pi}{t}{c}$ के आइगनवेरिएबल एक ही हैं, और हम मानकर चले थे कि $t$ में~$\pi$ का कोई आइगनवेरिएबल नहीं है। इसलिए नए आखिरी सीक्वेंट
+  में $\Subst{\pi}{t}{c}$ का कोई आइगनवेरिएबल नहीं है। तो $\Subst{\pi}{t}{c}$ रेगुलर है।
+\end{proof}
+
+\begin{prop}
+अगर !!{proof}~$\pi$ सिस्टम \Log{G1c} या \Log{G3c} का है, तो एक ऐसा रेगुलर !!{proof}~$\pi'$ है जिसकी बनावट वही है (और इसलिए खास तौर पर
+!!{height} भी वही), और जो $\pi$ से सिर्फ इस बात में अलग है कि उसके आइगनवेरिएबल बदल दिए गए हैं।
+\end{prop}
+
+\begin{proof}
+सिर्फ इसी सबूत के लिए एक नाम रख लेते हैं।~$\pi$ के आइगनवेरिएबल वाले किसी कदम को हम \emph{साफ} (clean) कहेंगे अगर उसका आइगनवेरिएबल न किसी और
+कदम का आइगनवेरिएबल हो, और न~$\pi$ में उस कदम के ठीक ऊपर के सब-!!{proof} को छोड़कर कहीं और आता हो। नहीं तो उसे \emph{मैला} (dirty) कहेंगे।
+मान लीजिए~$\pi$ में आइगनवेरिएबल वाले मैले कदमों की गिनती $n$ है। हम~$n$ पर इंडक्शन से दिखाते हैं कि $\pi$~को वैसे रेगुलर
+!![obl]{proof}~$\pi'$ में बदला जा सकता है जैसा हमें चाहिए। अगर $n=0$ है, तो~$\pi$ में आइगनवेरिएबल वाले सारे कदम साफ हैं, यानी $\pi$ रेगुलर है, और
+साबित करने को कुछ बचता नहीं। नहीं तो आइगनवेरिएबल वाला कोई ऐसा कदम चुनिए जिससे ऊपर वैसा और कोई कदम न हो, जैसे कोई \RightR{\lforall}। इस पर खत्म
+होने वाला~$\pi$ का सब-!!{proof}~$\pi_1$ इस शक्ल का है:
+    \[
+    \AxiomC{}
+    \RightLabel{$\pi_2$}
+    \Deduce$\Gamma \fCenter \Delta, !A(c)$
+    \RightLabel{\RightR{\lforall}}
+    \UnaryInf$\Gamma \fCenter \Delta, \lforall[x][!A(x)]$
+    \DisplayProof
+    \]
+ध्यान दीजिए कि $c$ आइगनवेरिएबल है, इसलिए वह न~$\Gamma$ में आता है, न $\Delta$ में, न $\lforall[x][!A(x)]$ में। !!{proof} $\pi_2$
+रेगुलर है, क्योंकि उसमें आइगनवेरिएबल वाला एक भी कदम नहीं है। मान लीजिए $a$ ऐसा !!{constant} है जो~$\pi$ में नहीं आता।
+\olref{lem:subst-regular} से !!{proof}~$\Subst{\pi_2}{a}{c}$ रेगुलर है और सीक्वेंट $\Gamma \fCenter \Delta, !A(a)$ का है। इस पर
+हम~$\RightR{\lforall}$ लगा सकते हैं। अगर हम~$\pi$ में $\pi_1$ की जगह यह !!{proof} $\pi_1'$ रख दें,
+    \[
+    \AxiomC{}
+    \RightLabel{$\Subst{\pi_2}{a}{c}$}
+    \Deduce$\Gamma \fCenter \Delta, !A(a)$
+    \RightLabel{\RightR{\lforall}}
+    \UnaryInf$\Gamma \fCenter \Delta, \lforall[x][!A(x)]$
+    \DisplayProof
+    \]
+तो हमने आइगनवेरिएबल वाले एक मैले कदम की जगह साफ कदम रख दिया, और फर्क बस इतना है कि आइगनवेरिएबल $c$ की जगह~$a$ आ गया। अब जो !!{proof} बना, उसमें आइगनवेरिएबल वाले
+मैले कदम $n-1$ हैं, और बाकी बात इंडक्शन के असंपशन से निकल आती है।
+\end{proof}
+
+अभी-अभी साबित की गई इस प्रपोज़िशन का हम अलग से नाम नहीं लेंगे, लेकिन यह मानकर चलेंगे कि जिन !![obl]{proof}s की बात हो, वे सब रेगुलर हैं:
+अगर न हों, तो आइगनवेरिएबल बदलकर हम उन्हें हमेशा रेगुलर बना सकते हैं।
+
+\end{document}

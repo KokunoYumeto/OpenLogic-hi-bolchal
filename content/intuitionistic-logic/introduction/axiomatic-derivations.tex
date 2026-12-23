@@ -1,0 +1,64 @@
+% part: intuitionistic-logic
+% chapter: introduction
+% section: axiomatic-derivations
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[hi-bolchal]{int}{int}{axd}
+
+\olsection{एक्सियमों वाले \usetoken{P}{derivation}}
+
+इंट्यूशनिस्टिक प्रपोज़िशनल लॉजिक के एक्सियमों वाले !!{derivation}s सोच के हिसाब से सबसे सीधे !!{derivation} सिस्टम हैं, और
+इतिहास में सबसे पहले भी वही आए। वे ठीक वैसे ही चलते हैं जैसे क्लासिकल प्रपोज़िशनल लॉजिक में।
+
+\begin{defn}[!!^{derivability}]
+अगर $\Gamma$ भाषा $\Lang L$ के !![obl]{formula}s का सेट है, तो $\Gamma$ से
+\emph{!!{derivation}} का मतलब है !![obl]{formula}s का ऐसा फाइनाइट सीक्वेंस $!A_1$,
+\dots,~$!A_n$ जिसमें हर $i \le n$ के लिए इनमें से कोई एक बात सही हो:
+\begin{enumerate}
+\item $!A_i \in \Gamma$; या
+\item $!A_i$ एक एक्सियम है; या
+\item $!A_i$ किन्हीं $!A_j$ और $!A_k$ से, जहाँ $j < i$ और $k <
+  i$, मोडस पोनेंस से मिलता है, यानी $!A_k \ident !A_j \lif !A_i$।
+\end{enumerate}
+\end{defn}
+
+\begin{defn}[एक्सियम]
+इंट्यूशनिस्टिक प्रपोज़िशनल लॉजिक के \emph{एक्सियमों} का सेट $\PAx$ इन शक्लों के सारे !![obl]{formula}s से बना है:
+\begin{align}
+  & (!A \land !B) \lif !A \ollabel{ax:land1}\\
+  & (!A \land !B) \lif !B \ollabel{ax:land2}\\
+  & !A \lif (!B \lif (!A \land !B)) \ollabel{ax:land3}\\
+  & !A \lif (!A \lor !B) \ollabel{ax:lor1}\\
+  & !A \lif (!B \lor !A) \ollabel{ax:lor2}\\
+  & (!A \lif !C) \lif ((!B \lif !C) \lif ((!A \lor !B) \lif !C)) \ollabel{ax:lor3}\\
+  & !A \lif (!B \lif !A) \ollabel{ax:lif1}\\
+  & (!A \lif (!B \lif !C)) \lif ((!A \lif !B) \lif (!A \lif !C)) \ollabel{ax:lif2}\\
+  & \lfalse \lif !A \ollabel{ax:lfalse1}
+\end{align}
+\end{defn}
+
+\begin{defn}[!!^{derivability}]
+!!^{formula}~$!A$ सेट $\Gamma$ से \emph{!!{derivable} है}, और इसे
+$\Gamma \Proves !A$ लिखते हैं, अगर $\Gamma$ से ऐसा कोई !!{derivation} हो जो $!A$ पर
+खत्म होता हो।
+\end{defn}
+
+\begin{defn}[थ्योरम]
+!!^{formula}~$!A$ \emph{थ्योरम} है, अगर खाली सेट से~$!A$ का कोई !!{derivation} हो। अगर $!A$ थ्योरम है, तो हम $\Proves !A$ लिखते
+हैं, और अगर नहीं है, तो $\Proves/ !A$।
+\end{defn}
+
+\begin{prop}
+  अगर इंट्यूशनिस्टिक लॉजिक के एक्सियमों वाले !!{derivation} सिस्टम में $\Gamma \Proves !A$ है, तो क्लासिकल लॉजिक में भी
+  $\Gamma \Proves !A$ है। खास तौर पर, अगर $!A$ इंट्यूशनिस्टिक थ्योरम है, तो वह क्लासिकल थ्योरम भी है।
+\end{prop}
+
+\begin{proof}
+  हर इंट्यूशनिस्टिक एक्सियम क्लासिकल एक्सियम भी है, इसलिए इंट्यूशनिस्टिक लॉजिक का हर !!{derivation} क्लासिकल लॉजिक का भी
+  !!{derivation} है।
+\end{proof}
+
+\end{document}

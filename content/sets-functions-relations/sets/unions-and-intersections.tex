@@ -1,0 +1,165 @@
+% Part: sets-functions-relations
+% Chapter: sets
+% Section: unions-and-intersections
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[hi-bolchal]{sfr}{set}{uni}
+\olsection{यूनियन और इंटरसेक्शन}
+
+\begin{explain}
+\olref[sfr][set][bas]{sec} में हमने किसी गुण को शर्त बनाकर उससे सेट बनाना (abstraction) देखा था, यानी ऐसी परिभाषाएँ जिनकी
+शक्ल $\Setabs{x}{\phi(x)}$ है। इनमें हम कोई गुण~$\phi$ लेते हैं, और उस गुण में ऐसे सेटों का
+ज़िक्र भी आ सकता है जिन्हें हम पहले ही तय कर चुके हैं। जैसे, दो सेट $A$ और~$B$ हों, तो सेट
+$\Setabs{x}{x \in A \lor x \in B}$ में वे सारी चीज़ें हैं जो $A$ और~$B$ में से कम से कम एक की
+!!{element} हों। यानी यह वह सेट है जो $A$ और~$B$ के !![obl]{element}s को मिला देता है।
+\olref{fig:union} में यही दिखाया गया है: रंगा हुआ हिस्सा दोनों सेटों $A$ और~$B$ के सारे
+!![obl]{element}s को एक साथ दिखाता है।
+
+\begin{figure}
+  \olasset{assets/diagrams/union.tikz}
+  \caption{दो सेटों का यूनियन, यानी $A \cup B$, सेट $A$ के !![obl]{element}s और सेट~$B$ के !![obl]{element}s को
+   मिलाकर बना सेट है।}
+  \ollabel{fig:union}
+\end{figure}
+
+सेटों को इस तरह मिलाना बहुत काम आता है और बार-बार करना पड़ता है। इसलिए हम इसे एक पक्का नाम और एक
+सिंबल दे देते हैं।
+\end{explain}
+
+\begin{defn}[यूनियन]
+दो सेटों $A$ और $B$ का \emph{यूनियन} (सम्मिलन, union), जिसे $A \cup B$ लिखते हैं, उन सारी चीज़ों
+का सेट है जो सेट $A$ में हैं, सेट $B$ में हैं, या दोनों में।
+\[
+A \cup B = \Setabs{x}{x \in A \lor x \in B}
+\]
+\end{defn}
+
+\begin{ex}
+कोई !!{element} कितनी बार आया, इससे फर्क नहीं पड़ता। इसलिए दो सेटों का कोई साझा !!{element} हो, तो
+उनके यूनियन में वह !!{element} एक ही बार आता है। जैसे, $\{ a, b, c\} \cup \{ a, 0, 1\} = \{a, b, c,
+0, 1\}$।
+
+किसी सेट और उसके किसी सबसेट का यूनियन बस वही बड़ा सेट है: $\{a, b, c \} \cup \{a \} = \{a, b,
+c\}$।
+
+किसी सेट और खाली सेट का यूनियन वही सेट है: $\{a, b, c \} \cup \emptyset = \{a, b, c \}$।
+\end{ex}
+
+\begin{prob}
+साबित कीजिए कि अगर $A \subseteq B$, तो $A \cup B = B$।
+\end{prob}
+
+\begin{explain}
+यूनियन का एक जोड़ीदार (dual) भी है, यानी दो सेटों से नया सेट बनाने का एक और तरीका (ऑपरेशन,
+operation)। इसमें उन सारी चीज़ों का सेट बनता है जो सेट $A$
+की भी !!{element} हैं और सेट~$B$ की भी। इस ऑपरेशन को \emph{इंटरसेक्शन} (सर्वनिष्ठ, intersection) कहते हैं,
+और \olref{fig:intersection} में इसकी तस्वीर है।
+\begin{figure}
+  \olasset{assets/diagrams/intersection.tikz}
+  \caption{दो सेटों का इंटरसेक्शन $A \cap B$ उनके साझा !![obl]{element}s का सेट है।}
+  \ollabel{fig:intersection}
+\end{figure}
+\end{explain}
+
+\begin{defn}[इंटरसेक्शन]
+दो सेटों $A$ और $B$ का \emph{इंटरसेक्शन}, जिसे $A \cap B$ लिखते हैं, उन सारी चीज़ों का सेट है जो
+$A$ और~$B$ दोनों में हैं।
+\[
+A \cap B = \Setabs{x}{x \in A \land x \in B}
+\]
+अगर दो सेटों का इंटरसेक्शन खाली हो, तो उन्हें \emph{डिसजॉइंट} (असंयुक्त, disjoint) कहते हैं। यानी उनका एक भी
+साझा !!{element} नहीं होता।
+\end{defn}
+
+\begin{ex}
+दो सेटों का कोई साझा !!{element} न हो, तो उनका इंटरसेक्शन खाली होता है: $\{ a, b, c\} \cap \{ 0,
+1\} = \emptyset$।
+
+दो सेटों के साझा !!{element}s हों, तो उनका इंटरसेक्शन उन्हीं सब का सेट है: $\{a, b, c \} \cap \{a,
+b, d \} = \{a, b\}$।
+
+किसी सेट और उसके किसी सबसेट का इंटरसेक्शन बस वही छोटा सेट है: $\{a, b, c\} \cap \{a, b\} = \{a,
+b\}$।
+
+किसी भी सेट और खाली सेट का इंटरसेक्शन खाली होता है: $\{a, b, c \} \cap \emptyset = \emptyset$।
+\end{ex}
+
+\begin{prob}
+इसका पुख्ता सबूत दीजिए: अगर $A \subseteq B$, तो $A \cap B = A$।
+\end{prob}
+
+\begin{explain}
+दो से ज़्यादा सेटों का यूनियन या इंटरसेक्शन भी बनाया जा सकता है। इसका एक सुंदर तरीका है, जो हर बार
+काम आता है: मान लीजिए, जिन सेटों का यूनियन (या इंटरसेक्शन) बनाना है, उन सबको आप एक ही सेट में
+इकट्ठा कर लेते हैं। अब हम कह सकते हैं कि शुरू के सारे सेटों का यूनियन उन सारी चीज़ों का सेट है जो इस
+सेट के कम से कम एक !!{element} में हों, और उनका इंटरसेक्शन उन सारी चीज़ों का सेट है जो इस सेट के हर
+!!{element} में हों।
+\end{explain}
+
+\begin{defn}
+अगर $A$ सेटों का सेट है, तो उसका यूनियन, यानी $\bigcup A$, उन सारी चीज़ों का सेट है जो $A$ के किसी
+न किसी !![obl]{element} में हों:
+\begin{align*}
+\bigcup A & = \Setabs{x}{x \text{ सेट } A \text{ के किसी !!{element} में है}},
+\text{ यानी}\\
+& = \Setabs{x}{\text{ऐसा कोई } B \in A
+  \text{ है कि } x \in B}
+\end{align*}
+\end{defn}
+
+\begin{defn}
+अगर $A$ सेटों का सेट है, तो उसका इंटरसेक्शन, यानी $\bigcap A$, उन चीज़ों का सेट है जो~$A$ के सारे !![obl]{element}s में साझा हों:
+\begin{align*}
+\bigcap A & = \Setabs{x}{x \text{ सेट } A \text{ के हर !!{element} में है}},
+\text{ यानी}\\
+ & = \Setabs{x}{\text{हर } B \in A \text{ के लिए } x \in B}
+\end{align*}
+\end{defn}
+
+\begin{ex}
+मान लीजिए $A = \{ \{ a, b \}, \{ a, d, e \}, \{ a, d \} \}$। तब $\bigcup A = \{ a, b, d, e \}$ और
+$\bigcap A = \{ a \}$।
+\end{ex}
+\begin{prob}
+	दिखाइए कि अगर $A$ सेट है और $A \in B$, तो $A \subseteq \bigcup B$।
+\end{prob}
+
+सेटों के किसी सीक्वेंस $A_1$, $A_2$, \dots\ के साथ भी हम यही कर सकते हैं:
+\begin{align*}
+\bigcup_i A_i & = \Setabs{x}{x \text{ इन } A_i \text{ में से कम से कम एक में है}}\\
+\bigcap_i A_i & = \Setabs{x}{x \text{ हर } A_i \text{ में है}}.
+\end{align*}
+
+कभी-कभी हमारे पास सेटों का \emph{इंडेक्स} (index) होता है, यानी कोई ऐसा सेट $I$ कि हर $i \in I$ के
+लिए हम एक सेट $A_i$ लेते हैं। तब हम छोटे में यह भी लिख सकते हैं:
+\begin{align*}
+	\bigcup_{i \in I} A_i & = \bigcup \Setabs{A_i }{i \in I}\\
+	\bigcap_{i \in I} A_i & = \bigcap\Setabs{A_i}{i \in I}
+\end{align*}
+
+एक आखिरी बात: कभी-कभी हमें सेट $A$ के उन सारे !![obl]{element}s का सेट चाहिए होगा जो सेट~$B$ में नहीं हैं।
+\olref{difference} में इसकी तस्वीर है।
+
+\begin{figure}
+  \olasset{assets/diagrams/difference.tikz}
+  \caption{दो सेटों का अंतर, यानी $A \setminus B$, सेट $A$ के उन !![obl]{element}s का सेट है जो सेट~$B$ के
+    !!{element}s नहीं हैं।}
+  \ollabel{difference}
+\end{figure}
+
+\begin{defn}[सेटों का अंतर]
+दो सेटों का \emph{अंतर} (set difference), यानी $A \setminus B$, सेट $A$ के उन सारे !![obl]{element}s
+का सेट है जो सेट~$B$ के !!{element}s नहीं हैं, यानी
+\[
+A\setminus B = \Setabs{x}{x\in A \text{ और } x \notin B}.
+\]
+\end{defn}
+
+\begin{prob}
+	साबित कीजिए कि अगर $A \subsetneq B$, तो $B \setminus A \neq \emptyset$।
+\end{prob}
+
+\end{document}

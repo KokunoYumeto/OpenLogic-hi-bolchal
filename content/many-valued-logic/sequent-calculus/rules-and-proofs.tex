@@ -1,0 +1,56 @@
+% Part: many-valued-logic
+% Chapter: sequent-calculus
+% Section: rules-and-proofs
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[hi-bolchal]{mvl}{seq}{rul}
+
+\olsection{नियम और \usetoken{P}{derivation}}
+
+आगे $\Gamma, \Delta, \Pi, \Lambda$ का मतलब !![obl]{sentence}s के, यानी यहाँ !![obl]{formula}s के, फाइनाइट सीक्वेंस होगा।
+
+\begin{defn}[सीक्वेंट]
+\emph{$n$ खानों वाला सीक्वेंट} ($n$-sided sequent) इस शक्ल का एक्सप्रेशन है:
+\[
+\Gamma_1 \nSequent \dots \nSequent \Gamma_n
+\]
+यहाँ हर $\Gamma_1$ भाषा~$\Lang L$ के !![obl]{sentence}s का एक फाइनाइट सीक्वेंस है (वह खाली भी हो सकता है)।
+\end{defn}
+
+\begin{defn}[शुरुआती सीक्वेंट]
+भाषा का कोई भी !!{sentence} $!A$ लें, तो $n$ खानों वाला सीक्वेंट $!A \nSequent \dots \nSequent !A$ \emph{$n$ खानों वाला
+शुरुआती सीक्वेंट} है।
+
+अगर भाषा में कोई $0$ जगहों वाला ऑपरेटर~$\star$ हो, यानी कोई प्रपोज़िशनल कॉन्स्टेंट, तो हम $\dots \nSequent
+\star \nSequent \dots$ को भी शुरुआती सीक्वेंट मानते हैं, जिसमें $\star$ उस खाने में है जो~$\tf{\star} \in V$ वाली वैल्यू
+का है, और बाकी खाने खाली हैं।
+\end{defn}
+
+$n$ वैल्युओं वाले लॉजिक~$\Log{L}$ का कोई भी ऑपरेटर लें,~$\Log{L}$ में वह जो-जो वैल्यू ले सकता है, उनमें से हर एक के लिए
+लॉजिक का एक नियम है।~$\Log{L}$ के $n$ खानों वाले सीक्वेंट कैलकुलस में !!{derivation}s सीक्वेंटों के पेड़ हैं। उनमें सबसे
+ऊपर के सीक्वेंट शुरुआती सीक्वेंट होते हैं, और जो सीक्वेंट किसी एक या ज़्यादा सीक्वेंटों के नीचे हो, वह ऊपर वालों से~$\Log{L}$ के ऑपरेटरों का कोई नियम लगाकर ठीक-ठीक निकलना चाहिए।
+
+\begin{defn}[थ्योरम]
+!!^a{sentence}~$!A$ को $n$ वैल्युओं वाले लॉजिक~$\Log{L}$ की \emph{थ्योरम} कहते हैं अगर $n$ खानों वाले उस सीक्वेंट का
+!!a{derivation} हो जिसके हर उस खाने में $!A$ है जो~$\Log{L}$ की किसी सच गिनी जाने वाली वैल्यू का है। अगर $!A$ थ्योरम है,
+तो हम $\Proves[\Log{L}] !A$ लिखते हैं, और अगर नहीं है, तो $\Proves/[\Log{L}] !A$।
+\end{defn}
+
+\begin{defn}[!!^{derivability}]
+$n$ वैल्युओं वाले लॉजिक~$\Log{L}$ में !!^a{sentence}~$!A$ !![obl]{sentence}s के किसी सेट~$\Gamma$ से तभी और सिर्फ तभी
+\emph{!!{derivable} है}, यानी $\Gamma \Proves[\Log{L}] !A$, जब कोई फाइनाइट सबसेट~$\Gamma_0 \subseteq \Gamma$ हो और
+$\Gamma_0$ के !![obl]{sentence}s का ऐसा सीक्वेंस $\Gamma_0'$ हो कि इस सीक्वेंट का !!a{derivation} मौजूद हो:
+\[ \Lambda_1 \nSequent \dots \nSequent \Lambda_n \] यहाँ $\Lambda_i$ की जगह $!A$ है अगर खाना $i$ किसी सच गिनी जाने वाली वैल्यू का हो, और नहीं तो $\Gamma_0'$। अगर $!A$
+सेट $\Gamma$ से नहीं !!{derivable}, तो हम $\Gamma \Proves/ !A$ लिखते हैं।
+\end{defn}
+
+जैसे, $3$ वैल्युओं वाले लुकासिएविच लॉजिक का एक सीक्वेंट कैलकुलस है जिसमें $3$ खाने हैं। $3$ खानों वाले सीक्वेंट $\Gamma
+\nSequent \Pi \nSequent \Delta$ में $\Gamma$ का खाना~$\False$ का है, $\Delta$ का~$\True$ का, और $\Pi$ का~$\Undef$ का।
+शुरुआती सीक्वेंट, यानी एक्सियम, $!A \nSequent !A \nSequent !A$ हैं। सच सिर्फ $\True$ को गिना जाता है, इसलिए $\Gamma \Proves[\LogLuk[3]] !A$
+तभी और सिर्फ तभी जब सीक्वेंट $\Gamma \nSequent \Gamma \nSequent !A$ का !!a{derivation} हो। (अगर $\Undef$ को भी सच गिनते,
+तो हमें $\Gamma \nSequent !A \nSequent !A$ का !!a{derivation} चाहिए होता।)
+
+\end{document}

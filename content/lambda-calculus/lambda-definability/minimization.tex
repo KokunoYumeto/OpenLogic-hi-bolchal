@@ -1,0 +1,58 @@
+% Part: lambda-calculus
+% Chapter: lambda-definability
+% Section: minimization
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[hi-bolchal]{lam}{ldf}{min}
+\olsection{सबसे छोटा नंबर ढूँढना}
+
+जनरल रिकर्सिव फंक्शन वे हैं जो बुनियादी फंक्शनों $\Zero$, $\Succ$, $\Proj{n}{i}$ से तीन तरीकों से बन सकें: कंपोज़िशन,
+प्रिमिटिव रिकर्शन, और रेगुलर फंक्शनों पर सबसे छोटा नंबर ढूँढना (regular minimization); रेगुलर वे टोटल फंक्शन हैं जिनके लिए ऐसा नंबर हमेशा मिल जाता है। यह दिखाने के लिए कि सारे जनरल रिकर्सिव फंक्शन !!{lambda definable} हैं, हमें यह दिखाना है: अगर कोई रेगुलर फंक्शन !!{lambda definable} है, तो उस पर सबसे छोटा नंबर ढूँढकर जो फंक्शन बनता है, वह भी !!{lambda definable} है।
+
+\begin{lem}
+  \ollabel{lem:min} अगर $f(x_1, \dots, x_k, y)$ रेगुलर है और !!{lambda definable} है, तो यह फंक्शन~$h$ भी
+  !!{lambda definable} है:
+  \[
+  h(x_1, \dots, x_k) = \umin{y}{f(x_1,\dots,x_k, y) = 0}
+  \]
+\end{lem}
+
+\begin{proof}
+  मान लीजिए रेगुलर फंक्शन $f(\vec x, y)$ किसी $\lambda$-टर्म~$F$ से लैम्ब्डा में लिखा जाता है। $h$ को लैम्ब्डा में लिखने के लिए हम
+  खोजने वाला एक फंक्शन और एक फिक्स्ड पॉइंट कॉम्बिनेटर लेते हैं:
+  \begin{align*}
+    \fn{Search} & \ident \lambd[g][\lambd[f\,\vec{x}\,y][
+        \fn{IsZero} (f\, \vec{x}\, y)\, y\, (g\, f\, \vec{x} (\fn{Succ}\, y))]]\\
+    H & \ident \lambd[\vec x][(Y \, \fn{Search}) F\, \vec{x}\, \num{0}],
+  \end{align*}
+  यहाँ $Y$ कोई भी फिक्स्ड पॉइंट कॉम्बिनेटर है। मोटे तौर पर कहें, तो $\fn{Search}$ ऐसा फंक्शन है जो खुद को ही बुलाता है:
+  वह~$y$ से शुरू करके जाँचता है कि $f\, \vec x\, y$ शून्य है या नहीं। अगर है, तो~$y$ लौटा देता है; नहीं तो $\fn{Succ}\,
+  y$ के साथ खुद को फिर बुला लेता है। इस तरह $(Y \, \fn{Search}) F \num{n_1}\dots\num{n_k}\,\num{0}$ वह सबसे छोटा~$m$
+  लौटाता है जिसके लिए $f(n_1, \dots, n_k, m) = 0$।
+
+  ठीक-ठीक देखें, तो \begin{align*}
+    (Y \, \fn{Search}) F \num{n_1}
+    \dots\num{n_k}\, \num{m} & \red \num{m}
+    \intertext{अगर $f(n_1, \dots, n_k, m) = 0$, और नहीं तो}
+    & \red (Y \, \fn{Search}) F\, \num{n_1} \dots\num{n_k}\, \num{m+1}
+    \intertext{होता है। $f$ रेगुलर है, इसलिए किसी $y$ के लिए $f(n_1, \dots, n_k, y) = 0$, और इसलिए}
+    (Y \, \fn{Search}) F \num{n_1} \dots\num{n_k}\,\num{0}
+    & \red \num{h(n_1, \dots, n_k)}.
+    \end{align*}
+\end{proof}
+
+
+\begin{prop}
+  हर जनरल रिकर्सिव फंक्शन !!{lambda definable} है।
+\end{prop}
+
+\begin{proof}
+ \olref[prf]{lem:basic} से सारे बुनियादी फंक्शन !!{lambda definable} हैं, और \olref[prf]{lem:comp},
+ \olref[prf]{lem:prim} और \olref{lem:min} से !!{lambda definable} फंक्शन कंपोज़िशन, प्रिमिटिव रिकर्शन और रेगुलर फंक्शनों
+ पर सबसे छोटा नंबर ढूँढने के तहत बंद हैं।
+\end{proof}
+
+\end{document}

@@ -1,0 +1,90 @@
+% Part:sets-functions-relations
+% Chapter: size-of-sets
+% Section: equinumerous-sets
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[hi-bolchal]{sfr}{siz}{equ}
+
+\olsection{दो सेट कब बराबर बड़े हैं}
+
+सेट कितना ``बड़ा'' है, इसका एक सहज अंदाज़ा हम सबके पास है, और फाइनाइट सेटों के लिए वह ठीक काम करता है। लेकिन अनंत सेटों
+का क्या? अगर हमें ऐसा पक्का तरीका चाहिए जिससे \emph{किसी भी} साइज़ के दो सेटों की तुलना हो सके, तो अच्छा यही है कि
+पहले यह तय कर लें कि दो सेट एक ही साइज़ के कब हैं। फ्रेगे लिखते हैं:
+\begin{quote}
+  कोई वेटर पक्का करना चाहता है कि उसने मेज़ पर ठीक उतनी ही छुरियाँ रखी हैं जितनी प्लेटें। उसे न छुरियाँ गिनने की
+  ज़रूरत है, न प्लेटें, अगर वह बस हर प्लेट के दाईं ओर एक छुरी रखता जाए, और इस तरह मेज़ की हर छुरी किसी न किसी प्लेट
+  के दाईं ओर हो। तब प्लेटों और छुरियों की आपस में एक-से-एक जोड़ी बन जाती है, और हर जोड़ी में दोनों की जगह का रिश्ता भी एक ही रहता है।
+  \citep[\S70]{Frege1884}
+\end{quote}
+इस टुकड़े में जो सूझ है, वह एक पक्की परिभाषा से खुलकर सामने आ जाती है:
+
+\begin{defn}\ollabel{comparisondef}
+  सेट $A$ और $B$ तभी और सिर्फ तभी \emph{बराबर बड़े} (equinumerous) हैं जब कोई !!{bijection} $f \colon A \to B$
+  हो। इसे हम $\cardeq{A}{B}$ लिखते हैं।
+\end{defn}
+
+\begin{prop}\ollabel{equinumerosityisequi}
+बराबर बड़ा होना एक इक्विवेलेंस रिलेशन है।
+\end{prop}
+
+\begin{proof}
+हमें दिखाना है कि बराबर बड़ा होना रिफ्लेक्सिव, सिमेट्रिक और ट्रांज़िटिव है। मान लीजिए $A, B$ और $C$ सेट हैं।
+
+\emph{रिफ्लेक्सिव होना।} जो मिले वही लौटा देने वाली मैपिंग $\Id{A} \colon A \to A$, जिसमें हर $x \in A$ के लिए
+$\Id{A} (x) = x$ है, एक !!{bijection} है। इसलिए $\cardeq{A}{A}$।
+
+\emph{सिमेट्रिक होना।} मान लीजिए $\cardeq{A}{B}$, यानी कोई !!{bijection} $f\colon A \to B$ है। $f$
+!!{bijective} है, इसलिए उसका उल्टा फंक्शन $f^{-1}$ होता है, और वह भी !!{bijective} है। तो $f^{-1}\colon B \to
+A$ एक !!{bijection} है, और इसलिए $\cardeq{B}{A}$।
+
+\emph{ट्रांज़िटिव होना।} मान लीजिए $\cardeq{A}{B}$ और $\cardeq{B}{C}$, यानी !!{bijection}s $f\colon A \to B$
+और $g\colon B \to C$ हैं। तब कंपोज़िशन $\comp{f}{g}\colon A \to C$ भी !!{bijective} है, इसलिए
+$\cardeq{A}{C}$।
+\end{proof}
+
+\begin{prop}
+अगर $\cardeq{A}{B}$, तो $A$ तभी और सिर्फ तभी !!{enumerable} है जब $B$ हो।
+\end{prop}
+
+\begin{editorial}
+नीचे के सबूत में \olref[enm]{defn:enumerable} का इस्तेमाल होता है, अगर \olref[enm]{sec} शामिल हो, और नहीं
+तो \olref[enm-alt]{defn:enumerable} का।
+\end{editorial}
+
+\begin{proof}
+मान लीजिए $\cardeq{A}{B}$, यानी कोई !!{bijection} $f \colon A \to B$ है, और मान लीजिए $A$ !!{enumerable} है।
+\oliflabeldef{sfr:siz:enm:defn:enumerable}{
+  तब या तो $A = \emptyset$ है या कोई !!{surjective} फंक्शन $g\colon \PosInt \to A$ है। अगर $A = \emptyset$ है,
+  तो $B = \emptyset$ भी है (वरना कोई !!{element}~$y \in B$ तो होता, लेकिन ऐसा कोई $x \in A$ न होता कि $g(x) =
+  y$)। और अगर $g\colon \PosInt \to A$ !!{surjective} है, तो $\comp{g}{f} \colon \PosInt \to B$ भी
+  !!{surjective} है। क्यों? कोई भी $y \in B$ लीजिए। $f$ !!{surjective} है, इसलिए ऐसा कोई $x \in A$ है कि $f(x)
+  = y$। $g$ !!{surjective} है, इसलिए ऐसा कोई $n \in \PosInt$ है कि $g(n) = x$। इसलिए
+\[
+(\comp{g}{f})(n) = f(g(n)) = f(x) = y
+\]
+और इस तरह $\comp{g}{f}$ !!{surjective} है। तो $\comp{g}{f}$ सेट~$B$ की लिस्ट है, और इसलिए $B$~!!{enumerable}
+है।}
+{
+  तब या तो $A  = \emptyset$ है या कोई ऐसा !!{bijection}~$g$ है जिसकी रेंज $A$ है और जिसका डोमेन या तो $\Nat$ है
+  या नेचुरल नंबरों का शुरू का कोई सीक्वेंस। अगर $A = \emptyset$ है, तो $B = \emptyset$ भी है (वरना कोई ऐसा~$y
+  \in B$ होता जिसके लिए ऐसा कोई $x \in A$ न हो कि $g(x) = y$)। तो मान लीजिए हमारे पास वह !!{bijection}~$g$ है।
+  तब $\comp{g}{f}$ भी एक !!{bijection} है, जिसकी रेंज~$B$ है और जिसका डोमेन वही है जो~$g$ का (यानी या तो $\Nat$
+  या उसके शुरू का कोई हिस्सा), इसलिए $B$ !!{enumerable} है।}
+
+अगर $B$ !!{enumerable} है, तो यही दलील~$f$ की जगह !!{bijection} $f^{-1}\colon B \to A$ के साथ दोहराने से मिलता
+है कि $A$ !!{enumerable} है।
+\end{proof}
+
+\begin{prob}
+दिखाइए कि अगर $\cardeq{A}{C}$ और $\cardeq{B}{D}$, और $A \cap B = C \cap D = \emptyset$, तो $\cardeq{A
+\cup B}{C \cup D}$।
+\end{prob}
+
+\begin{prob}
+दिखाइए कि अगर $A$ अनंत और !!{enumerable} है, तो $\cardeq{A}{\Nat}$।
+\end{prob}
+
+\end{document}

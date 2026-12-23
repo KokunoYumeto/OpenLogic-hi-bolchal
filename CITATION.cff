@@ -1,0 +1,25 @@
+cff-version: 1.2.0
+message: "इस्तेमाल करें तो लेखक की जगह Open Logic Project लिखें, और वह संस्करण जो आपने लिया।"
+title: "Open Logic Text, बोलचाल की हिंदी में"
+type: software
+authors:
+  - name: "Open Logic Project"
+repository-code: "https://github.com/KokunoYumeto/OpenLogic-hi-bolchal"
+license: CC-BY-4.0
+abstract: >-
+  Open Logic Text का अनुवाद, बोलचाल की हिंदी में। अनुवाद AI ने किया है; किसी इंसान ने इसे जाँचा नहीं है।
+preferred-citation:
+  type: book
+  title: "Open Logic Text, बोलचाल की हिंदी में"
+  authors:
+    - name: "Open Logic Project"
+  translators:
+    - name: "Claude Opus 5.6 (Anthropic)"
+  year: 2026
+  url: "https://github.com/KokunoYumeto/OpenLogic-hi-bolchal"
+references:
+  - type: book
+    title: "Open Logic Text"
+    authors:
+      - name: "Open Logic Project"
+    url: "https://openlogicproject.org/"

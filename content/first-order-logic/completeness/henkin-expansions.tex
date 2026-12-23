@@ -1,0 +1,185 @@
+% Part: first-order-logic
+% Chapter: completeness
+% Section: henkin-expansion
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[hi-bolchal]{fol}{com}{hen}
+
+\olsection{हेंकिन एक्सपैंशन: हर ``कोई'' के लिए एक गवाह}
+
+\begin{explain}
+कंप्लीटनेस थ्योरम साबित करने में एक चुनौती यह है: कंप्लीट और टकराव-मुक्त सेट~$\Gamma$ से हम जो मॉडल बनाते हैं, उसमें~$\Gamma$ के
+सारे क्वांटिफायर वाले !!{formula}s सच होने चाहिए। इसे पक्का करने के लिए हम लियोन हेंकिन की एक तरकीब से काम लेते हैं। मोटे तौर पर
+तरकीब यह है कि भाषा में अनंत नए !!{constant}s जोड़ दिए जाएँ, और एक खुले !![obl]{variable} वाले हर !![obl]{formula} $!A(x)$ के
+लिए इस शक्ल का एक फॉर्मूला जोड़ दिया जाए:
+\iftag{prvEx}
+      {$\lexists[x][!A(x)] \lif !A(c)$}
+      {$\lnot\lforall[x][!A(x)] \lif \lnot !A(c)$},
+जहाँ $c$ नए !![obl]{constant}s में से एक है। जब हम वह !!{structure} बनाएँगे जिसमें~$\Gamma$ खरा उतरता है, तब इससे यह पक्का हो
+जाएगा कि
+\iftag{prvEx}
+{``कोई'' वाले हर सच्चे वाक्य का एक गवाह (witness)}
+{``हर'' वाले हर झूठे वाक्य को काटने वाला एक उदाहरण (counterexample)}
+इन नए कॉन्स्टेंटों में मौजूद है।
+\end{explain}
+
+\begin{prop}
+\ollabel{prop:lang-exp}
+अगर $\Gamma$ भाषा $\Lang L$ में टकराव-मुक्त है, और $\Lang L'$ वह भाषा है जो $\Lang L$ में नए !![obl]{constant}s $\Obj d_0$,
+$\Obj d_1$, \dots\ का एक !!{denumerable} सेट जोड़ने से बनती है, तो $\Gamma$ भाषा~$\Lang L'$ में भी टकराव-मुक्त है।
+\end{prop}
+
+\begin{defn}[गवाहों वाला सेट]
+भाषा $\Lang {L}$ के !![obl]{formula}s का सेट $\Gamma$ तभी और सिर्फ तभी \emph{गवाहों वाला} (saturated) है जब एक खुले
+!![obl]{variable}~$x$ वाले हर !![obl]{formula}~$!A(x) \in \Frm[L]$ के लिए ऐसा कोई !!{constant}~$c \in \Lang{L}$ हो कि
+\iftag{prvEx}
+      {$\lexists[x][!A(x)] \lif !A(c) \in \Gamma$}
+      {$\lnot\lforall[x][!A(x)] \lif \lnot !A(c) \in \Gamma$}।
+\end{defn}
+
+नीचे की परिभाषा अगली थ्योरम के सबूत में काम आएगी।
+
+\begin{defn}
+\ollabel{defn:henkin-exp}
+मान लीजिए $\Lang L'$ वही है जो \olref{prop:lang-exp} में थी। भाषा~$\Lang L'$ के उन सारे !![obl]{formula}s~$!A_i(x_i)$ की, जिनमें
+एक वेरिएबल ($x_i$) खुला आता है, एक लिस्ट $!A_0(x_0)$, $!A_1(x_1)$, \dots\ तय कर लीजिए। !!{sentence}s~$!D_n$ की परिभाषा हम~$n$
+पर इंडक्शन से देते हैं।
+
+$\Lang{L}$ में हमने जो $\Obj d_i$ जोड़े थे, उनमें से पहला ऐसा !!{constant} लीजिए जो~$!A_0(x_0)$ में नहीं आता, और उसे $c_0$ कहिए।
+अब मान लीजिए $!D_0$, \dots,~$!D_{n-1}$ तय हो चुके हैं। तब नए !![obl]{constant}s~$\Obj d_i$ में से पहला ऐसा सिंबल लीजिए जो न
+$!D_0$, \dots,~$!D_{n-1}$ में आता है, न~$!A_n(x_n)$ में, और उसे $c_n$ कहिए।
+
+और $!D_{n}$ यह !!{formula} है: \iftag{prvEx}
+{$\lexists[x_{n}][!A_{n}(x_{n})] \lif
+  !A_{n}(c_{n})$}{$\lnot\lforall[x_{n}][!A_{n}(x_{n})] \lif \lnot
+  !A_{n}(c_{n})$}।
+\end{defn}
+
+\begin{lem}
+\ollabel{lem:henkin}
+हर टकराव-मुक्त सेट~$\Gamma$ को बढ़ाकर ऐसा सेट~$\Gamma'$ बनाया जा सकता है जो गवाहों वाला भी हो और टकराव-मुक्त भी।
+\end{lem}
+
+\begin{proof}
+मान लीजिए भाषा~$\Lang{L}$ में वाक्यों का एक टकराव-मुक्त सेट~$\Gamma$ दिया है। भाषा में नए !![obl]{constant}s का एक
+!!{denumerable} सेट जोड़कर~$\Lang{L'}$ बना लीजिए। \olref{prop:lang-exp} से इस बड़ी भाषा में भी $\Gamma$ टकराव-मुक्त ही है। और
+मान लीजिए $!D_i$ वही हैं जो \olref{defn:henkin-exp} में थे। अब
+\begin{align*}
+\Gamma_0 & = \Gamma \\
+\Gamma_{n+1} & = \Gamma_n \cup \{!D_n \}
+\end{align*}
+यानी $\Gamma_{n+1} = \Gamma \cup \{ !D_0, \dots, !D_n \}$, और $\Gamma' = \bigcup_{n} \Gamma_n$ रखिए। ज़ाहिर है, $\Gamma'$
+गवाहों वाला है।
+
+अगर $\Gamma'$ टकराव वाला होता, तो किसी $n$ के लिए $\Gamma_n$ भी टकराव वाला होता (सवाल: समझाइए कि क्यों)। तो $\Gamma'$
+टकराव-मुक्त है, यह दिखाने के लिए~$n$ पर इंडक्शन से इतना दिखाना काफी है कि हर सेट~$\Gamma_n$ टकराव-मुक्त है।
+
+पहला कदम बस यह दावा है कि $\Gamma_0 = \Gamma$ टकराव-मुक्त है, और यह तो हमने माना ही है। अगले कदम के लिए मान लीजिए कि
+$\Gamma_{n}$ टकराव-मुक्त है, लेकिन $\Gamma_{n+1} = \Gamma_n \cup \{!D_n\}$ टकराव वाला है। याद कीजिए कि $!D_n$~यह है:
+\iftag{prvEx}
+{$\lexists[x_{n}][!A_{n}(x_n)] \lif !A_{n}(c_{n})$}
+{$\lnot\lforall[x_{n}][!A_{n}(x_n)] \lif \lnot !A_{n}(c_{n})$},
+जहाँ $!A_n(x_n)$ भाषा $\Lang{L'}$ का ऐसा !!{formula} है जिसमें सिर्फ वेरिएबल~$x_n$ खुला है। हमने~$c_n$ को जिस तरह चुना है
+(\olref{defn:henkin-exp} देखिए), उससे $c_n$ न~$!A_n(x_n)$ में आता है, न~$\Gamma_n$ में।
+
+अगर $\Gamma_n \cup \{!D_n\}$ टकराव वाला है, तो $\Gamma_n \Proves \lnot !D_n$, और इसलिए ये दोनों बातें सही हैं:
+\iftag{prvEx}{
+\[
+\Gamma_n \Proves \lexists[x_n][!A_n(x_n)]
+\qquad
+\Gamma_n \Proves \lnot !A_n(c_n)
+\]}{
+\[
+\Gamma_n \Proves \lnot\lforall[x_n][!A_n(x_n)]
+\qquad
+\Gamma_n \Proves !A_n(c_n)
+\]}
+$c_n$ न $\Gamma_n$ में आता है, न~$!A_n(x_n)$ में, इसलिए यहाँ
+\tagrefs{prfAX/{fol:axd:qpr:thm:strong-generalization},prfSC/{fol:seq:qpr:thm:strong-generalization},prfND/{fol:ntd:qpr:thm:strong-generalization},prfTab/{fol:tab:qpr:thm:strong-generalization}}
+लागू होती है। \iftag{prvEx}
+{$\Gamma_n \Proves \lnot !A_n(c_n)$}
+{$\Gamma_n \Proves !A_n(c_n)$}
+से हमें
+\iftag{prvEx}
+{$\Gamma_n \Proves \lforall[x_n][\lnot !A_n(x_n)]$}
+{$\Gamma_n \Proves \lforall[x_n][!A_n(x_n)]$}
+मिलता है। तो
+\iftag{prvEx}
+{$\Gamma_n \Proves \lexists[x_n][!A_n(x_n)]$ और
+$\Gamma_n \Proves \lforall[x_n][\lnot !A_n(x_n)]$}
+{$\Gamma_n \Proves \lnot\lforall[x_n][!A_n(x_n)]$ और
+$\Gamma_n \Proves \lforall[x_n][!A_n(x_n)]$}
+दोनों सही हैं, इसलिए खुद $\Gamma_n$ ही टकराव वाला है।
+\iftag{prvEx}
+{(ध्यान दीजिए कि
+\iftag{prvAll}
+{$\lforall[x_n][\lnot !A_n(x_n)] \Proves
+  \lnot\lexists[x_n][!A_n(x_n)]$}
+{$\lforall[x_n][\lnot !A_n]$ का मतलब परिभाषा से
+  $\lnot\lexists[x_n][\lnot\lnot !A_n(x_n)]$ है, और
+  $\lnot\lexists[x_n][\lnot\lnot !A_n(x_n)] \Proves
+  \lnot\lexists[x_n][!A_n(x_n)]$}।)}{}
+यह टकराव है: $\Gamma_n$ को तो टकराव-मुक्त होना था। इसलिए $\Gamma_n \cup \{ !D_n\}$ टकराव-मुक्त है।
+\end{proof}
+
+\begin{explain}
+अब हम दिखाएँगे कि जो सेट \emph{कंप्लीट}, टकराव-मुक्त और गवाहों वाले, तीनों हों, उनमें यह गुण होता है:
+\iftag{prvAll}{``हर'' वाला !!{sentence} उनमें तभी और सिर्फ तभी होता है जब उसके सारे नमूने उनमें
+  हों}{}\iftag{defAll,defEx}{}{, और }\iftag{prvEx}{``कोई'' वाला !!{sentence} उनमें तभी और सिर्फ
+  तभी होता है जब उसका कम से कम एक नमूना उनमें हो}{}। इसी से हम दिखाएँगे कि कंप्लीट, टकराव-मुक्त और गवाहों वाले सेट से हम जो
+!!{structure} बनाएँगे, उसमें उस सेट के सारे क्वांटिफायर वाले वाक्य सच होते हैं।
+\end{explain}
+
+\begin{prop}\ollabel{prop:saturated-instances}
+मान लीजिए $\Gamma$ कंप्लीट, टकराव-मुक्त और गवाहों वाला, तीनों है।
+\begin{tagenumerate}{prvEx,prvAll}
+\tagitem{prvEx}{$\lexists[x][!A(x)] \in \Gamma$ तभी और सिर्फ तभी जब कम से कम एक बंद टर्म~$t$ के लिए
+  $!A(t) \in \Gamma$ हो।}{}
+\tagitem{prvAll}{$\lforall[x][!A(x)] \in \Gamma$ तभी और सिर्फ तभी जब हर बंद टर्म~$t$ के लिए
+  $!A(t) \in \Gamma$ हो।}{}
+\end{tagenumerate}
+\end{prop}
+
+\begin{proof}
+  \begin{tagenumerate}{prvEx,prvAll}
+  \tagitem{prvEx}{
+    \iftag{probEx}{यह सवाल आपके लिए है।}{पहले मान लीजिए कि $\lexists[x][!A(x)]
+      \in \Gamma$। $\Gamma$ गवाहों वाला है, इसलिए किसी !![obl]{constant}~$c$ के लिए
+      $(\lexists[x][!A(x)] \lif !A(c)) \in \Gamma$ है।
+      \tagrefs{prfAX/{fol:axd:ppr:prop:provability-lif},prfSC/{fol:seq:ppr:prop:provability-lif},prfND/{fol:ntd:ppr:prop:provability-lif},prfTab/{fol:tab:ppr:prop:provability-lif}}, बात~(1),
+      और \olref[ccs]{prop:ccs}\olref[ccs]{prop:ccs-prov-in} से $!A(c)
+      \in \Gamma$।
+
+    दूसरी तरफ जाने के लिए सेट का गवाहों वाला होना ज़रूरी नहीं। मान लीजिए $!A(t) \in \Gamma$। तब
+      \tagrefs{prfAX/{fol:axd:qpr:prop:provability-quantifiers},prfSC/{fol:seq:qpr:prop:provability-quantifiers},prfND/{fol:ntd:qpr:prop:provability-quantifiers},prfTab/{fol:tab:qpr:prop:provability-quantifiers}}, बात~(1), से
+    $\Gamma \Proves \lexists[x][!A(x)]$।
+    \olref[ccs]{prop:ccs}\olref[ccs]{prop:ccs-prov-in} से
+    $\lexists[x][!A(x)] \in \Gamma$।}}{}
+  \tagitem{prvAll}{
+    \iftag{probAll}{यह सवाल आपके लिए है।}{मान लीजिए हर बंद टर्म~$t$ के लिए $!A(t) \in \Gamma$ है। और
+      उल्टा मानकर चलते हैं कि $\lforall[x][!A(x)] \notin \Gamma$। $\Gamma$ कंप्लीट है, इसलिए
+      $\lnot\lforall[x][!A(x)] \in \Gamma$। और $\Gamma$ गवाहों वाला है, इसलिए
+      \iftag{prvEx}{$(\lexists[x][\lnot !A(x)] \lif \lnot !A(c)) \in
+        \Gamma$}{$(\lnot\lforall[x][!A(x)] \lif \lnot !A(c)) \in
+        \Gamma$} है, जहाँ $c$ कोई !!{constant} है। $c$ एक बंद टर्म है, इसलिए जैसा हमने माना है, $!A(c) \in \Gamma$। लेकिन इससे
+      तो $\Gamma$ टकराव वाला हो जाएगा। (सवाल: वह !!{derivation} दीजिए जो दिखाता है कि
+      \[
+      \lnot \lforall[x][!A(x)],
+      \iftag{prvEx}{\lexists[x][\lnot !A(x)] \lif \lnot
+        !A(c)}{\lnot\lforall[x][!A(x)] \lif \lnot
+        !A(c)}, !A(c)
+      \]
+      टकराव वाला है।)
+
+      उल्टी तरफ के लिए सेट का गवाहों वाला होना ज़रूरी नहीं। मान लीजिए
+      $\lforall[x][!A(x)] \in \Gamma$। तब
+      \tagrefs{prfAX/{fol:axd:qpr:prop:provability-quantifiers},prfSC/{fol:seq:qpr:prop:provability-quantifiers},prfND/{fol:ntd:qpr:prop:provability-quantifiers},prfTab/{fol:tab:qpr:prop:provability-quantifiers}},
+      बात~(2), से $\Gamma \Proves !A(t)$। और \olref[ccs]{prop:ccs} से हमें
+      $!A(t) \in \Gamma$ मिलता है।}}{}
+  \end{tagenumerate}
+\end{proof}
+
+\end{document}

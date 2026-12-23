@@ -1,0 +1,199 @@
+% Part: incompleteness
+% Chapter: arithmetization-syntax
+% Section: proofs-in-lk
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[hi-bolchal]{inc}{art}{plk}
+\olsection{$\Log{LK}$ में \usetoken{P}{derivation}, नंबरों की शक्ल में}
+
+\begin{explain}
+!![obl]{derivation}s को अंकगणित में लाना है, तो उन्हें नंबरों से दिखाना होगा। अब !!{derivation}s सीक्वेंटों के पेड़ हैं, और उनमें जहाँ-जहाँ नियम लगता है वहाँ उसका नाम भी लिखा होता है। इसलिए सबसे सीधा रास्ता यह है कि उन्हें रिकर्सिव ढंग से दिखाया जाए: !!{derivation} को हम एक टपल से दिखाते हैं, जिसके हिस्से हैं
+आखिरी सीक्वेंट, नियम का नाम, और उन सब-!![obl]{derivation}s (यानी अंदर के छोटे !![obl]{derivation}s) के कोड जो आखिरी नियम के आधारों तक पहुँचाते हैं।
+\end{explain}
+
+\begin{defn}
+अगर $\Gamma$ !![obl]{sentence}s का फाइनाइट सीक्वेंस है, यानी $\Gamma = \tuple{!A_1, \dots, !A_n}$, तो $\Gn{\Gamma} = \tuple{\Gn{!A_1}, \dots, \Gn{!A_n}}$।
+
+अगर $\Gamma \Sequent \Delta$ एक सीक्वेंट है, तो $\Gamma \Sequent \Delta$ का एक ग्योडेल नंबर यह है:
+\[
+\Gn{\Gamma \Sequent \Delta} = \tuple{\Gn{\Gamma}, \Gn{\Delta}}
+\]
+
+अगर $\pi$ सिस्टम $\Log{LK}$ में !!a{derivation} है, तो $\Gn{\pi}$ की परिभाषा यह है:
+\begin{enumerate}
+\item अगर $\pi$ में सिर्फ शुरुआती सीक्वेंट $\Gamma \Sequent \Delta$ है, तो $\Gn{\pi}$ यह है:
+  \[
+    \tuple{0, \Gn{\Gamma \Sequent \Delta}}.
+  \]
+\item मान लीजिए $\pi$ के आखिर में ऐसा नियम लगा है जिसके एक या दो आधार हैं और जिसका निष्कर्ष $\Gamma \Sequent \Delta$ है, और $\pi_1$ और $\pi_2$ वे सीधे सब-डेरिवेशन हैं जिनके आखिर में इस नियम के आधार हैं। तब $\Gn{\pi}$ यह है (आधार एक हो तो पहला, दो हों तो दूसरा):
+  \begin{align*}
+    & \tuple{1, \Gn{\pi_1}, \Gn{\Gamma \Sequent \Delta}, k} \text{ या}\\ 
+    & \tuple{2, \Gn{\pi_1}, \Gn{\pi_2}, \Gn{\Gamma \Sequent \Delta}, k}, 
+  \end{align*}
+  जहाँ $k$ नीचे की टेबल से मिलता है, इस हिसाब से कि आखिर में कौन-सा नियम लगा:
+
+  \begin{tabular}{lccccccc}
+    \text{नियम:} & \LeftR{\Weakening} & \RightR{\Weakening} &
+    \LeftR{\Contraction} & \RightR{\Contraction} &
+    \LeftR{\Exchange} & \RightR{\Exchange} \\
+    $k$: & 1 & 2 & 3 & 4 & 5 & 6 \\[2ex]
+    \text{नियम:} & \LeftR{\lnot} & \RightR{\lnot} &
+    \LeftR{\land} & \RightR{\land} & 
+    \LeftR{\lor} & \RightR{\lor} \\
+    $k$: & 7 & 8 & 9 & 10 & 11 & 12 \\[2ex]
+    \text{नियम:} & \LeftR{\lif} & \RightR{\lif} &
+    \LeftR{\lforall} & \RightR{\lforall} &
+    \LeftR{\lexists} & \RightR{\lexists} \\
+    $k$: & 13 & 14 & 15 & 16 & 17 & 18 \\[2ex]
+    \text{नियम:} & \Cut & = \\
+    $k$: & 19 & 20
+  \end{tabular}
+\end{enumerate}
+\end{defn}
+
+\begin{ex}
+  यह बहुत सीधा-सादा !!{derivation} देखिए:
+  \begin{prooftree}
+    \Axiom$!A \fCenter !A$
+    \RightLabel{\LeftR{\land}}
+    \UnaryInf$!A \land !B \fCenter !A$
+    \RightLabel{\RightR{\lif}}
+    \UnaryInf$\fCenter (!A \land !B) \lif !A$
+  \end{prooftree}
+  यहाँ शुरुआती सीक्वेंट का ग्योडेल नंबर $p_0 = \tuple{0, \Gn{!A \Sequent !A}}$ होगा। जो !!{derivation}~$\LeftR{\land}$ के निष्कर्ष पर खत्म होता है, उसका ग्योडेल नंबर $p_1 = \tuple{1, p_0, \Gn{!A \land !B \Sequent !A}, 9}$ होगा ($1$ इसलिए कि $\LeftR{\land}$ का एक आधार है, फिर निष्कर्ष~$!A \land !B
+    \Sequent !A$ का ग्योडेल नंबर, और $9$ वह नंबर है जो $\LeftR{\land}$ का कोड है)। तब पूरे !![obl]{derivation} का ग्योडेल नंबर $\tuple{1, p_1, \Gn{\Sequent (!A \land !B) \lif !A}, 14}$ है, यानी
+  \[
+  \tuple{1, \tuple{1, \tuple{0, \Gn{!A \Sequent !A}}, \Gn{!A \land !B \Sequent !A}, 9},
+    \Gn{\Sequent (!A \land !B) \lif !A}, 14}.
+  \]
+\end{ex}
+
+\begin{explain}
+!![obl]{derivation}s को नंबरों से दिखाने का तरीका तय हो गया। अब हमें यह भी दिखाना है कि ऐसे !![obl]{derivation}s के साथ हम प्रिमिटिव रिकर्सिव ढंग से काम कर सकते हैं, और उनके अहम गुण और रिलेशन भी इसी ढंग से कह सकते हैं। कुछ ऑपरेशन सीधे-सादे हैं: जैसे, !!{derivation} का ग्योडेल नंबर~$p$ दिया हो, तो $\fn{EndSeq}(p) =
+(p)_{(p)_0+1}$ हमें उसके आखिरी सीक्वेंट का ग्योडेल नंबर दे देता है, और $\fn{LastRule}(p) = (p)_{(p)_0+2}$ उसके आखिरी नियम का कोड। और यह गुण लीजिए, $\fn{Sequent}(s)$:
+\[
+  \len{s} = 2 \land \bforall{i<\len{(s)_0} + \len{(s)_1}}{\fn{Sent}(((s)_0 \concat (s)_1)_i)}
+\]
+वह $s$ के लिए तभी और सिर्फ तभी सही है जब $s$ किसी ऐसे सीक्वेंट का ग्योडेल नंबर हो जो !![obl]{sentence}s से बना है। कुछ और बातें इससे कहीं मुश्किल हैं। लेकिन उनका खाका तो हम खींच ही देंगे। हमारी मंज़िल यह दिखाना है कि ``$\pi$ एक ऐसा !!{derivation} है जो~$\Gamma$ से~$!A$ तक पहुँचता है'', यह $\pi$ और~$!A$ के ग्योडेल
+नंबरों के बीच एक प्रिमिटिव रिकर्सिव रिलेशन है।
+\end{explain}
+
+\begin{prop}\ollabel{prop:followsby}
+  गुण $\fn{Correct}(p)$, जो तभी और सिर्फ तभी सही है जब ग्योडेल नंबर~$p$ वाले !!{derivation}~$\pi$ का आखिरी नियम सही लगा हो, प्रिमिटिव रिकर्सिव है।
+\end{prop}
+
+\begin{proof}
+  $\Gamma \Sequent \Delta$ शुरुआती सीक्वेंट है, अगर या तो कोई !!{sentence}~$!A$ ऐसा हो कि $\Gamma \Sequent \Delta$ ठीक $!A \Sequent !A$ हो, या कोई टर्म~$t$ ऐसा हो कि $\Gamma \Sequent \Delta$ ठीक $\emptyset \Sequent \eq[t][t]$ हो। ग्योडेल नंबरों में कहें तो $\fn{InitSeq}(s)$ तभी और सिर्फ तभी सही है जब
+  \begin{align*}
+  \bexists{x < s}{} (\fn{Sent}(x) & \land
+  s = \tuple{\tuple{x},\tuple{x}})
+  \lor {}\\
+  \bexists{t<s}{} (\fn{Term}(t) & \land
+  s = \tuple{0, \tuple{\Gn{{\eq}(} \concat t \concat \Gn{,} \concat t \concat \Gn{)}}}).
+  \end{align*}
+
+  हमें यह भी दिखाना है कि नतीजा निकालने के हर नियम~$R$ के लिए रिलेशन $\fn{FollowsBy}_R(p)$ प्रिमिटिव रिकर्सिव है। $\fn{FollowsBy}_R(p)$ तभी और सिर्फ तभी सही है जब $p$ किसी !!{derivation}~$\pi$ का ग्योडेल नंबर हो, और~$\pi$ का आखिरी सीक्वेंट~$\pi$ के सीधे सब-!![obl]{derivation}s से नियम~$R$ को सही ढंग से लगाने पर निकलता हो।
+
+  एक सीधा-सादा केस नियम \RightR{\land} का है। अगर $\pi$ के आखिर में $\RightR{\land}$ सही लगा है, तो वह ऐसा दिखता है:
+  \begin{prooftree}
+    \AxiomC{}
+    \RightLabel{$\pi_1$}
+    \Deduce$\Gamma \fCenter \Delta, !A$
+    
+    \AxiomC{}
+    \RightLabel{$\pi_2$}
+    \Deduce$\Gamma \fCenter \Delta, !B$
+
+    \RightLabel{\RightR\land}
+    \BinaryInf$\Gamma \fCenter \Delta, !A \land !B$
+  \end{prooftree}
+  तो !!{derivation} $\pi$ के आखिर में $\RightR{\land}$ सही लगा है, तभी और सिर्फ तभी जब !![obl]{sentence}s के ऐसे सीक्वेंस $\Gamma$ और $\Delta$ और ऐसे दो !!{sentence}s $!A$ और~$!B$ हों कि $\pi_1$ का आखिरी सीक्वेंट $\Gamma \Sequent \Delta, !A$ हो, $\pi_2$ का आखिरी सीक्वेंट $\Gamma \Sequent \Delta, !B$ हो, और $\pi$ का
+  आखिरी सीक्वेंट $\Gamma \Sequent \Delta, !A \land !B$ हो। अब बस इसी को ग्योडेल नंबरों में कहना है। अगर $s = \Gn{\Gamma \Sequent \Delta}$, तो $(s)_0 = \Gn{\Gamma}$ और $(s)_1 = \Gn{\Delta}$। तो $\fn{FollowsBy}_{\RightR{\land}}(p)$ तभी और सिर्फ तभी सही है जब
+\begin{align*}
+& \bexists{g < p}{\bexists{d < p}{\bexists{a < p}{\bexists{b < p}{\quad}}}} \\
+& \qquad \fn{EndSequent}(p) = 
+  \tuple{g, d \concat 
+    \tuple{\Gn{(} \concat a \concat \Gn{\land} \concat b \concat \Gn{)}}} \land {} \\
+& \qquad \fn{EndSequent}((p)_1) = \tuple{g, d \concat \tuple{a}} \land {}\\
+& \qquad \fn{EndSequent}((p)_2) = \tuple{g, d \concat \tuple{b}} \land {}\\
+& \qquad (p)_0 = 2 \land \fn{LastRule}(p) = 10.
+\end{align*}
+इसे एक-एक लाइन करके पढ़िए, तो वे बारी-बारी से यह कहती हैं: ``ग्योडेल नंबर~$g$ वाला एक सीक्वेंस~($\Gamma$) है, ग्योडेल नंबर~$d$ वाला एक सीक्वेंस~($\Delta$) है, ग्योडेल नंबर~$a$ वाला एक !!{formula}~($!A$) है, और ग्योडेल नंबर~$b$ वाला एक !!{formula}~($!B$) है'', और वे ऐसे हैं कि ``$\pi$ का आखिरी सीक्वेंट $\Gamma \Sequent \Delta, !A \land
+!B$ है'', ``$\pi_1$ का आखिरी सीक्वेंट $\Gamma \Sequent \Delta, !A$ है'', ``$\pi_2$ का आखिरी सीक्वेंट $\Gamma \Sequent \Delta, !B$ है'', और ``$\pi$ के दो सीधे सब-डेरिवेशन हैं और आखिर में नियम $\RightR\land$ लगा है (जिसका नंबर~$10$ है)''।
+
+$\pi$ के आखिर में $\RightR\lexists$ सही लगा है, तभी और सिर्फ तभी जब ऐसे सीक्वेंस $\Gamma$ और $\Delta$, ऐसा !!{formula}~$!A$, ऐसा वेरिएबल~$x$ और ऐसा टर्म~$t$ हों कि $\pi$ का आखिरी सीक्वेंट $\Gamma \Sequent \Delta, \lexists[x][!A]$ हो और $\pi_1$ का आखिरी सीक्वेंट $\Gamma \Sequent \Delta, \Subst{!A}{t}{x}$ हो। तो ग्योडेल नंबरों
+में $\fn{FollowsBy}_{\RightR\lexists}(p)$ तभी और सिर्फ तभी सही है जब
+\begin{align*}
+  & \bexists{g<p}{\bexists{d<p}{\bexists{a<p}{\bexists{x<p}{\bexists{t<p}{\quad}}}}}\\
+  & \qquad \fn{EndSequent}(p) = 
+  \tuple{
+    g,
+    d \concat \tuple{\Gn{\lexists} \concat x \concat a}
+  } \land {}\\
+  & \qquad \fn{EndSequent}((p)_1) = 
+  \tuple{
+    g,
+    d \concat \tuple{\fn{Subst}(a, t, x)}
+  } \land {}\\
+  & \qquad (p)_0 = 1 \land \fn{LastRule}(p) = 18.
+\end{align*}
+फिर $\fn{Correct}(p)$ की परिभाषा ऐसे दी जाती है:
+\begin{multline*}
+  \fn{Sequent}(\fn{EndSequent}(p)) \land {}\\ 
+  [(\fn{LastRule}(p) = 1 \land 
+  \fn{FollowsBy}_{\LeftR\Weakening}(p)) \lor \dots \lor {}\\
+  (\fn{LastRule}(p) = 20 \land \fn{FollowsBy}_{\eq}(p)) \lor {}\\
+  (p)_0 = 0 \land \fn{InitSeq}(\fn{EndSequent}(p))]
+\end{multline*}
+पहली लाइन यह पक्का करती है कि~$d$ का आखिरी सीक्वेंट सचमुच !![obl]{sentence}s से बना एक सीक्वेंट है। आखिरी लाइन उस केस के लिए है जिसमें $p$ बस एक शुरुआती सीक्वेंट है।
+\end{proof}
+
+\begin{prob}
+  \olref[inc][art][plk]{prop:followsby} की तरह इन गुणों की परिभाषाएँ दीजिए:
+  \begin{enumerate}
+  \item $\fn{FollowsBy}_{\Cut}(p)$,
+  \item $\fn{FollowsBy}_{\LeftR\lif}(p)$,
+  \item $\fn{FollowsBy}_{\eq}(p)$,
+  \item $\fn{FollowsBy}_{\RightR{\lforall}}(p)$।
+  \end{enumerate}
+  आखिरी वाले के लिए आपको यह भी दिखाना होगा कि प्रिमिटिव रिकर्सिव ढंग से जाँचा जा सकता है कि ग्योडेल नंबर~$p$ वाले !![obl]{derivation} का आखिरी नियम आइगनवेरिएबल (eigenvariable) की शर्त पूरी करता है या नहीं, यानी कि $\RightR{\lforall}$ का आइगनवेरिएबल~$a$ आखिरी सीक्वेंट में नहीं आता।
+\end{prob}
+
+
+\begin{prop}
+  \ollabel{prop:deriv}
+  रिलेशन $\fn{Deriv}(p)$, जो तब सही है जब $p$ किसी सही !!{derivation}~$\pi$ का ग्योडेल नंबर हो, प्रिमिटिव रिकर्सिव है।
+\end{prop}
+
+\begin{proof}
+  !!^a{derivation}~$\pi$ सही है, अगर उसमें हर जगह नियम सही ढंग से लगा हो, यानी अगर उसके हर सब-!![obl]{derivation} के आखिर में नियम सही लगा हो। तो $\fn{Deriv}(d)$ तभी और सिर्फ तभी सही है जब
+  \[
+  \bforall{i<\len{\fn{SubtreeSeq}(p)}}{\fn{Correct}((\fn{SubtreeSeq}(p))_i)}.
+  \]
+\end{proof}
+
+
+\begin{prop}
+मान लीजिए $\Gamma$ !![obl]{sentence}s का प्रिमिटिव रिकर्सिव सेट है। तब रिलेशन $\Prf[\Gamma](x, y)$ प्रिमिटिव रिकर्सिव है। वह यह कहता है: ``किसी फाइनाइट $\Gamma_0 \subseteq \Gamma$ के लिए $x$ उस !!{derivation}~$\pi$ का कोड है जो $\Gamma_0 \Sequent !A$ तक पहुँचता है, और $y$ फॉर्मूले~$!A$ का ग्योडेल नंबर है''।
+\end{prop}
+
+\begin{proof}
+मान लीजिए प्रिमिटिव रिकर्सिव प्रेडिकेट~$R_\Gamma(y)$ बताता है कि ``$y \in \Gamma$'' कब सही है। $\Prf[\Gamma](x, y)$ तभी और सिर्फ तभी सही है जब $y$ किसी वाक्य~$!A$ का ग्योडेल नंबर हो और $x$ सिस्टम~$\Log{LK}$ के ऐसे !![obl]{derivation} का कोड हो जिसका आखिरी सीक्वेंट $\Gamma_0 \Sequent !A$ है। हमें दिखाना है कि यह रिलेशन प्रिमिटिव
+रिकर्सिव है।
+
+पिछली प्रपोज़िशन से गुण $\fn{Deriv}(x)$, जो तभी और सिर्फ तभी सही है जब $x$ सिस्टम $\Log{LK}$ के किसी सही !!{derivation}~$\pi$ का कोड हो, प्रिमिटिव रिकर्सिव है। अगर $x$ ऐसा कोड है, तो $\fn{EndSequent}(x)$ !![obl]{derivation}~$\pi$ के आखिरी सीक्वेंट का कोड है, और इसलिए $(\fn{EndSequent}(x))_0$ उस सीक्वेंट की बाईं तरफ का कोड है और
+$(\fn{EndSequent}(x))_1$ दाईं तरफ का। तो ``$\pi$ के आखिरी सीक्वेंट की दाईं तरफ~$!A$ है'', यह बात हम ऐसे कह सकते हैं: $\len{(\fn{EndSequent}(x))_1} = 1 \land ((\fn{EndSequent}(x))_1)_0 = x$। ज़ाहिर है, $\pi$ के आखिरी सीक्वेंट की बाईं तरफ तो अपने-आप फाइनाइट है; हमें बस यह कहना है कि उसका हर वाक्य~$\Gamma$ में है। इस
+तरह $\Prf[\Gamma](x, y)$ की परिभाषा यूँ दी जा सकती है:
+\begin{align*}
+&
+\fn{Deriv}(x) \land {} \\
+& \bforall{i <
+  \len{(\fn{EndSequent}(x))_0}}{R_\Gamma(((\fn{EndSequent}(x))_0)_i)} \land {}\\
+& \len{(\fn{EndSequent}(x))_1} = 1 \land ((\fn{EndSequent}(x))_1)_0 = y.
+\end{align*}
+\end{proof}
+
+\end{document}

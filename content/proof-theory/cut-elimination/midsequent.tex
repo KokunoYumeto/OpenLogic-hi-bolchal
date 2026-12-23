@@ -1,0 +1,162 @@
+% Part: proof-theory
+% Chapter: cut-elimination
+% Section: midsequent
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[hi-bolchal]{pt}{cut}{mid}
+
+\olsection{बीच के सीक्वेंट की थ्योरम और हेरब्रांड की थ्योरम}
+
+कट हटाने की थ्योरम से निकलने वाला एक अहम नतीजा बीच के सीक्वेंट की थ्योरम (midsequent theorem) है। वह कहती है: मान लीजिए~$\Gamma \Sequent \Delta$ का ऐसा !!a{proof}~$\pi$ है जिसका हर !!{formula} प्रीनेक्स है।
+तब एक !!a{proof}~$\pi'$ है जिसमें एक ऐसा सीक्वेंट $S \ident \Pi \Sequent \Lambda$ है (इसे \emph{बीच का सीक्वेंट} (midsequent) कहते हैं) कि~$\pi'$ में $S$ के ऊपर के सारे कदम प्रपोज़िशनल हैं, और~$S$ के नीचे
+के सारे कदम क्वांटिफायर वाले। (!!^a{formula}~$!A$ \emph{प्रीनेक्स} (prenex) है, या \emph{प्रीनेक्स फॉर्म में} है, अगर वह इस शक्ल का हो:
+\[\mathsf{Q}_1x_1\dots\mathsf{Q}_nx_n\,!B(x_1,\dots,x_n)\]
+यहाँ हर $\mathsf{Q}_i$ या तो $\lforall$ है या~$\lexists$।) और बीच के सीक्वेंट की थ्योरम से निकलने वाला एक अहम नतीजा हेरब्रांड की थ्योरम है। उसका आम रूप बताना थोड़ा मुश्किल है, लेकिन बहुत मोटे तौर पर वह
+कुछ ऐसी है: फर्स्ट-ऑर्डर लॉजिक का जो भी !!{sentence}~$!A$ !!{provable} है, उसके लिए एक ऐसी प्रपोज़िशनल टॉटोलॉजी~$!A'$ होती है जिससे $!A$ निकाला जा सके। यह रहा उसका वह रूप जो~$\lexists[x][!B(x)]$
+की शक्ल के !![obl]{sentence}s के लिए है, जहाँ $!B$ में कोई क्वांटिफायर नहीं है:
+
+\begin{thm}[हेरब्रांड की थ्योरम]
+मान लीजिए $!B(x)$ में कोई क्वांटिफायर नहीं है, और $\Proves
+\lexists[x][!B(x)]$। तब ऐसे टर्म~$t_1$, \dots, $t_n$ हैं कि $\Proves !B(t_1) \lor \dots \lor !B(t_n)$।
+\end{thm}
+
+!![obl]{formula}~$!B(t_1) \lor \dots \lor !B(t_n)$ को~$\lexists[x][!B(x)]$ का \emph{हेरब्रांड वाला ``या''} (Herbrand disjunction) कहते हैं। $!B$ में कोई क्वांटिफायर नहीं है, इसलिए इस ``या'' वाले
+!![obl]{formula} में भी नहीं है। तो अगर वह !!{provable} है, तो वह बिना कट वाले !![obl]{proof} से !!{provable} है, और इसलिए ऐसे !![obl]{proof} से भी जिसमें सिर्फ प्रपोज़िशनल कदम हों। इसलिए वह एक
+टॉटोलॉजी है।
+
+हेरब्रांड की थ्योरम का मुश्किल हिस्सा यह दिखाना है कि जो भी !!{formula}~$\lexists[x][!B(x)]$ !!{provable} है, उसके लिए हेरब्रांड वाला ``या'' होता ही है। उल्टी दिशा आसान है, यानी यह कि अगर
+$\lexists[x][!B(x)]$ का कोई हेरब्रांड वाला ``या'' है, तो वह निकाला जा सकता है। असल में $\lexists[x][!B(x)]$ हेरब्रांड वाले ``या'' का नतीजा है। जैसे, यह रहा $n=2$ वाले केस के लिए~$\Log{G3c}$ का
+!!a{proof}:
+\[
+\Axiom$!B(t_1) \fCenter \lexists[x][!B(x)], !B(t_1), !B(t_2)$
+\Axiom$!B(t_2) \fCenter \lexists[x][!B(x)], !B(t_1), !B(t_2)$
+\RightLabel{\LeftR{\lor}}
+\BinaryInf$!B(t_1) \lor !B(t_2) \fCenter \lexists[x][!B(x)], !B(t_1), !B(t_2)$
+\RightLabel{\RightR{\lexists}}
+\UnaryInf$!B(t_1) \lor !B(t_2) \fCenter \lexists[x][!B(x)], !B(t_2)$
+\RightLabel{\RightR{\lexists}}
+\UnaryInf$!B(t_1) \lor !B(t_2) \fCenter \lexists[x][!B(x)]$
+\DisplayProof
+\]
+
+सीक्वेंट~$\Sequent \lexists[x][!B(x)]$ के !!a{proof}~$\pi$ से हेरब्रांड वाला ``या'' कैसे मिले? पहले वह केस देखिए जिसमें बिना कट वाले !!{proof}~$\pi$ के सारे $\RightR{\lexists}$ कदम आखिर में हों:
+\[
+\AxiomC{}
+\RightLabel{$\pi_1$}
+\Deduce$ \fCenter \lexists[x][!B(x)], !B(t_1), \dots, !B(t_n)$
+\RightLabel{\RightR{\lexists}}
+\UnaryInf$ \fCenter \lexists[x][!B(x)], !B(t_2), \dots, !B(t_n)$
+\RightLabel{$(n-1) \times \RightR{\lexists}$}
+\Deduce$ \fCenter \lexists[x][!B(x)]$
+\DisplayProof
+\]
+मान लीजिए~$\pi$ में ऐसे सारे $\RightR{\lexists}$ कदम, जिनमें $\lexists[x][!B(x)]$ एक्टिव है, यही हैं। तब~$\pi_1'$ में क्वांटिफायर वाला और कोई कदम नहीं है। वजह यह है कि $!B(x)$ में और कोई
+क्वांटिफायर नहीं है, और आखिरी सीक्वेंट की बाईं तरफ एक भी !!{formula} नहीं है। दूसरे शब्दों में, $ \fCenter \lexists[x][!B(x)], !B(t_1), \dots, !B(t_n)$ ही~$\pi$ का बीच का सीक्वेंट है। इसके अलावा, बीच के
+सीक्वेंट के ऊपर क्वांटिफायर वाला कोई कदम नहीं है, इसलिए उसके ऊपर के सारे सीक्वेंटों में $\lexists[x][!B(x)]$ है, और वह कहीं न एक्टिव है, न मुख्य। तो उसे !!{proof}~$\pi_1$ से मिटाया जा सकता है। इससे हमें~$\fCenter
+!B(t_1), \dots, !B(t_n)$ का !!a{proof} मिलता है, और फिर $\RightR{\lor}$ को $n-1$ बार लगाकर हेरब्रांड वाले ``या'' का, यानी~$\Sequent !B(t_1) \lor \dots \lor !B(t_n)$ का !!a{proof}।
+
+मुश्किल यह है कि $\Sequent \lexists[x][!B(x)]$ का !!{proof} बिना कट वाला हो, तब भी हम यह नहीं मान सकते कि उसके सारे \RightR{\lexists} कदम आखिर में एक साथ लगे हैं। हो सकता है कि इन \RightR{\lexists} कदमों के
+बीच-बीच में ऐसे कदम भी हों जिनमें कोई $!B(t_i)$ मुख्य है। इसीलिए बीच के सीक्वेंट की थ्योरम चाहिए।
+
+\begin{thm}[बीच के सीक्वेंट की थ्योरम]\ollabel{thm:midsequent} अगर $\Gamma \Sequent \Delta$ का कोई \Log{G3c}-!!{proof}~$\pi$ है, और $\Gamma$ और $\Delta$ के सारे
+  !!{formula}s प्रीनेक्स हैं, तो एक !!a{proof}~$\pi'$ है जिसमें एक ऐसा सीक्वेंट $\Pi \Sequent \Lambda$ है कि उसके नीचे के सारे कदम क्वांटिफायर वाले हैं, और उसके ऊपर के सारे कदम प्रपोज़िशनल।
+\end{thm}
+
+\begin{proof}
+  $\pi$ के क्वांटिफायर वाले किसी कदम के नीचे जितने प्रपोज़िशनल कदम हों, उस गिनती को हम उस कदम का \emph{दर्जा} (order) कहेंगे। और $\pi$ का दर्जा~$o(\pi)$ उसके सारे क्वांटिफायर वाले कदमों के दर्जों का जोड़ है। अगर $o(\pi) = 0$
+  है, तो क्वांटिफायर वाले किसी भी कदम के नीचे कोई प्रपोज़िशनल कदम नहीं है, और काम हो गया: क्वांटिफायर वाले हर कदम का एक ही आधार होता है, इसलिए सबसे ऊपर वाला ऐसा कदम एक ही है। उसका आधार ही बीच का सीक्वेंट है।
+
+  अगर $o(\pi) > 0$ है, तो क्वांटिफायर वाले जिन कदमों का दर्जा $>0$ है, उनमें से कोई ऐसा चुनिए जो सबसे नीचे हो। उसका दर्जा $>0$ है, इसलिए उसके नीचे कोई प्रपोज़िशनल कदम होना ही चाहिए। और वह सबसे नीचे वाला है, इसलिए उसका निष्कर्ष
+  क्वांटिफायर वाले किसी कदम का आधार नहीं हो सकता: वरना क्वांटिफायर वाले उस दूसरे, और नीचे वाले कदम के नीचे भी कोई प्रपोज़िशनल कदम होता। अब हम (बहुत सारे!) केस बाँटते हैं, इस हिसाब से कि क्वांटिफायर वाला कदम कौन-सा है और उसके नीचे
+  वाला प्रपोज़िशनल कदम कौन-सा। आखिरी सीक्वेंट में सिर्फ प्रीनेक्स फॉर्मूले हैं, इसलिए क्वांटिफायर वाले कदम का मुख्य फॉर्मूला उसके बाद वाले प्रपोज़िशनल कदम में एक्टिव नहीं हो सकता। वरना उस कदम के मुख्य फॉर्मूले में किसी
+  प्रपोज़िशनल ऑपरेटर के दायरे में एक क्वांटिफायर होता। और सब-!![obl]{formula}s वाले गुण से, इसे आखिरी सीक्वेंट के किसी !![obl]{formula} का सब-!!{formula} होना पड़ता। इसलिए क्वांटिफायर वाले कदम का मुख्य !!{formula} नीचे वाले
+  प्रपोज़िशनल कदम के कॉन्टेक्स्ट का !!{element} है।
+
+  ये रहे दो उदाहरण:
+
+पहले मान लीजिए हमारे पास एक $\RightR{\lforall}$ है, जो $\LeftR{\lif}$ के दाएँ आधार पर खत्म होता है। तब~$\pi$ का जो सब-!!{proof} हमारे काम का है, वह सब-!!{proof}~$\pi_1$ है, जो इस तरह खत्म होता है:
+\[
+\AxiomC{}
+\RightLabel{$\pi_2$}
+\Deduce$\Gamma' \fCenter \Delta', \lforall[x][!A(x)], !B$
+\AxiomC{}
+\RightLabel{$\pi_3$}
+\Deduce$!C, \Gamma' \fCenter \Delta', !A(c)$
+\RightLabel{\RightR{\lforall}}
+\UnaryInf$!C, \Gamma' \fCenter \Delta', \lforall[x][!A(x)]$
+\RightLabel{\LeftR{\lif}}
+\BinaryInf$!B \lif !C, \Gamma' \fCenter \Delta', \lforall[x][!A(x)]$
+\DisplayProof
+\]
+हम मान सकते हैं कि $\pi$ रेगुलर है, इसलिए सब-!!{proof}~$\pi_3$ के बाहर आइगनवेरिएबल~$c$ कहीं नहीं आता। खास तौर पर, वह न $!B \lif !C$ में आता है, न~$\pi_2$ में। अब !!{proof}~$\pi_1'$ को देखिए:
+\[
+\AxiomC{}
+\RightLabel{$\pi_2'$}
+\Deduce$\Gamma' \fCenter \Delta', \lforall[x][!A(x)], !A(c), !B$
+\AxiomC{}
+\RightLabel{$\pi_3$}
+\Deduce$!C, \Gamma' \fCenter \Delta', \lforall[x][!A(x)], !A(c)$
+\RightLabel{\LeftR{\lif}}
+\BinaryInf$!B \lif !C, \Gamma' \fCenter \Delta', \lforall[x][!A(x)], !A(c)$
+\RightLabel{\RightR{\lforall}}
+\UnaryInf$!B \lif !C, \Gamma' \fCenter \Delta', \lforall[x][!A(x)], \lforall[x][!A(x)]$
+\DisplayProof
+\]
+इसमें $\pi_2'$ हमें~$\pi_2$ से मिला है, दाईं तरफ वीकनिंग से~$!A(c)$ लाकर। (इससे कोई कदम नहीं जुड़ता। खास तौर पर, क्वांटिफायर वाला ऐसा कोई कदम नहीं जुड़ता जो दर्जे को बदल सके। इससे~$\pi_2$ में आइगनवेरिएबल की कोई
+शर्त भी नहीं टूटती, क्योंकि~$!A(c)$ का कोई भी कॉन्स्टेंट सिंबल~$\pi_2$ में आइगनवेरिएबल का काम नहीं करता।) \RightR{\lforall} पर लगी आइगनवेरिएबल की शर्त अब भी पूरी है, क्योंकि !![obl]{formula}~$!B \lif !C$ में $c$ नहीं आता।
+
+कॉन्ट्रैक्शन जायज़ है; इसी के सहारे हमें $!B \lif !C, \Gamma' \fCenter \Delta', \lforall[x][!A(x)]$ का !!a{proof}~$\pi_1''$ मिल जाता है। $\lforall[x][!A(x)]$ के लिए $\RightR{\Contraction}$ जायज़ है, इसके सबूत ने किसी
+कदम का दर्जा नहीं बदला। उसमें हमने एक और सबूत का सहारा लिया था, यानी इसके सबूत का कि $\RightR{\lforall}$ पलटने लायक है, और दर्जा उसने भी नहीं बदला: ज़्यादा से ज़्यादा कुछ कदम हटे। इसलिए~$\pi_1''$ में क्वांटिफायर वाले कदम~$\pi_1$ से ज़्यादा नहीं हैं। और~$\pi_1''$ के
+क्वांटिफायर वाले हर कदम के नीचे उतने ही प्रपोज़िशनल कदम हैं जितने~$\pi_1$ में उससे मेल खाने वाले कदम के नीचे थे। सिर्फ आखिरी \RightR{\lforall} इससे अलग है:~$\pi$ में उसके नीचे एक \LeftR{\lif} था, जिसे हमने~$\pi_1''$ में उसके ऊपर
+पहुँचा दिया है। $\pi$ में $\pi_1$ की जगह $\pi_1''$ रख दीजिए। इससे जो !!{proof} बनता है, उसका दर्जा कम है, क्योंकि कम से कम $\RightR{\lforall}$ कदम का दर्जा (कम से कम)~$1$ घट गया है। अब इंडक्शन का असंपशन लगाइए।
+
+जिन केसों में क्वांटिफायर वाला कदम \RightR{\lexists} है, वे और भी आसान हैं, क्योंकि वहाँ न कॉन्ट्रैक्शन की ज़रूरत है, न आइगनवेरिएबल की किसी शर्त की फिक्र। जैसे, मान लीजिए $\RightR{\lexists}$ के बाद $\RightR{\land}$ आता है (और इस बार
+$\RightR{\lexists}$ बाएँ आधार पर खत्म होता है)। काम का सब-!!{proof} $\pi_1$ यह है:
+\[
+\AxiomC{}
+\RightLabel{$\pi_2$}
+\Deduce$\Gamma' \fCenter \Delta', \lexists[x][!A(x)], !A(t), !B$
+\RightLabel{\RightR{\lexists}}
+\UnaryInf$\Gamma' \fCenter \Delta', \lexists[x][!A(x)], !B$
+\AxiomC{}
+\RightLabel{$\pi_3$}
+\Deduce$\Gamma' \fCenter \Delta', \lexists[x][!A(x)], !C$
+\RightLabel{\RightR{\land}}
+\BinaryInf$\Gamma' \fCenter \Delta', \lexists[x][!A(x)], !B \land !C$
+\DisplayProof
+\]
+$\pi$ में $\pi_1$ की जगह यह $\pi_1'$ रख दीजिए:
+\[
+\AxiomC{}
+\RightLabel{$\pi_2$}
+\Deduce$\Gamma' \fCenter \Delta', \lexists[x][!A(x)], !A(t), !B$
+\AxiomC{}
+\RightLabel{$\pi_3'$}
+\Deduce$\Gamma' \fCenter \Delta', \lexists[x][!A(x)], !A(t), !C$
+\RightLabel{\RightR{\land}}
+\BinaryInf$\Gamma' \fCenter \Delta', \lexists[x][!A(x)], !A(t), !B \land !C$
+\RightLabel{\RightR{\lexists}}
+\UnaryInf$\Gamma' \fCenter \Delta', \lexists[x][!A(x)], !B \land !C$
+\DisplayProof
+\]
+इसमें $\pi_3'$ हमें $\pi_3$ से मिला है, दाईं तरफ वीकनिंग से~$!A(t)$ लाकर। इस वीकनिंग में बस~$\pi_3$ के हर सीक्वेंट की दाईं तरफ $!A(t)$ जोड़ दिया जाता है, इसलिए क्वांटिफायर वाले किसी कदम का दर्जा नहीं बदलता। क्वांटिफायर वाले
+कदमों का दर्जा~$\pi'$ में वही है जो~$\pi$ में; बस उस \RightR{\lexists} कदम का दर्जा~$1$ घट गया है जिसकी हमने~\RightR{\land} से अदला-बदली की। इंडक्शन का असंपशन लागू होता है।
+\end{proof}
+
+\begin{prob}
+\olref{thm:midsequent} के सबूत के वे केस बताइए जिनमें नियम~\RightR{\lif} के आधार पर \LeftR{\lexists} वाला कदम खत्म होता है, और जिनमें नियम~\LeftR{\lor} के बाएँ आधार पर \LeftR{\lforall} वाला।
+\end{prob}
+
+\begin{proof}[हेरब्रांड की थ्योरम का सबूत]
+मान लीजिए !!{proof}~$\pi$ सीक्वेंट $\Sequent \lexists[x][!A(x)]$ पर खत्म होता है। \olref{thm:midsequent} से हम $\pi$ को ऐसे !![obl]{proof}~$\pi'$ में बदल सकते हैं जिसमें बीच का एक सीक्वेंट~$S$ है, और उसकी शक्ल यही होनी चाहिए:
+\[\Sequent
+\lexists[x][!A(x)], !A(t_1), \dots, !A(t_n).\]
+$S$ के ऊपर के सारे कदम प्रपोज़िशनल हैं, इसलिए~$S$ के ऊपर के किसी कदम में $\lexists[x][!A(x)]$ मुख्य नहीं हो सकता। वह एटॉमिक नहीं है, इसलिए किसी एक्सियम में भी मुख्य नहीं हो सकता। और $\lexists[x][!A(x)]$ खुद $!A(t_1)$ के अंदर नहीं आ सकता, यानी उसका
+प्रॉपर सब-फॉर्मूला नहीं हो सकता (याद रखिए कि $!A(x)$ में कोई क्वांटिफायर नहीं है), इसलिए वह~$S$ के ऊपर एक्टिव भी नहीं हो सकता। तो~$S$ पर खत्म होने वाले सब-!!{proof} से $\lexists[x][!A(x)]$ को मिटा दें, तो भी $\Sequent !A(t_1),
+\dots, !A(t_n)$ का एक सही !!{proof} बचता है। और उससे $n-1$ बार $\RightR{\lor}$ लगाकर $\Sequent !A(t_1) \lor \dots \lor !A(t_n)$ का !!a{proof} मिल जाता है।
+\end{proof}
+
+\end{document}

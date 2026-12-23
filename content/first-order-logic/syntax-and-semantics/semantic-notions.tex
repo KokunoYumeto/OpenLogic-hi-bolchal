@@ -1,0 +1,142 @@
+% Part: first-order-logic
+% Chapter: syntax-and-semantics
+% Section: Semantic Notions
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[hi-bolchal]{fol}{syn}{sem}
+\olsection{वैलिड होना, लॉजिकल नतीजा, और खरा उतर सकना}
+
+\begin{explain}
+फर्स्ट-ऑर्डर भाषाओं के !![obl]{structure}s की परिभाषा मिल गई, तो अब हम बता सकते हैं कि मतलब के हिसाब से वाक्यों में
+कौन-से बुनियादी गुण होते हैं, और उनके बीच कौन-से रिश्ते। इनमें सबसे सीधी बात है वाक्य का \emph{वैलिड} होना। वाक्य वैलिड
+है, अगर वह हर !![obl]{structure} में खरा उतरे। वैलिड वाक्य वे हैं जो खरे उतरते ही हैं, चाहे उनमें आए लॉजिक से बाहर के
+सिंबलों को कोई भी मतलब दिया जाए। इसीलिए वैलिड वाक्यों को \emph{लॉजिक के सच} (logical truth) भी कहते हैं: वे किसी भी
+!![obl]{structure} में सच हैं, यानी खरे उतरते हैं। इसलिए उनका सच होना सिर्फ उनमें आने वाले लॉजिक के सिंबलों पर और उनकी
+बनावट पर टिका है, लॉजिक से बाहर के सिंबलों या उनके मतलब पर नहीं।
+\end{explain}
+
+\begin{defn}[वैलिड होना]
+वाक्य $!A$ \emph{वैलिड} है, $\Entails !A$, तभी और सिर्फ तभी जब हर !![obl]{structure}~$\Struct M$ के लिए
+$\Sat{M}{!A}$ हो।
+\end{defn}
+
+\begin{defn}[लॉजिकल नतीजा]
+वाक्य~$!A$ वाक्यों के सेट~$\Gamma$ का \emph{लॉजिकल नतीजा} है, $\Gamma
+\Entails !A$, तभी और सिर्फ तभी जब हर उस !![obl]{structure}~$\Struct M$ के लिए, जिसमें $\Sat{M}{\Gamma}$ हो,
+$\Sat{M}{!A}$ भी हो।
+\end{defn}
+
+
+\begin{defn}[खरा उतर सकना]
+वाक्यों का सेट~$\Gamma$ \emph{खरा उतर सकता है}, अगर कम से कम एक !![obl]{structure}~$\Struct M$ के लिए
+$\Sat{M}{\Gamma}$ हो। अगर ऐसा एक भी स्ट्रक्चर न हो, तो हम कहते हैं कि~$\Gamma$ \emph{कहीं खरा नहीं
+उतर सकता}।
+\end{defn}
+
+\begin{prop}
+वाक्य $!A$ तभी और सिर्फ तभी वैलिड है जब वाक्यों के हर सेट~$\Gamma$ के लिए $\Gamma \Entails !A$ हो।
+\end{prop}
+
+\begin{proof}
+पहले बाएँ से दाएँ। मान लीजिए $!A$ वैलिड है, और $\Gamma$ वाक्यों का कोई सेट है। मान लीजिए $\Struct M$ ऐसा
+!!{structure} है कि $\Sat{M}{\Gamma}$। $!A$ वैलिड है, इसलिए $\Sat{M}{!A}$, और इस तरह $\Gamma \Entails !A$।
+
+दाएँ से बाएँ वाली बात हम उसके कॉन्ट्रापॉज़िटिव (contrapositive) रूप में दिखाते हैं। मान लीजिए $!A$ वैलिड नहीं है। तब ऐसा कोई
+!!{structure}~$\Struct M$ है जिसके लिए $\Sat/{M}{!A}$। अब $\Gamma = \{ \ltrue \}$ लें, तो $\ltrue$ के वैलिड होने से
+$\Sat{M}{\Gamma}$। इसलिए ऐसा !!{structure}~$\Struct M$ है जिसमें $\Sat{M}{\Gamma}$ है, लेकिन $\Sat/{M}{!A}$। इसलिए
+$!A$ इस सेट~$\Gamma$ का लॉजिकल नतीजा नहीं है।
+\end{proof}
+
+\begin{prop}
+\ollabel{prop:entails-unsat}
+$\Gamma \Entails !A$ तभी और सिर्फ तभी जब $\Gamma \cup \{\lnot !A\}$ कहीं खरा नहीं उतर सकता।
+\end{prop}
+
+\begin{proof}
+पहले बाएँ से दाएँ। मान लीजिए $\Gamma \Entails !A$। और उल्टा मानकर चलते हैं कि ऐसा कोई !!{structure}~$\Struct M$ है
+कि $\Sat{M}{\Gamma \cup \{ \lnot !A \}}$। $\Sat{M}{\Gamma}$ और $\Gamma \Entails !A$ से $\Sat{M}{!A}$ मिलता है। साथ
+ही, $\Sat{M}{\Gamma\cup \{ \lnot !A \}}$ से $\Sat{M}{\lnot !A}$ मिलता है। तो $\Sat{M}{!A}$ भी है और $\Sat/{M}{!A}$
+भी, और यह टकराव है। इसलिए ऐसा कोई !!{structure}~$\Struct M$ नहीं हो सकता, यानी $\Gamma \cup \{ \lnot !A \}$ कहीं
+खरा नहीं उतर सकता।
+
+अब दाएँ से बाएँ। मान लीजिए $\Gamma \cup \{ \lnot !A \}$ कहीं खरा नहीं उतर सकता। तो हर !![obl]{structure}~$\Struct M$
+के लिए या तो $\Sat/{M}{\Gamma}$ है या $\Sat{M}{!A}$। इसलिए हर उस !![obl]{structure} $\Struct M$ के लिए, जिसमें
+$\Sat{M}{\Gamma}$ हो, $\Sat{M}{!A}$ भी है। यानी $\Gamma \Entails !A$।
+\end{proof}
+
+\begin{prob}
+\begin{enumerate}
+\item दिखाइए कि $\Gamma \Entails \bot$ तभी और सिर्फ तभी जब $\Gamma$ कहीं खरा नहीं उतर सकता।
+\item दिखाइए कि $\Gamma \cup \{!A\} \Entails \bot$ तभी और सिर्फ तभी जब $\Gamma \Entails \lnot !A$।
+\item मान लीजिए $c$ न $!A$ में आता है, न $\Gamma$ में। दिखाइए कि
+  $\Gamma \Entails \lforall[x][!A]$ तभी और सिर्फ तभी जब $\Gamma \Entails
+  \Subst{!A}{c}{x}$।
+\end{enumerate}
+\end{prob}
+
+\begin{prop}
+अगर $\Gamma \subseteq \Gamma'$ और $\Gamma \Entails !A$, तो $\Gamma'
+\Entails !A$।
+\end{prop}
+
+\begin{proof}
+मान लीजिए कि $\Gamma \subseteq \Gamma'$ और $\Gamma \Entails !A$। मान लीजिए $\Struct M$ ऐसा स्ट्रक्चर है कि
+$\Sat{M}{\Gamma'}$। तब $\Sat{M}{\Gamma}$, और $\Gamma \Entails !A$ होने से हमें $\Sat{M}{!A}$ मिलता है। इसलिए जब भी
+$\Sat{M}{\Gamma'}$ हो, तब $\Sat{M}{!A}$ भी है, यानी $\Gamma' \Entails !A$।
+\end{proof}
+
+
+\begin{thm}[सिमेंटिक डिडक्शन थ्योरम]
+\ollabel{thm:sem-deduction}
+$\Gamma \cup \{!A\} \Entails !B$ तभी और सिर्फ तभी जब $\Gamma \Entails !A \lif !B$।
+\end{thm}
+
+\begin{proof}
+पहले बाएँ से दाएँ। मान लीजिए $\Gamma \cup \{ !A \} \Entails !B$, और मान लीजिए $\Struct M$ ऐसा !!{structure} है कि
+$\Sat{M}{\Gamma}$। अगर $\Sat{M}{!A}$, तो $\Sat{M}{\Gamma \cup \{ !A \} }$। और $!B$ सेट $\Gamma \cup \{ !A \}$ का
+लॉजिकल नतीजा है, इसलिए हमें $\Sat{M}{!B}$ मिलता है। इसलिए $\Sat{M}{!A \lif !B}$, और इस तरह $\Gamma \Entails !A
+\lif !B$।
+
+अब दाएँ से बाएँ। मान लीजिए $\Gamma \Entails !A \lif !B$, और $\Struct M$ ऐसा !!{structure} है कि
+$\Sat{M}{\Gamma \cup \{ !A \}}$। तब $\Sat{M}{\Gamma}$, इसलिए $\Sat{M}{!A \lif !B}$, और $\Sat{M}{!A}$ भी है, तो
+$\Sat{M}{!B}$। इसलिए जब भी $\Sat{M}{\Gamma \cup \{ !A \} }$ हो, तब $\Sat{M}{!B}$ भी है, यानी $\Gamma \cup \{ !A \}
+\Entails !B$।
+\end{proof}
+
+\begin{prop}\ollabel{prop:quant-terms}
+  मान लीजिए $\Struct{M}$ एक !!{structure} है, $!A(x)$ ऐसा !!{formula} है जिसमें एक ही खुला वेरिएबल~$x$ है, और
+  $t$~एक बंद टर्म है। तब:
+  \begin{tagenumerate}{prvEx,prvAll}
+    \tagitem{prvEx}{$!A(t) \Entails \lexists[x][!A(x)]$}{}
+    \tagitem{prvAll}{$\lforall[x][!A(x)] \Entails !A(t)$}{}
+  \end{tagenumerate}
+\end{prop}
+
+\begin{proof}
+  \begin{tagenumerate}{prvEx,prvAll}
+    \tagitem{prvEx}{
+      \iftag{probEx}{यह सवाल आपके लिए है।}{मान लीजिए $\Sat{M}{!A(t)}$। मान लीजिए $s$ ऐसा
+        वेरिएबल असाइनमेंट है कि $s(x) = \Value{t}{M}$। तब
+        $\Sat{M}{!A(t)}[s]$, क्योंकि $!A(t)$ !!{sentence} है।
+        \olref[ext]{prop:ext-formulas} से $\Sat{M}{!A(x)}[s]$। और
+        \olref[ass]{prop:sat-quant} से
+        $\Sat{M}{\lexists[x][!A(x)]}$।}}{}
+    \tagitem{prvAll}{
+      \iftag{probAll}{यह सवाल आपके लिए है।}{मान लीजिए
+        $\Sat{M}{\lforall[x][!A(x)]}$। मान लीजिए $s$ ऐसा वेरिएबल
+        असाइनमेंट है कि $s(x) = \Value{t}{M}$।
+        \olref[ass]{prop:sat-quant} से $\Sat{M}{!A(x)}[s]$।
+        \olref[ext]{prop:ext-formulas} से $\Sat{M}{!A(t)}[s]$। और
+        $!A(t)$ !!{sentence} है, इसलिए \olref[ass]{prop:sentence-sat-true} से
+        $\Sat{M}{!A(t)}$।}}{}
+  \end{tagenumerate}
+\end{proof}
+
+\begin{probtag}{probEx,probAll}
+  \olref[fol][syn][sem]{prop:quant-terms} का सबूत पूरा कीजिए।
+\end{probtag}  
+
+\end{document}

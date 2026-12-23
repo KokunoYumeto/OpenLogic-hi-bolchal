@@ -1,0 +1,92 @@
+% Part:sets-functions-relations
+% Chapter: size-of-sets
+% Section: reduction-alt
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[hi-bolchal]{sfr}{siz}{red-alt}
+
+\olsection{रिडक्शन: एक सवाल को दूसरे में बदलना}
+
+\begin{editorial}
+  इस हिस्से में अनकाउंटेबल होना रिडक्शन से साबित किया गया है, और नतीजे वही हैं जो \olref[nen-alt]{sec} में थे। इसका
+  एक और, थोड़ा ज़्यादा खुला हुआ रूप \olref[red]{sec} में है, जो \olref[nen]{sec} के नतीजों से मेल खाता है।
+\end{editorial}
+
+हमने तिरछी लाइन वाली दलील से साबित किया था कि $\Bin^\omega$ !!{nonenumerable} है। वैसी ही तिरछी लाइन वाली दलील से
+हमने यह भी दिखाया कि $\Pow{\Nat}$ !!{nonenumerable} है। लेकिन $\Pow{\Nat}$ का !!{nonenumerable} होना हम एक और
+रास्ते से भी साबित कर सकते हैं: दिखाइए कि \emph{अगर $\Pow{\Nat}$ !!{enumerable} है, तो $\Bin^\omega$ भी
+!!{enumerable} है}। हमें पता है कि $\Bin^\omega$ !!{nonenumerable} है, इसलिए $\Pow{\Nat}$ भी वैसा ही होगा।
+
+इसे एक सवाल को दूसरे सवाल में \emph{बदलना} (reduction) कहते हैं। यहाँ हम $\Bin^\omega$ की लिस्ट बनाने के सवाल को
+$\Pow{\Nat}$ की लिस्ट बनाने के सवाल में बदल रहे हैं। अगर दूसरा सवाल हल हो जाए, यानी $\Pow{\Nat}$ की लिस्ट मिल जाए,
+तो पहला भी हल हो जाएगा, यानी $\Bin^\omega$ की लिस्ट भी मिल जाएगी।
+
+सेट~$B$ की लिस्ट बनाने के सवाल को सेट~$A$ की लिस्ट बनाने के सवाल में बदलने के लिए हम ऐसा तरीका देते हैं जिससे~$A$ की
+लिस्ट~$B$ की लिस्ट में बदल जाए। इसका सबसे आसान रास्ता एक !!{surjection} $f\colon A \to B$ की परिभाषा देना है। अगर
+$x_1$, $x_2$, \dots{} सेट~$A$ की लिस्ट है, तो $f(x_1)$, $f(x_2)$, \dots{} सेट~$B$ की लिस्ट होगी। हमारे केस में
+हमें एक !!{surjection} $f\colon \Pow{\Nat} \to \Bin^\omega$ चाहिए।
+
+\begin{prob}
+दिखाइए कि अगर कोई !!{injective} फंक्शन $g\colon B \to A$ है और $B$~!!{nonenumerable} है, तो~$A$ भी है। इसके लिए
+दिखाइए कि~$g$ के सहारे~$A$ की लिस्ट को~$B$ की लिस्ट में कैसे बदला जा सकता है।
+\end{prob}
+
+\begin{proof}[{\olref[nen-alt]{thm:nonenum-pownat}} का सबूत, रिडक्शन से]
+रिडक्शन के लिए मान लीजिए कि $\Pow{\Nat}$ !!{enumerable} है, और इसलिए उसकी कोई लिस्ट $N_{1}$, $N_{2}$, $N_{3}$,
+\dots\ है।
+
+फंक्शन $f \colon \Pow{\Nat} \to \Bin^\omega$ की परिभाषा ऐसे दीजिए: $f(N)$ वह स्ट्रिंग $s_{k}$ है जिसमें $s_{k}(n)
+= 1$ तभी और सिर्फ तभी हो जब $n \in N$, और नहीं तो $s_k(n) = 0$ हो।
+
+साफ है कि इससे फंक्शन बनता है, क्योंकि जब भी $N \subseteq \Nat$ हो, कोई भी $n \in \Nat$ या तो $N$ का !!{element}
+है या नहीं है। जैसे, सम नेचुरल नंबरों का सेट $2\Nat = \Setabs{2n}{n \in \Nat} = \{0,2, 4, 6, \dots\}$ स्ट्रिंग
+$1010101\dots$ पर जाता है; $\emptyset$ जाता है $0000\dots$ पर; और $\Nat$ जाता है $1111\dots$ पर।
+
+यह !!{surjective} भी है: $0$ और $1$ की हर स्ट्रिंग नेचुरल नंबरों के किसी न किसी सेट से मेल खाती है, यानी उस सेट से
+जिसके सदस्य ठीक वे नेचुरल नंबर हैं जिनकी जगह पर स्ट्रिंग में~$1$ है। ठीक-ठीक कहें, तो अगर $s \in \Bin^\omega$ है,
+तो $N \subseteq \Nat$ की परिभाषा ऐसे दीजिए:
+\[
+N = \Setabs{n \in \Nat}{s(n) = 1}
+\]
+तब $f(N) = s$ है;~$f$ की परिभाषा देखकर इसकी जाँच की जा सकती है।
+
+अब यह लिस्ट देखिए:
+\[
+f(N_1), f(N_2), f(N_3), \dots
+\]
+$f$ !!{surjective} है, इसलिए $\Bin^\omega$ का हर सदस्य किसी न किसी इनपुट पर~$f$ की वैल्यू होगा, और इसलिए इस लिस्ट
+में आएगा। तो इस लिस्ट में पूरा~$\Bin^\omega$ आ जाना चाहिए।
+
+यानी अगर $\Pow{\Nat}$ !!{enumerable} होता, तो $\Bin^\omega$ भी !!{enumerable} होता। लेकिन $\Bin^\omega$ तो
+!!{nonenumerable} है (\olref[nen-alt]{thm:nonenum-bin-omega})। इसलिए $\Pow{\Nat}$ !!{nonenumerable} है।
+\end{proof}
+
+
+\begin{prob}\label{sfr:siz:red:prob:nat-nat}
+  रिडक्शन वाली दलील से दिखाइए कि सारे फंक्शनों $f\colon \Nat \to \Nat$ का सेट~$X$ !!{nonenumerable} है। (इशारा: $X$
+  से~$\Bin^\omega$ पर एक ऑनटू फंक्शन दीजिए।)
+\end{prob}
+
+\begin{prob}
+रिडक्शन वाली दलील से दिखाइए कि नेचुरल नंबरों के जोड़ों के सारे \emph{सेटों का} सेट, यानी $\Pow{\Nat \times \Nat}$,
+!!{nonenumerable} है।
+\end{prob}
+
+\begin{prob}
+रिडक्शन वाली दलील से दिखाइए कि $\Nat^\omega$, यानी नेचुरल नंबरों के अनंत सीक्वेंसों का सेट, !!{nonenumerable} है।
+\end{prob}
+
+
+\begin{prob}
+मान लीजिए $S$ उन सारे !![obl]{surjection}s का सेट है जो $\Nat$ से सेट $\{0,1\}$ पर जाते हैं, यानी $S$ में
+सारे !!{surjection}s~$f \colon \Nat \to \Bin$ हैं। दिखाइए कि $S$ !!{nonenumerable} है।
+\end{prob}
+
+\begin{prob}
+दिखाइए कि सारे रियल नंबरों का सेट~$\Real$ !!{nonenumerable} है।
+\end{prob}
+
+\end{document}

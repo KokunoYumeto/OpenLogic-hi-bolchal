@@ -1,0 +1,80 @@
+% Part: applied-modal-logic
+% Chapter: epistemic-logic
+% Section: bisimulations
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[hi-bolchal]{aml}{el}{bsd}
+
+\olsection{बाइसिमुलेशन: कब दो मॉडल एक जैसे हैं}
+
+हमारी एपिस्टेमिक भाषा क्या-क्या कह सकती है, इस बारे में एक सवाल अभी बाकी है: मॉडलों का उन फॉर्मूलों से क्या रिश्ता है जो उनमें
+सही हैं? फ्रेमों के मेल वाले नतीजों से हम देख चुके हैं कि कुछ फॉर्मूले जब किसी फ्रेम में वैलिड हों, तब वे यह भी पक्का कर देते हैं कि
+उस फ्रेम में कुछ खास गुण हैं। लेकिन क्या हमारी मोडल भाषा से, मिसाल के तौर पर, इन दो चीज़ों में फर्क किया जा सकता है: एक
+दुनिया जिसका तीर खुद उसी तक लौटता है, और दुनियाओं की एक अनंत कतार जिसमें हर दुनिया अगली तक ले जाती है? यानी, क्या कोई ऐसा
+फॉर्मूला $A$ है जो इन दोनों में से सिर्फ एक दुनिया में सही हो?
+
+बाइसिमुलेशन (bisimulation) एक रिश्ता है जो हम रिलेशनल मॉडलों के बीच तय कर सकते हैं, यह कहने के लिए कि असल में उनकी बनावट एक ही है।
+और जैसा हम देखेंगे, इससे मॉडलों के एक जैसे होने का एक ऐसा मतलब तय होता है जिसे हमारी एपिस्टेमिक भाषा पहचान सकती है।
+
+\begin{defn}[बाइसिमुलेशन]
+मान लीजिए $M_1 = \tuple{W_1, R_1, V_1}$ और $M_2 = \tuple{W_2, R_2, V_2}$ दो रिलेशनल मॉडल हैं। और मान लीजिए
+$\mathcal{R} \subseteq W_1 \times W_2$ दो जगहों वाला एक रिलेशन है। हम कहते हैं कि $\mathcal{R}$ एक \emph{बाइसिमुलेशन} है,
+जब हर $\tuple{w_1, w_2} \in \mathcal{R}$ के लिए ये बातें सही हों:
+
+\begin{enumerate}
+  \item सारे !![obl]{propositional variable}s~$p$ के लिए $w_1 \in V_1(p)$ तभी और सिर्फ तभी जब $w_2 \in V_2(p)$।
+  \item $a \in A$ कोई भी शख्स हो और $v_1 \in W_1$ कोई भी दुनिया, अगर $R_{1_a} w_1 v_1$, तो कोई $v_2 \in W_2$ ऐसी है
+  जिसके लिए $R_{2_a} w_2 v_2$ है, और $\tuple{v_1, v_2} \in \mathcal{R}$।
+  \item $a \in A$ कोई भी शख्स हो और $v_2 \in W_2$ कोई भी दुनिया, अगर $R_{2_a} w_2 v_2$, तो कोई $v_1 \in W_1$ ऐसी है
+  जिसके लिए $R_{1_a} w_1 v_1$ है, और $\tuple{v_1, v_2} \in \mathcal{R}$।
+\end{enumerate}
+
+जब $M_1$ और $M_2$ के बीच कोई ऐसा बाइसिमुलेशन हो जो दुनियाओं $w_1$ और $w_2$ को जोड़ता हो, तब हम यह भी लिख सकते हैं:
+$\tuple{M_1, w_1} \leftrightarroweq \tuple{M_2, w_2}$, और $\tuple{M_1, w_1}$ और $\tuple{M_2, w_2}$ को
+\emph{बाइसिमिलर} (bisimilar) कहते हैं।
+\end{defn}
+
+बाइसिमुलेशन की अलग-अलग शर्तें अलग-अलग बातें पक्की करती हैं। शर्त 1 यह पक्का करती है कि बाइसिमिलर दुनियाओं में बिना मोडल
+ऑपरेटर वाले वही-वही फॉर्मूले सच हों, क्योंकि यह पक्का करती है कि सारे !!{propositional variable}s दोनों में एक जैसे हों। बाकी दो शर्तों
+को कभी-कभी इसी क्रम में ``जाना'' (forth) और ``आना'' (back) कहते हैं। वे पक्का करती हैं कि पहुँच के रिलेशनों की बनावट एक ही हो।
+
+\begin{thm}
+अगर $\tuple{M_1, w_1} \leftrightarroweq \tuple{M_2, w_2}$, तो हर !![obl]{formula}~$!A$ के लिए $\mSat{M_1}{!A}[w_1]$ तभी
+और सिर्फ तभी जब $\mSat{M_2}{!A}[w_2]$।
+\end{thm}
+
+\begin{figure}
+  \begin{center}
+    \begin{tikzpicture}[modal]
+      \node[world] (w1) {$w_1$}; 
+      \node[world] (w2) [above left=of w1]{$w_2$}; 
+      \node[world] (w3) [above right=of w1] {$w_3$};
+      \draw[<->] (w1) to node {$a$} (w2);
+      \draw[->,loop below] (w1) to node {$a$} (w1);
+      \draw[<->] (w1) to [swap] node {$a$} (w3);
+      \draw[->,loop above] (w2) to node {$a$} (w2) ;
+      \draw[->,loop above] (w3) to node {$a$} (w3) ;
+      
+      \node[world](v1)[right of=w1, xshift=1.5in]{$v_1$};
+      \node[world](v2)[above of=v1]{$v_2$};
+      \draw[<->] (v1) to node {$a$} (v2);
+      \draw[->,loop below] (v1) to node {$a$} (v1);
+      \draw[->,loop above] (v2) to node {$a$} (v2) ;
+
+      \draw[-,dotted] (w1) to (v1) ;
+      \draw[-,dotted,bend left=45] (w2) to (v2) ;
+      \draw[-,dotted,bend left=30] (w3) to (v2) ;
+    \end{tikzpicture}
+  \end{center}
+  \caption{दो बाइसिमिलर मॉडल।}
+  \ollabel{fig:bisimilar}
+\end{figure}
+
+\olref{fig:bisimilar} में दिखाए गए दोनों मॉडल हूबहू एक जैसे नहीं हैं, फिर भी एक बाइसिमुलेशन है जो दुनियाओं $w_1$ और~$v_1$ को जोड़ता
+है। यही बाइसिमुलेशन $w_2$ और $w_3$, दोनों को~$v_2$ से भी जोड़ेगा। विचार यह है कि हमारी मोडल भाषा में ऐसा कुछ कहा ही नहीं जा सकता
+जिससे इनमें सचमुच फर्क किया जा सके। लेकिन अगर $w_2$ और~$w_3$ में अलग-अलग !!{propositional variable}s सच होते, तो बात कुछ और होती। 
+
+\end{document}

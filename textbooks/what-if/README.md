@@ -1,0 +1,31 @@
+# यूँ होता तो क्या होता?
+
+नॉन-क्लासिकल लॉजिकों का एक खुला परिचय. यह ऑड्री याप और रिचर्ड ज़ाक की किताब _[What If?](https://builds.openlogicproject.org/textbooks/what-if/)_ है, बोलचाल की हिंदी में।
+
+उन लॉजिकों की किताब जो क्लासिकल लॉजिक से अलग रास्ता लेते हैं या उससे आगे जाते हैं: कई वैल्युओं वाले, मोडल, काउंटरफैक्चुअल, इंट्यूशनिस्टिक और टकराव झेलने वाले लॉजिक।
+
+- [स्क्रीन पर पढ़ने के लिए (PDF)](https://github.com/KokunoYumeto/OpenLogic-hi-bolchal/releases/latest/download/wi-screen-hi-bolchal.pdf)
+- [छापने के लिए (PDF)](https://github.com/KokunoYumeto/OpenLogic-hi-bolchal/releases/latest/download/wi-print-hi-bolchal.pdf), और उसका [कवर (PDF)](https://github.com/KokunoYumeto/OpenLogic-hi-bolchal/releases/latest/download/wi-print-cover-hi-bolchal.pdf)
+
+इस फोल्डर में सिर्फ वे फाइलें हैं जो इसी किताब की हैं। अध्याय [बोलचाल की हिंदी वाले Open Logic Text](https://github.com/KokunoYumeto/OpenLogic-hi-bolchal) से आते हैं।
+
+## PDF खुद बनाना
+
+आपको चाहिए TeX Live, [OpenLogic](https://github.com/OpenLogicProject/OpenLogic), और उसकी तस्वीरें:
+
+```sh
+git clone https://github.com/OpenLogicProject/OpenLogic.git
+cd OpenLogic/assets
+git clone https://github.com/OpenLogicProject/portraits.git
+git clone https://github.com/OpenLogicProject/photos.git
+cd ../locale
+git clone https://github.com/KokunoYumeto/OpenLogic-hi-bolchal.git hi-bolchal
+cd hi-bolchal/textbooks/what-if
+latexmk -r ../../latexmkrc wi-screen.tex
+```
+
+`wi-screen.tex` से स्क्रीन वाली रंगीन किताब बनती है, `wi-print.tex` से छपाई वाली काली-सफेद किताब।
+
+अनुवाद AI ने किया है, और किसी इंसान ने इसे जाँचा नहीं है। किसने क्या किया, यह [मुख्य पेज](https://github.com/KokunoYumeto/OpenLogic-hi-bolchal) पर लिखा है।
+
+लाइसेंस: [क्रिएटिव कॉमन्स एट्रिब्यूशन 4.0 इंटरनेशनल](https://creativecommons.org/licenses/by/4.0/deed.hi)।

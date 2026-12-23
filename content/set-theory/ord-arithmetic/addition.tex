@@ -1,0 +1,169 @@
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[hi-bolchal]{sth}{ord-arithmetic}{add}
+\olsection{ऑर्डिनलों का जोड़}
+
+मान लीजिए हम $\alpha$ और $\beta$ को जोड़ना चाहते हैं। हम बस $\alpha$ की एक नकल के ठीक बाद $\beta$ की एक {नकल} रख सकते हैं।
+(हमें \emph{नकलें} इसलिए लेनी पड़ती हैं कि \olref[ordinals][basic]{ordinalsaresubsets} से हम जानते हैं कि या तो $\alpha
+\subseteq \beta$ है या $\beta \subseteq \alpha$।) मोटे तौर पर इसका असर यह है कि हम कदमों के एक $\alpha$-सीक्वेंस से गुज़रते
+हैं, \emph{और फिर} एक $\beta$-सीक्वेंस से। इससे जो सीक्वेंस बनेगा, वह वेल-ऑर्डर्ड होगा; इसलिए
+\olref[ordinals][ordtype]{thmOrdinalRepresentation} से वह (ठीक एक) ऑर्डिनल से आइसोमॉर्फिक है। उस ऑर्डिनल को $\alpha$ और
+$\beta$ का \emph{जोड़} माना जा सकता है।
+
+ऑर्डिनलों के जोड़ के पीछे सीधा-सा खयाल यही है। उसकी पुख्ता परिभाषा देने के लिए हम सेटों की \emph{नकल} लेने से शुरू करते हैं। तरकीब
+यह है कि दो मनमर्ज़ी के टैग, $0$ और $1$, लगा दिए जाएँ, ताकि याद रहे कि कौन-सी चीज़ कहाँ से आई थी:
+
+\begin{defn}\ollabel{defdissum}
+$A$ और $B$ का \emph{डिसजॉइंट जोड़} (disjoint sum) $A \disjointsum B = (A\times \{0\}) \cup (B \times \{1\})$ है।
+\end{defn}
+
+इसके बाद हम ऑर्डिनलों के क्रम वाले जोड़ों (pairs) पर एक ऑर्डर की परिभाषा देते हैं:
+
+\begin{defn}
+ऑर्डिनल $\alpha_1, \alpha_2, \beta_1, \beta_2$ कोई भी हों, हम कहेंगे कि:
+\begin{align*}
+	\tuple{\alpha_1, \alpha_2} \rlexless \tuple{\beta_1, \beta_2}\text{ तभी और सिर्फ तभी जब }&
+	\text{या तो $\alpha_2 \in \beta_2$ हो,}\\
+	& \text{या $\alpha_2 = \beta_2$ और $\alpha_1 \in \beta_1$, दोनों हों}
+\end{align*}
+\end{defn}
+
+यह \emph{डिक्शनरी वाला ऑर्डर} है, बस उल्टी तरफ से (reverse lexicographic), क्योंकि इसमें पहले दूसरे सदस्य को देखते हैं, और फिर
+पहले को। अब याद कीजिए कि हम $\alpha \ordplus \beta$ को $\alpha$ की एक नकल और उसके पीछे $\beta$ की एक नकल का ऑर्डर-टाइप बनाना
+चाहते थे। इसके लिए हम कहते हैं:
+
+\begin{defn}\ollabel{defordplus}
+ऑर्डिनल $\alpha$, $\beta$ कोई भी हों, उनका जोड़ $\alpha \ordplus \beta = \ordtype{\alpha \disjointsum \beta,
+\rlexless}$ है।
+\end{defn}
+\noindent
+ध्यान दीजिए कि यहाँ लिखने में हमने ज़रा-सी ढील ली है; पूरा-पूरा ठीक लिखें, तो ``$\rlexless$'' की जगह ``$\Setabs{\tuple{x,y}\in (\alpha\disjointsum\beta)^2}{x \rlexless y}$'' लिखना चाहिए। लेकिन बात छोटी रखने के लिए हम आगे भी यही ढील लेते रहेंगे।
+
+यह नतीजा, \olref[ordinals][ordtype]{thmOrdinalRepresentation} के साथ मिलकर, पक्का कर देता है कि हमारी परिभाषा ठीक से बनी है:
+
+\begin{lem}\ollabel{ordsumlessiswo}
+ऑर्डिनल $\alpha$ और $\beta$ कोई भी हों, $\tuple{\alpha \disjointsum \beta, \rlexless}$ एक वेल-ऑर्डरिंग है।
+\end{lem}
+
+\begin{proof}
+ज़ाहिर है, $\alpha \disjointsum \beta$ पर $\rlexless$ कनेक्टेड है। वह वेल-फाउंडेड भी है, यानी उसके हर
+ऐसे सबसेट में, जो खाली न हो, एक सबसे छोटा सदस्य है। इसे दिखाने के लिए कोई भी ऐसा $X \subseteq \alpha \disjointsum \beta$ लीजिए जो खाली न हो। मान लीजिए $Y$ में $X$ के वे जोड़े हैं जिनका दूसरा सदस्य जितना छोटा
+हो सकता है, उतना छोटा है, यानी $Y = \Setabs{\tuple{\gamma, i} \in X}{(\forall \tuple{\delta, j} \in X)i \leq
+j}$। अब $Y$ का वह सदस्य चुन लीजिए जिसका पहला सदस्य सबसे छोटा है।
+\end{proof}
+\noindent
+तो हमारे पास ऑर्डिनलों के जोड़ की एक सुंदर, साफ-साफ परिभाषा है। एक बात यह रही, जिसमें चौंकने जैसा कुछ नहीं (याद कीजिए कि
+\olref[z][infinity-again]{defnomega} से $1 = \{0\}$ है):
+\begin{prop}
+हर ऑर्डिनल $\alpha$ के लिए $\alpha \ordplus  1 = \ordsucc{\alpha}$।
+\end{prop}
+
+\begin{proof}
+$\ordsucc{\alpha} = \alpha \cup \{\alpha\}$ से $\alpha\disjointsum1 = (\alpha \times \{0\}) \cup (\{0\}
+\times \{1\})$ में यह आइसोमॉर्फिज़्म $f$ देखिए: हर $\gamma \in \alpha$ के लिए $f(\gamma) = \tuple{\gamma, 0}$, और
+$f(\alpha) = \tuple{0, 1}$।
+\end{proof}
+\noindent
+इतना ही नहीं, यह दिखाना आसान है कि जोड़ कुछ रिकर्शन वाली शर्तें भी मानता है:
+
+\begin{lem}\ollabel{ordadditionrecursion}
+ऑर्डिनल $\alpha, \beta$ कोई भी हों:
+\begin{align*}
+	\alpha\ordplus 0 &= \alpha\\
+	\alpha \ordplus  (\beta\ordplus 1) &= (\alpha \ordplus  \beta) \ordplus  1\\
+	\alpha  \ordplus  \beta &= \supstrict_{\delta < \beta}(\alpha \ordplus  \delta) && \text{अगर $\beta $ लिमिट ऑर्डिनल हो}
+\end{align*}
+\end{lem}
+
+\begin{proof}
+हम एक-एक केस जाँचते हैं; पहले:
+\begin{align*}
+	\alpha \ordplus  0 
+	& = \ordtype{(\alpha \times \{0\}) \cup (0 \times \{1\}), \rlexless} \\
+	&= \ordtype{\alpha \times \{0\}, \rlexless}\\
+	&= \alpha\\
+	\alpha \ordplus (\beta \ordplus  1) 
+	&= \ordtype{(\alpha\times \{0\}) \cup (\ordsucc{\beta}\times \{1\}), \rlexless} \\
+	&= \ordtype{(\alpha\times \{0\}) \cup (\beta \times \{1\}), \rlexless} \ordplus 1\\
+	&= (\alpha \ordplus  \beta) \ordplus  1
+\end{align*}
+अब मान लीजिए $\beta \neq \emptyset$ लिमिट ऑर्डिनल है। अगर $\delta < \beta$, तो $\delta\ordplus 1 < \beta$ भी है,
+इसलिए $\alpha \ordplus  \delta$ ऑर्डिनल $\alpha \ordplus  \beta$ के शुरू का प्रॉपर हिस्सा है। तो $\alpha
+\ordplus  \beta$ सेट $X = \Setabs{\alpha \ordplus  \delta}{\delta < \beta}$ की एक स्ट्रिक्ट ऊपरी हद है। इतना ही
+नहीं, अगर $\alpha \leq \gamma < \alpha \ordplus  \beta$, तो साफ है कि किसी $\delta < \beta$ के लिए $\gamma =
+\alpha \ordplus \delta$ है। इसलिए $\alpha \ordplus  \beta = \supstrict_{\delta< \beta}(\alpha\ordplus
+\delta)$।
+\end{proof}
+
+लेकिन एक चौंकाने वाली बात यह है। ऑर्डिनलों के जोड़ की परिभाषा देने के लिए, इस सबकी \emph{जगह}, हम सीधे अनंत के पार रिकर्शन की थ्योरम
+लगा सकते थे, और रिकर्शन के वही समीकरण लिख सकते थे जो \olref{ordadditionrecursion} में हैं (बस ``$\beta \ordplus 1$'' की जगह
+``$\ordsucc{\beta}$'' लिखकर)।
+
+तो ऑर्डिनलों पर ऑपरेशनों की परिभाषा देने के दो अलग-अलग तरीके हैं। हम उनकी परिभाषा \emph{बनाकर} (synthetically) दे सकते हैं, यानी
+साफ-साफ एक वेल-ऑर्डर्ड सेट खड़ा करके उसका ऑर्डर-टाइप देख लें। या हम उनकी परिभाषा \emph{रिकर्शन से} दे सकते हैं, यानी बस रिकर्शन के
+समीकरण लिख दें। लेकिन काम ठीक से किया जाए, तो नतीजा दोनों से एक ही आता है। क्योंकि
+\olref[ordinals][ordtype]{thmOrdinalRepresentation} इसकी गारंटी देती है कि रिकर्शन के इन समीकरणों से \emph{ठीक एक-एक}
+ऑर्डिनल तय होता है।
+
+कई मायनों में ऑर्डिनलों का अंकगणित ठीक नेचुरल नंबरों के जोड़ की तरह चलता है। जैसे, हम यह साबित कर सकते हैं:
+
+\begin{lem}\ollabel{ordinaladditionisnice}
+अगर $\alpha, \beta, \gamma$ ऑर्डिनल हैं, तो:
+\begin{enumerate}
+	\item\ollabel{ordaddition1} अगर $\beta < \gamma$, तो $\alpha \ordplus  \beta < \alpha \ordplus  \gamma$
+	\item\ollabel{ordaddition2} अगर $\alpha \ordplus  \beta = \alpha\ordplus \gamma$, तो $\beta = \gamma$
+	\item\ollabel{ordaddition3}  $\alpha \ordplus  (\beta \ordplus \gamma) = (\alpha \ordplus  \beta) \ordplus
+	\gamma$, यानी जोड़ एसोसिएटिव है
+	\item\ollabel{ordaddition4}  अगर $\alpha \leq \beta$, तो $\alpha \ordplus  \gamma \leq \beta \ordplus \gamma$
+\end{enumerate}
+\end{lem}
+
+\begin{proof}
+हम \olref{ordaddition3} साबित करते हैं, और बाकी आप पर छोड़ते हैं। सबूत $\gamma$ पर अनंत के पार सीधे इंडक्शन से है, और उसमें
+\olref{ordadditionrecursion} काम आता है। जब $\gamma = 0$ हो:
+\[
+(\alpha \ordplus  \beta) \ordplus  0 = \alpha \ordplus  \beta  = \alpha \ordplus  (\beta \ordplus  0)
+\]
+जब $\gamma = \delta\ordplus 1$ हो, तब इंडक्शन के लिए मान लीजिए कि $(\alpha \ordplus  \beta) \ordplus  \delta =
+\alpha \ordplus  (\beta \ordplus \delta)$; अब \olref{ordadditionrecursion} को तीन बार लगाइए:
+\begin{align*}
+	(\alpha \ordplus  \beta) \ordplus  (\delta \ordplus  1) & = ((\alpha \ordplus  \beta) \ordplus  \delta)\ordplus 1\\
+	& = (\alpha \ordplus  (\beta \ordplus  \delta)) \ordplus  1\\
+	& = \alpha \ordplus  ((\beta \ordplus  \delta)\ordplus 1)\\
+	& = \alpha \ordplus  (\beta \ordplus  (\delta\ordplus 1))
+\end{align*}
+जब $\gamma$ लिमिट ऑर्डिनल हो, तब इंडक्शन के लिए मान लीजिए कि अगर $\delta \in \gamma$, तो $(\alpha \ordplus  \beta)
+\ordplus  \delta = \alpha \ordplus  (\beta \ordplus  \delta)$; अब:
+\begin{align*}
+	(\alpha \ordplus  \beta) \ordplus  \gamma & = \supstrict_{\delta < \gamma}((\alpha \ordplus  \beta) \ordplus  \delta) \\
+	&= \supstrict_{\delta < \gamma}(\alpha \ordplus  (\beta \ordplus  \delta))\\
+	&= \alpha \ordplus  \supstrict_{\delta < \gamma}(\beta \ordplus  \delta)\\
+	& = \alpha \ordplus  (\beta \ordplus  \gamma)
+\end{align*}
+\end{proof}
+
+\begin{prob}
+\olref[sth][ord-arithmetic][add]{ordinaladditionisnice} के बाकी हिस्से साबित कीजिए।
+\end{prob}
+
+इन सारी बातों में ऑर्डिनलों का जोड़ आपको काफी जाना-पहचाना लगना चाहिए। लेकिन एक अहम बात ऐसी है जिसमें ऑर्डिनलों का जोड़ नेचुरल नंबरों
+के जोड़ जैसा \emph{नहीं} है।
+
+\begin{prop}\ollabel{ordsumnotcommute}
+ऑर्डिनलों का जोड़ कम्यूटेटिव {नहीं} है; $1 \ordplus  \omega = \omega < \omega \ordplus  1$।
+\end{prop}
+
+\begin{proof}
+ध्यान दीजिए कि $1 \ordplus  \omega = \supstrict_{n < \omega} (1 \ordplus n) = \omega \in \omega \cup
+\{\omega\} = \ordsucc{\omega} = \omega \ordplus  1$।
+\end{proof}
+\noindent
+पहली नज़र में यह भले चौंका दे, \emph{लेकिन चौंकाना नहीं चाहिए}। एक तरफ, जब आप $1 \ordplus  \omega$ की बात करते हैं, तब आप उस
+ऑर्डर-टाइप के बारे में सोच रहे हैं जो सारे नेचुरल नंबरों से \emph{पहले} एक और चीज़ रख देने से मिलता है। वैसे ही सोचें जैसे
+\olref[sfr][infinite][hilbert]{sec} में हिल्बर्ट के होटल के बारे में सोचा था, तो सहज समझ यही कहती है कि शुरू में रखी इस एक और चीज़ से पूरे ऑर्डर-टाइप पर कोई
+फर्क नहीं पड़ना चाहिए। दूसरी तरफ, जब आप $\omega \ordplus  1$ की बात करते हैं, तब आप उस ऑर्डर-टाइप के बारे
+में सोच रहे हैं जो सारे नेचुरल नंबरों के \emph{बाद} एक और चीज़ रख देने से मिलता है। और वह तो एकदम दूसरी ही बला है!
+
+\end{document}

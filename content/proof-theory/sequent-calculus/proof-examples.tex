@@ -1,0 +1,302 @@
+% Part: proof-theory
+% Chapter: sequent-calculus
+% Section: proof-examples
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[hi-bolchal]{pt}{seq}{ex}
+
+\olsection{डेरिवेशनों के उदाहरण}
+
+सीक्वेंटों के !!{proof}s देने हों, तो आम तौर पर आखिरी सीक्वेंट से शुरू करके ऊपर की तरफ चलना आसान पड़ता है। उसमें से कोई एक !!{formula}
+चुनिए, उसे एक्टिव !!{formula} मानिए, और उस पर बैठने वाले नियम के आधार सीक्वेंट के ऊपर लिख दीजिए। फिर यही दोहराते जाइए, जब तक आप
+एक्सियमों पर न पहुँच जाएँ। जैसे, मान लीजिए हमें यह सीक्वेंट निकालना है:
+\[(!C \land !D) \lif !E \Sequent !C \lif (!D \lif !E)\]
+!![obl]{formula} $!C \lif (!D \lif !E)$ को देखिए: यह $!A \lif !B$ की शक्ल का है और सीक्वेंट की दाईं तरफ आता है। अब पूरे सीक्वेंट का
+मिलान \Log{G1c} के नियम $\RightR{\lif}$ से कीजिए:
+\[\Axiom$ !A, \Gamma \fCenter \Delta, !B$
+\RightLabel{\RightR{\lif}}
+\UnaryInf$ \Gamma \fCenter \Delta, !A \lif !B $
+\DisplayProof\]
+इससे सूझता है कि हमें $\Gamma = \{!C \lif (!D \lif !E)\}$, $\Delta = \emptyset$, $!A \ident !C$ और $!B \ident !D \lif !E$ लेना
+चाहिए। तो !![obl]{proof} का आखिरी कदम यह हो सकता है:
+\[\Axiom$ !C, (!C \land !D) \lif !E \fCenter !D \lif !E$
+\RightLabel{\RightR{\lif}}
+\UnaryInf$(!C \land !D) \lif !E \fCenter !C \lif (!D \lif !E)$
+\DisplayProof\]
+यही तरकीब दोहराएँ, और अब $!D \lif !E$ को एक्टिव !!{formula} मानें, तो यह बनता है:
+\[\Axiom$ !D, !C, (!C \land !D) \lif !E \fCenter !E$
+\RightLabel{\RightR{\lif}}
+\UnaryInf$!C, (!C \land !D) \lif !E \fCenter !D \lif !E$
+\RightLabel{\RightR{\lif}}
+\UnaryInf$(!C \land !D) \lif !E \fCenter !C \lif (!D \lif !E)$
+\DisplayProof\]
+अब हमें $(!C \land !D) \lif !E$ पर ध्यान देना है और \Log{G1c} का नियम $\LeftR{\lif}$ लगाना है:
+\[\Axiom$ \Gamma \fCenter \Delta, !A$
+\Axiom$ !B, \Gamma \fCenter \Delta$
+\RightLabel{\LeftR{\lif}}
+\BinaryInf$ !A \lif !B, \Gamma \fCenter \Delta$
+\DisplayProof\]
+इससे हम यहाँ पहुँचते हैं:
+\[\Axiom$!D, !C \fCenter !E, !C \land !D$
+\Axiom$!D, !C, !E \fCenter !E$
+\RightLabel{\LeftR{\lif}}
+\BinaryInf$ !D, !C, (!C \land !D) \lif !E \fCenter !E$
+\RightLabel{\RightR{\lif}}
+\UnaryInf$!C, (!C \land !D) \lif !E \fCenter !D \lif !E$
+\RightLabel{\RightR{\lif}}
+\UnaryInf$(!C \land !D) \lif !E \fCenter !C \lif (!D \lif !E)$
+\DisplayProof\]
+सबसे ऊपर बाईं तरफ वाले सीक्वेंट में !![obl]{formula} $!C \land !D$ को मुख्य !!{formula} मानकर $\RightR{\land}$ नियम लगाएँ, तो हमें
+मिलता है:
+\[
+\Axiom$!D, !C \fCenter !E, !C$
+\Axiom$!D, !C \fCenter !E, !D$
+\RightLabel{\RightR{\land}}
+\BinaryInf$!D, !C \fCenter !E, !C \land !D$
+\Axiom$!D, !C, !E \fCenter !E$
+\RightLabel{\RightR{\lif}}
+\BinaryInf$ !D, !C, (!C \land !D) \lif !E \fCenter !E$
+\RightLabel{\RightR{\lif}}
+\UnaryInf$!C, (!C \land !D) \lif !E \fCenter !D \lif !E$
+\RightLabel{\RightR{\lif}}
+\UnaryInf$(!C \land !D) \lif !E \fCenter !C \lif (!D \lif !E)$
+\DisplayProof
+\]
+यहाँ तक तो सब ठीक है। ध्यान दीजिए कि अब तक जो कुछ किया, वह सब \Log{G3c} में भी चलता है, क्योंकि जो नियम हमने अब तक लगाए हैं, वे
+\Log{G1c} और~\Log{G3c} में एक जैसे हैं। हमारे हाथ में !![obl]{proof} का एक टुकड़ा है, जिसके सबसे ऊपर वाले हर सीक्वेंट में एक
+ही !!{formula} बाईं तरफ भी है और दाईं तरफ भी। लेकिन ये अभी पूरी तरह एक्सियम नहीं बने।
+
+\Log{G1c} में हमें सबसे ऊपर वाले सीक्वेंटों के !!{proof}s देने होंगे, और वे भी $!A \Sequent !A$ की शक्ल के एक्सियमों से। वीकनिंग
+के नियमों से यह आसानी से हो जाता है। जैसे, सबसे ऊपर और सबसे बाएँ जो सीक्वेंट $!D, !C \Sequent !E, !C$ है, उसे ऐसे निकाला जा सकता
+है:
+\[
+\Axiom$!C \fCenter !C$
+\RightLabel{\LeftR{\Weakening}}
+\UnaryInf$!D, !C \fCenter !C$
+\RightLabel{\RightR{\Weakening}}
+\UnaryInf$!D, !C \fCenter !E, !C$
+\DisplayProof
+\]
+कुल मिलाकर \Log{G1c} में हमारा !!{proof} ऐसा दिखता है:
+\[
+\Axiom$!C \fCenter !C$
+\RightLabel{\LeftR{\Weakening}}
+\UnaryInf$!D, !C \fCenter !C$
+\RightLabel{\RightR{\Weakening}}
+\UnaryInf$!D, !C \fCenter !E, !C$
+\Axiom$!D \fCenter !D$
+\RightLabel{\LeftR{\Weakening}}
+\UnaryInf$!D, !C \fCenter !D$
+\RightLabel{\RightR{\Weakening}}
+\UnaryInf$!D, !C \fCenter !E, !D$
+\RightLabel{\RightR{\land}}
+\BinaryInf$!D, !C \fCenter !E, !C \land !D$
+\Axiom$!E \fCenter !E$
+\RightLabel{\LeftR{\Weakening}}
+\UnaryInf$!C, !E \fCenter !C$
+\RightLabel{\LeftR{\Weakening}}
+\UnaryInf$!D, !C, !E \fCenter !E$
+\RightLabel{\LeftR{\lif}}
+\BinaryInf$ !D, !C, (!C \land !D) \lif !E \fCenter !E$
+\RightLabel{\RightR{\lif}}
+\UnaryInf$!C, (!C \land !D) \lif !E \fCenter !D \lif !E$
+\RightLabel{\RightR{\lif}}
+\UnaryInf$(!C \land !D) \lif !E \fCenter !C \lif (!D \lif !E)$
+\DisplayProof
+\]
+इस !![obl]{proof} की बनावट (खास तौर पर उसकी ऊँचाई) इस पर नहीं टिकी है कि !!{formula}s $!C$, $!D$ और~$!E$ हैं क्या। ऊपर वाले
+!![obl]{proof} में इन सिंबलों की जगह कोई भी !!{formula}s रख दीजिए, जो बनेगा वह तब भी~\Log{G1c} का !!{proof} होगा। यानी
+\Log{G1c} का यह !!{proof} असल में एक \emph{साँचा} (schematic) है।
+
+\Log{G3c} में एक्सियम $!A, \Gamma \Sequent \Delta, !A$ की शक्ल के सीक्वेंट हैं, जिनमें $!A$ एटॉमिक होना ही चाहिए। इसलिए $!D,
+!C \Sequent !E, !C$ भले ही \Log{G3c} के एक्सियम जैसा दिखे ($\Gamma = \{!D\}$; $\Delta = \{!E\}$), \emph{सचमुच} एक्सियम वह
+सिर्फ तभी है जब $!C$ वाकई एटॉमिक हो। हमारे !![obl]{proof} का यह टुकड़ा \Log{G3c} में सिर्फ तभी पूरा !!{proof} है जब $!C$, $!D$ और
+$!E$ एटॉमिक !!{formula}s हों।
+
+सच पूछिए, तो हमने अभी यह नहीं दिखाया है कि
+\[\Log{G1c} \Proves (!C \land !D) \lif !E \fCenter !C \lif (!D \lif
+!E),\]
+लेकिन असल में हमें इतना ही करना होता है (और इतना ही किया भी जा सकता है)। वजह यह है कि $!A, \Gamma \Sequent \Delta, !A$ की शक्ल का
+हर सीक्वेंट \Log{G3c} में !!{provable} है, भले ही खुद $!A$ एटॉमिक न हो। यह हम~$!A$ की गहराई~$\depth{!A}$ पर इंडक्शन से दिखा
+सकते हैं।
+
+\begin{defn}\ollabel{defn:depth}
+!![obl]{formula} की \emph{गहराई} (depth)~$\depth{!A}$ इस तरह तय होती है:
+\begin{enumerate}
+  \item अगर $!A$ एटॉमिक है, तो $\depth{!A} = 0$।
+  \item अगर $!A \ident \lnot !B$, $!A \ident \lforall[x][A]$ या
+  $!A \ident \lexists[x][A]$ है, तो $\depth{!A} = \depth{!B} + 1$।
+  \item अगर $!A \ident (!B \land !C)$, $(!B \lor !C)$ या $(!B \lif
+  !C)$ है, तो $\depth{!A} = \max(\depth{!B},\depth{!C}) + 1$।
+\end{enumerate}
+\end{defn}
+
+यह साबित करना मुश्किल नहीं कि टर्म~$t$ कोई भी हो, $\depth{A(x)} = \depth{A(t)}$ होता है। हमारे काम की बात यह है कि नियम कोई भी
+हो, मुख्य !![obl]{formula} की गहराई एक्टिव !![obl]{formula}s की गहराई से हमेशा ज़्यादा होती है। जैसे:
+\begin{align*}
+\depth{P(x)} = \depth{P(a)} & = 0,\\
+\depth{\lforall[x][P(x)]} & = 1,\\
+\depth{(\lforall[x][P(x)] \lif P(a))} & = \max(1,0) + 1 = 2.
+\end{align*}
+इसके सहारे हम~$\depth{!A}$ पर इंडक्शन से कुछ नतीजे साबित कर सकते हैं, जैसे यह:
+
+\begin{prop}\ollabel{prop:G1c-axioms}
+$!A$ कोई भी !!{formula} हो, $\Log{G1c}$ में $!A \Sequent !A$ का ऐसा !!a{proof} है जिसके सारे एक्सियम एटॉमिक हैं।
+\end{prop}
+
+\begin{proof}
+  $\depth{!A}$ पर इंडक्शन से। अगर $\depth{!A} = 0$ है, तो $!A$ एटॉमिक है, और $!A \Sequent !A$ पहले से ही~\Log{G1c} का ऐसा
+  !!{proof} है जैसा हमें चाहिए। अगर $\depth{!A} > 0$ है, तो $!A$ कम गहराई वाले !![obl]{formula}s से बना है, जैसे $!A \ident
+  \lnot !B$, $!A \ident (!B \land !C)$ या $!A \ident \lforall[x][A(x)]$। इंडक्शन का असंपशन (inductive hypothesis) यह है: जिस
+  भी $!D$ के लिए $\depth{!D} < \depth{!A}$ हो, उसके लिए एटॉमिक एक्सियमों से $\Log{G1c} \Proves !D \Sequent !D$।
+
+  अगर $!A \ident \lnot !B$, तो $\depth{!B} < \depth{!A}$, इसलिए इंडक्शन के असंपशन से \Log{G1c} में एटॉमिक एक्सियमों से $!B
+  \Sequent !B$ का !!a{proof}~$\pi_1$ है। इसे आगे बढ़ाकर हम $\lnot !B \Sequent \lnot !B$ का !!a{proof} बना सकते हैं:
+  \[
+  \AxiomC{}
+  \RightLabel{$\pi_1$}
+  \Deduce$!B \fCenter !B$
+  \RightLabel{\LeftR{\lnot}}
+  \UnaryInf$\lnot !B, !B \fCenter $
+  \RightLabel{\RightR{\lnot}}
+  \UnaryInf$\lnot !B \fCenter \lnot !B$
+  \DisplayProof
+\]
+
+  अगर $!A \ident (!B \land !C)$, तो $\depth{!B} < \depth{!A}$ और $\depth{!C} < \depth{!A}$, दोनों सही हैं। इसलिए इंडक्शन के
+  असंपशन से \Log{G1c} में एटॉमिक एक्सियमों से $!B \Sequent !B$ का !!{proof}~$\pi_1$ है और $!C \Sequent !C$ का !!{proof}~$\pi_2$।
+  इन्हें आगे बढ़ाकर हम $!B \land !C \Sequent !B \land !C$ का !!a{proof} बना सकते हैं:
+  \[
+  \AxiomC{}
+  \RightLabel{$\pi_1$}
+  \Deduce$!B \fCenter !B$
+  \RightLabel{\LeftR{\Weakening}}
+  \UnaryInf$!B, !C \fCenter !B$
+  \RightLabel{\LeftR{\land}}
+  \UnaryInf$!B \land !C, !C\fCenter !B$
+  \RightLabel{\LeftR{\land}}
+  \UnaryInf$!B \land !C, !B \land !C \fCenter !B$
+  \AxiomC{}
+  \RightLabel{$\pi_2$}
+  \Deduce$!C \fCenter !C$
+  \RightLabel{\LeftR{\Weakening}}
+  \UnaryInf$!B, !C \fCenter !C$
+  \RightLabel{\LeftR{\land}}
+  \UnaryInf$!B \land !C, !C \fCenter !C$
+  \RightLabel{\LeftR{\land}}
+  \UnaryInf$!B \land !C, !B \land !C \fCenter !C$
+  \RightLabel{\RightR{\land}}
+  \BinaryInf$!B \land !C \fCenter !B \land !C$
+  \RightLabel{\LeftR{\Contraction}}
+  \UnaryInf$!B \land !C \fCenter !B$
+  \DisplayProof
+  \]
+
+  अब मान लीजिए $!A \ident \lforall[x][B(x)]$। कोई ऐसा !!{constant}~$c$ लीजिए जो $\lforall[x][B(x)]$ में न आता हो। तब $\depth{B(c)} =
+  \depth{!B(x)} < \depth{!A}$, और इंडक्शन के असंपशन से \Log{G1c} में एटॉमिक एक्सियमों से $!B(c) \Sequent !B(c)$ का
+  !!a{proof}~$\pi_1$ है। इसे आगे बढ़ाकर हम $\lforall[x][B(x)] \Sequent \lforall[x][B(x)]$ का !!a{proof} बना सकते हैं:
+  \[
+  \AxiomC{}
+  \RightLabel{$\pi_1$}
+  \Deduce$!B(c) \fCenter !B(c)$
+  \RightLabel{\LeftR{\lforall}}
+  \UnaryInf$\lforall[x][!B(x)] \fCenter !B(c)$
+  \RightLabel{\RightR{\lforall}}
+  \UnaryInf$\lforall[x][!B(x)] \fCenter \lforall[x][!B(x)]$
+  \DisplayProof
+\]
+
+  बाकी केस आपके लिए हैं।
+\end{proof}
+
+\begin{prob}
+  \olref{prop:G1c-axioms} का सबूत पूरा कीजिए। इसके लिए वे केस देखिए जिनमें $!A \ident (!B \lor !C)$, $!A \ident (!B \lif !C)$ और
+  $!A \ident \lexists[x][B(x)]$ है।
+\end{prob}
+
+$!A \ident \lnot !B$ वाले केस में हमारा काम इस !![obl]{proof} से भी चल जाता:
+\[
+\AxiomC{}
+\RightLabel{$\pi_1$}
+\Deduce$!B \fCenter !B$
+\RightLabel{\RightR{\lnot}}
+\UnaryInf$\fCenter !B, \lnot !B$
+\RightLabel{\LeftR{\lnot}}
+\UnaryInf$\lnot !B \fCenter \lnot !B$
+\DisplayProof
+\]
+लेकिन ऐसे सीक्वेंट सिस्टम भी हैं जिनमें इससे काम न चलता। इंट्यूशनिस्टिक सीक्वेंट कैलकुलस \Log{G1i} ठीक \Log{G1c} जैसा है, बस उसमें
+यह पाबंदी है कि किसी भी सीक्वेंट की दाईं तरफ ज़्यादा से ज़्यादा एक !!{formula} हो सकता है। अगर $\Delta = \emptyset$ हो, तो पहला
+!!{proof}~\Log{G1i} का भी !!a{proof} होगा। लेकिन दूसरा नहीं होगा, क्योंकि उसके एक सीक्वेंट में दाईं तरफ $!B$ और~$\lnot !B$,
+दोनों हैं।
+
+यह भी ध्यान दीजिए कि $!A \ident \lforall[x][!B(x)]$ वाले केस में हम \Log{G1c} में भी नियमों का क्रम नहीं बदल सकते थे। यह
+!!a{proof} \emph{नहीं} है:
+  \[
+  \AxiomC{}
+  \RightLabel{$\pi_1$}
+  \Deduce$!B(c) \fCenter !B(c)$
+  \RightLabel{\RightR{\lforall}}
+  \UnaryInf$!B(c) \fCenter \lforall[x][!B(x)]$
+  \RightLabel{\LeftR{\lforall}}
+  \UnaryInf$\lforall[x][!B(x)] \fCenter \lforall[x][!B(x)]$
+  \DisplayProof
+\]
+क्योंकि इसमें~$\RightR{\lforall}$ पर लगी आइगनवेरिएबल की शर्त टूट जाती है।
+
+\begin{prop}\ollabel{prop:G3c-axioms}
+$!A, \Gamma \Sequent \Delta, !A$ की शक्ल का हर सीक्वेंट~\Log{G3c} में !!{provable} है (और यह ज़रूरी \emph{नहीं} कि $!A$ एटॉमिक
+हो)।
+\end{prop}
+
+\begin{proof}
+यह सबूत \olref{prop:G1c-axioms} के सबूत से बहुत मिलता-जुलता है, लेकिन इंडक्शन के असंपशन में हमें सावधान रहना होगा। $n = \depth{!A} =
+0$ वाला केस यहाँ भी आसान है। अगर $n=0$ है, तो $!A$ एटॉमिक है, और सीक्वेंट $!A, \Gamma \Sequent \Delta, !A$ सिस्टम~\Log{G3c} का एक्सियम है।
+
+अब मान लीजिए $n>0$। फिर से हम केस बाँटते हैं। इंडक्शन का असंपशन यह है: जिस भी $!D$ के लिए $\depth{!D} < n$ हो, और $\Pi$ और
+$\Lambda$ कुछ भी हों, $\Log{G3c} \Proves !D, \Pi \Sequent \Lambda, !D$। यह रहा $!A \ident (!B \land !C)$ वाला केस। इंडक्शन का
+असंपशन हम दो बार काम में लाते हैं। एक बार $!D = !B$, $\Pi = !C, \Gamma$ और $\Lambda = \Delta$ के लिए, जिससे $!B, !C, \Gamma
+\Sequent \Delta, !B$ का !!a{proof}~$\pi_1$ मिलता है। और एक बार $!D = !C$, $\Pi = !B, \Lambda$ और $\Lambda = \Delta$ के लिए,
+जिससे $!B, !C, \Gamma \Sequent \Delta, !C$ का !!a{proof}~$\pi_2$ मिलता है। और यह रहा~$!B \land !C, \Gamma \Sequent \Delta, !B
+\land !C$ का !!{proof}:
+\[
+\AxiomC{}
+\RightLabel{$\pi_1$}
+\Deduce$!B, !C, \Gamma \fCenter \Delta, !B$
+\RightLabel{\LeftR{\land}}
+\UnaryInf$!B \land !C, \Gamma \fCenter \Delta, !B$
+\AxiomC{}
+\RightLabel{$\pi_2$}
+\Deduce$!B, !C, \Gamma \fCenter \Delta, !C$
+\RightLabel{\LeftR{\land}}
+\UnaryInf$!B \land !C, \Gamma \fCenter \Delta, !C$
+\RightLabel{\RightR{\land}}
+\BinaryInf$!B \land !C, \Gamma \fCenter \Delta, !B \land !C$
+\DisplayProof
+\]
+
+$!A \ident \lforall[x][!B(x)]$ के लिए कोई ऐसा !!{constant} चुनिए जो न~$\lforall[x][!B(x)]$ में हो, न $\Gamma$ में, न~$\Delta$
+में। इंडक्शन का असंपशन $!D = !B(c)$, $\Pi = \lforall[x][!B(x)], \Gamma$ और $\Lambda = \Delta$ पर लगाइए। इससे $!B(c),
+\lforall[x][!B(x)], \Gamma \Sequent \Delta, !B(c)$ का !!a{proof}~$\pi_1$ मिलता है, और उससे हमें यह मिलता है:
+\[
+\AxiomC{}
+\RightLabel{$\pi_1$}
+\Deduce$!B(c), \lforall[x][!B(x)], \Gamma \fCenter \Delta, !B(c)$
+\RightLabel{\LeftR{\lforall}}
+\UnaryInf$\lforall[x][!B(x)], \Gamma \fCenter \Delta, !B(c)$
+\RightLabel{\RightR{\lforall}}
+\UnaryInf$\lforall[x][!B(x)], \Gamma \fCenter \Delta, \lforall[x][!B(x)]$
+\DisplayProof
+\]
+$c$~को हमने चुना ही इस तरह है कि $\RightR{\lforall}$ पर लगी आइगनवेरिएबल की शर्त पूरी हो जाती है।
+\end{proof}
+
+\begin{prob}
+  \olref{prop:G3c-axioms} के सबूत को आगे बढ़ाइए, और वे केस देखिए जिनमें $!A \ident (!B \lif !C)$ और $!A \ident
+  \lexists[x][B(x)]$ है।
+\end{prob}
+
+\end{document}

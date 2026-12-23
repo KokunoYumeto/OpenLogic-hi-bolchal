@@ -1,0 +1,61 @@
+% Part: sets-functions-relations
+% Chapter: arithmetization
+% Section: rationals
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[hi-bolchal]{sfr}{arith}{rat}
+\olsection{$\Int$ से $\Rat$ तक}
+
+अभी हमने देखा कि थोड़ी-सी सीधी-सादी सेट थ्योरी से नेचुरल नंबरों में से पूर्णांक कैसे बनाए जाते हैं। अब हम देखेंगे कि
+पूर्णांकों से रैशनल नंबर भी बिल्कुल मिलते-जुलते ढंग से बन जाते हैं। शुरू में ही ये दो बातें ध्यान में आती हैं:
+\begin{enumerate}
+	\item हर रैशनल नंबर को $\nicefrac{i}{j}$ की शक्ल में लिखा जा सकता है, जिसमें $i$ और $j$ दोनों पूर्णांक हों, और
+	$j$ शून्य न हो।
+	\item $\nicefrac{i}{j}$ लिखने से जो जानकारी मिलती है, वह क्रम वाले जोड़े $\tuple{ i, j}$ में भी उतनी ही अच्छी
+	तरह रखी जा सकती है।
+\end{enumerate}
+सीधा रास्ता तो यह होगा कि रैशनल नंबरों को $\Int \times (\Int \setminus \{0_\Int\})$ से लिए गए क्रम वाले जोड़े
+\emph{ही} मान लें। लेकिन पहले की तरह, यह भी कुछ ज़्यादा ही भोलापन होगा, क्योंकि हम चाहते हैं कि $\nicefrac{3}{2}
+= \nicefrac{6}{4}$ हो, जबकि $\tuple{ 3, 2}\neq \tuple{ 6, 4}$ है। असल में हम हर जगह यह चाहेंगे:
+\[
+	\nicefrac{a}{b} = \nicefrac{c}{d} \text{ तभी और सिर्फ तभी जब } a \times d = b \times c
+\]
+इसे पाने के लिए हम $\Int \times (\Int \setminus \{0_\Int\})$ पर एक {इक्विवेलेंस रिलेशन} की परिभाषा ऐसे देते हैं:
+\[
+	\tuple{ a, b }\Ratequiv \tuple{ c, d} \text{ तभी और सिर्फ तभी जब }a \times d = b \times c
+\]
+हमें जाँचना होगा कि यह सचमुच इक्विवेलेंस रिलेशन है। यह काफी कुछ $\Intequiv$ जैसा ही है, और इसकी जाँच हम आप पर छोड़ते हैं।
+\begin{prob}
+दिखाइए कि $\Ratequiv$ एक इक्विवेलेंस रिलेशन है।
+\end{prob}
+पर इससे हम यह कह सकते हैं:
+\begin{defn}
+रैशनल नंबर पूर्णांकों के उन जोड़ों की इक्विवेलेंस क्लासें हैं जिनका दूसरा सदस्य शून्य नहीं है, $\Ratequiv$ के हिसाब से। यानी $\Rat = \equivclass{(\Int \times (\Int\setminus \{0_\Int\}))}{\Ratequiv}$।
+\end{defn}
+
+पूर्णांकों की तरह यहाँ भी हम कुछ बुनियादी ऑपरेशनों की परिभाषा देना चाहते हैं। $\Ratequiv$ के हिसाब से जिस इक्विवेलेंस
+क्लास का एक !!{element} $\tuple{i, j}$ है, उसे $\equivrep{i,j}{\Ratequiv}$ लिखें, तो परिभाषाएँ ये हैं:
+\begin{align*}
+	\equivrep{a, b}{\Ratequiv} + \equivrep{c, d}{\Ratequiv} &= \equivrep{ad + bc,  bd}{\Ratequiv}\\
+	\equivrep{a, b}{\Ratequiv} \times \equivrep{c, d}{\Ratequiv} &= \equivrep{a  c, b d}{\Ratequiv}.
+\intertext{इन रैशनल नंबरों पर $r \leq s$ की परिभाषा देने के लिए हम इस बात का सहारा लेते हैं: $r \le s$ तभी और सिर्फ तभी जब $s - r$ नेगेटिव न हो, यानी जब $s - r$ को $\nicefrac{i}{j}$ की शक्ल में लिखा जा सके, जिसमें $i$ नेगेटिव न हो और $j$~पॉज़िटिव हो। तो परिभाषा यह है:}
+	\equivrep{a, b}{\Ratequiv} \leq \equivrep{c, d}{\Ratequiv} &\text{ तभी और सिर्फ तभी जब }
+	\equivrep{c, d}{\Ratequiv} - \equivrep{a, b}{\Ratequiv} = 
+	\equivrep{i_\Int, j_\Int}{\Ratequiv}
+\end{align*}
+यानी ऐसे कोई $i \in \Nat$ और $0 \neq j \in \Nat$ हों जिनके लिए यह बराबरी सही हो।
+
+इसके बाद हमें जाँचना है कि ये परिभाषाएँ वैसे ही चलती हैं जैसे इन्हें चलना \emph{चाहिए}; और यह काम भी हमने
+\olref[check]{sec} के हवाले कर दिया है। पर वे वाकई वैसे ही चलती हैं!{} आखिर में, हमें पूर्णांकों को रैशनल नंबर
+\emph{मानकर} चलने का कोई तरीका चाहिए; तो हर एक $i \in \Int$ के लिए हम तय कर देते हैं कि $i_\Rat = \equivrep{i,
+1_\Int}{\Ratequiv}$ है। यह सब भी सही चलता है, इसकी जाँच फिर \olref[check]{sec} में है।
+
+\begin{prob}
+दिखाइए कि सभी $i, j \in \Int$ के लिए $(i + j)_\Rat = i_\Rat+ j_\Rat$ और $(i \times j)_\Rat = i_\Rat \times
+j_\Rat$ और $i \leq j \liff i_\Rat \leq j_\Rat$ है।
+\end{prob}
+
+\end{document}

@@ -1,0 +1,80 @@
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[hi-bolchal]{sth}{ordinals}{opps}
+\olsection{सक्सेसर और लिमिट ऑर्डिनल}
+
+अगले कुछ अध्यायों में हम ऑर्डिनलों से बहुत काम लेंगे। तो कुछ सीधी-सी बातें तय कर लें, तो आसानी रहेगी।
+
+\begin{defn}
+ऑर्डिनल $\alpha$ कोई भी हो, उसका \emph{ठीक अगला} ऑर्डिनल (successor) $\ordsucc{\alpha} =\alpha \cup \{\alpha\}$ है। हम
+कहते हैं कि $\alpha$ एक \emph{सक्सेसर} ऑर्डिनल है, अगर किसी ऑर्डिनल~$\beta$ के लिए $\ordsucc{\beta} = \alpha$ हो। हम कहते
+हैं कि $\alpha$ तभी और सिर्फ तभी एक \emph{लिमिट} ऑर्डिनल (limit ordinal) है जब $\alpha$ न खाली हो, न सक्सेसर ऑर्डिनल।
+\end{defn}
+\noindent
+यह नतीजा दिखाता है कि \emph{ठीक अगला} कहने का सही मतलब यही है:
+
+\begin{prop}
+ऑर्डिनल $\alpha$ कोई भी हो:
+\begin{enumerate}
+	\item $\alpha \in \ordsucc{\alpha}$;
+	\item $\ordsucc{\alpha}$ एक ऑर्डिनल है;
+	\item ऐसा कोई ऑर्डिनल $\beta$ नहीं है कि $\alpha \in \beta \in \ordsucc{\alpha}$।
+	\end{enumerate}
+\end{prop}
+
+\begin{proof}
+$\alpha \in \alpha \cup \{\alpha\} = \ordsucc{\alpha}$, यह तो साफ ही है। उतनी ही आसानी से, $\ordsucc{\alpha}$
+ऑर्डिनलों का ट्रांज़िटिव सेट है, और इसलिए \olref[basic]{corordtransitiveord} से ऑर्डिनल है। और $\alpha \in \beta \in
+\ordsucc{\alpha}$ हो नहीं सकता, क्योंकि तब या तो $\beta \in \alpha$ होगा या $\beta = \alpha$, और यह
+\olref[basic]{ordordered} से टकराता है।
+\end{proof}
+\noindent
+इससे अनंत के पार इंडक्शन वाले सबूत का एक दूसरा रूप भी मिल जाता है:
+
+\begin{thm}[अनंत के पार सीधा इंडक्शन]\ollabel{simpletransrecursion}
+मान लीजिए $\phi(x)$ ऐसा फॉर्मूला है कि:
+\begin{enumerate}
+	\item $\phi(\emptyset)$; और
+	\item ऑर्डिनल $\alpha$ कोई भी हो, अगर $\phi(\alpha)$, तो $\phi(\ordsucc{\alpha})$; और
+	\item अगर $\alpha$ लिमिट ऑर्डिनल है और $(\forall \beta \in \alpha)\phi(\beta)$, तो $\phi(\alpha)$।
+\end{enumerate}
+तब $\forall \alpha \phi(\alpha)$।
+\end{thm}
+
+\begin{proof}
+हम कॉन्ट्रापॉज़िटिव साबित करते हैं। तो मान लीजिए कोई ऐसा ऑर्डिनल है जिस पर $\lnot\phi$ सच है; ऐसे ऑर्डिनलों में सबसे छोटे को
+$\gamma$ कहिए। तब या तो $\gamma = \emptyset$ है, या किसी ऐसे $\alpha$ के लिए $\gamma = \ordsucc{\alpha}$ है जिस पर
+$\phi(\alpha)$ सच है; या $\gamma$ लिमिट ऑर्डिनल है और $(\forall \beta \in \gamma)\phi(\beta)$।
+\end{proof}
+\noindent
+लिखने का एक आखिरी ढंग आगे चलकर काम आएगा:
+
+\begin{defn}\ollabel{defsupstrict}
+अगर $X$ ऑर्डिनलों का सेट है, तो $\supstrict(X) = \bigcup_{\alpha \in X} \ordsucc{\alpha}$।
+\end{defn}
+\noindent
+यहाँ ``lsub'' का मतलब है ``सबसे छोटी स्ट्रिक्ट ऊपरी हद'' (least strict upper bound)।\footnote{कुछ किताबें इसके लिए
+``$\text{sup}(X)$'' लिखती हैं।  लेकिन दूसरी किताबें ``$\text{sup}(X)$'' सबसे छोटी \emph{नॉन-स्ट्रिक्ट} ऊपरी हद के लिए लिखती
+हैं, यानी बस $\bigcup X$ के लिए। अगर $X$ में सबसे बड़ा सदस्य $\alpha$ हो, तो दोनों बातें अलग हो जाती हैं: सबसे छोटी
+\emph{स्ट्रिक्ट} ऊपरी हद $\ordsucc{\alpha}$ है, जबकि सबसे छोटी \emph{नॉन-स्ट्रिक्ट} ऊपरी हद बस $\alpha$ है।}  इसका मतलब इस
+नतीजे से साफ होता है:
+
+\begin{prop}
+अगर $X$ ऑर्डिनलों का सेट है, तो $\supstrict(X)$ वह सबसे छोटा ऑर्डिनल है जो $X$ के हर ऑर्डिनल से बड़ा है।
+\end{prop}
+
+\begin{proof}
+मान लीजिए $Y = \Setabs{\ordsucc{\alpha}}{\alpha \in X}$, यानी $\supstrict(X) = \bigcup Y$। ऑर्डिनल ट्रांज़िटिव होते
+हैं और ऑर्डिनल का हर सदस्य ऑर्डिनल होता है, इसलिए $\supstrict(X)$ ऑर्डिनलों का ट्रांज़िटिव सेट है, और इस तरह
+\olref[basic]{corordtransitiveord} से ऑर्डिनल है।
+
+अगर $\alpha \in X$, तो $\ordsucc{\alpha} \in Y$, तो $\ordsucc{\alpha} \subseteq \bigcup Y = \supstrict(X)$,
+और इसलिए $\alpha \in \supstrict(X)$। इसलिए $\supstrict(X)$ सेट $X$ के हर ऑर्डिनल से बड़ा है, बराबर नहीं।
+
+अब उल्टी दिशा: अगर $\alpha \in \supstrict(X)$, तो किसी $\beta \in X$ के लिए $\alpha \in \ordsucc{\beta} \in Y$, और
+इस तरह $\alpha \leq \beta \in X$। इसलिए $\supstrict(X)$ ही $X$ की \emph{सबसे छोटी} स्ट्रिक्ट ऊपरी हद है।
+\end{proof}
+
+\end{document}

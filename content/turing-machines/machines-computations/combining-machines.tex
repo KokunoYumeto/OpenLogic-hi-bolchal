@@ -1,0 +1,129 @@
+% Part: turing-machines
+% Chapter: machines-computations
+% Section: combining-machines
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[hi-bolchal]{tur}{mac}{cmb}
+\olsection{छोटी मशीनें जोड़कर बड़ी मशीन}
+
+\begin{explain}
+ट्यूरिंग मशीनों के जो उदाहरण हमने अब तक देखे, वे सब काफी सीधे-सादे थे। लेकिन असल में, आज की किसी भी प्रोग्रामिंग की भाषा से जो भी सवाल हल हो सकता है, वह ट्यूरिंग मशीनों से भी हल हो सकता है। ज़्यादा पेचीदा ट्यूरिंग मशीनें बनानी हों, तो पहले यह पक्का कर लेना ज़रूरी है कि हम उन्हें आपस में जोड़ सकते हैं। तब हम काम को आसान हिस्सों में तोड़कर ज़्यादा
+पेचीदा सवाल हल करने वाली मशीनें भी बना सकेंगे। अगर किसी पेचीदा सवाल को टुकड़ों में तोड़ने का कोई सहज तरीका मिल जाए, तो हम उससे कई चरणों में निपट सकते हैं: कई सीधी-सादी ट्यूरिंग मशीनें बनाइए, और उन्हें जोड़कर एक मशीन बना लीजिए जो सवाल हल कर दे। यह बात खास तौर पर तब काम आएगी जब अगले अध्याय में हम रुकने के सवाल से भिड़ेंगे।
+
+तो ट्यूरिंग मशीनों $M = \tuple{Q, \Sigma, q_0, \delta}$ और~$M' = \tuple{Q', \Sigma', q_0', \delta'}$ को आपस में कैसे जोड़ें? $M$ के रुकने के बाद टेप जिस हालत में हो, उसी को हम मशीन~$M'$ की चाल की शुरुआती हालत बना लेते हैं। ऐसा करने वाली एक ही ट्यूरिंग मशीन $M \frown M'$ पाने के लिए यह कीजिए:
+\begin{enumerate}
+    \item मशीन~$M'$ की सारी स्टेटों~$Q'$ को नए नंबर (या नए नाम) दे दीजिए, ताकि $M$ और~$M'$ की कोई स्टेट साझा न हो ($Q \cap Q' = \emptyset$)।
+    \item $M \frown M'$ की स्टेटें $Q \cup Q'$ हैं।
+    \item टेप की वर्णमाला (tape alphabet) $\Sigma \cup \Sigma'$ है।
+    \item शुरुआती स्टेट~$q_0$ है।
+    \item ट्रांज़िशन फंक्शन $\delta''$ है, जिसकी परिभाषा यह है:
+\[\delta''(q,\sigma) =
+    \begin{cases}
+      \delta(q,\sigma) & \text{अगर $q \in Q$}\\
+      \delta'(q,\sigma) & \text{अगर $q \in Q'$}\\
+      \tuple{q_0', \sigma, \TMstay} & \text{अगर $q \in Q$ और $\delta(q,\sigma)$ की वैल्यू नहीं है}
+    \end{cases}\]
+\end{enumerate}
+इस तरह बनी मशीन जब किसी स्टेट $q \in Q$ में होती है, तो~$M$ के निर्देशों पर चलती है, और जब किसी स्टेट~$q \in Q'$ में होती है, तो~$M'$ के निर्देशों पर। जब वह किसी स्टेट $q \in Q$ में हो और ऐसा सिंबल~$\sigma$ देख रही हो जिसके लिए $M$ में कोई निर्देश नहीं है (यानी जहाँ $M$ रुक गई होती), तो वह~$M'$ की शुरुआती स्टेट में चली जाती है (और टेप पर जो लिखा
+है और हेड जहाँ है, उसे वैसा ही छोड़ देती है)।
+
+ध्यान दीजिए कि अगर मशीन~$M$ सलीके वाली न हो, तो हमें नहीं पता कि $M$ के रुकने पर हेड कहाँ है। यानी ज़रूरी नहीं कि~$M$ जिस पूरी हालत में रुके, उसमें हेड खाने~$1$ को देख रहा हो। मशीनें जोड़ते समय इसे ध्यान में रखना ज़रूरी है।
+\end{explain}
+
+\begin{ex}
+\emph{मशीनें जोड़ना:} हम एक मशीन बनाएँगे जिसे इनपुट में~$\TMstroke$ की दो कतारें देकर चलाया जाए, जिनकी लंबाई $n$ और~$m$ हो, और जो रुके, तो टेप पर एक ही कतार हो, जिसमें कुल $2(m+n)$ बार $\TMstroke$ हो। यह मशीन बनाने के लिए हम ऐसी दो मशीनों को जोड़ सकते हैं जिनसे हम मिल चुके हैं: जोड़ने वाली मशीन, और दोगुना करने वाली मशीन। शुरुआत जोड़ने वाली मशीन की स्टेटों
+के चित्र से करते हैं।
+\[
+\begin{tikzpicture}[->,>=stealth',shorten >=1pt,auto,node distance=2.8cm,
+                    semithick]
+  \tikzstyle{every state}=[fill=none,draw=black,text=black]
+
+  \node[initial,state] (A)              {$q_0$};
+  \node[state]         (B) [right of=A] {$q_1$};
+  \node[state]         (C) [right of=B] {$q_2$};
+
+  \path (A) edge node {\TMtrans{\TMblank}{\TMstroke}{\TMstay}} (B)
+            edge [loop above] node {\TMtrans{\TMstroke}{\TMstroke}{\TMright}} (B)
+        (B) edge [loop above] node {\TMtrans{\TMstroke}{\TMstroke}{\TMright}} (B)
+            edge node {\TMtrans{\TMblank}{\TMblank}{\TMleft}} (C)
+        (C) edge [loop above] node {\TMtrans{\TMstroke}{\TMblank}{\TMstay}} (C);
+\end{tikzpicture}
+\]
+हम नहीं चाहते कि मशीन स्टेट~$q_2$ में रुक जाए; हम चाहते हैं कि वह चलती रहे और आउटपुट को दोगुना भी कर दे। याद कीजिए कि दोगुना करने वाली मशीन इनपुट की पहली लकीर मिटाती है और अलग से, आउटपुट में, दो लकीरें लिखती है। तो पहले एक निर्देश जोड़ते हैं, जिससे पक्का हो जाए कि हेड जोड़ने वाली मशीन के आउटपुट की पहली लकीर पढ़ रहा है।
+\[
+\begin{tikzpicture}[->,>=stealth',shorten >=1pt,auto,node distance=2.8cm,
+                    semithick]
+  \tikzstyle{every state}=[fill=none,draw=black,text=black]
+
+  \node[initial,state] (A)              {$q_0$};
+  \node[state]         (B) [right of=A] {$q_1$};
+  \node[state]         (C) [right of=B] {$q_2$};
+  \node[state]         (D) [below left of=C] {$q_3$};
+  \node[state]         (E) [below left of=D] {$q_4$};
+
+  \path (A) edge node {\TMtrans{\TMblank}{\TMstroke}{\TMstay}} (B)
+            edge [loop above] node {\TMtrans{\TMstroke}{\TMstroke}{\TMright}} (B)
+        (B) edge [loop above] node {\TMtrans{\TMstroke}{\TMstroke}{\TMright}} (B)
+            edge node {\TMtrans{\TMblank}{\TMblank}{\TMleft}} (C)
+        (C) edge node {\TMtrans{\TMstroke}{\TMblank}{\TMleft}} (D)
+        (D) edge [loop left] node {\TMtrans{\TMstroke}{\TMstroke}{\TMleft}} (D)
+            edge node[left, xshift=-2mm] {\TMtrans{\TMendtape}{\TMendtape}{\TMright}} (E);
+\end{tikzpicture}
+\]
+अब इनपुट को दोगुना करना आसान है: बस दोगुना करने वाली मशीन को स्टेट~$q_4$ से जोड़ देना है। इसके लिए दोगुना करने वाली मशीन की स्टेटों के नाम बदलने होंगे, ताकि वे~$q_0$ की जगह~$q_4$ से शुरू हों। ऐसे हमारे पास शुरू करने वाली दो स्टेट नहीं हो जाएँगी। आखिरी चित्र वैसा दिखना चाहिए जैसा \olref{fig:combined} में है।
+\begin{figure}
+\[
+\begin{tikzpicture}[->,>=stealth',shorten >=1pt,auto,node distance=2.8cm,
+                    semithick]
+  \tikzstyle{every state}=[fill=none,draw=black,text=black]
+  \node[initial,state] (A)              {$q_0$};
+  \node[state]         (B) [right of=A] {$q_1$};
+  \node[state]         (C) [right of=B] {$q_2$};
+  \node[state]         (D) [below left of=C] {$q_3$};
+  \node[state]         (E) [below left of=D] {$q_4$};
+  \node[state]         (2) [right of=E] {$q_5$};
+  \node[state]         (3) [right of=2] {$q_6$};
+  \node[state]         (4) [below of=3] {$q_7$};
+  \node[state]         (5) [left of=4]  {$q_8$};
+  \node[state]         (6) [left of=5]  {$q_9$};
+
+  \path (A) edge node {\TMtrans{\TMblank}{\TMstroke}{\TMstay}} (B)
+            edge [loop above] node {\TMtrans{\TMstroke}{\TMstroke}{\TMright}} (B)
+        (B) edge [loop above] node {\TMtrans{\TMstroke}{\TMstroke}{\TMright}} (B)
+            edge node {\TMtrans{\TMblank}{\TMblank}{\TMleft}} (C)
+        (C) edge node {\TMtrans{\TMstroke}{\TMblank}{\TMleft}} (D)
+        (D) edge [loop left] node {\TMtrans{\TMstroke}{\TMstroke}{\TMleft}} (D)
+            edge node[left, xshift=-2mm] {\TMtrans{\TMendtape}{\TMendtape}{\TMright}} (E)
+    (E) edge node {\TMtrans{\TMstroke}{\TMblank}{\TMright}} (2)
+    (2) edge [loop above] node {\TMtrans{\TMstroke}{\TMstroke}{\TMright}} (2)
+      edge node {\TMtrans{\TMblank}{\TMblank}{\TMright}} (3)
+    (3) edge [loop above] node {\TMtrans{\TMstroke}{\TMstroke}{\TMright}} (3)
+        edge node {\TMtrans{\TMblank}{\TMstroke}{\TMright}} (4)
+    (4) edge [loop below] node {\TMtrans{\TMblank}{\TMstroke}{\TMleft}} (4)
+        edge node {\TMtrans{\TMstroke}{\TMstroke}{\TMleft}} (5)
+    (5) edge [loop below]  node {\TMtrans{\TMstroke}{\TMstroke}{\TMleft}} (5)
+        edge              node {\TMtrans{\TMblank}{\TMblank}{\TMleft}} (6)
+    (6) edge [loop below] node {\TMtrans{\TMstroke}{\TMstroke}{\TMleft}} (6)
+        edge              node {\TMtrans{\TMblank}{\TMblank}{\TMright}} (E);
+\end{tikzpicture}
+\]
+\caption{जोड़ने वाली और दोगुना करने वाली मशीनें, एक साथ}
+\ollabel{fig:combined}
+\end{figure}
+\end{ex}
+
+\begin{prop}
+    अगर $M$ और $M'$ सलीके वाली हैं, और फंक्शन $f\colon \Nat^k \to \Nat$ का हिसाब $M$ लगाती है और फंक्शन $f'\colon \Nat \to \Nat$ का हिसाब $M'$, तो $M \frown M'$ भी सलीके वाली है और~$\comp{f}{f'}$ का हिसाब लगाती है।
+\end{prop}
+
+\begin{proof}
+    $M$ सलीके वाली है, इसलिए जब वह आउटपुट~$f(n_1,\dots,n_k) = m$ देकर रुकती है, तब हेड खाने~$1$ को देख रहा होता है। अब अगर हम~$M'$ की शुरुआती स्टेट में चले जाएँ, तो मशीन आउटपुट $f'(m)$ देकर रुकेगी, और हेड फिर खाने~$1$ को ही देख रहा होगा। \olref[dis]{defn:disciplined} की बाकी शर्तें भी पूरी होती हैं।
+\end{proof}
+
+\begin{prob}
+    \zcref{tur:mac:dis:prob:disc-succ} वाली मशीन~$M$ लीजिए, और $M \frown M$ बनाकर $f(x) = x+2$ का हिसाब लगाने वाली सलीके वाली एक ट्यूरिंग मशीन दीजिए।
+\end{prob}
+\end{document}

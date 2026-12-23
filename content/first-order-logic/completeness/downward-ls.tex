@@ -1,0 +1,48 @@
+% Part: first-order-logic
+% Chapter: completeness
+% Section: downward-ls
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[hi-bolchal]{fol}{com}{dls}
+\olsection{लोवेनहाइम--स्कोलेम थ्योरम}
+
+लोवेनहाइम--स्कोलेम थ्योरम (L\"owenheim--Skolem theorem) कहती है कि अगर किसी थ्योरी का कोई अनंत मॉडल है, तो उसका एक ऐसा मॉडल भी
+है जो ज़्यादा से ज़्यादा !!{denumerable} हो। इससे तुरंत एक बात मिलती है: फर्स्ट-ऑर्डर लॉजिक यह नहीं कह सकता कि किसी
+!![obl]{structure} का साइज़ !!{nonenumerable} है। जो !!{sentence}, या !![obl]{sentence}s का जो सेट, सारे !!{nonenumerable}
+!![obl]{structure}s में खरा उतरता है, वह कम से कम एक !!{enumerable} स्ट्रक्चर में भी खरा उतरता है।
+
+\begin{thm} 
+\ollabel{thm:downward-ls} अगर $\Gamma$ टकराव-मुक्त है, तो उसका एक !!{enumerable} मॉडल है, यानी वह ऐसे !![obl]{structure} में
+खरा उतर सकता है जिसका डोमेन या तो फाइनाइट हो या !!{denumerable}।
+\end{thm}
+
+\begin{proof}
+अगर $\Gamma$ टकराव-मुक्त है, तो कंप्लीटनेस थ्योरम के सबूत से हमें जो !!{structure}~$\Struct M$ मिलता है, उसका डोमेन $\Domain{M}$
+भाषा~$\Lang L$ के टर्मों के सेट से बड़ा नहीं है। इसलिए $\Struct M$ ज़्यादा से ज़्यादा !!{denumerable} है।
+\end{proof}
+
+\begin{thm}
+\ollabel{noidentity-ls} अगर $\Gamma$ बिना बराबरी वाले फर्स्ट-ऑर्डर लॉजिक की भाषा के !![obl]{sentence}s का टकराव-मुक्त सेट है,
+तो उसका एक !!{denumerable} मॉडल है, यानी वह ऐसे !![obl]{structure} में खरा उतर सकता है जिसका डोमेन अनंत भी हो और
+!!{enumerable} भी।
+\end{thm}
+
+\begin{proof}
+अगर $\Gamma$ टकराव-मुक्त है और उसमें ऐसा कोई वाक्य नहीं जिसमें बराबरी आती हो, तो कंप्लीटनेस थ्योरम के सबूत से हमें जो
+!!{structure}~$\Struct M$ मिलता है, उसका डोमेन $\Domain{M}$ ठीक भाषा~$\Lang L'$ के टर्मों का सेट है। इसलिए $\Struct{M}$
+!!{denumerable} है, क्योंकि $\Trm[L']$ भी !!{denumerable} है।
+\end{proof}
+
+\begin{ex}[स्कोलेम का पैराडॉक्स]
+ज़र्मेलो--फ्रेंकेल सेट थ्योरी~$\Log{ZFC}$ इतनी ताकतवर है कि गणित की लगभग हर बात उसमें कही जा सकती है, और उनमें सेटों के साइज़ की
+बातें भी हैं। जैसे, $\Log{ZFC}$ यह साबित कर सकती है कि रियल नंबरों का सेट~$\Real$ !!{nonenumerable} है, वह कांटोर की यह थ्योरम
+साबित कर सकती है कि किसी भी सेट का पावर सेट खुद उस सेट से बड़ा होता है, वगैरह। अगर $\Log{ZFC}$ टकराव-मुक्त है, तो उसके सारे मॉडल
+अनंत हैं। इतना ही नहीं, उन सब में ऐसे !!{element}s हैं जिनके बारे में थ्योरी कहती है कि वे !!{nonenumerable} हैं। जैसे वह सदस्य
+जो~$\Log{ZFC}$ की इस थ्योरम को सच करता है कि नेचुरल नंबरों का एक पावर सेट होता है। लेकिन लोवेनहाइम--स्कोलेम थ्योरम से $\Log{ZFC}$ के
+!!{enumerable} मॉडल भी हैं: ऐसे मॉडल जिनमें ``!!{nonenumerable}'' सेट हैं, पर जो खुद !!{enumerable} हैं।
+\end{ex}
+
+\end{document}

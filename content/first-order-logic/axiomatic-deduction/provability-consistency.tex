@@ -1,0 +1,85 @@
+% Part: first-order-logic
+% Chapter: axiomatic-deduction
+% Section: provability-consistency
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\iftag{FOL}
+      {\olfileid[hi-bolchal]{fol}{axd}{prv}}
+      {\olfileid[hi-bolchal]{pl}{axd}{prv}}
+
+\olsection{निकाला जा सकना और टकराव-मुक्त होना}
+
+``किससे क्या निकाला जा सकता है'' वाले रिलेशन के कई गुण अब हम साबित करेंगे। वे अपने आप में भी दिलचस्प हैं, लेकिन कंप्लीटनेस थ्योरम के
+सबूत में इनमें से हर एक का अपना काम होगा।
+
+\begin{prop}\ollabel{prop:provability-contr}
+  अगर $\Gamma \Proves !A$ और $\Gamma \cup \{!A\}$ टकराव वाला है, तो
+  $\Gamma$ टकराव वाला है।
+\end{prop}
+
+\begin{proof}
+  अगर $\Gamma \cup \{!A\}$ टकराव वाला है, तो $\Gamma \cup \{!A\}
+  \Proves \lfalse$। \olref[ptn]{prop:reflexivity} से हर $!B \in \Gamma$ के लिए
+  $\Gamma \Proves !B$। और हमने माना है कि $\Gamma \Proves !A$ भी है, इसलिए
+  हर $!B \in \Gamma \cup \{!A\}$ के लिए $\Gamma \Proves !B$।
+  \olref[ptn]{prop:transitivity} से $\Gamma \Proves \lfalse$, यानी
+  $\Gamma$ टकराव वाला है।
+\end{proof}
+
+\begin{prop}
+\ollabel{prop:prov-incons}
+$\Gamma \Proves !A$ तभी और सिर्फ तभी जब $\Gamma \cup \{\lnot !A\}$ टकराव वाला हो।
+\end{prop}
+
+\begin{proof}
+पहले मान लीजिए $\Gamma \Proves !A$। तब \olref[ptn]{prop:monotonicity} से $\Gamma \cup \{\lnot !A\} \Proves !A$।
+\olref[ptn]{prop:reflexivity} से $\Gamma \cup \{\lnot !A\} \Proves \lnot !A$। और \olref[prp]{ax:lnot2} से $\Proves \lnot !A
+\lif (!A \lif \lfalse)$ भी है। तो \olref[ded]{prop:mp} को दो बार लगाने से $\Gamma \cup \{\lnot !A\} \Proves \lfalse$ मिलता
+है।
+
+अब मान लीजिए $\Gamma \cup \{\lnot !A\}$ टकराव वाला है, यानी $\Gamma \cup \{\lnot !A\} \Proves \lfalse$। डिडक्शन थ्योरम से
+$\Gamma \Proves \lnot !A \lif \lfalse$। \olref[prp]{ax:lfalse2} से $\Gamma \Proves (\lnot !A \lif \lfalse) \lif \lnot\lnot
+!A$, इसलिए \olref[ded]{prop:mp} से $\Gamma \Proves \lnot\lnot !A$। और $\Gamma \Proves \lnot\lnot !A \lif !A$ है
+(\olref[prp]{ax:dne}), इसलिए एक बार फिर \olref[ded]{prop:mp} से $\Gamma \Proves !A$।
+\end{proof}
+
+\begin{prob}
+साबित कीजिए कि $\Gamma \Proves \lnot !A$ तभी और सिर्फ तभी जब $\Gamma \cup \{!A\}$ टकराव वाला हो।
+\end{prob}
+
+\begin{prop}\ollabel{prop:explicit-inc}
+  अगर $\Gamma \Proves !A$ और $\lnot !A \in \Gamma$, तो $\Gamma$ टकराव वाला है।
+\end{prop}
+
+\begin{proof}
+  \olref[prp]{ax:lnot2} से $\Gamma \Proves \lnot !A \lif (!A \lif \lfalse)$।
+  \olref[ded]{prop:mp} को दो बार लगाने से $\Gamma \Proves \lfalse$।
+\end{proof}
+
+
+\begin{prop}\ollabel{prop:provability-exhaustive}
+  अगर $\Gamma \cup \{!A\}$ और $\Gamma \cup \{\lnot !A\}$ दोनों
+  टकराव वाले हैं, तो $\Gamma$ टकराव वाला है।
+\end{prop}
+
+\begin{proof}
+यह सवाल आपके लिए है।
+\end{proof}
+
+\tagprob{FOL}
+\begin{prob}
+  \olref[fol][axd][prv]{prop:provability-exhaustive} साबित कीजिए।
+\end{prob}
+\tagendprob
+
+\tagprob{notFOL}
+\begin{prob}
+  \olref[pl][axd][prv]{prop:provability-exhaustive} साबित कीजिए।
+\end{prob}
+\tagendprob
+
+
+\end{document}

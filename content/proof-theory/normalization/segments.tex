@@ -1,0 +1,96 @@
+% Part: proof-theory
+% Chapter: normalization
+% Section: segments
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[hi-bolchal]{pt}{nor}{seg}
+
+\olsection{सिलसिले और कट}
+
+!![obl]{introduction}s नियम के बाद !!a{elimination} नियम आए, तो यह !![obl]{proof} में एक चक्कर है, और किसी !![obl]{proof} को
+नॉर्मल फॉर्म तक लाने का मतलब है ऐसे चक्कर हटाना। लेकिन \Elim{\lor} और \Elim{\lexists} की वजह से यह बताना भी थोड़ा पेचीदा
+हो जाता है कि ``जो चक्कर हमें हटाना है'', वह है क्या। मुश्किल यह है: इन नियमों के होते यह पक्का नहीं है कि चक्कर में
+!!{elimination} नियम !![obl]{introduction}s नियम के \emph{ठीक} बाद ही आए। बीच में कोई \Elim{\lor} या \Elim{\lexists} भी आ
+सकता है, जैसे:
+\[
+\AxiomC{}
+\DeduceC{$\lexists[x][!C(x)]$}
+\AxiomC{$\Discharge{!A}{x}$}
+\DeduceC{$!B$}
+\DischargeRule{\Intro{\lif}}{x}
+\UnaryInfC{$!A \lif !B$}
+\DischargeRule{\Elim{\lexists}}{y}
+\BinaryInfC{$!A \lif !B$}
+\AxiomC{}
+\DeduceC{$!A$}
+\RightLabel{\Elim{\lif}}
+\BinaryInfC{$!B$}
+\DisplayProof
+\]
+असल में \Intro{\lif} और \Elim{\lif} के बीच कितने भी \Elim{\lor} या \Elim{\lexists} आ सकते हैं, जैसे:
+\[
+\AxiomC{}
+\DeduceC{$\lexists[x][!C(x)]$}
+\AxiomC{}
+\DeduceC{$!D \lor !E$}
+\AxiomC{$\Discharge{!A}{x}$}
+\DeduceC{$!B$}
+\DischargeRule{\Intro{\lif}}{x}
+\UnaryInfC{$!A \lif !B$}
+\AxiomC{$\Discharge{!A}{x}$}
+\DeduceC{$!B$}
+\DischargeRule{\Intro{\lif}}{x}
+\UnaryInfC{$!A \lif !B$}
+\RightLabel{\Elim{\lor}}
+\TrinaryInfC{$!A \lif !B$}
+\DischargeRule{\Elim{\lexists}}{y}
+\BinaryInfC{$!A \lif !B$}
+\AxiomC{}
+\DeduceC{$!A$}
+\RightLabel{\Elim{\lif}}
+\BinaryInfC{$!B$}
+\DisplayProof
+\]
+इस उदाहरण से यह भी दिखता है कि एक ही \Elim{\lif} एक साथ कई चक्करों में शामिल हो सकता है, क्योंकि यहाँ वह एक से ज़्यादा
+\Intro{\lif} के बाद आता है। परिभाषा में ये सारी सूरतें आ जाएँ, इसके लिए हम चक्करों की परिभाषा एक खास तरह के सीक्वेंसों से
+देते हैं। ऐसा सीक्वेंस \Log{N1i} के किसी !![obl]{proof} में उन जगहों का होता है जहाँ कोई !!{formula} आता है, और उसे हम
+\emph{सिलसिला} (segment) कहते हैं। हमारे उदाहरण में यह उन जगहों का सीक्वेंस है जहाँ~$!A \lif !B$ आता है, और उसमें
+$\Elim{\lor}$ या $\Elim{\lexists}$ का कोई सहायक आधार और उसका निष्कर्ष आगे-पीछे आते हैं। उदाहरण में ऐसे दो सिलसिले हैं, और
+हर एक में $!A \lif !B$ तीन बार आता है। ठीक-ठीक परिभाषा यह है।
+
+\begin{defn}
+\Log{N1i} के किसी !![obl]{proof}~$\delta$ का \emph{सिलसिला} ऐसी जगहों $!A_1$, \dots, $!A_n$ का सीक्वेंस है जहाँ~$\delta$
+में एक ही !!{formula}~$!A$ आता हो, और जिनके लिए ये बातें सही हों:
+\begin{enumerate}
+  \item $!A_1$ न \Elim{\lor} का निष्कर्ष है, न \Elim{\lexists} का;
+  \item $!A_n$ न \Elim{\lor} का सहायक आधार (minor premise) है, न \Elim{\lexists} का;
+  \item $i = 1$, \dots,~$n-1$ के लिए $!A_i$ किसी \Elim{\lor} या \Elim{\lexists} का सहायक आधार है, और $!A_{i+1}$ उसी कदम
+  (inference) का निष्कर्ष है।
+\end{enumerate}
+इस सिलसिले की \emph{लंबाई}~$n$ है।
+\end{defn}
+
+हर सिलसिला हमारे निशाने पर नहीं होता, यानी हर सिलसिला ऐसा चक्कर नहीं होता जिसे हटाना हो। जो निशाने पर हैं, उन्हें \emph{कट}
+(cut) कहते हैं।
+
+\begin{defn}
+\emph{कट} ऐसा सिलसिला है जिसमें $!A_n$ किसी !![obl]{elimination}s कदम का मुख्य आधार (major premise) हो, और इन दोनों में
+से एक बात भी सही हो: या तो $n=1$ हो और $!A_1 = !A_n$ किसी !![obl]{introduction}s कदम का या~\FalseInt{} का निष्कर्ष हो, या
+फिर~$n>1$ हो।
+\end{defn}
+
+ध्यान दीजिए, यह ज़रूरी नहीं कि कट वाला सिलसिला किसी !![obl]{introduction}s नियम के निष्कर्ष से शुरू हो। शर्त बस इतनी है
+कि वह किसी !![obl]{elimination}s नियम के मुख्य आधार पर खत्म हो। लेकिन जिस सिलसिले की लंबाई~$1$ है, वह कट तभी गिना जाएगा
+जब वह !![obl]{introduction}s नियम का निष्कर्ष हो।
+
+\begin{defn}
+कट की \emph{रैंक} (rank)~$\depth{!A}$ है। किसी !![obl]{proof}~$\delta$ की \emph{कट-रैंक}~$\cutrank{\delta}$ वह रैंक है जो
+$\delta$ के कटों की रैंकों में सबसे बड़ी हो। $\delta$ में कोई कट \emph{सबसे बड़ा} (maximal) है अगर उसकी
+रैंक~$\cutrank{\delta}$ हो, यानी किसी और कट की रैंक उससे बड़ी न हो। $\delta$ की \emph{कट-लंबाई} (cut length) उसके सारे सबसे
+बड़े कटों की लंबाइयों का जोड़ है।
+\end{defn}
+
+\end{document}

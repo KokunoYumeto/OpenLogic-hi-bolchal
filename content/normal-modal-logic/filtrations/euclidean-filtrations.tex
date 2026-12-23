@@ -1,0 +1,125 @@
+% Part: normal-modal-logic
+% Chapter: filtrations
+% Section: euclidean-filtrations
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[hi-bolchal]{nml}{fil}{euc}
+
+\olsection{यूक्लिडियन मॉडलों के फिल्ट्रेशन}
+
+\olref[acc]{sec} वाला तरीका उन मॉडलों पर नहीं चलता जो यूक्लिडियन हों, और उन पर भी नहीं जो सीरियल और यूक्लिडियन दोनों हों।
+\olref{fig:ser-eucl} में ऊपर वाला मॉडल देखिए, जो यूक्लिडियन भी है और सीरियल भी। मान लीजिए $\Gamma = \{p, \Box p \}$। जब हम
+$\Gamma$ के ज़रिए फिल्ट्रेशन लेते हैं, तो $[w_1] = [w_3]$ हो जाता है, क्योंकि सिर्फ $w_1$ और $w_3$ ही ऐसी दुनियाएँ हैं
+जो~$\Gamma$ पर एकमत हैं। हर फिल्ट्रेशन में $\mModel{M}$ से विरासत में मिला तीर भी होगा, जैसा \olref{fig:ser-eucl2} में दिखाया
+गया है। वह मॉडल यूक्लिडियन नहीं है। इतना ही नहीं, तीर जोड़कर हम उसे यूक्लिडियन बना भी नहीं सकते। हमें $[w_2]$ और $[w_4]$ के बीच
+दोनों तरफ के तीर जोड़ने पड़ते, और फिर $w_2$ और~$w_5$ के बीच भी। लेकिन~$w_2$ में $\Box p$ को तो सच होना है, जबकि~$w_5$ में $p$
+झूठ है।
+
+\begin{figure}[htpb]
+  \centering
+  \begin{tikzpicture}[modal]
+    \node[world] (w1)
+          [label={left: \mFalse{p}},
+            label={below: $\mSat{{}}{\Box p}$}] {$w_1$}; 
+    \node[world] (w2)
+          [label={right: \mTrue{p}},
+            label = {below: $\mSat{{}}{\Box p}$},
+            right=of w1] {$w_2$}; 
+    \draw[->] (w1) to (w2);
+    \draw[reflexive above] (w2) to (w2);  
+    \node[world] (w3)
+          [label={left: \mFalse{p}},
+            label={below: $\mSat{{}}{\Box p}$},
+            below=of w1] {$w_3$}; 
+    \node[world] (w4)
+          [label={right:\mTrue{p}},
+            label={below: $\mSat/{{}}{\Box p}$},
+            right=of w3] {$w_4$};
+    \draw[->] (w3) to (w4);
+    \draw[reflexive above] (w4) to (w4);     
+    \node[world] (w5)
+          [label={right: \mFalse{p}},
+            label=below:$\mSat/{{}}{\Box p}$,
+            right=of w4] {$w_5$}; 
+    \draw[->, bend left] (w4) to (w5);
+    \draw[->, bend left] (w5) to (w4);
+    \draw[reflexive above] (w5) to (w5);     
+  \end{tikzpicture}
+  \caption{एक मॉडल जो सीरियल भी है और यूक्लिडियन भी।}
+  \ollabel{fig:ser-eucl}
+\end{figure}
+
+\begin{figure}[ht]
+  \centering
+  \begin{tikzpicture}[modal,every text node part/.style={align=center}]
+    \node[world] (w1)
+          [label={left: \mFalse{p}},
+            label={right:$[w_1]=[w_3]$},
+            label={below: $\mSat{{}}{\Box p}$}] {$[w_1]$}; 
+    \node[world] (w2)
+         [label={right: \mTrue{p}},
+           label = {below: $\mSat{{}}{\Box p}$},
+           right=of w1, yshift=1.5cm] {$[w_2]$}; 
+    \draw[->] (w1) to (w2);
+    \node[world] (w4)
+         [label={right:\mTrue{p}},
+           label={below: $\mSat/{{}}{\Box p}$},
+           right=of w1,yshift=-1.5cm] {$[w_4]$};
+    \draw[->] (w1) to (w4);
+    \draw[reflexive above] (w4) to (w4);     
+    \node[world] (w5)
+         [label={right: \mFalse{p}},
+             label=below:$\mSat/{{}}{\Box p}$,
+             right=of w4] {$[w_5]$}; 
+    \draw[->, bend left] (w4) to (w5);
+    \draw[->, bend left] (w5) to (w4);
+    \draw[reflexive above] (w5) to (w5);     
+  \end{tikzpicture}
+  \caption{\olref{fig:ser-eucl} वाले मॉडल का फिल्ट्रेशन।}
+  \ollabel{fig:ser-eucl2}
+\end{figure}
+
+खास तौर पर, यूक्लिडियन फिल्ट्रेशन पाने के लिए इतना काफी नहीं कि हम कोई भी ऐसा $\Gamma$ ले लें जो सब-!![obl]{formula}s के तहत बंद हो, और उसके ज़रिए फिल्ट्रेशन बनाएँ। हमें ऐसे सेट $\Gamma$ लेने होंगे जो \emph{मोडल ढंग से बंद} हों (देखिए
+\olref[pre]{defn:modallyclosed})। वाक्यों के ऐसे सेट अनंत होते हैं, इसलिए उनसे फाइनाइट मॉडल वाला गुण, या यह कि वह सिस्टम
+डिसाइडेबल है, सीधे-सीधे नहीं मिलता।
+
+\begin{thm}\ollabel{thm:modal-closed-filt}
+  मान लीजिए $\Gamma$ मोडल ढंग से बंद है, $\mModel{M}=\tuple{W,R,V}$, और $\mModel{M^*} = \tuple{W^*,R^*,V^*}$ मॉडल
+  $\mModel{M}$ का सबसे मोटा फिल्ट्रेशन है।
+  \begin{enumerate}
+  \item अगर $\mModel{M}$ सिमेट्रिक है, तो $\mModel{M^*}$ भी सिमेट्रिक है।
+  \item अगर $\mModel{M}$ ट्रांज़िटिव है, तो $\mModel{M^*}$ भी ट्रांज़िटिव है।
+  \item अगर $\mModel{M}$ यूक्लिडियन है, तो $\mModel{M^*}$ भी यूक्लिडियन है।
+  \end{enumerate}
+\end{thm}
+
+\begin{proof}
+\begin{enumerate}
+  \item यह सवाल आपके लिए है। इसमें इस बात का इस्तेमाल कीजिए कि \Ax{B} और $\Ax{B_\Diamond}$ सारे सिमेट्रिक मॉडलों में वैलिड हैं।
+  \item अगर $\mModel{M^*}$ सबसे मोटा फिल्ट्रेशन है, तो परिभाषा से
+    $R^*[u][v]$ तभी और सिर्फ तभी है जब $C_1(u,v)$ पूरी हो। ट्रांज़िटिव होना दिखाने के लिए
+    मान लीजिए कि $C_1(u,v)$ और $C_1(v,w)$ पूरी हैं; हमें दिखाना है कि
+    $C_1(u,w)$ भी पूरी है। \iftag{prvBox}{मान लीजिए $\mSat{M}{\Box !A}[u]$; तब
+      $\mSat{M}{\Box\Box!A}[u]$ भी है, क्योंकि \Ax{4} सारे
+      ट्रांज़िटिव मॉडलों में वैलिड है। मोडल ढंग से बंद होने की वजह से $\Box\Box!A \in \Gamma$ है,
+      इसलिए $C_1(u,v)$ से $\mSat{M}{\Box!A}[v]$ मिलता है, और $C_1(v,w)$ से
+      $\mSat{M}{!A}[w]$। }{}\iftag{prvDiamond}{अब मान लीजिए
+      $\mSat{M}{!A}[w]$; तब $C_1(v,w)$ से $\mSat{M}{\Diamond !A}[v]$ है,
+      क्योंकि मोडल ढंग से बंद होने की वजह से $\Diamond !A \in \Gamma$ है।
+      $C_1(u,v)$ से हमें $\mSat{M}{\Diamond\Diamond !A}[u]$ मिलता है, क्योंकि
+      उसी वजह से $\Diamond\Diamond!A \in \Gamma$ भी है। और
+      $\Ax{4}_\Diamond$ सारे ट्रांज़िटिव मॉडलों में वैलिड है, इसलिए
+      $\mSat{M}{\Diamond!A}[u]$।}{}
+  \item यह भी आपके लिए है। यहाँ इस बात का इस्तेमाल कीजिए कि \Ax{5} और $\Ax{5_\Diamond}$,
+    दोनों सारे यूक्लिडियन मॉडलों में वैलिड हैं।
+\end{enumerate}
+\end{proof}
+
+\begin{prob}
+  \olref[nml][fil][euc]{thm:modal-closed-filt} का सबूत पूरा कीजिए।
+\end{prob}
+
+\end{document}

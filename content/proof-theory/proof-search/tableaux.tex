@@ -1,0 +1,162 @@
+% Part: proof-theory
+% Chapter: proof-search
+% Section: tableaux
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[hi-bolchal]{pt}{ps}{tab}
+
+\olsection{टैब्लो}
+
+टैब्लो वाले सिस्टम ऐसे !!{derivation} सिस्टम हैं जिनका सीक्वेंट कैलकुलसों से करीबी रिश्ता है। डेरिवेशन की खोज के लिए वे खास तौर पर
+अच्छे हैं, चाहे खोज हाथ से हो या किसी सॉफ्टवेयर से। टैब्लो में !!a{proof} सीक्वेंटों का नहीं, !![obl]{formula}s का पेड़ होता है।
+लेकिन नेचुरल डिडक्शन के उलट, यहाँ के नियम सीक्वेंट कैलकुलस के नियमों की परछाईं हैं। टैब्लो !!{proof} असल में सीधे-सीधे एक मॉडल की
+खोज ही है। इसीलिए इन्हें कभी-कभी \emph{सिमेंटिक} टैब्लो या \emph{सच-झूठ के पेड़} (truth trees) भी कहते हैं।
+
+\emph{निशान वाला} टैब्लो निशान वाले !![obl]{formula}s का पेड़ है, जिनकी शक्ल $\sFmla{\True}{!A}$ या $\sFmla{\False}{!A}$
+हो सकती है। ये पेड़ नीचे की ओर बढ़ते हैं। शुरू वे उन !![obl]{formula}s से होते हैं जो बताते हैं कि हमें निकालना क्या है। जैसे,
+सीक्वेंट $!A, !B \Sequent !C, !D$ निकालना हो, तो पेड़ $\sFmla{\True}{!A}, \sFmla{\True}{!B}, \sFmla{\False}{!C},
+\sFmla{\False}{!D}$ से शुरू होगा। जिस !![obl]{structure} में $!A$ और~$!B$ सच हों और $!C$ और~$!D$ झूठ, वही !!{structure}
+दिखाता है कि $!A, !B \Sequent !C, !D$ वैलिड नहीं है।
+
+टैब्लो की किसी पत्ती को (leaf, यानी सबसे नीचे के किसी नोड को) शाखा बढ़ाने वाले नियमों से आगे बढ़ाया जा सकता है। ये नियम या तो उसी
+शाखा में और नोड जोड़ देते हैं, या नीचे अगल-बगल दो नोड जोड़ देते हैं, और तब वह शाखा दो नई शाखाओं में बँट जाती है। ये नियम उसी शाखा
+में ऊपर आए किसी भी निशान वाले !![obl]{formula} पर लगाए जा सकते हैं। क्लासिकल टैब्लो सिस्टम \Log{Tc} में शाखा बढ़ाने वाले नियम
+\olref{tab:Tc} में दिए हैं।
+
+\subfile{rules-Tc}
+
+आप देख सकते हैं कि ये \Log{G3c} के ही नियम हैं, बस उल्टे खड़े हैं। निशान $\True$ बताता है कि !!{formula} सीक्वेंट की बाईं तरफ का
+मुख्य फॉर्मूला है, और निशान $\False$ यह कि वह दाईं तरफ का है।
+
+टैब्लो की कोई शाखा \emph{बंद} है अगर उसमें $\sFmla{\True}{!A}$ और $\sFmla{\False}{!A}$ दोनों हों, या
+$\sFmla{\True}{\lfalse}$ हो। अगर हर शाखा बंद हो, तो हम कहते हैं कि पूरा टैब्लो बंद है। जैसे, यह रहा $!A \lor (!B \land !C)
+\Sequent (!A \lor !B) \land (!A \lor !C)$ का एक बंद टैब्लो, यानी वह जो $\sFmla{\True}{!A \lor (!B \land !C)}$ और
+$\sFmla{\False}{(!A \lor !B) \land (!A \lor !C)}$ से शुरू होता है:
+\begin{maxwidth}
+  \begin{tableau}{}
+  [\sFmla{\True}{\formula{A} \lor (\formula{B} \land \formula{C})},
+    just=\TAss, checked
+    [\sFmla{\False}{(\formula{A} \lor \formula{B}) \land
+        (\formula{A} \lor \formula{C})}, just=\TAss, checked
+      [\sFmla{\True}{\formula{A}}, just={\TRule{\True}{\lor}[1]}
+        [\sFmla{\False}{\formula{A} \lor \formula{B}},
+          just={\TRule{\False}{\land}[2]}, checked
+          [\sFmla{\False}{\formula{A}},
+            just={\TRule{\False}{\lor}[4]}
+            [\sFmla{\False}{\formula{B}},
+              just={\TRule{\False}{\lor}[4]}, close]
+          ]
+        ]
+        [\sFmla{\False}{\formula{A} \lor \formula{C}},
+          just={\TRule{\False}{\land}[2]}, checked
+          [\sFmla{\False}{\formula{A}},
+            just={\TRule{\False}{\lor}[4]}
+            [\sFmla{\False}{\formula{C}},
+              just={\TRule{\False}{\lor}[4]}, close]
+          ]
+        ]
+      ]
+      [\sFmla{\True}{\formula{B} \land \formula{C}},
+        just={\TRule{\True}{\lor}[1]}, checked
+        [\sFmla{\False}{\formula{A} \lor \formula{B}},
+          just={\TRule{\False}{\land}[2]}, checked
+          [\sFmla{\True}{\formula{B}},
+            just={\TRule{\True}{\land}[3]}, move by=2
+            [\sFmla{\True}{\formula{C}},
+              just={\TRule{\True}{\land}[3]}
+              [\sFmla{\False}{\formula{A}},
+                just={\TRule{\False}{\lor}[4]}
+                [\sFmla{\False}{\formula{B}},
+                  just={\TRule{\False}{\lor}[4]},close
+                ]
+              ]
+            ]
+          ]
+        ]
+        [\sFmla{\False}{\formula{A} \lor \formula{C}},
+          just={\TRule{\False}{\land}[2]}, checked
+          [\sFmla{\True}{\formula{B}},
+            just={\TRule{\True}{\land}[3]}, move by=2
+              [\sFmla{\True}{\formula{C}},
+                just={\TRule{\True}{\land}[3]}
+                [\sFmla{\False}{\formula{A}},
+                  just={\TRule{\False}{\lor}[4]}
+                  [\sFmla{\False}{\formula{C}},
+                  just={\TRule{\False}{\lor}[4]},close
+                ]
+              ]
+            ]
+          ]
+        ]
+      ]
+    ]
+  ]
+\end{tableau}
+\end{maxwidth}
+
+जिस !![obl]{formula} पर टिक का निशान है, उसका नियम उसके नीचे की सारी शाखाओं में लगाया जा चुका है। सिंबल $\otimes$ बताता है कि
+शाखा बंद है। नियमों के बाद लिखे लाइनों के नंबर यह बताते हैं कि नियम निशान वाले किस !![obl]{formula} पर लगा है (यानी उसी शाखा के उस
+!![obl]{formula} पर जो बताई गई लाइन पर है)।
+
+टैब्लो में डेरिवेशन खोजना आसान है। टैब्लो हम चरणों में बनाते हैं। चरण $0$ पर बस शुरू वाले !!{formula}s सबसे ऊपर लिख दीजिए। चरण $n+1$
+पर हर पत्ती के लिए यह कीजिए: निशान वाला ऐसा पहला (यानी सबसे ऊपर का) फॉर्मूला ढूँढिए जो एटॉमिक न हो, जिस पर अब तक टिक न लगा हो, और जिसकी शक्ल $\sFmla{\True}{\lforall}$ या $\sFmla{\False}{\lexists}$ न हो। उस फॉर्मूले पर शाखा बढ़ाने वाला नियम लगाइए।
+निशान वाला वह फॉर्मूला जिन-जिन शाखाओं में है, उन सबमें नियम लग चुके, तो उस पर टिक लगा दीजिए। (ऊपर का उदाहरण इसी एल्गोरिदम
+से बना है।)
+
+$\sFmla{\True}{\lforall}$ और $\sFmla{\False}{\lexists}$ की शक्ल के निशान वाले !![obl]{formula}s पर टिक कभी नहीं लगता, इसलिए उनका अलग से ध्यान रखना पड़ता है। अगर वे हों, तो हमें पक्का करना होगा कि $\TRule{\True}{\forall}$ और
+$\TRule{\False}{\lexists}$ नियम कभी न कभी उन सारे टर्मों के लिए लगें जिनके लिए वे लग सकते हैं। इसका पक्का इंतज़ाम करने का एक तरीका यह है: हर चरण पर, हर शाखा में, इन्हें ऐसे सारे फॉर्मूलों पर लगाइए (पहले निशान वाले उस सबसे ऊपर के !![obl]{formula} से निपट लेने के
+बाद जो इस शक्ल का न हो)। $t$ की जगह वह पहला टर्म लीजिए जो उस शाखा पर आ चुके !![obl]{constant}s से (या अगर एक भी
+!!{constant} न आया हो, तो $\Obj c_0$ से) और शुरू वाले !![obl]{formula}s में आए !![obl]{function}s से बन सके, और जिसके लिए
+निशान वाला !!{formula} $\sFmla{\True}{!B(t)}$ या~$\sFmla{\False}{!B(t)}$, जो भी वहाँ बनता हो, उस शाखा पर पहले से न हो।
+
+अगर इस खोज से बंद टैब्लो न बने, तो दो में से एक बात होगी। या तो बने हुए टैब्लो में एक फाइनाइट खुली शाखा होगी, जिसमें एटॉमिक को छोड़कर सारे
+!![obl]{formula}s पर टिक लग चुका है, सिवाय $\sFmla{\True}{\lforall}$ और $\sFmla{\False}{\lexists}$ की शक्ल वालों
+के, जिन पर नियम हर मौजूद टर्म के लिए लग चुके हैं। या फिर खोज से हर नोड पर फाइनाइट टहनियों वाला एक अनंत पेड़ बनेगा, और उसमें एक अनंत शाखा होनी ही चाहिए। ठीक \olref[cpl]{sec} की तरह, हम एक ऐसा !!{structure}~$\Struct{M}$ बना सकते हैं कि अगर शाखा पर $\sFmla{\True}{!A}$ आता
+हो, तो $\Sat{M}{!A}$, और अगर $\sFmla{\False}{!A}$ आता हो, तो $\Sat/{M}{!A}$। (इसके लिए $\Theta =
+\Setabs{!A}{\sFmla{\True}{!A} \text{ शाखा पर है}}$ और $\Xi = \Setabs{!A}{\sFmla{\False}{!A} \text{ शाखा पर है}}$
+लीजिए।)
+
+खोज के इस तरीके से जो टैब्लो बनते हैं, उनका अनुवाद आसानी से \Log{G3c} के डेरिवेशनों में किया जा सकता है: बस हर नोड को एक सीक्वेंट दे
+दीजिए। अगर शुरू वाले फॉर्मूले सीक्वेंट $\Gamma \Sequent \Delta$ से मेल खाते हैं, तो शुरू वाले हर फॉर्मूले पर $\Gamma \Sequent
+\Delta$ का लेबल लगाइए। अगर किसी शाखा को निशान वाले !![obl]{formula} $\sFmla{\True}{!A}$ पर शाखा बढ़ाने वाला नियम लगाकर बढ़ाया
+जाता है, तो पत्ती का लेबल $!A, \Pi \Sequent \Lambda$ होता है। और अगर नियम निशान वाले !![obl]{formula}
+$\sFmla{\False}{!A}$ पर लगता है, तो पत्ती का लेबल $\Pi \Sequent \Lambda, !A$ होता है। जहाँ टैब्लो में \TRule{\True}{\star}
+नियम लगता है, वहाँ सीक्वेंट पर \LeftR{\star} नियम लगाइए (जिसमें $!A$ मुख्य फॉर्मूला हो); और जहाँ \TRule{\False}{\star} नियम
+लगता है, वहाँ \RightR{\star} नियम। इस नियम के आधार वे सीक्वेंट हैं जो टैब्लो में जोड़े गए उन्हीं नोडों के लेबल हैं। जब कोई टैब्लो
+$\sFmla{\True}{!A}$ और $\sFmla{\False}{!A}$ से बंद हो जाता है, तब आखिरी पत्ती के लेबल की शक्ल $!A, \Pi \Sequent
+\Lambda, !A$ होगी। टैब्लो में एक के बाद एक आने वाले कुछ नोडों को एक ही सीक्वेंट मिलेगा; दोहराए हुए सीक्वेंट मिटा दीजिए। जैसे,
+ऊपर वाले टैब्लो का अनुवाद यह !!{proof} है:
+
+\begin{maxwidth}
+$
+\Axiom$!A \fCenter !A, !B$
+\RightLabel{\RightR{\lor}}
+\UnaryInf$!A \fCenter !A \lor !B$
+\Axiom$!A \fCenter !A, !C$
+\RightLabel{\RightR{\lor}}
+\UnaryInf$!A \fCenter !A \lor !C$
+\RightLabel{\RightR{\land}}
+\BinaryInf$!A \fCenter (!A \lor !B) \land (!A \lor !C)$
+\Axiom$!B, !C \fCenter !A, !B$
+\RightLabel{\RightR{\lor}}
+\UnaryInf$!B, !C \fCenter !A \lor !B$
+\RightLabel{\LeftR{\land}}
+\UnaryInf$!B \land !C \fCenter !A \lor !B$
+\Axiom$!B, !C \fCenter !A, !C$
+\RightLabel{\RightR{\lor}}
+\UnaryInf$!B, !C \fCenter !A \lor !C$
+\RightLabel{\LeftR{\land}}
+\UnaryInf$!B \land !C \fCenter !A \lor !C$
+\RightLabel{\RightR{\land}}
+\BinaryInf$!B \land !C \fCenter (!A \lor !B) \land
+(!A \lor !C)$
+\RightLabel{\LeftR{\lor}}
+\BinaryInf$!A \lor (!B \land !C) \fCenter (!A \lor !B) \land
+(!A \lor !C)$
+\DisplayProof$
+\end{maxwidth}
+
+\end{document}

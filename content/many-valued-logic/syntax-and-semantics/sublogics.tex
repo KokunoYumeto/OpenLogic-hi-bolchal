@@ -1,0 +1,78 @@
+% Part: many-valued-logic
+% Chapter: syntax-and-semantics
+% Section: sublogics
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[hi-bolchal]{mvl}{syn}{sub}
+
+\olsection{कई वैल्युओं वाले लॉजिक क्लासिकल लॉजिक~$\LogCL$ के सब-लॉजिक हैं}
+
+कई वैल्युओं वाले जो लॉजिक आम तौर पर मिलते हैं, उन सबके मैट्रिक्स में एक बात एक-सी है: इनपुट $\{\True, \False\}$ में से
+हों, तो सच-झूठ के फंक्शनों की वैल्यू वही होती है जो क्लासिकल फंक्शनों की। ठीक-ठीक कहें, तो इन लॉजिकों में, अगर $x
+\in \{\True, \False\}$, तो $\tf{\lnot}[\Log L](x) = \tf{\lnot}[\LogCL](x)$; और $\star$ की जगह $\land$, $\lor$, $\lif$
+में से कोई भी लें, अगर $x, y \in \{\True, \False\}$, तो $\tf{\star}[\Log L](x,y) = \tf{\star}[\LogCL](x,y)$। दूसरे
+शब्दों में, $\lnot$, $\land$, $\lor$, $\lif$ के फंक्शनों को $\{\True,\False\}$ तक सीमित कर दें, तो ठीक क्लासिकल
+सच-झूठ के फंक्शन ही मिलते हैं।
+
+\begin{prop}\ollabel{prop:mvl-cl}
+  मान लीजिए कई वैल्युओं वाले लॉजिक~$\Log L$ की भाषा में ऑपरेटर $\lnot$, $\land$, $\lor$, $\lif$ हैं, $\True, \False \in
+  V$, और उसके सच-झूठ के फंक्शन ये शर्तें पूरी करते हैं:
+  \begin{enumerate}
+    \item\ollabel{prop:not} $\tf{\lnot}[\Log L](x) = \tf{\lnot}[\LogCL](x)$, अगर $x =
+    \True$ या $x = \False$;
+    \item\ollabel{prop:land} $\tf{\land}[\Log L](x,y) = \tf{\land}[\LogCL](x,y)$,
+    \item\ollabel{prop:lor} $\tf{\lor}[\Log L](x,y) = \tf{\lor}[\LogCL](x,y)$,
+    \item\ollabel{prop:lif} $\tf{\lif}[\Log L](x,y) = \tf{\lif}[\LogCL](x,y)$,
+    अगर $x, y \in \{\True, \False\}$।
+  \end{enumerate}
+  तब~$V$ में ऐसा कोई भी वैल्यूएशन $\pAssign v$ लें जिसमें हर~$p$ के लिए $\pAssign v(p) \in \{\True,\False\}$, तो $\pValue v[\Log L](!A) = \pValue
+  v[\LogCL](!A)$।
+\end{prop}
+
+\begin{proof}
+  $!A$ पर इंडक्शन से।
+  \begin{enumerate}
+  \item अगर $!A \ident p$ एटॉमिक है, तो $\pValue v[\Log L](!A) =
+  \pAssign v(p) = \pValue
+  v[\LogCL](!A)$।
+  \item अगर $!A \ident \lnot !B$, तो हमें मिलता है
+  \begin{align*}
+    \pValue v[\Log L](!A) & = \tf{\lnot}[\Log L](\pValue v[\Log L](!B)) & &\text{\olref[val]{defn:pValue} से}\\
+    & = \tf{\lnot}[\Log L](\pValue v[\LogCL](!B)) && \text{इंडक्शन के असंपशन से}\\
+    & = \tf{\lnot}[\LogCL](\pValue v[\LogCL](!B)) 
+&&\text{शर्त \olref{prop:not} से,}\\
+&&&\text{क्योंकि $\pValue v[\LogCL](!B) \in \{\True, \False\}$,}\\
+& = \pValue v[\LogCL](!A) &&\text{\olref[val]{defn:pValue} से}.
+\end{align*}
+\item अगर $!A \ident (!B \land !C)$, तो हमें मिलता है
+\begin{align*}
+  \pValue v[\Log L](!A) & = \tf{\land}[\Log L](\pValue v[\Log L](!B), \pValue v[\Log L](!C)) & &\text{\olref[val]{defn:pValue} से}\\
+  & = \tf{\land}[\Log L](\pValue v[\LogCL](!B),\pValue v[\LogCL](!C)) && \text{इंडक्शन के असंपशन से}\\
+  & = \tf{\land}[\LogCL](\pValue v[\LogCL](!B),\pValue v[\LogCL](!C)) 
+&&\text{शर्त \olref{prop:land} से,}\\
+&&&\text{क्योंकि $\pValue v[\LogCL](!B),\pValue v[\LogCL](!C) \in \{\True, \False\}$,}\\
+& = \pValue v[\LogCL](!A) &&\text{\olref[val]{defn:pValue} से}.
+\end{align*}
+\end{enumerate}
+जिन केसों में $!A \ident (!B \lor !C)$ और $!A \ident (!B \lif !C)$ हैं, वे भी ऐसे ही हैं।
+\end{proof}
+
+\begin{cor}
+  अगर कई वैल्युओं वाला कोई लॉजिक \olref{prop:mvl-cl} की शर्तें पूरी करता है, $\True \in V^+$ और $\False \notin V^+$, तो
+  ${\Entails[\Log L]} \subseteq {\Entails[\LogCL]}$, यानी अगर $\Gamma
+  \Entails[\Log L] !B$, तो $\Gamma \Entails[\LogCL] !B$। इसी मायने में $\Log L$ क्लासिकल लॉजिक का सब-लॉजिक है, यानी उसके अंदर का लॉजिक। खास तौर पर, $\Log L$ की हर टॉटोलॉजी क्लासिकल लॉजिक की भी
+  टॉटोलॉजी है।
+\end{cor}
+
+\begin{proof}
+  हम इसका कॉन्ट्रापॉज़िटिव (contrapositive) साबित करते हैं। मान लीजिए $\Gamma \Entails/[\LogCL] !B$। तब ऐसा कोई
+  !!{valuation}~$\pAssign v\colon \PVar \to \{\True, \False\}$ है कि हर $!A \in \Gamma$ के लिए $\pValue v[\LogCL](!A)
+  = \True$, और $\pValue v[\LogCL](!B) = \False$। क्योंकि $\True, \False \in V$, इसलिए !!{valuation}~$\pAssign v$
+  लॉजिक~$\Log L$ के लिए भी !!a{valuation} है। \olref{prop:mvl-cl} से हर $!A \in \Gamma$ के लिए $\pValue v[\Log L](!A) =
+  \True$, और $\pValue v[\Log L](!B) = \False$। क्योंकि $\True \in V^+$ और $\False \notin V^+$, इसका मतलब है कि
+  $\pAssign v \Entails[\Log L] \Gamma$ और $\pAssign v \Entails/[\Log L] !B$, यानी $\Gamma \Entails/[\Log L] !B$।
+\end{proof}
+\end{document}

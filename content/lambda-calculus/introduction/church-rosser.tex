@@ -1,0 +1,36 @@
+% Part: lambda-calculus
+% Chapter: introduction
+% Section: church-rosser
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[hi-bolchal]{lam}{int}{cr}
+\olsection{चर्च--रॉसर गुण}
+
+\begin{thm}
+\ollabel{thm:church-rosser}
+मान लीजिए $M$, $N_1$ और $N_2$ ऐसे टर्म हैं कि $M \red N_1$ और $M \red N_2$। तब एक ऐसा टर्म $P$ है कि $N_1
+\red P$ और $N_2 \red P$।
+\end{thm}
+
+\begin{cor}
+मान लीजिए $M$ को रिड्यूस करके नॉर्मल फॉर्म तक पहुँचा जा सकता है। तब यह नॉर्मल फॉर्म एक ही होता है।
+\end{cor}
+
+\begin{proof}
+अगर $M \red N_1$ और $M \red N_2$, तो पिछली थ्योरम से ऐसा टर्म~$P$ है कि $N_1$ और $N_2$ दोनों रिड्यूस होकर~$P$
+बनते हैं। अब अगर $N_1$ और~$N_2$ दोनों नॉर्मल फॉर्म में हैं, तो यह सिर्फ तभी हो सकता है जब $N_1 \ident P \ident
+N_2$।
+\end{proof}
+
+आखिर में, दो टर्मों $M$ और~$N$ को हम \emph{$\beta$-इक्विवेलेंट}, या सिर्फ \emph{इक्विवेलेंट}, कहेंगे अगर दोनों
+रिड्यूस होकर किसी एक ही टर्म तक पहुँचते हों; यानी अगर कोई ऐसा $P$ हो कि $M \red P$ और $N \red P$। इसे $M
+\equal[\beta] N$ लिखते हैं। \olref{thm:church-rosser} की मदद से आप जाँच सकते हैं कि $\equal[\beta]$ एक
+इक्विवेलेंस रिलेशन है, और उसमें एक गुण और भी है: हर $M$ और~$N$ के लिए, अगर $M \red N$ या $N \red M$, तो $M
+\equal[\beta] N$। (असल में यह भी दिखाया जा सकता है कि इस गुण वाले इक्विवेलेंस रिलेशनों में $\equal[\beta]$
+\emph{सबसे छोटा} है।)
+
+\end{document}
+

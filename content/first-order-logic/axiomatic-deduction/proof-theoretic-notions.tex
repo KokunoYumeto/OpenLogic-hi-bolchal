@@ -1,0 +1,120 @@
+% Part: first-order-logic
+% Chapter: axiomatic-deduction
+% Section: proof-theoretic-notions
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\iftag{FOL}
+      {\olfileid[hi-bolchal]{fol}{axd}{ptn}}
+      {\olfileid[hi-bolchal]{pl}{axd}{ptn}}
+
+\olsection{थ्योरम, निकाला जा सकना, और टकराव-मुक्त होना}
+
+\begin{explain}
+सिमेंटिक्स की कई अहम बातों की परिभाषा हम दे चुके हैं (\iftag{FOL}{वैलिड होना}{टॉटोलॉजी होना}, लॉजिकल नतीजा, खरा उतर सकना)। अब
+हम उन्हीं से मेल खाती ऐसी बातें तय करते हैं जो \emph{डेरिवेशनों से तय होती हैं} (proof-theoretic notions)। इनकी परिभाषा में यह
+नहीं देखा जाता कि !!{sentence}s !![obl]{structure}s में खरे उतरते हैं या नहीं। देखा यह जाता है कि कुछ खास फॉर्मूले निकाले जा
+सकते हैं या नहीं। यह एक अहम खोज थी कि दोनों तरफ की ये बातें एक ही जगह पहुँचती हैं। \emph{साउंडनेस थ्योरम}
+और \emph{कंप्लीटनेस थ्योरम} यही कहती हैं।
+\end{explain}
+
+\begin{defn}[निकाला जा सकना]
+!!{formula}~$!A$ सेट $\Gamma$ से \emph{!!{derivable}} है, अगर~$\Gamma$ से बना ऐसा !!{derivation} हो जो~$!A$ पर खत्म होता हो। इसे
+हम $\Gamma \Proves !A$ लिखते हैं।
+\end{defn}
+
+\begin{defn}[थ्योरम]
+!!{formula}~$!A$ \emph{थ्योरम} है, अगर खाली सेट से $!A$ का कोई !!{derivation} हो। अगर $!A$ थ्योरम है, तो हम $\Proves !A$ लिखते
+हैं, और अगर नहीं है, तो $\Proves/ !A$।
+\end{defn}
+
+\begin{defn}[टकराव-मुक्त होना]
+!![obl]{formula}s का सेट $\Gamma$ तभी और सिर्फ तभी \emph{टकराव-मुक्त} (consistent) है जब $\Gamma\Proves/ \lfalse$ हो; नहीं तो
+वह \emph{टकराव वाला} है।
+\end{defn}
+
+\begin{prop}[रिफ्लेक्सिव होना]
+\ollabel{prop:reflexivity}
+अगर $!A \in \Gamma$, तो $\Gamma \Proves !A$।
+\end{prop}
+
+\begin{proof}
+  !!{formula}~$!A$ अकेला ही~$\Gamma$ से~$!A$ का एक !!{derivation} है।
+\end{proof}
+
+\begin{prop}[मोनोटोनिसिटी]
+\ollabel{prop:monotonicity}
+अगर $\Gamma \subseteq \Delta$ और $\Gamma \Proves !A$, तो $\Delta \Proves !A$।
+\end{prop}
+
+\begin{proof}
+$\Gamma$ से $!A$ का हर !!{derivation} सेट~$\Delta$ से भी $!A$ का !!{derivation} है।
+\end{proof}
+
+\begin{prop}[ट्रांज़िटिव होना]
+\ollabel{prop:transitivity}
+अगर $\Gamma \Proves !A$ और $\{!A\} \cup \Delta \Proves !B$, तो $\Gamma \cup \Delta \Proves !B$।
+\end{prop}
+
+\begin{proof}
+  मान लीजिए $\{!A\} \cup \Delta \Proves !B$। तब~$\{!A\} \cup \Delta$ से एक !!{derivation}
+  $!B_1$, \dots, $!B_l = !B$ है। उस !![obl]{derivation} की कुछ लाइनें ऐसे नियम से जायज़ होंगी
+  जो पहले आई लाइन~$!B_i = !A$ का हवाला देता है। और जैसा हमने माना है, $\Gamma$
+  से~$!A$ का एक !!{derivation} है, यानी ऐसा !!{derivation}~$!A_1$, \dots, $!A_k = !A$
+  जिसमें हर $!A_i$ या तो एक्सियम है, या~$\Gamma$ का !!{element}, या नतीजा निकालने के
+  किसी नियम से जायज़ है। अब यह सीक्वेंस देखिए:
+  \[
+  !A_1, \dots, !A_k = !A, !B_1, \dots, !B_l = !B.
+  \]
+  यह $\Gamma \cup \Delta$ से~$!B$ का सही !!{derivation} है, क्योंकि अब हर $B_i = !A$ उसी नियम
+  से जायज़ है जिससे~$!A_k = !A$ जायज़ है।
+\end{proof}
+
+ध्यान दीजिए कि इसका एक खास मतलब यह है: अगर $\Gamma \Proves !A$ और $!A \Proves !B$, तो $\Gamma \Proves !B$। इससे यह भी मिलता है
+कि अगर $!A_1, \dots, !A_n \Proves !B$ है, और हर~$i$ के लिए $\Gamma \Proves !A_i$ है, तो $\Gamma \Proves !B$ है।
+
+\begin{prop}
+\ollabel{prop:incons}
+$\Gamma$ तभी और सिर्फ तभी टकराव वाला है जब हर~$!A$ के लिए $\Gamma \Proves !A$ हो।
+\end{prop}
+
+\begin{proof}
+इसका सबूत आप खुद दीजिए।
+\end{proof}
+
+\tagprob{FOL}
+\begin{prob}
+\olref[fol][axd][ptn]{prop:incons} साबित कीजिए।
+\end{prob}
+\tagendprob
+
+\tagprob{notFOL}
+\begin{prob}
+\olref[pl][axd][ptn]{prop:incons} साबित कीजिए।
+\end{prob}
+\tagendprob
+
+\begin{prop}[कॉम्पैक्टनेस]
+\ollabel{prop:proves-compact}
+  \begin{enumerate}
+  \item अगर $\Gamma \Proves !A$, तो ऐसा कोई फाइनाइट सबसेट $\Gamma_0
+    \subseteq \Gamma$ है कि $\Gamma_0 \Proves !A$।
+  \item अगर~$\Gamma$ का हर फाइनाइट सबसेट टकराव-मुक्त है, तो $\Gamma$ टकराव-मुक्त है।
+  \end{enumerate}
+\end{prop}
+
+\begin{proof}
+  \begin{enumerate}
+    \item अगर $\Gamma \Proves !A$ है, तो !![obl]{formula}s का ऐसा फाइनाइट सीक्वेंस $!A_1$,
+      \dots,~$!A_n$ है कि $!A \ident !A_n$ है, और हर $!A_i$ या तो लॉजिक का एक्सियम है,
+      या~$\Gamma$ का !!{element}, या मोडस पोनेंस लगाकर पहले के !![obl]{formula}s से निकलता है।
+      इनमें से जो $!A_i$ सेट~$\Gamma$ में हैं, उन्हीं का सेट $\Gamma_0$ ले लीजिए। तब यही
+      !!{derivation} सेट~$\Gamma_0$ से भी !!{derivation} है, और इसलिए $\Gamma_0 \Proves
+      !A$।
+    \item यह~(1) का कॉन्ट्रापॉज़िटिव है, उस खास केस में जब $!A \ident \lfalse$ हो।
+\end{enumerate}
+\end{proof}
+
+\end{document}

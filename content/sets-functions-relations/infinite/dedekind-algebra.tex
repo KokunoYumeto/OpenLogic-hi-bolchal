@@ -1,0 +1,103 @@
+% Part: sets-functions-relations
+% Chapter: infinite
+% Section: dedekind
+%
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[hi-bolchal]{sfr}{infinite}{dedekind}
+\olsection{डेडेकिंड अलजेब्रा}
+
+हम सिर्फ इतना नहीं चाहते कि नेचुरल नंबर अनंत हों; हम चाहते हैं कि उनमें कुछ (अलजेब्रा वाले) गुण भी हों: जोड़, गुणा वगैरह में उनका हिसाब ठीक से चलना चाहिए।
+
+डेडेकिंड को यह सूझा कि \emph{``अगला'' फंक्शन} (successor function) को बुनियाद मान लिया जाए, और फिर कहा जाए कि नंबर वे हैं
+जिनमें ये गुण हों:
+\begin{enumerate}
+	\item एक नंबर $0$ है जो किसी भी नंबर का अगला नंबर नहीं है
+	\\यानी, $0 \notin \ran{s}$
+	\\यानी, $\forall x\ s(x) \neq 0$
+	\item अलग-अलग नंबरों के अगले नंबर भी अलग-अलग होते हैं
+	\\यानी, $s$ एक !!{injection} है
+	\\यानी, $\forall x \forall y (s(x) = s(y) \lif x = y)$
+	\item\ollabel{repeatedapplication} हर नंबर $0$ से शुरू करके, ``अगला'' फंक्शन को बार-बार लगाने से मिल जाता है।
+\end{enumerate}
+पहली दो शर्तें फर्स्ट-ऑर्डर लॉजिक से आसानी से कही जा सकती हैं (ऊपर देखिए)। लेकिन \olref{repeatedapplication} को हम सिर्फ
+फर्स्ट-ऑर्डर लॉजिक से नहीं कह सकते। डेडेकिंड की बड़ी छलाँग यह थी कि उन्होंने शर्त \olref{repeatedapplication} को सेट
+थ्योरी में नए सिरे से ऐसे कहा:
+\begin{enumerate}
+	\item[3$'$.] नेचुरल नंबर वह सबसे छोटा सेट है जो \emph{``अगला'' फंक्शन के तहत बंद} (closed) हो: यानी सेट के किसी भी
+	!![obl]{element} पर $s$ लगाएँ, तो सेट का ही कोई !!{element} मिले।
+\end{enumerate}
+लेकिन इसे हमें धीरे-धीरे खोलकर कहना होगा।
+
+\begin{defn}\ollabel{Closure}
+	कोई भी फंक्शन $f$ लें, सेट $X$ {तभी और सिर्फ तभी} $f$ \emph{के तहत बंद} है जब $(\forall x \in X)f(x) \in X$ हो। अब
+	हर $o$ के लिए यह परिभाषा है:
+	$$\closureofunder{f}{o} = \bigcap\Setabs{X}{o \in X\text{ और $f$ के तहत }X
+\text{ बंद है}}$$
+\end{defn}
+
+तो $\closureofunder{f}{o}$ उन सारे सेटों का इंटरसेक्शन है जो $f$ के तहत बंद हैं और जिनका एक !!{element} $o$ है। सीधे शब्दों में, जितने सेट $f$ के तहत बंद हैं और जिनका एक !!{element} $o$ है, उनमें $\closureofunder{f}{o}$ \emph{सबसे छोटा} है। अगला नतीजा इसी बात को ठीक-ठीक कहता है:
+\begin{lem}\ollabel{closureproperties}
+	कोई भी फंक्शन $f$ और कोई भी $o \in A$ लें:
+	\begin{enumerate}
+		\item\ollabel{closurehaselem} $o \in \closureofunder{f}{o}$; और
+		\item\ollabel{closureclosed} $\closureofunder{f}{o}$ फंक्शन $f$ के तहत बंद है; और
+		\item\ollabel{closuresmallest} अगर $X$ फंक्शन $f$ के तहत बंद है और $o \in X$, तो $\closureofunder{f}{o}
+		\subseteq X$
+	\end{enumerate}
+\end{lem}
+
+\begin{proof}
+ध्यान दीजिए कि कम से कम एक सेट ऐसा है जो $f$ के तहत बंद है और जिसका एक !!{element} $o$ है, यानी $\ran{f}\cup \{o\}$।
+इसलिए $\closureofunder{f}{o}$, जो ऐसे \emph{सारे} सेटों का इंटरसेक्शन है, सचमुच होता है। अब हमें
+\olref{closurehaselem}--\olref{closuresmallest} जाँचने हैं।
+
+\olref{closurehaselem} के लिए: $o \in \closureofunder{f}{o}$, क्योंकि यह ऐसे सेटों का इंटरसेक्शन है जिन सबका एक
+!!{element} $o$ है।
+
+\olref{closureclosed} के लिए: मान लीजिए $x \in \closureofunder{f}{o}$। तो अगर $o \in X$ और $X$ फंक्शन $f$ के तहत
+बंद है, तो $x \in X$, और तब $f(x) \in X$ भी, क्योंकि $X$ फंक्शन $f$ के तहत बंद है। इसलिए $f(x) \in
+\closureofunder{f}{o}$।
+
+\olref{closuresmallest} के लिए: यह तो हर जगह सच है कि अगर $X \in C$, तो $\bigcap C \subseteq X$।
+\end{proof}
+
+इसके सहारे हम यह कह सकते हैं:
+
+\begin{defn}
+\emph{डेडेकिंड अलजेब्रा} (Dedekind algebra) एक सेट $A$ है, जिसके साथ एक फंक्शन $f \colon A \to A$ और कोई $o \in A$ ऐसे
+दिए हों कि:
+	\begin{enumerate}
+		\item \ollabel{ded:proper} $o \notin \ran{f}$
+		\item \ollabel{ded:injection} $f$ एक !!{injection} है
+		\item \ollabel{ded:closure} $A = \closureofunder{f}{o}$
+	\end{enumerate}
+\end{defn}
+
+$A = \closureofunder{f}{o}$ है, इसलिए पिछले नतीजे से पता चलता है कि जितने सेट $f$ के तहत बंद हैं और जिनका एक !!{element}
+$o$ है, उनमें $A$ सबसे छोटा है। साफ है कि हर डेडेकिंड अलजेब्रा डेडेकिंड-अनंत होता है; बस परिभाषा की शर्तें \olref{ded:proper}
+और \olref{ded:injection} देख लीजिए। लेकिन इससे ज़्यादा मज़ेदार बात यह है कि हर डेडेकिंड-अनंत सेट से डेडेकिंड अलजेब्रा
+बनाया जा सकता है।
+
+\begin{thm}\ollabel{thm:DedekindInfiniteAlgebra}
+अगर कोई डेडेकिंड-अनंत सेट है, तो कोई डेडेकिंड अलजेब्रा भी है।
+\end{thm}
+
+\begin{proof}
+मान लीजिए $D$ डेडेकिंड-अनंत है। तो ऐसा एक वन-वन फंक्शन $g \colon D \to D$ और ऐसा एक सदस्य $o  \in D \setminus \ran{g}$
+है। अब मान लीजिए $A = \closureofunder{g}{o}$; \olref{closureproperties} से, ऐसा सेट $A$ सचमुच है और $o \in A$। मान
+लीजिए $f = \funrestrictionto{g}{A}$। हम दिखाएँगे कि $A, f, o$ से डेडेकिंड अलजेब्रा बनता है।
+
+\olref{ded:proper} के लिए: $o \notin \ran{g}$ और $\ran{f} \subseteq \ran{g}$, इसलिए $o\notin \ran{f}$।
+
+\olref{ded:injection} के लिए: $g$ सेट $D$ पर वन-वन फंक्शन है; इसलिए $f \subseteq g$ भी वन-वन फंक्शन ही होगा।
+
+\olref{ded:closure} के लिए: \olref{closureproperties} से $A$ फंक्शन $g$ के तहत बंद है; तब तो $A$ फंक्शन $f$ के तहत बंद
+है ही। इसलिए \olref{closureproperties} से $\closureofunder{f}{o} \subseteq A$। दूसरी तरफ, $\closureofunder{f}{o}$
+फंक्शन $f$ के तहत बंद है और $f = \funrestrictionto{g}{A}$ है, इसलिए $\closureofunder{f}{o}$ फंक्शन $g$ के तहत भी बंद
+है। तो \olref{closureproperties} से $A \subseteq \closureofunder{f}{o}$।
+\end{proof}
+
+\end{document}

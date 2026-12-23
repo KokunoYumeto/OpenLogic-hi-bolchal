@@ -1,0 +1,67 @@
+% Part: incompleteness
+% Chapter: representability-in-q
+% Section: representable-comp
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[hi-bolchal]{inc}{req}{rpc}
+\olsection{जो फंक्शन $\Th{Q}$ में दर्शाए जा सकते हैं, वे कंप्यूटेबल हैं}
+
+हम साबित करेंगे कि जो भी फंक्शन~$\Th{Q}$ में दर्शाया जा सकता है, वह कंप्यूटेबल है। पहले हमें~$\Th{Q}$ में दर्शाए जा सकने वाले फंक्शनों के बारे में एक लेमा साबित करना है।
+
+\begin{lem}\ollabel{lem:rep-q}
+  अगर $f(x_0,
+  \dots, x_k)$ थ्योरी~$\Th{Q}$ में दर्शाया जा सकता है, तो ऐसा एक !!{formula}~$!A(x_0, \dots, x_k, y)$ है कि
+  \[
+  \Th{Q} \Proves !A_f(\num{n_0}, \dots, \num{n_k}, \num{m})
+  \quad\text{तभी और सिर्फ तभी जब}\quad m = f(n_0, \dots, n_k).
+  \]
+\end{lem}
+
+\begin{proof}
+  ``अगर'' वाली दिशा तो \olref[int]{defn:representable-fn}\olref[int]{defn:rep:a} ही है। ``सिर्फ तभी'' वाली दिशा यूँ दिखती है: मान लीजिए $\Th{Q} \Proves !A_f(\num{n_0},
+\dots, \num{n_k}, \num{m})$, लेकिन $m \neq f(n_0, \dots, n_k)$। मान लीजिए $l = f(n_0, \dots, n_k)$। \olref[int]{defn:representable-fn}\olref[int]{defn:rep:a} से $\Th{Q} \Proves !A_f(\num{n_0}, \dots, \num{n_k}, \num{l})$। \olref[int]{defn:representable-fn}\olref[int]{defn:rep:b} से
+$\lforall[y][(!A_f(\num{n_0}, \dots, \num{n_k}, y) \lif \num{l} = y)]$ भी निकलता है। अब थोड़ा लॉजिक लगाइए, और साथ में यह बात लीजिए जो हमने मानी थी, कि $\Th{Q} \Proves !A_f(\num{n_0}, \dots, \num{n_k}, \num{m})$; इससे निकलता है कि $\Th{Q} \Proves \eq[\num{l}][\num{m}]$। दूसरी तरफ, \olref[bre]{lem:q-proves-neq} से $\Th{Q}
+\Proves \eq/[\num{l}][\num{m}]$। तो $\Th{Q}$ में टकराव है। लेकिन यह हो नहीं सकता: $\Th{Q}$ स्टैंडर्ड मॉडल (देखिए \olref[int][def]{def:standard-model}) में सच है, यानी $\Sat{N}{\Th{Q}}$, और जो थ्योरी किसी स्ट्रक्चर में सच हो, वह साउंडनेस थ्योरम से हमेशा टकराव-मुक्त होती है
+(\tagrefs{prfAX/{fol:axd:sou:cor:consistency-soundness},
+prfSC/{fol:seq:sou:cor:consistency-soundness},
+prfND/{fol:ntd:sou:cor:consistency-soundness},
+prfTab/{fol:tab:sou:cor:consistency-soundness}})।
+\end{proof}
+
+\begin{lem}
+जो भी फंक्शन $\Th{Q}$ में दर्शाया जा सकता है, वह कंप्यूटेबल है।
+\end{lem}
+
+\begin{proof}
+पहले मोटे तौर पर समझ लें कि यह सच क्यों है।~$f$ की वैल्यू निकालने के लिए हम यह करते हैं। अंकगणित की भाषा के सारे मुमकिन !![obl]{derivation}s~$\delta$ की लिस्ट बनाते जाइए। यह काम मशीनी ढंग से हो सकता है। हर एक के लिए देखिए कि वह $!A_f(\num{n_0}, \dots, \num{n_k}, \num{m})$ की शक्ल के किसी !![obl]{formula} का !!a{derivation} है या नहीं (यह
+\olref{lem:rep-q} वाला !!{formula} है, जो $f$ को~$\Th{Q}$ में दर्शाता है)। अगर है, तो \olref{lem:rep-q} से $m = f(n_0, \dots, n_k)$, और~$f$ की वैल्यू हाथ आ गई। खोज कभी न कभी रुकेगी ही, क्योंकि $\Th{Q} \Proves !A_f(\num{n_0}, \dots, \num{n_k}, \num{f(n_0, \dots, n_k)})$, इसलिए आखिरकार हमें सही किस्म का कोई $\delta$ मिल ही जाएगा।
+
+यह अभी पूरी तरह सटीक नहीं है: हमारा तरीका सिर्फ नंबरों पर नहीं, !![obl]{derivation}s और !![obl]{formula}s पर चलता है, और हमने यह भी ठीक से नहीं समझाया कि ``सारे मुमकिन !![obl]{derivation}s की लिस्ट बनाना'' मशीनी ढंग से क्यों हो सकता है। लेकिन जैसा हम देख चुके हैं, टर्मों, !![obl]{formula}s और !![obl]{derivation}s के लिए ग्योडेल
+नंबरों का कोड बनाया जा सकता है। हम हिसाब लगाने का एक सटीक मॉडल भी ला चुके हैं: जनरल रिकर्सिव फंक्शन। और हम यह भी देख चुके हैं कि रिलेशन $\Prf[\Th{Q}](d,y)$ (प्रिमिटिव) रिकर्सिव है; वह तभी और सिर्फ तभी सही है जब $d$ थ्योरी~$\Th{Q}$ के एक्सियमों से, ग्योडेल नंबर~$y$ वाले !![obl]{formula} के किसी !![obl]{derivation} का ग्योडेल नंबर हो। हमें दो
+और प्रिमिटिव रिकर्सिव फंक्शन चाहिए होंगे: $\fn{num}$ (\olref[art][trm]{prop:num-primrec}) और $\fn{Subst}$ (\olref[art][sub]{prop:subst-primrec})। इनसे, सबसे छोटा नंबर ढूँढकर,~$f$ की परिभाषा दी जा सकती है; इस तरह $f$ रिकर्सिव है।
+
+पहले यह परिभाषा दीजिए:
+\begin{multline*}
+  A(n_0, \dots, n_k, m) = \\
+  \fn{Subst}(\fn{Subst}(\dots\fn{Subst}(\Gn{!A_f}, \fn{num}(n_0), \Gn{x_0}),\\ \dots),
+  \fn{num}(n_k),  \Gn{x_k}), \fn{num}(m), \Gn{y})
+\end{multline*}
+देखने में यह पेचीदा लगता है, लेकिन है बस इतना-सा फंक्शन: $A(n_0, \dots, n_k,
+m) = \Gn{!A_f(\num{n_0}, \dots, \num{n_k}, \num{m})}$।
+
+अब रिलेशन~$R(n_0, \dots, n_k, s)$ को देखिए, जो तब सही है जब $(s)_0$ थ्योरी~$\Th{Q}$ से $!A_f(\num{n_0}, \dots, \num{n_k}, \num{(s)_1})$ के किसी !![obl]{derivation} का ग्योडेल नंबर हो:
+\[
+R(n_0, \dots, n_k, s) \quad\text{तभी और सिर्फ तभी जब}\quad \Prf[\Th{Q}]((s)_0, A(n_0,
+\dots, n_k, (s)_1))
+\]
+अगर हमें कोई ऐसा~$s$ मिल जाए जिसके लिए $R(n_0, \dots, n_k, s)$ सही हो, तो हमें नंबरों का एक जोड़ा मिल गया: $(s)_0$ और~$(s)_1$, जिसमें $(s)_0$ फॉर्मूले~$A_f(\num{n_0}, \dots, \num{n_k}, (s)_1)$ के किसी !![obl]{derivation} का ग्योडेल नंबर है। तो~$s$ को ढूँढना वैसा ही है जैसा ऊपर मोटे तौर पर दिए गए सबूत में $d$ और $m$ के जोड़े को ढूँढना। और जो कंप्यूटेबल फंक्शन ऐसा $s$
+``ढूँढता'' है, उसकी परिभाषा रेगुलर फंक्शनों पर सबसे छोटा नंबर ढूँढकर दी जा सकती है। ध्यान दीजिए कि $R$ रेगुलर है: हर $n_0$, \dots, $n_k$ के लिए $\Th{Q} \Proves !A_f(\num{n_0}, \dots, \num{n_k}, \num{f(n_0, \dots, n_k)})$ का !!a{derivation}~$\delta$ है, इसलिए $s = \tuple{\Gn{\delta}, f(n_0, \dots, n_k)}$ के लिए $R(n_0, \dots, n_k, s)$ सही है। तो $f$ को हम ऐसे लिख सकते हैं:
+\[
+f(n_0,\dots,n_{k}) = (\umin{s}{R(n_0, \dots, n_k, s)})_1.
+\]
+\end{proof}
+
+\end{document}

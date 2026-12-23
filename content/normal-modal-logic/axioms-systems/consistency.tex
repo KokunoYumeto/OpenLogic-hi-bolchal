@@ -1,0 +1,51 @@
+% Part: normal-modal-logic
+% Chapter: axioms-systems
+% Section: consistency
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[hi-bolchal]{nml}{prf}{con}
+
+\olsection{टकराव-मुक्त होना}
+
+टकराव-मुक्त होना !![obl]{formula}s के सेटों का एक अहम गुण है। !![obl]{formula}s का सेट टकराव वाला है अगर उससे कोई
+टकराव, जैसे~$\lfalse$, निकाला जा सके; नहीं तो वह टकराव-मुक्त है। अगर सेट टकराव वाला हो, तो उसके सारे !!{formula}s
+किसी मॉडल की किसी एक दुनिया में एक साथ सच नहीं हो सकते। कंप्लीटनेस थ्योरम के लिए हम इसका उल्टा साबित करते हैं: हर
+टकराव-मुक्त सेट किसी मॉडल की किसी दुनिया में सच है, और वह मॉडल है ``कैनोनिकल मॉडल'' (canonical model)।
+
+\begin{defn}
+  सेट $\Gamma$ सिस्टम~$\Sigma$ के हिसाब से \emph{टकराव-मुक्त} (consistent) है, या जैसा हम आगे कहेंगे,
+  $\Sigma$-टकराव-मुक्त है, तभी और सिर्फ तभी जब $\Gamma \Proves/[\Sigma] \lfalse$ हो।
+\end{defn}
+
+जैसे, सेट $\{ \Box(p \lif q), \Box p, \lnot\Box q \}$ प्रपोज़िशनल लॉजिक के हिसाब से तो टकराव-मुक्त है, लेकिन
+\Log{K}-टकराव-मुक्त नहीं है। इसी तरह, सेट $\{ \Diamond p, \Box\Diamond p \lif q, \lnot q \}$
+\Log{K5}-टकराव-मुक्त नहीं है।
+
+\begin{prop}\ollabel{prop:consistencyfacts}
+  मान लीजिए $\Gamma$ !![obl]{formula}s का एक सेट है। तब:
+  \begin{enumerate}
+  \item $\Gamma$ तभी और सिर्फ तभी $\Sigma$-टकराव-मुक्त है जब कम से कम एक ऐसा !!{formula}~$!A$ हो कि
+    $\Gamma \Proves/[\Sigma] !A$।
+  \item \ollabel{prop:consistencyfacts-b}
+    $\Gamma \Proves[\Sigma] !A$ तभी और सिर्फ तभी जब $\Gamma \cup \{ \lnot!A \}$ एक $\Sigma$-टकराव-मुक्त सेट न हो।
+  \item \ollabel{prop:consistencyfacts-c}
+    अगर $\Gamma$ एक $\Sigma$-टकराव-मुक्त सेट है, तो हर !![obl]{formula} $!A$ के लिए या तो $\Gamma \cup \{ !A \}$ एक
+    $\Sigma$-टकराव-मुक्त सेट है, या $\Gamma \cup \{ \lnot!A \}$ एक $\Sigma$-टकराव-मुक्त सेट है।
+  \end{enumerate}
+\end{prop}
+
+\begin{proof}
+  ये बातें क्लासिकल प्रपोज़िशनल लॉजिक की मदद से आसानी से मिल जाती हैं। हम \olref{prop:consistencyfacts-c} की दलील देते
+  हैं। हम कॉन्ट्रापॉज़िटिव से चलते हैं: मान लीजिए न $\Gamma \cup \{ !A \}$ एक $\Sigma$-टकराव-मुक्त सेट है, न
+  $\Gamma \cup \{ \lnot!A \}$। तब \olref{prop:consistencyfacts-b} से $\Gamma, !A \Proves[\Sigma] \lfalse$ भी है
+  और $\Gamma, \lnot !A \Proves[\Sigma] \lfalse$ भी। डिडक्शन थ्योरम से $\Gamma \Proves[\Sigma] !A \to \lfalse$ और
+  $\Gamma \Proves[\Sigma] \lnot!A \lif \lfalse$। लेकिन
+  $(!A \lif \lfalse) \lif ((\lnot!A \lif \lfalse) \lif \lfalse)$ टॉटोलॉजी का नमूना है, इसलिए
+  \olref[prp]{prop:derivabilityfacts}\olref[prp]{prop:derivabilityfacts-ruleT} से
+  $\Gamma \Proves[\Sigma] \lfalse$।
+\end{proof}
+
+\end{document}

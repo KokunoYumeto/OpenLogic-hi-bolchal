@@ -1,0 +1,216 @@
+% Part: proof-theory
+% Chapter: natural-deduction
+% Section: rules-proofs
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[hi-bolchal]{pt}{nat}{rp}
+
+\olsection{नियम और \usetoken{P}{proof}}
+
+शुरुआत हम कुछ परिभाषाओं से करते हैं, और कुछ शब्द तय कर लेते हैं।
+
+\Log{N1c} और~\Log{N1i} के वे दो नियम देखिए जिनमें $!A \lif !B$ आता है।
+\[
+\bottomAlignProof
+\AxiomC{$\Discharge{!A}{x}$}
+\shortDeduce
+\DeduceC{$!B$}
+\DischargeRule{\Intro{\lif}}{x}
+\UnaryInfC{$!A \lif !B$}
+\DisplayProof
+\qquad
+\bottomAlignProof
+\AxiomC{$!A \lif !B$}
+\AxiomC{$!A$}
+\RightLabel{\Elim{\lif}}
+\BinaryInfC{$!B$}
+\DisplayProof
+\]
+\Elim{\lif} नियम तो सीधा है। लाइन के ऊपर वाले !!{formula}s \emph{आधार} (premise) हैं। बाईं तरफ का !!{formula} \emph{मुख्य} !!{formula}~$!A \lif !B$ (principal formula) है। !!{elimination}s सारे नियमों में ऐसा एक आधार होता है, और वह हमेशा सबसे बाईं
+तरफ होता है। इसे उस कदम का \emph{मुख्य आधार} (major premise) कहते हैं। अगर और भी आधार हों, जैसे यहाँ हैं, तो वे \emph{सहायक आधार} (minor premise) कहलाते हैं। !!{introduction}s नियमों के आधार (या आधारों) को भी मुख्य आधार ही कहते हैं। लाइन के
+नीचे वाला !!{formula} \emph{निष्कर्ष} (conclusion) है।
+
+\Intro{\lif} नियम का एक ही आधार है, और यहाँ मुख्य फॉर्मूला~$!A \lif !B$ निष्कर्ष है। !!{introduction}s सारे नियम ऐसे ही हैं: निष्कर्ष ही मुख्य फॉर्मूला होता है, और उसका मुख्य ऑपरेटर वही है जो ``लाया'' जा रहा है।
+
+$\Discharge{!A}{x}$ लिखने का मतलब यह है। किसी !![obl]{proof} में \Intro{\lif} वाला कदम किसी !![obl]{formula}~$!B$ पर लगता है, जो उसका आधार है।~$!B$ पर खत्म होने वाले सब-!!{proof} में, यानी !![obl]{proof} के उतने हिस्से में, सबसे ऊपर कुछ शुरुआती !!{formula}s होते हैं। इन्हें
+\emph{असंपशन} कहते हैं।~$!A$ की शक्ल के एक या ज़्यादा असंपशनों से~$!B$ का !!^a{proof} इस बात का !!a{proof} है कि~$!B$, $!A$ का नतीजा है। जब हम \Intro{\lif} नियम लगाते हैं, तो हम~$!A \lif !B$ पर पहुँचते हैं, और यह निष्कर्ष अब असंपशन~$!A$ पर नहीं
+टिका है। यह दिखाने के लिए, जिस !![obl]{proof} में~\Intro{\lif} वाला यह कदम भी शामिल है, उसमें~$!A$ की शक्ल के असंपशन \emph{निपटे हुए} (discharged) या \emph{बंद} (closed) गिने जाते हैं। कौन-से असंपशन निपटाए जा सकते हैं, यह नियम बताता है। $!A
+\lif !B$ निष्कर्ष वाले \Intro{\lif} में ये वे असंपशन हैं जिनकी शक्ल~$!A$ है, यानी जो कंडीशनल के पहले हिस्से से मेल खाते हैं। कभी-कभी यह बताना ज़रूरी होता है कि कौन-से असंपशन किस नियम पर निपटे, और यह काम निपटाने का लेबल~$x$ (discharge label)
+करता है। ध्यान देने की बात यह है कि असंपशन निपटाने वाले नियमों के लिए यह \emph{ज़रूरी नहीं} कि वे सही शक्ल के \emph{सारे} असंपशन निपटाएँ, बल्कि यह भी नहीं कि एक भी निपटाएँ। जैसे, नीचे वाला !!{proof} सही है, हालाँकि पहला \Intro{\lif} कोई भी
+असंपशन नहीं निपटाता:
+\[
+\AxiomC{$\Discharge{!A}{y}$}
+\DischargeRule{\Intro{\lif}}{x}
+\UnaryInfC{$!B \lif !A$}
+\DischargeRule{\Intro{\lif}}{y}
+\UnaryInfC{$!A \lif (!B \lif !A)$}
+\DisplayProof
+\]
+जब कोई नियम एक भी असंपशन न निपटाए, तो निपटाने का लेबल हम बस छोड़ देते हैं (जैसा यहाँ किया)।
+
+इस !![obl]{proof} में
+\[
+\AxiomC{$\Discharge{!A}{x}$}
+\AxiomC{$\Discharge{!A}{y}$}
+\RightLabel{\Intro{\land}}
+\BinaryInfC{$!A \land !A$}
+\RightLabel{\Elim{\land}}
+\UnaryInfC{$!A$}
+\DischargeRule{\Intro{\lif}}{x}
+\UnaryInfC{$!A \lif !A$}
+\DischargeRule{\Intro{\lif}}{y}
+\UnaryInfC{$!A \lif (!A \lif !A)$}
+\DisplayProof
+\]
+पहला \Intro{\lif} बाईं तरफ वाले असंपशन $!A^x$ को निपटाता है, और दूसरा दाईं तरफ वाले असंपशन~$!A^y$ को। यानी जिन असंपशनों पर लेबल~$x$ है, वे सब लेबल~$x$ वाले \Intro{\lif} से निपटते हैं, और जिन पर लेबल~$y$ है, वे सब लेबल~$y$ वाले से। यह ठीक
+चले, इसके लिए ज़रूरी है कि एक ही लेबल वाले सारे असंपशन एक ही !!{formula} भी हों।
+
+क्वांटिफायरों के नियम थोड़े ज़्यादा पेचीदा हैं। जैसे, $\lexists$ के लिए \Log{N1i} के नियम ये हैं:
+\[
+\bottomAlignProof
+\AxiomC{$!A(t)$}
+\RightLabel{\Intro{\lexists}}
+\UnaryInfC{$\lexists[x][!A(x)]$}
+\DisplayProof
+\qquad
+\bottomAlignProof
+\AxiomC{$\lexists[x][!A(x)]$} 
+\AxiomC{$\Discharge{!A(c)}{x}$}
+\shortDeduce
+\DeduceC{$!B$}
+\DischargeRule{\Elim{\lexists}}{x}
+\BinaryInfC{$!B$} \DisplayProof 
+\bottomAlignProof
+\]
+\Intro{\lexists} नियम में आधार~$!A(t)$ है, और यहाँ $t$~एक बंद टर्म है, यानी ऐसा टर्म जिसमें कोई वेरिएबल न हो। ऐसा कदम सही है, यानी वह \Intro{\lexists} नियम के साँचे पर ठीक बैठता है, अगर कोई ऐसा !!{formula}~$!A$, कोई ऐसा वेरिएबल~$x$ और कोई
+ऐसा बंद टर्म~$t$ हो कि निष्कर्ष $\lexists[x][!A]$ हो और आधार~$\Subst{!A}{t}{x}$। \Elim{\lexists} हमें~$!A(c)$ की शक्ल के असंपशन निपटाने देता है। यानी ऐसे हर कदम के लिए कोई !!{constant}~$c$ होता है, और $\Subst{!A}{c}{x}$ की शक्ल के
+असंपशन निपटाए जा सकते हैं। एक कदम में निपटने वाले सारे असंपशनों में~$c$ एक ही होना चाहिए। इस !![obl]{constant} को \Elim{\lexists} कदम का \emph{आइगनवेरिएबल} (eigenvariable) कहते हैं। यह कदम सिर्फ तभी सही है जब $c$~निपटाए गए~$!A(c)$ को छोड़कर
+किसी और चालू असंपशन में न आता हो,~$!B$ में न आता हो, और~$!A$ में भी न आता हो। इसे \emph{आइगनवेरिएबल की शर्त} (eigenvariable condition) कहते हैं।
+
+\Log{N1c} और~\Log{N1i} के !!^{proof}s सीक्वेंटों के फाइनाइट पेड़ हैं, जो एक्सियमों से शुरू करके, नतीजा निकालने के नियम लगाते हुए, इंडक्शन से बनते हैं। हर पत्ता एक असंपशन है, जिस पर निपटाने का लेबल लगा हो सकता है, और बाकी हर !!{formula} सिस्टम का कोई नियम लगाकर ठीक अपने ऊपर वाले
+!![obl]{formula}s से निकलता है। अगर पेड़ में किसी कदम के ऊपर कोई !!{formula} असंपशन बनकर आया हो, और उसे ऊपर के किसी कदम ने न निपटाया हो, तो उसे (उस कदम पर) \emph{चालू} (open) कहते हैं।
+
+\begin{defn}\ollabel{defn:proof}
+\Log{N1c} और~\Log{N1i} के \emph{!!^{proof}s} !![obl]{formula}s के फाइनाइट पेड़ हैं, जो इंडक्शन से इस तरह तय होते हैं:
+\begin{enumerate}
+  \item\ollabel{defn:prf:assumption} हर !!{formula}, जिस पर $x$ या $y$ जैसा निपटाने का कोई लेबल लगा हो, अपने आप में !!a{proof} है। जिस !![obl]{proof} में बस एक ही !!{formula} हो, उसमें वह !!{formula} चालू असंपशन गिना जाता है।
+  \item\ollabel{defn:prf:one-prem} मान लीजिए $R$ एक, दो या तीन आधारों $!A_1$, $!A_2$, $!A_3$ वाला नियम है, जिसका निष्कर्ष~$!A$ है, और
+  $\delta_1$, $\delta_2$, $\delta_3$ ऐसे !!{proof}s हैं जो इसी क्रम में $!A_1$,
+  $!A_2$, $!A_3$ पर खत्म होते हैं। तब जितने आधार हों, उस हिसाब से
+  \[
+  \AxiomC{}
+  \RightLabel{$\delta_1$}
+  \DeduceC{$!A_1$}
+  \RightLabel{$R$}
+  \UnaryInfC{$!A$}
+  \DisplayProof
+\qquad
+  \AxiomC{}
+  \RightLabel{$\delta_1$}
+  \DeduceC{$!A_1$}
+  \AxiomC{}
+  \RightLabel{$\delta_2$}
+  \DeduceC{$!A_2$}
+  \RightLabel{$R$}
+  \BinaryInfC{$!A$}
+  \DisplayProof
+\qquad
+  \AxiomC{}
+  \RightLabel{$\delta_1$}
+  \DeduceC{$!A_1$}
+  \AxiomC{}
+  \RightLabel{$\delta_2$}
+  \DeduceC{$!A_2$}
+  \AxiomC{}
+  \RightLabel{$\delta_3$}
+  \DeduceC{$!A_2$}
+  \RightLabel{$R$}
+  \TrinaryInfC{$!A$}
+  \DisplayProof
+  \]
+  भी !!a{proof} है, बशर्ते !![obl]{proof}s के असंपशनों के लेबल आपस में न टकराएँ (यानी दो अलग-अलग !![obl]{formula}s पर निपटाने का एक ही लेबल न हो), और~$R$ हर बार सही ढंग से लगा हो।
+  \item नए !![obl]{proof} में सबसे ऊपर जो !!{formula}s आते हैं, वे उसके
+  \emph{चालू असंपशन} (open assumption) गिने जाते हैं अगर वे $\delta_1$, $\delta_2$ या~$\delta_3$ के चालू असंपशन हों; सिर्फ वे नहीं गिने जाते जिन्हें यह नियम निपटा देता है। अगर नियम पर लेबल~$x$ (या
+  $x\, y$) लगा है, तो यह नियम इन्हें निपटाता है: \Intro{\lif} और~\Intro{\lnot} में~$\delta_1$ के वे सारे चालू असंपशन जिन पर लेबल~$x$ है; \Elim{\lexists} में~$\delta_2$ के वे सारे चालू असंपशन जिन पर लेबल~$x$ है; और \Elim{\lor}
+  में~$\delta_2$ के वे सारे चालू असंपशन जिन पर लेबल~$x$ है, और~$\delta_3$ के वे सारे चालू असंपशन जिन पर लेबल~$y$ है।
+\end{enumerate}
+\end{defn}
+
+!![obl]{proof} को इंडक्शन से बनाते हुए जो-जो !!{proof}s काम में आते हैं, वे उसके \emph{सब-!!{proof}s} (subproof) कहलाते हैं। जो सब-!!{proof}s किसी कदम के आधारों पर खत्म होते हैं, वे उस कदम के \emph{ठीक ऊपर के
+सब-!!{proof}s} (immediate subproof) कहलाते हैं। \Log{N2c} और \Log{N2i} के नियम \olref{tab:N1} में दिए हैं।
+
+\subfile{rules-N1}
+
+\begin{defn}
+!![obl]{proof}~$\delta$ की \emph{!!{height}} (height)~$\pheight{\delta}$ इंडक्शन से इस तरह तय होती है।
+\begin{enumerate}
+  \item अगर $\delta$ में बस एक असंपशन है, तो $\pheight{\delta} = 0$।
+  \item अगर $\delta$ एक आधार वाले कदम पर खत्म होता है, और उसके ठीक ऊपर का सब-!!{proof}~$\delta_1$ है, तो $\pheight{\delta} = \pheight{\delta_1} + 1$।
+  \item अगर $\delta$ दो आधारों वाले कदम पर खत्म होता है, और उसके ठीक ऊपर के सब-!!{proof}s~$\delta_1$ और~$\delta_2$ हैं, तो $\pheight{\delta} =
+  \max(\pheight{\delta_1}, \pheight{\delta_2}) + 1$।
+  \item अगर !!{proof}~$\delta$ नियम \Elim{\lor} पर खत्म होता है, और उसके ठीक ऊपर के सब-!!{proof}s~$\delta_1$, $\delta_2$ और~$\delta_3$ हैं, तो $\pheight{\delta} =
+  \max(\pheight{\delta_1}, \pheight{\delta_2}, \pheight{\delta_3}) + 1$।
+\end{enumerate}
+अगर सीक्वेंट~$S$ का ऐसा !!a{proof} है जिसकी ऊँचाई $\le n$ है, तो हम $\Proves[n] S$ लिखते हैं।
+\end{defn}
+
+\begin{ex}
+\Log{N1i} में हर !!{formula} खुद अपना !!a{proof} गिना जाता है, जिसमें वह खुद ही चालू असंपशन है। तो
+\[
+!A \land !B^x
+\]
+एक !!{proof}~$\delta_1$ है। इसकी ऊँचाई~$0$ है। $\delta_1$ पर~\Elim{\land} के दोनों रूपों में से कोई एक लगाकर हमें दो !!{proof}s~$\delta_2$ और~$\delta_3$ मिल सकते हैं:
+\[
+\AxiomC{$!A \land !B^x$}
+\RightLabel{\Elim{\land}[2]}
+\UnaryInfC{$!B$}
+\DisplayProof
+\qquad
+\AxiomC{$!A \land !B^x$}
+\RightLabel{\Elim{\land}[1]}
+\UnaryInfC{$!A$}
+\DisplayProof
+\]
+$\delta_2$ और~$\delta_3$, दोनों में आखिरी कदम के ठीक ऊपर का सब-!!{proof} एक ही है: $!A \land !B$। दोनों !![obl]{proof}s में $!A\land !B$ चालू असंपशन के तौर पर आता है। यहाँ $\pheight{\delta_1} = \pheight{\delta_2} = 1$ है।
+
+\Intro{\land} नियम को $!B \land !A$ की शक्ल के निष्कर्ष के लिए $!B$ और $!A$ की शक्ल के दो आधार चाहिए। इसलिए यह !!a{proof}~$\delta_4$ है:
+\[
+\AxiomC{$!A \land !B^x$}
+\RightLabel{\Elim{\land}[2]}
+\UnaryInfC{$!B$}
+\LeftSubproofLabel{$\delta_2$}
+\AxiomC{$!A \land !B^x$}
+\RightLabel{\Elim{\land}[1]}
+\UnaryInfC{$!A$}
+\RightSubproofLabel{$\delta_3$}
+\RightLabel{\Intro{\land}}
+\BinaryInfC{$!B \land !A$}
+\DisplayProof
+\]
+इसकी ऊँचाई $\pheight{\delta_4} = \max(\pheight{\delta_2},
+\pheight{\delta_3})+1 = \max(1,1) + 1 = 2$ है। इसमें असंपशन के तौर पर $!A \land !B$ दो जगह आता है, और दोनों चालू हैं।
+
+आखिर में हम \Intro{\lif} लगा सकते हैं, और $\delta_5$ मिल जाता है:
+\[
+\AxiomC{$\Discharge{!A \land !B}{x}$}
+\RightLabel{\Elim{\land}[2]}
+\UnaryInfC{$!B$}
+\LeftSubproofLabel{$\delta_2$}
+\AxiomC{$\Discharge{!A \land !B}{x}$}
+\RightLabel{\Elim{\land}[1]}
+\UnaryInfC{$!A$}
+\RightSubproofLabel{$\delta_3$}
+\RightLabel{\Intro{\land}}
+\BinaryInfC{$!B \land !A$}
+\DischargeRule{\Intro{\lif}}{x}
+\UnaryInfC{$(!A \land !B) \lif (!B \land !A)$}
+\DisplayProof
+\]
+इसकी ऊँचाई $\pheight{\delta_4} + 1 = 3$ है। \Intro{\lif} वाला कदम $!A \land !B$ की शक्ल के वे सारे असंपशन निपटा देता है जिन पर लेबल~$x$ है, यानी ठीक ऊपर के सब-डेरिवेशन के वे दोनों असंपशन जो अब तक चालू थे। $\delta_5$ के असंपशन बस यही हैं, इसलिए
+उसमें कोई चालू असंपशन नहीं बचा, और इस तरह वह अपने आखिरी !![obl]{formula} $(!A \land !B) \lif (!B \land !A)$ \emph{का} !!a{proof} है।
+\end{ex}
+
+\end{document}

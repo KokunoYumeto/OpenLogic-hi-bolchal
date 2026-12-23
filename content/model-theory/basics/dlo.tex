@@ -1,0 +1,74 @@
+% Part: model-theory
+% Chapter: basics
+% Section: dlo
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[hi-bolchal]{mod}{bas}{dlo}
+\section{घने लीनियर ऑर्डर}
+
+\begin{defn}
+  मान लीजिए किसी !![obl]{language} में दो जगहों वाला बस एक !!{predicate}~$<$ है। उस भाषा का
+  !!{structure} $\Struct{M}$ \emph{बिना सिरों का घना लीनियर ऑर्डर} (dense linear ordering without
+  endpoints) है, अगर उसमें ये वाक्य खरे उतरें:
+  \begin{enumerate}
+  \item $\lforall[x][\lnot x < x]$;
+  \item $\lforall[x][\lforall[y][\lforall[z][(x < y \lif (y < z \lif x
+    <z ))]]]$;
+  \item $\lforall[x][\lforall[y][(x< y \lor \eq[x][y] \lor y < x)]]$;
+  \item $\lforall[x][\lexists[y][x < y]]$;
+  \item $\lforall[x][\lexists[y][y < x]]$;
+  \item $\lforall[x][\lforall[y][(x < y \lif \lexists[z][(x < z \land
+        z < y))]]]$।
+ \end{enumerate}
+\end{defn}
+
+\begin{thm}\ollabel{thm:cantorQ}
+  कोई भी दो !!{enumerable} घने लीनियर ऑर्डर, जिनके सिरे न हों, आइसोमॉर्फिक होते हैं।
+\end{thm}
+
+\begin{proof}
+  मान लीजिए $\Struct{M_1}$ और $\Struct{M_2}$ बिना सिरों के !!{enumerable} घने लीनियर ऑर्डर हैं, ${<_1}
+  = \Assign{<}{M_1}$ और ${<_2} = \Assign{<}{M_2}$ है, और $\PIso{I}$ इन दोनों के बीच के सारे पार्शियल
+  आइसोमॉर्फिज़्मों का सेट है। $\PIso{I}$ खाली नहीं है, क्योंकि कम से कम $\emptyset \in \PIso{I}$ तो है ही। हम
+  दिखाते हैं कि $\PIso{I}$ में आने-जाने वाला गुण है। तब $\Struct{M_1} \iso[p] \Struct{M_2}$ है, और
+  हमारी थ्योरम \olref[pis]{thm:p-isom1} से निकल आती है।
+
+  पहले यह दिखाते हैं कि $\PIso{I}$ ``जाना'' वाली शर्त पूरी करता है। मान लीजिए $p \in \PIso{I}$ है, और $i = 1$, \dots,~$n$ के लिए $p(a_i) = b_i$
+  है। यह भी मान सकते हैं कि $a_1 <_1 a_2 <_1 \cdots <_1 a_n$ है; न हो, तो बस नंबर बदल लीजिए। अब कोई $a \in
+  \Domain{M_1}$ दिया हो। अगर किसी~$i$ के लिए $a = a_i$ है, तो $q = p$ से काम चल जाएगा। नहीं तो $b \in
+  \Domain{M_2}$ इस तरह ढूँढिए:
+  \begin{enumerate}
+  \item अगर $p = \emptyset$ है, तो $b \in \Domain{M_2}$ कोई भी ले लीजिए;
+  \item अगर $a <_1 a_1$ है, तो ऐसा $b \in \Domain{M_2}$ लीजिए कि $b <_2
+    b_1$;
+  \item अगर $a_n <_1 a$ है, तो ऐसा $b \in \Domain{M_2}$ लीजिए कि $b_n <_2 b$;
+ \item अगर किसी $i$ के लिए $a_i <_1 a <_1 a_{i+1}$ है, तो ऐसा $b \in
+   \Domain{M_2}$ लीजिए कि $b_i <_2 b <_2 b_{i+1}$।
+  \end{enumerate}
+  ऐसा $b$ हमेशा मिल जाएगा, क्योंकि $\Struct{M_2}$ बिना सिरों का घना लीनियर ऑर्डर है। अब $q = p \cup \{
+  \langle a, b \rangle \}$ रखिए। तब $q \in \PIso{I}$ है, और यही $p$ को वैसे आगे बढ़ाता है जैसा हमें चाहिए।
+  ``जाना'' वाली शर्त पूरी हुई। ``आना'' वाली शर्त भी इसी तरह दिखाई जाती है। तो $\Struct{M_1} \iso[p]
+  \Struct{M_2}$, और \olref[pis]{thm:p-isom1} से $\Struct{M_1} \iso
+  \Struct{M_2}$।
+\end{proof}
+
+\begin{prob}
+  \olref[mod][bas][dlo]{thm:cantorQ} का सबूत पूरा कीजिए: जाँचिए कि $\PIso{I}$ ``आना'' वाली शर्त पूरी करता
+  है।
+\end{prob}
+
+\begin{rem}
+  मान लीजिए $\Struct{S}$ बिना सिरों का कोई भी !!{enumerable} घना लीनियर ऑर्डर है। तब
+  (\olref{thm:cantorQ} से) $\Struct{S} \iso \Struct{Q}$ है, जहाँ $\Struct{Q} = (\Rat, <)$ वह
+  !!{enumerable} घना लीनियर ऑर्डर है जिसका डोमेन रैशनल नंबरों का सेट $\Rat$ है। अब
+  \olref[thm]{remark:R} वाले !![obl]{structure}~$\Struct{R} = (\Real, <)$ को फिर से देखिए। हमने देखा था
+  कि ऐसा एक !!{enumerable} !!{structure}~$\Struct{S}$ है कि $\Struct{R} \elemequiv \Struct{S}$।
+  लेकिन $\Struct{S}$ बिना सिरों का एक !!{enumerable} घना लीनियर ऑर्डर है, इसलिए वह
+  !![obl]{structure}~$\Struct{Q}$ के साथ आइसोमॉर्फिक है (और इसलिए दोनों में हूबहू वही वाक्य सच हैं)। और
+  ``हूबहू वही वाक्य सच करना'' ट्रांज़िटिव है, इसलिए $\Struct{R} \elemequiv \Struct{Q}$। (हम इसे सीधे भी
+  दिखा सकते थे: इसी आने-जाने वाली दलील से $\Struct{R} \iso[p] \Struct{Q}$ साबित करके।)
+\end{rem}
+\end{document}

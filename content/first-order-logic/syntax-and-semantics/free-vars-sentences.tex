@@ -1,0 +1,86 @@
+% Part: first-order-logic
+% Chapter: syntax-and-semantics
+% Section: free-vars-sentences
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[hi-bolchal]{fol}{syn}{fvs}
+
+\olsection{खुले वेरिएबल और वाक्य}
+
+\begin{defn}[वेरिएबल की खुली जगहें]
+\ollabel{defn:free-occ}
+!![obl]{formula} में !![obl]{variable} की \emph{खुली} जगहें (free occurrence) इंडक्शन से इस तरह तय होती हैं:
+\begin{enumerate}
+\item \indcase*{!A}{$!A$ एटॉमिक है}{$\indfrm$ में !![obl]{variable}s की
+  सारी जगहें खुली हैं।}
+
+\tagitem{prvNot}{\indcase{!A}{\lnot !B}{$\indfrm$ में !![obl]{variable}s
+  की खुली जगहें ठीक वही हैं जो $!B$ में हैं।}}{}
+
+\item \indcase{!A}{(!B \ast !C)}{$\indfrm$ में !![obl]{variable}s की
+  खुली जगहें वे हैं जो $!B$ में हैं,
+  और साथ में वे जो~$!C$ में हैं।}
+
+\tagitem{prvAll}{\indcase{!A}{\lforall[x][!B]}{$\indfrm$ में !![obl]{variable}s
+  की खुली जगहें वे सब हैं जो~$!B$ में हैं,
+  बस~$x$ की जगहों को छोड़कर।}}{}
+
+\tagitem{prvEx}{\indcase{!A}{\lexists[x][!B]}{$\indfrm$ में !![obl]{variable}s
+  की खुली जगहें वे सब हैं जो~$!B$ में हैं,
+  बस~$x$ की जगहों को छोड़कर।}}{}
+\end{enumerate}
+\end{defn}
+
+\begin{defn}[बँधे वेरिएबल]
+फॉर्मूले~$!A$ में !![obl]{variable} की जो जगह खुली न हो, वह \emph{बँधी} है।
+\end{defn}
+
+\begin{prob}
+वेरिएबलों की बँधी जगहों की इंडक्शन वाली परिभाषा दीजिए, उसी ढंग से जैसे \olref[fol][syn][fvs]{defn:free-occ} में है।
+\end{prob}
+
+\begin{defn}[दायरा]
+\iftag{prvAll}{मान लीजिए फॉर्मूले~$!A$ के अंदर किसी जगह पर सब-फॉर्मूला $\lforall[x][!B]$
+  आता है। तब~$!A$ में ठीक उसी जगह का~$!B$, उस जगह वाले~$\lforall[x]$ का \emph{दायरा}
+  कहलाता है। \iftag{prvEx}{$\lexists[x]$ के लिए भी यही बात है।}{}}{मान लीजिए
+  फॉर्मूले~$!A$ के अंदर किसी जगह पर सब-फॉर्मूला $\lexists[x][!B]$ आता है। तब~$!A$ में ठीक
+  उसी जगह का~$!B$, उस जगह वाले~$\lexists[x]$ का \emph{दायरा} कहलाता है।}
+
+अगर~$!A$ में किसी जगह पर आए क्वांटिफायर
+\iftag{prvAll}{$\lforall[x]$\iftag{prvEx}{ या
+    $\lexists[x]$}{}}{$\lexists[x]$} का दायरा $!B$ है, तो~$!B$ में $x$ की जो जगहें खुली हैं, वे
+\iftag{prvAll}{$\lforall[x][!B]$\iftag{prvEx}{ और
+$\lexists[x][!B]$}{}}{$\lexists[x][!B]$} में बँधी हैं। हम कहते हैं कि इन जगहों को उसी जगह वाला क्वांटिफायर
+\emph{बाँधता है}।
+\end{defn}
+
+\begin{ex}
+इस फॉर्मूले को देखिए:
+\[
+\lexists[\Obj v_0][\underbrace{\Atom{\Obj A^2_0}{\Obj v_0,\Obj v_1}}_{!B}] 
+\]
+यहाँ $!B$ क्वांटिफायर $\lexists[\Obj v_0]$ का दायरा है। यह क्वांटिफायर $!B$ में $\Obj v_0$ की जगह को बाँधता है,
+लेकिन $\Obj v_1$ की जगह को नहीं बाँधता। इसलिए यहाँ $\Obj v_1$ खुला वेरिएबल है।
+
+
+अब देखते हैं कि इससे पेचीदा !![obl]{formula}~$!A$ में यह कैसे चलता है:
+\[
+\lforall[\Obj v_0][\underbrace{(\Atom{\Obj A^1_0}{\Obj v_0} \lif
+    \Atom{\Obj A^2_0}{\Obj v_0, \Obj v_1})}_{!B}] \lif \lexists[\Obj
+  v_1][\underbrace{(\Atom{\Obj A^2_1}{\Obj v_0, \Obj v_1} \lor \lforall[\Obj v_0][\overbrace{\lnot \Atom{\Obj A^1_1}{\Obj v_0}}^{!D}])}_{!C}]
+\]
+$!B$ पहले $\lforall[\Obj v_0]$ का दायरा है, $!C$ क्वांटिफायर $\lexists[\Obj v_1]$ का दायरा है, और $!D$ दूसरे
+$\lforall[\Obj v_0]$ का। पहला $\lforall[\Obj v_0]$ फॉर्मूले~$!B$ में $\Obj v_0$ की जगहों को बाँधता है,
+$\lexists[\Obj v_1]$ फॉर्मूले $!C$ में $\Obj v_1$ की जगह को, और दूसरा $\lforall[\Obj v_0]$ फॉर्मूले~$!D$ में $\Obj
+v_0$ की जगह को। $\Obj v_1$ की पहली जगह और $\Obj v_0$ की चौथी जगह~$!A$ में खुली हैं। $\Obj v_0$ की आखिरी जगह $!D$
+में खुली है, लेकिन $!C$ और~$!A$ में बँधी है।
+\end{ex}
+
+\begin{defn}[वाक्य]
+!!{formula}~$!A$ तभी और सिर्फ तभी \emph{!!{sentence}} है जब उसमें !![obl]{variable}s की एक भी खुली जगह न हो।
+\end{defn}
+
+\end{document}

@@ -1,0 +1,132 @@
+% Part: intuitionistic-logic
+% Chapter: tableaux
+% Section: rules
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[hi-bolchal]{int}{tab}{rul}
+
+\olsection{इंट्यूशनिस्टिक लॉजिक के नियम}
+
+ऑपरेटरों $\land$ और $\lor$ के नियम वही हैं जो आम प्रपोज़िशनल लॉजिक के निशान वाले !![obl]{tableau}s में थे, बस अब साथ में प्रिफिक्स
+भी लगे हैं। हर बार, $\sFmla{S}{!A}[\sigma]$ जैसे निशान वाले !![obl]{formula} पर नियम लगाने से जो नए !!{formula}s बनते हैं,
+उनका प्रिफिक्स भी~$\sigma$ ही होता है। यह बात सीधे समझ में आनी चाहिए: जैसे, अगर $!A \land !B$ उस दुनिया में सच है जिसका
+नाम~$\sigma$ है, तो $!A$ और $!B$ भी~$\sigma$ में ही सच हैं (किसी और दुनिया में नहीं)। $\land$ और $\lor$ के नियम
+\olref{tab:prop-rules} में इकट्ठे दिए हैं।
+
+\begin{table}
+  \[\def\arraystretch{3}\begin{array}{|c|c|}
+    \hline
+    \AxiomC{\sFmla{\True}{!A \land !B}[\sigma]}
+    \RightLabel{\TRule{\True}{\land}}
+    \UnaryInfC{\sFmla{\True}{!A}[\sigma]}
+    \noLine
+    \UnaryInfC{\sFmla{\True}{!B}[\sigma]}
+    \DisplayProof
+    &
+    \AxiomC{\sFmla{\False}{!A \land !B}[\sigma]}
+    \RightLabel{\TRule{\False}{\land}}
+    \UnaryInfC{$\sFmla{\False}{!A}[\sigma] \quad \mid \quad
+      \sFmla{\False}{!B}[\sigma]$}
+    \DisplayProof
+    \\[2ex]
+    \hline
+    \AxiomC{\sFmla{\True}{!A \lor !B}[\sigma]}
+    \RightLabel{\TRule{\True}{\lor}}
+    \UnaryInfC{$\sFmla{\True}{!A}[\sigma] \quad \mid \quad
+      \sFmla{\True}{!B}[\sigma]$}
+    \DisplayProof
+    &
+    \AxiomC{\sFmla{\False}{!A \lor !B}[\sigma]}
+    \RightLabel{\TRule{\False}{\lor}}
+    \UnaryInfC{\sFmla{\False}{!A}[\sigma]}
+    \noLine
+    \UnaryInfC{\sFmla{\False}{!B}[\sigma]}
+    \DisplayProof
+    \\[2ex]
+    \hline
+  \end{array}\]
+  \caption{$\land$ और $\lor$ के लिए प्रिफिक्स वाले !![obl]{tableau} के नियम}
+  \ollabel{tab:prop-rules}
+\end{table}
+
+शाखा कब बंद होती है, इसकी शर्त वैसी ही है जैसी आम !![obl]{tableau}s की थी, बस अब सिर्फ !![obl]{formula}s का नहीं, प्रिफिक्सों का भी मेल
+खाना ज़रूरी है। असल में यहाँ हम थोड़ी ढील भी दे सकते हैं। इंट्यूशनिस्टिक मॉडलों में !!{formula}s एक बार सच हो जाएँ, तो सच ही रहते
+हैं। इसलिए ऐसा नहीं हो सकता कि $!A$ प्रिफिक्स~$\sigma$ में तो सच हो, लेकिन पहुँच वाले किसी प्रिफिक्स~$\sigma.{*}$ में झूठ। तो शाखा तब बंद
+है जब उसमें ये दोनों हों:
+\[
+\sFmla{\True}{!A}[\sigma] \quad\text{और}\quad \sFmla{\False}{!A}[\sigma.{*}]
+\]
+जहाँ $\sigma$ कोई भी एक प्रिफिक्स हो और $!A$ कोई भी एक !!{formula}। ध्यान दीजिए कि अगर निशान उलट दिए जाएँ, यानी अगर शाखा में ये
+दोनों हों:
+\[
+\sFmla{\False}{!A}[\sigma] \quad\text{और}\quad \sFmla{\True}{!A}[\sigma.{*}]
+\]
+तो शाखा सिर्फ तभी बंद है जब $*$ खाली सीक्वेंस हो।
+
+इसके अलावा, शाखा तब भी बंद है जब उसमें~$\sFmla{\True}{\bot}[\sigma]$ हो।
+
+असंपशन लिखने के नियम भी आम !![obl]{tableau}s जैसे ही हैं, बस असंपशनों पर हम हमेशा प्रिफिक्स~$1$ लगाते हैं। (कौन-सा प्रिफिक्स
+लें, इससे फर्क नहीं पड़ता, बस सारे असंपशनों का एक ही हो।) तो, जैसे, हम कहते हैं कि
+\[
+!B_1, \dots, !B_n \Proves !A
+\]
+तभी और सिर्फ तभी जब इन असंपशनों का एक बंद टैब्लो हो:
+\[
+\sFmla{\True}{!B_1}[1], \dots, \sFmla{\True}{!B_n}[1],
+\sFmla{\False}{!A}[1].
+\]
+
+कंडीशनल~$\lif$ के नियम क्लासिकल और मोडल, दोनों मामलों से अलग हैं। $\TRule{\lif}{\True}$ नियम उस शाखा को, जिसमें
+$\sFmla{\True}{!A \lif !B}[\sigma]$ हो, दो अलग-अलग शाखाओं में आगे बढ़ाता है: एक पर $\sFmla{\True}{!A}[\sigma.{*}]$ और दूसरी पर
+$\sFmla{\False}{!B}[\sigma.{*}]$। इसे सिर्फ ऐसे प्रिफिक्स~$\sigma.{*}$ के साथ लगाया जा सकता है जो उस शाखा में \emph{पहले से} हो
+जिस पर नियम लगाया जा रहा है। ऐसे प्रिफिक्स को हम (उस शाखा पर) ``इस्तेमाल हो चुका'' कहेंगे। ($\sigma.{*}$ में खुद $\sigma$ भी
+आता है, इसलिए यह नियम हमेशा लगाया जा सकता है: प्रिफिक्स और निशान वाले फॉर्मूलों $\sFmla{\True}{!A}[\sigma]$ और
+$\sFmla{\False}{!B}[\sigma]$ को अलग-अलग शाखाओं पर जोड़ दीजिए।)
+
+$\TRule{\lif}{\False}$ नियम उस शाखा में, जिसमें $\sFmla{\False}{!A \lif !B}[\sigma]$ हो, $\sFmla{\True}{!A}[\sigma.n]$ और
+$\sFmla{\False}{!B}[\sigma.n]$ दोनों जोड़ता है, और दोनों एक ही शाखा पर। यहाँ $\sigma.n$ ऐसा प्रिफिक्स है जो उस शाखा के लिए नया
+हो।
+
+$\lnot$ के नियम भी इसी ढंग से दिए जाते हैं ($\lnot !A$ की इस परिभाषा के सहारे कि वह $!A \lif \lfalse$ है)।
+
+ये नियम \olref{tab:rules-lif-lnot} में दिए हैं।
+
+\begin{table}
+  \[\def\arraystretch{3}\begin{array}{|c|c|}
+    \hline
+    \AxiomC{\sFmla{\True}{\lnot !A}[\sigma]}
+    \RightLabel{\TRule{\True}{\lnot}}
+    \UnaryInfC{$\sFmla{\False}{!A}[\sigma.{*}]$}
+    \DisplayProof
+    &
+    \AxiomC{\sFmla{\False}{\lnot !A}[\sigma]}
+    \RightLabel{\TRule{\False}{\lnot}}
+    \UnaryInfC{\sFmla{\True}{!A}[\sigma.n]}
+    \DisplayProof
+    \\[1ex]
+    \text{$\sigma.{*}$ इस्तेमाल हो चुका है} & \text{$\sigma.n$ नया है}\\
+    \hline
+    \AxiomC{\sFmla{\True}{!A \lif !B}[\sigma]}
+    \RightLabel{\TRule{\True}{\lif}}
+    \UnaryInfC{$\sFmla{\False}{!A}[\sigma.{*}] \quad \mid \quad
+      \sFmla{\True}{!B}[\sigma.{*}]$}
+    \DisplayProof
+    &
+    \AxiomC{\sFmla{\False}{!A \lif !B}[\sigma]}
+    \RightLabel{\TRule{\False}{\lif}}
+    \UnaryInfC{\sFmla{\True}{!A}[\sigma.n]}
+    \noLine
+    \UnaryInfC{\sFmla{\False}{!B}[\sigma.n]}
+    \DisplayProof
+    \\[1ex]
+    \text{$\sigma.{*}$ इस्तेमाल हो चुका है} & \text{$\sigma.n$ नया है}\\
+    \hline
+  \end{array}\]
+  \caption{$\lnot$ और $\lif$ के लिए प्रिफिक्स वाले !![obl]{tableau} के नियम}
+  \ollabel{tab:rules-lif-lnot}
+\end{table}
+
+\end{document}

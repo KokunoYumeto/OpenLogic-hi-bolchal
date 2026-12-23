@@ -1,0 +1,266 @@
+% Part: proof-theory
+% Chapter: normalization
+% Section: translations
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[hi-bolchal]{pt}{nor}{tr}
+
+\olsection{नॉर्मल \Log{N2i}-\usetoken{P}{proof} और \Log{G2i}: एक से दूसरे में अनुवाद}
+
+\Log{N2i} के !![obl]{proof}s का अनुवाद \Log{G2i} के !![obl]{proof}s में किया जा सकता है, और \Log{G2i} के !![obl]{proof}s का
+\Log{N2i} के !![obl]{proof}s में भी। पहली बात तो यह कि \Log{2i} के बिना कट वाले !![obl]{proof}s का अनुवाद करें, तो नॉर्मल
+\Log{N2i}-!!{proof}s मिलते हैं।
+
+इस नतीजे को ठीक से कहने के लिए पहले एक शब्द तय करना होगा, ताकि~\Log{N2i} और~\Log{G2i} के सीक्वेंटों की बाईं तरफ का मिलान आसानी से हो सके। मान लीजिए $\Gamma'$ लेबल वाले !![obl]{formula}s का सेट है और $\Gamma$ बिना लेबल वाले !![obl]{formula}s का
+मल्टीसेट। हम कहेंगे कि सेट~$\Gamma'$ मल्टीसेट~$\Gamma$ से \emph{मेल खाता है} (corresponds to), अगर हर !![obl]{formula}~$!A$
+के लिए यह सही हो: मल्टीसेट~$\Gamma$ में~$!A$ जितनी बार आता है, $\Gamma'$ में $x : !A$ की शक्ल के !!{element}s उससे ज़्यादा नहीं हैं।
+
+\begin{cor}
+अगर $\Log{G2i} \Proves \Gamma \Sequent \Delta$, तो $\Gamma' \Sequent !C$ का एक नॉर्मल \Log{N2c}-!!{proof}~$\delta$ है,
+जिसमें लेबल वाले !![obl]{formula}s का सेट~$\Gamma'$ मल्टीसेट~$\Gamma$ से मेल खाता है। यानी हर !![obl]{formula}~$!A$ के लिए यह सही है: मल्टीसेट~$\Gamma$ में~$!A$ जितनी बार आता है (यानी~$\Gamma$ में~$!A$ की जितनी कॉपियाँ हैं), $\Gamma'$ में $x : !A$ की शक्ल के !!{element}s उससे ज़्यादा नहीं हैं।
+\end{cor}
+
+\begin{proof}
+\olref[nat][tgi]{prop:G2i-to-N2i} का सबूत देखिए: वहाँ हम !!{introduction}s नियम !![obl]{proof}s के आखिर में जोड़ते हैं, और
+!!{elimination}s नियम सिर्फ !![obl]{proof}s में सबसे ऊपर। इसलिए कभी ऐसा नहीं होता कि हम किसी !![obl]{elimination}s नियम
+के ऊपर कोई !!{introduction} नियम रख दें।
+\end{proof}
+
+लेकिन \olref[nat][tgi]{prop:G2i-to-N2i} में \Cut{} नियम का जो अनुवाद दिया है, उससे \Log{N2i}-!![obl]{proof}~$\delta$
+में कट आ सकते हैं। मान लीजिए \Log{G2i} का कोई !!{proof}~\Cut{} पर खत्म होता है, और उसके ठीक ऊपर के सब-!!{proof}s
+$\pi_1$ और $\pi_2$ हैं: $\pi_1$ सीक्वेंट $\Gamma_1 \Sequent !A$ का और $\pi_2$ सीक्वेंट $!A, \Gamma_2 \Sequent
+\Delta_2$ का। तब~$\pi_2$ के अनुवाद~$\delta_2$ में जहाँ-जहाँ एक्सियम $x:!A \Sequent !A$ आता है, वहाँ हम~$\pi_1$ के
+अनुवाद $\delta_1$ की कलम लगा देते हैं। अगर $\delta_1$ ऐसे !![obl]{introduction}s नियम पर खत्म होता हो जिसका मुख्य
+!!{formula}~$!A$ है, और~$\delta_2$ में एक्सियम $x:!A \Sequent !A$ किसी !![obl]{elimination}s नियम का मुख्य आधार हो,
+तो इससे~$\delta$ में एक कट बन जाएगा।
+
+\Log{N2i} के !![obl]{proof}s का अनुवाद~\Log{G2i} के !![obl]{proof}s में भी किया जा सकता है।
+\olref[nat][tni]{prop:N2-to-G2} के सबूत में \Elim{\land}, \Elim{\lif}, \Elim{\lnot} और \Elim{\lforall} के अनुवाद से
+\Log{G2i} के !![obl]{proof} में~\Cut{} के कदम आ जाते हैं। लेकिन जिस \Log{N2i}-!![obl]{proof} से हम चलें, वह नॉर्मल हो, तो
+इससे बचा जा सकता है।
+
+किसी \Log{N2i}-!![obl]{proof}~$\delta$ में ऐसी जगहों की लिस्ट $S_1$, \dots,~$S_n$ लीजिए जहाँ सीक्वेंट आते हैं। हम इसे
+\emph{शाखा} (branch) कहेंगे अगर $S_1$ एक्सियम हो, और जब भी $S_i$ किसी कदम का मुख्य आधार हो, तब $S_{i+1}$ उस कदम का निष्कर्ष
+हो। दूसरे शब्दों में, शाखा~$\delta$ में एक्सियमों से शुरू करके सीक्वेंटों के पीछे-पीछे नीचे उतरती है, लेकिन
+!![obl]{elimination}s नियमों के सहायक आधारों पर रुक जाती है। $\delta$ की \emph{मुख्य शाखा} (main branch) वह शाखा है जिसमें
+$S_n$ आखिरी सीक्वेंट हो। हर !![obl]{proof}~$\delta$ में कम से कम एक मुख्य शाखा ज़रूर होती है, क्योंकि हर नियम का
+कम से कम एक मुख्य आधार होता है (दो सिर्फ \Intro{\land} के होते हैं)।
+
+
+\begin{prop}\ollabel{prop:normal-N2i-to-G2i} अगर $\delta$ सीक्वेंट~$\Gamma \Sequent !A$ का नॉर्मल $\Log{N2c}$- या
+$\Log{N2i}$-!!{proof} है, तो $\Gamma' \Sequent \Delta$ का एक (बिना कट वाला) $\Log{G2c}$-!!{proof}
+($\Log{G2i}$-!!{proof})~$\pi$ है। यहाँ $\Gamma'$ उन !![obl]{formula}s का मल्टीसेट है जो $\Gamma$ से लेबल हटाने पर मिलते
+हैं। और $!A$ अगर~$\lfalse$ न हो, तो $\Delta = \{!A\}$ है, और अगर हो, तो $\Delta = \emptyset$।
+\end{prop}
+
+\begin{proof}
+इस बार इंडक्शन इस पर है कि $\Gamma \Sequent !A$ के !![obl]{proof}~$\delta$ में कितने कदम हैं। अगर~$\delta$ में एक भी कदम
+नहीं है, तो वह एक्सियम $x:!A \Sequent !A$ है, और $\pi$ उससे मेल खाने वाला एक्सियम $!A \Sequent !A$ है, या, अगर $!A \ident \lfalse$ हो, तो
+$\lfalse \Sequent \ $।
+
+अगर $\delta$ के आखिर में कोई नियम लगा है, तो हम केस बाँटते हैं:
+\begin{enumerate}
+  \item अगर $R$ कोई !!{introduction} नियम या~\FalseInt{} है, तो अनुवाद ठीक वैसे ही चलता है जैसे
+  \olref[nat][tni]{prop:N2-to-G2} के सबूत में, और उसमें~\Cut{} की ज़रूरत नहीं पड़ती।
+
+  \item अगर~$\delta$ का आखिरी नियम~$R$ कोई !!{elimination} नियम है, तो इन बातों पर गौर कीजिए:
+  \begin{enumerate}
+    \item $\delta$ की मुख्य शाखा किसी !![obl]{introduction}s नियम से होकर नहीं जाती। वरना मुख्य शाखा पर कहीं कोई
+    !!{introduction} नियम या~\FalseInt{} होता और उसके बाद कोई !!{elimination} नियम, और तब $\delta$ नॉर्मल न होता।
+    \item $\delta$ की मुख्य शाखाओं पर कोई !!{introduction} नियम नहीं है, इसलिए मुख्य शाखा एक ही है। (दो मुख्य आधार सिर्फ
+    \Intro{\land} के होते हैं, इसलिए मुख्य शाखाएँ एक से ज़्यादा होतीं, तो उन्हें किसी \Intro{\land} नियम के आधारों से होकर
+    जाना पड़ता।)
+    \item अगर मुख्य शाखा पर \Elim{\lor} या \Elim{\lexists} का मुख्य आधार आता है, तो ऐसा नियम एक ही है, और वह आखिरी नियम है,
+    यानी~$R$। (वरना मुख्य शाखा पर ऐसा \Elim{\lor} या \Elim{\lexists} नियम होता जिसका निष्कर्ष किसी !![obl]{elimination}s
+    नियम का मुख्य आधार है। तब हम अदला-बदली वाला कन्वर्ज़न लगा सकते, और !!{proof} नॉर्मल न होता।)
+  \item \Elim{\lor} और \Elim{\lexists} को छोड़कर कोई भी !!{elimination} नियम असंपशन नहीं निपटाता, यानी सीक्वेंटों का बाईं
+  तरफ वाला कॉन्टेक्स्ट (context) नहीं बदलता। और \Elim{\lor} और \Elim{\lexists} भी सिर्फ वही असंपशन निपटाते हैं जो किसी
+  सहायक आधार के ऊपर हों, यानी वे सिर्फ अपने सहायक आधारों का बाईं तरफ वाला कॉन्टेक्स्ट बदलते हैं। दूसरे शब्दों में,
+  अगर~$\delta$ की मुख्य शाखा पर किसी सीक्वेंट $S_i$ का कॉन्टेक्स्ट~$\Gamma_1$ है, तो जिस कदम का मुख्य आधार $S_i$ है, उसके
+  निष्कर्ष~$S_{i+1}$ का कॉन्टेक्स्ट $\Gamma_1' \supseteq \Gamma_1$ होता है।
+  \item इसलिए, अगर मुख्य शाखा पर सबसे ऊपर वाला सीक्वेंट~$S_1$ यह है: $x: !C \Sequent !C$, तो $x:!C \in \Gamma$।
+  \end{enumerate}
+  अब हम~$!C$ की शक्ल के हिसाब से केस बाँटते हैं। मुख्य शाखा पर हर $S_i$ किसी !![obl]{elimination}s नियम का मुख्य आधार है,
+  इसलिए $x:!C \Sequent !C$ भी है।
+
+  \item $!C \ident !D \land !E$। तब $\delta$ की शक्ल यह है:
+  \[
+  \Axiom$x:!D \land !E \fCenter !D \land !E$
+  \RightLabel{\Elim{\land}[1]}
+  \UnaryInf$x:!D \land !E \fCenter !D$
+  \Deduce$x:!D \land !E, \Gamma_1 \fCenter !A$
+  \DisplayProof
+  \]
+  मुख्य शाखा पर $x:!D \land !E \Sequent !D$ आता है, और उस पर न \Intro{\lif} या \Intro{\lnot} का कोई मुख्य आधार है, न
+  \Elim{\lor} या \Elim{\lexists} का कोई सहायक आधार। इसलिए कॉन्टेक्स्ट में पड़े !!{formula}s ($x:!D \land !E$) पूरी मुख्य शाखा पर वैसे के वैसे रहते हैं। यही वजह है कि आखिरी सीक्वेंट के कॉन्टेक्स्ट में~$x:!D \land !E$ ज़रूर होता है। इसके
+  अलावा, हम !!{proof} $\delta$ को बदलकर एक !!{proof}~$\delta_1$ बना सकते हैं: \Elim{\land} पर खत्म होने वाले
+  सब-!!{proof} की जगह $x:!D \Sequent !D$ रख दीजिए, और मुख्य शाखा के हर सीक्वेंट के कॉन्टेक्स्ट में $x:!D \land !E$ की जगह
+  $x:!D$। यानी
+  \[
+  \bottomAlignProof
+  \Axiom$x:!D \land !E \fCenter !D \land !E$
+  \RightLabel{\Elim{\land}[1]}
+  \UnaryInf$x:!D \land !E \fCenter !D$
+  \Deduce$x:!D \land !E, \Gamma_1 \fCenter !A$
+  \DisplayProof
+  \quad\text{ को बदलकर }\quad
+  \bottomAlignProof
+  \Axiom$x:!D \fCenter !D$
+  \Deduce$x:!D, \Gamma_1 \fCenter !A$
+  \DisplayProof
+  \]
+  बना दीजिए। $\delta_1$ पर इंडक्शन का असंपशन लागू होता है, क्योंकि $\delta$ में $\delta'$ से ठीक~$1$ कदम ज़्यादा है।
+
+  इंडक्शन के असंपशन से $x:!D, \Gamma_1 \Sequent !A$ का एक \Log{G2i}-!!{proof} $\pi_1$ है। इस पर \LeftR{\land} लगाकर
+  हमें !!{proof}~$\pi$ मिल जाता है:
+  \[
+  \AxiomC{}
+  \RightLabel{$\pi_1$}
+  \Deduce$!D, \Gamma_1' \fCenter !A$
+  \RightLabel{\LeftR{\land}}
+  \UnaryInf$!D \land !E, \Gamma_1' \fCenter !A$
+  \DisplayProof
+  \]
+  अगर $!A \ident \lfalse$, तो हम बीच में एक \RightR{\Weakening} लगा देते हैं, जैसे:
+  \[
+  \AxiomC{}
+  \RightLabel{$\pi_1$}
+  \Deduce$!D, \Gamma_1' \fCenter $
+  \RightLabel{\LeftR{\land}}
+  \UnaryInf$!D \land !E, \Gamma_1' \fCenter $
+  \RightLabel{\RightR{\Weakening}}
+  \UnaryInf$!D \land !E, \Gamma_1' \fCenter !A$
+  \DisplayProof
+  \]
+  \item अगर $!C \ident !D \lor !E$, तो इसे \Elim{\lor} का मुख्य आधार होना ही है, और यह कदम मुख्य शाखा का आखिरी कदम~$R$ ही
+  हो सकता है। दूसरे शब्दों में, $\delta$ की शक्ल यह है:
+  \[
+  \Axiom$x:!D \lor !E \fCenter !D \lor !E$
+  \AxiomC{}
+  \RightLabel{$\delta_1$}
+  \Deduce$y:!D, \Gamma_1 \fCenter!A$
+  \AxiomC{}
+  \RightLabel{$\delta_2$}
+  \Deduce$z:!E, \Gamma_2 \fCenter !A$
+  \RightLabel{\Elim{\lor}}
+  \TrinaryInf$x:!D \lor !E, \Gamma_1, \Gamma_2 \fCenter !A$
+  \DisplayProof
+  \]
+  इंडक्शन का असंपशन !!{proof}s $\delta_1$ और $\delta_2$ पर लागू होता है। इससे हमें $!D, \Gamma_1' \Sequent !A$ और $!E,
+  \Gamma_2' \Sequent !A$ के \Log{G2i}-!!{proof}s $\pi_1$ और $\pi_2$ मिलते हैं। $\LeftR{\lor}$ लगाने से~$\pi$ मिल जाता
+  है:
+  \[
+  \AxiomC{}
+  \RightLabel{$\pi_1$}
+  \Deduce$!D, \Gamma_1' \fCenter !A$
+  \AxiomC{}
+  \RightLabel{$\pi_2$}
+  \Deduce$!E, \Gamma_2' \fCenter !A$
+  \RightLabel{\LeftR{\lor}}
+  \BinaryInf$!D \lor !E, \Gamma_1', \Gamma_2' \fCenter !A$
+  \DisplayProof
+  \]
+  हो सकता है कि $\Elim{\lor}$ से $y: !D$ या $z: !E$ न निपटता हो (यानी सहायक आधारों के कॉन्टेक्स्ट में ये हों ही नहीं), या
+  फिर~$!A$ ही $\lfalse$ हो। तब कुछ \LeftR{\Weakening} और \RightR{\Weakening} जोड़ने पड़ते हैं। जैसे:
+  \[
+  \AxiomC{}
+  \RightLabel{$\pi_1$}
+  \Deduce$\Gamma_1' \fCenter $
+  \RightLabel{\LeftR{\Weakening}}
+  \UnaryInf$!D, \Gamma_1' \fCenter $
+  \AxiomC{}
+  \RightLabel{$\pi_2$}
+  \Deduce$\Gamma_2' \fCenter $
+  \RightLabel{\LeftR{\Weakening}}
+  \UnaryInf$!E, \Gamma_2' \fCenter $
+  \RightLabel{\LeftR{\lor}}
+  \BinaryInf$!D \lor !E, \Gamma_1', \Gamma_2' \fCenter $
+  \RightLabel{\RightR{\Weakening}}
+  \UnaryInf$!D \lor !E, \Gamma_1', \Gamma_2' \fCenter !A$
+  \DisplayProof
+  \]
+  
+  \item $!C \ident !D \lif !E$। तब $\delta$ की शक्ल यह है:
+  \[
+  \Axiom$x:!D \lif !E \fCenter !D \lif !E$
+  \AxiomC{}
+  \RightLabel{$\delta_1$}
+  \Deduce$\Gamma_1 \fCenter!D$
+  \RightLabel{\Elim{\lif}}
+  \BinaryInf$x:!D \lif !E, \Gamma_1 \fCenter !E$
+  \RightLabel{$\delta_2$}
+  \Deduce$x:!D \lif !E, \Gamma_1, \Gamma_2 \fCenter !A$
+  \DisplayProof
+  \]
+  यहाँ ध्यान दीजिए: मुख्य शाखा पर $x:!D \lif !E, \Gamma_1 \Sequent !E$ आता है, और उस पर न \Intro{\lif} या \Intro{\lnot}
+  का कोई मुख्य आधार है, न \Elim{\lor} या \Elim{\lexists} का कोई सहायक आधार। इसलिए कॉन्टेक्स्ट में पड़े !!{formula}s ($x:!D \lif !E, \Gamma_1$) पूरी मुख्य शाखा पर वैसे के वैसे रहते हैं। यही वजह है कि आखिरी सीक्वेंट के कॉन्टेक्स्ट में~$x:!D
+  \lif !E, \Gamma_1$ ज़रूर होता है। इसके अलावा, !![obl]{proof} के टुकड़े $\delta_2$ को बदलकर हम एक सही
+  !!{proof}~$\delta_2'$ बना सकते हैं: \Elim{\lif} पर खत्म होने वाले सब-!!{proof} की जगह $x:!E \Sequent !E$ रख दीजिए, और
+  मुख्य शाखा के हर सीक्वेंट के कॉन्टेक्स्ट में $x:!D \lif !E, \Gamma_1$ की जगह $x:!E$। यानी
+  \[
+  \bottomAlignProof
+  \Axiom$x:!D \lif !E, \Gamma_1 \fCenter !E$
+  \RightLabel{$\delta_2$}
+  \Deduce$x:!D \lif !E, \Gamma_1, \Gamma_2 \fCenter !A$
+  \DisplayProof
+  \quad\text{ को बदलकर }\quad
+  \bottomAlignProof
+  \Axiom$x:!E \fCenter !E$
+  \RightLabel{$\delta_2'$}
+  \Deduce$x:!E, \Gamma_2 \fCenter !A$
+  \DisplayProof
+  \]
+  बना दीजिए। $\delta_1$ और $\delta_2'$ पर इंडक्शन का असंपशन लागू होता है, क्योंकि $\delta$ के कदमों की गिनती $\delta_1$
+  और~$\delta_2$ के कदमों का जोड़ है, और ऊपर से~$1$, उस \Elim{\lif} वाले कदम के लिए जो मुख्य शाखा के शुरू में है। (अगर वही
+  कदम $\delta$ का आखिरी कदम~$R$ भी हो, तो $\delta_1$ में $0$ कदम हैं।)
+
+  इंडक्शन के असंपशन से दो \Log{G2i}-!!{proof}s हैं: $\Gamma_1 \Sequent !D$ का $\pi_1$ और $!E, \Gamma_1' \Sequent !A$ का
+  $\pi_2$। इन पर \LeftR{\lif} लगाकर हमें !!{proof}~$\pi$ मिल जाता है:
+  \[
+  \AxiomC{}
+  \RightLabel{$\pi_1$}
+  \Deduce$\Gamma_1' \fCenter !D$
+  \AxiomC{}
+  \RightLabel{$\pi_2$}
+  \Deduce$!E, \Gamma_2' \fCenter !A$
+  \RightLabel{\LeftR{\lif}}
+  \BinaryInf$!D \lif !E, \Gamma_1', \Gamma_2' \fCenter !A$
+  \DisplayProof
+  \]
+  अगर $!D$ या $!A \ident \lfalse$ (या दोनों), तो हम बीच में एक या दो \RightR{\Weakening} लगा देते हैं, जैसे:
+  \[
+  \AxiomC{}
+  \RightLabel{$\pi_1$}
+  \Deduce$\Gamma_1' \fCenter $
+  \RightLabel{\RightR{\Weakening}}
+  \UnaryInf$\Gamma_1' \fCenter !D$
+  \AxiomC{}
+  \RightLabel{$\pi_2$}
+  \Deduce$!E, \Gamma_2' \fCenter $
+  \RightLabel{\RightR{\Weakening}}
+  \UnaryInf$!E, \Gamma_2' \fCenter !A$
+  \RightLabel{\LeftR{\lif}}
+  \BinaryInf$!D \lif !E, \Gamma_1', \Gamma_2' \fCenter !A$
+  \DisplayProof
+  \]
+
+\end{enumerate}
+बाकी केस भी इसी तरह निपटते हैं, और उन्हें आप खुद करके देखिए।
+\end{proof}
+
+\begin{cor}
+किसी नॉर्मल \Log{N1i}- या \Log{N2i}-!![obl]{proof} में जो भी !!{formula} आता है, वह आखिरी !![obl]{formula} का या
+आखिरी सीक्वेंट का सब-!!{formula} है।
+\end{cor}
+
+\begin{proof}
+  \olref{prop:normal-N2i-to-G2i} से, हर नॉर्मल \Log{N2i}-!![obl]{proof} का अनुवाद \Log{G2i}-!![obl]{proof} में किया जा
+  सकता है। उसका सबूत देखने से पता चलता है कि \Log{N2i}-!![obl]{proof} में आने वाला हर !!{formula}
+  \Log{G2i}-!![obl]{proof} में भी आता है। \Log{G2i} में \Cut{} नियम है ही नहीं, इसलिए उसमें सब-!![obl]{formula}s वाला गुण
+  है।
+\end{proof}
+
+\end{document}

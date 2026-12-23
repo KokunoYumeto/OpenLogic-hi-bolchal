@@ -1,0 +1,61 @@
+% Part: sets-functions-relations
+% Chapter: sets
+% Section: important-sets
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[hi-bolchal]{sfr}{set}{imp}
+\olsection{कुछ खास सेट}
+
+\begin{ex}
+हमारा काम ज़्यादातर ऐसे सेटों से पड़ेगा जिनके !!{element}s गणित की चीज़ें हैं। इनमें से चार सेट
+इतने अहम हैं कि उनके अपने नाम हैं:
+\begin{multline*}
+    \Nat = \{0, 1, 2, 3, \ldots\} \\
+    \shoveright{\text{नेचुरल नंबरों का सेट}}\\
+    \shoveleft{\Int = \{\ldots, -2, -1, 0, 1, 2, \ldots\}} \\
+    \shoveright{\text{पूर्णांकों का सेट}}\\
+    \shoveleft{\Rat = \Setabs{\nicefrac{m}{n}}{m, n \in \Int\text{ और }n \neq 0}}\\
+    \shoveright{\text{रैशनल नंबरों (परिमेय संख्या, rational number) का सेट}}\\
+    \shoveleft{\Real = (-\infty, \infty)}\\
+    \text{रियल नंबरों (real number) का सेट, यानी कंटीन्यूअम: नंबरों की अटूट लाइन}
+\end{multline*}
+ये सब \emph{अनंत} (infinite) सेट हैं, यानी इनमें से हर एक में अनंत !!{element}s हैं।
+
+एक सेट से अगले सेट पर जाते हुए हम अपने भंडार में \emph{और} नंबर जोड़ते जाते हैं। इतना तो साफ ही है कि $\Nat \subseteq \Int \subseteq \Rat \subseteq \Real$: आखिर हर नेचुरल नंबर पूर्णांक है,
+हर पूर्णांक रैशनल नंबर है, और हर रैशनल नंबर रियल नंबर (वास्तविक संख्या) है। यह भी उतना ही साफ है कि $\Nat \subsetneq \Int \subsetneq \Rat$, क्योंकि नंबर $-1$
+पूर्णांक है लेकिन नेचुरल नंबर नहीं, और नंबर $\nicefrac{1}{2}$ रैशनल है लेकिन पूर्णांक नहीं। पर
+$\Rat \subsetneq \Real$, यानी ऐसे रियल नंबर भी हैं जो रैशनल नहीं हैं: यह बात उतनी साफ नहीं
+है\oliflabeldef{sfr:arith:real:sec}{; इस पर हम \olref[arith][real]{sec} में लौटेंगे}{}।
+
+कभी-कभी हम पॉज़िटिव पूर्णांकों का सेट $\PosInt = \{1, 2, 3, \dots\}$ भी लेंगे, और वह सेट भी जिसमें
+सिर्फ पहले दो नेचुरल नंबर हैं, यानी $\Bin = \{0, 1\}$।
+\end{ex}
+
+\begin{tagblock}{compsci}
+\begin{ex}[स्ट्रिंग]
+एक और दिलचस्प उदाहरण के लिए कोई वर्णमाला (alphabet) $A$ लीजिए, यानी सिंबलों का कोई भी सेट जो हमारे लिए अक्षरों का
+काम दे। उससे बनी सारी \emph{फाइनाइट
+स्ट्रिंगों} (finite string) का सेट $A^{*}$ है: वर्णमाला $A$ के !![obl]{element}s को एक के बाद एक रखते जाएँ और कहीं रुक जाएँ, तो जो फाइनाइट सीक्वेंस (परिमित अनुक्रम, finite sequence) बनता है, वह $A$ से
+बनी एक स्ट्रिंग है। वर्णमाला~$A$ कोई भी हो, \emph{खाली स्ट्रिंग
+$\Lambda$} (empty string) को भी हम~$A$ से बनी स्ट्रिंगों में गिनते हैं। जैसे,
+\begin{multline*}
+\Bin^*
+=\{\Lambda,0,1,00,01,10,11,\\
+000,001,010,011,100,101,110,111,0000,\ldots\}.
+\end{multline*}
+अगर $x=x_{1}\ldots x_{n}\in A^{*}$ ऐसी स्ट्रिंग है जो वर्णमाला $A$ के $n$ ``अक्षरों'' से बनी
+है, तो हम कहते हैं कि उस स्ट्रिंग की \emph{लंबाई} (length) $n$ है, और $\len{x}=n$ लिखते हैं।
+\end{ex}
+\end{tagblock}
+
+\begin{ex}[अनंत सीक्वेंस]
+$A$ कोई भी सेट हो, हम सेट~$A^\omega$ भी ले सकते हैं, जिसमें $A$ के !![obl]{element}s के सारे अनंत
+सीक्वेंस (अनंत अनुक्रम, infinite sequence) हैं। अनंत सीक्वेंस $a_1a_2a_3a_4\dots$ चीज़ों की ऐसी
+लिस्ट है जो एक ही तरफ चलती चली जाती है और कभी खत्म नहीं होती, और जिसमें आने वाली हर चीज़ सेट $A$ का
+!!{element} है।
+\end{ex}
+
+\end{document}

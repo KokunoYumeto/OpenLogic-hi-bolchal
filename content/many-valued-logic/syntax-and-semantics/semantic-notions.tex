@@ -1,0 +1,59 @@
+% Part: many-valued-logic
+% Chapter: syntax-and-semantics
+% Section: semantic-notions
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[hi-bolchal]{mvl}{syn}{sem}
+
+\olsection{टॉटोलॉजी, लॉजिकल नतीजा और खरा उतर सकना}
+
+मान लीजिए कई वैल्युओं वाला लॉजिक $\Log L$ किसी मैट्रिक्स से दिया गया है। तब सिमेंटिक्स की जानी-पहचानी बातें हम~$\Log L$
+के लिए भी तय कर सकते हैं।
+
+\begin{defn}
+\begin{enumerate}
+\item !!^a{formula}~$!A$ \emph{खरा उतर सकता है} (satisfiable) अगर किसी~$\pAssign{v}$ के लिए $\pSat{v}{!A}$; और वह
+  \emph{कहीं खरा नहीं उतर सकता} अगर ऐसा कोई $\pAssign{v}$ न हो जिसके लिए $\pSat{v}{!A}$;
+\item !!^a{formula}~$!A$ \emph{टॉटोलॉजी} (tautology) है अगर हर !![obl]{valuation}~$v$ के लिए $\pSat{v}{!A}$;
+\item अगर $\Gamma$ !![obl]{formula}s का सेट है, तो $\Gamma \Entails !A$ (``$!A$ सेट $\Gamma$ का लॉजिकल नतीजा है'')
+  तभी और सिर्फ तभी जब हर !![obl]{valuation}~$\pAssign{v}$ के लिए यह सही हो: अगर $\pSat{v}{\Gamma}$, तो $\pSat{v}{!A}$ भी।
+\item अगर $\Gamma$ !![obl]{formula}s का सेट है, तो $\Gamma$ \emph{खरा उतर सकता है} अगर ऐसा !!a{valuation}~$\pAssign{v}$
+  हो जिसके लिए $\pSat{v}{\Gamma}$; नहीं तो $\Gamma$ \emph{कहीं खरा नहीं उतर सकता}।
+\end{enumerate}
+\end{defn}
+
+इनके बारे में कुछ बातें यहाँ भी वैसे ही सही हैं जैसे क्लासिकल लॉजिक में:
+
+\begin{prop}
+\ollabel{prop:semanticalfacts}
+\begin{enumerate}
+\item $!A$ टॉटोलॉजी तभी और सिर्फ तभी है जब
+  $\emptyset \Entails !A$;
+\item अगर $\Gamma$ खरा उतर सकता है, तो $\Gamma$ का हर फाइनाइट सबसेट भी खरा उतर सकता है;
+\item\ollabel{def:monotonicity}
+मोनोटोनिसिटी: अगर $\Gamma \subseteq \Delta$
+  और $\Gamma \Entails !A$, तो $\Delta \Entails !A$ भी;
+\item\ollabel{def:Cut}
+ट्रांज़िटिव होना: अगर $\Gamma \Entails !A$ और
+  $\Delta \cup \{ !A\} \Entails !B$, तो $\Gamma \cup \Delta \Entails
+  !B$;
+\end{enumerate}
+\end{prop}
+
+\begin{proof}
+इसका सबूत आप खुद दीजिए।
+\end{proof}
+
+\begin{prob}
+\olref[mvl][syn][sem]{prop:semanticalfacts} साबित कीजिए।
+\end{prob}
+
+क्लासिकल लॉजिक में हम लॉजिकल नतीजे और कंडीशनल को आपस में जोड़ सकते हैं। जैसे, \emph{मोडस पोनेंस} वैलिड है: अगर $\Gamma
+\Entails !A$ और $\Gamma \Entails !A \lif !B$, तो $\Gamma \Entails !B$। क्लासिकल लॉजिक में $\Entails$ और $\lif$ के बीच
+एक और अहम रिश्ता है, जिसे डिडक्शन थ्योरम का सिमेंटिक्स वाला रूप (semantic deduction theorem) कहते हैं: $\Gamma \Entails !A
+\lif !B$ तभी और सिर्फ तभी जब $\Gamma \cup \{!A\} \Entails !B$। कई वैल्युओं वाले लॉजिकों में ये नतीजे हमेशा सही \emph{नहीं} होते। होते हैं या नहीं, यह सच-झूठ के फंक्शन~$\tf{\lif}$ पर टिका है।
+
+\end{document}

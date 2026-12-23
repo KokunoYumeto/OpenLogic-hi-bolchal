@@ -1,0 +1,56 @@
+% Part: model-theory
+% Chapter: basics
+% Section: theory-of-m
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[hi-bolchal]{mod}{bas}{thm}
+
+\section{किसी स्ट्रक्चर की थ्योरी}
+
+हर !!{structure}~$\Struct{M}$ कुछ !![obl]{sentence}s को सच करता है और कुछ को झूठ। जितने !!{sentence}s उसमें सच हैं, उन सबके सेट
+को उसकी \emph{थ्योरी} कहते हैं। और वह सेट सचमुच एक थ्योरी है, क्योंकि जो भी उसका लॉजिकल नतीजा है, उसे उसके सारे मॉडलों में सच होना
+पड़ेगा, और~$\Struct{M}$ भी उनमें से एक है।
+
+\begin{defn}
+  कोई !!{structure}~$\Struct M$ दिया हो, तो $\Struct{M}$ की \emph{थ्योरी} उन
+  !![obl]{sentence}s का सेट $\Theory{M}$ है जो $\Struct{M}$ में सच हैं, यानी $\Theory{M} =
+  \Setabs{!A}{\Sat{M}{!A}}$।
+\end{defn}
+
+``थ्योरी'' शब्द हम ढीले-ढाले ढंग से !![obl]{sentence}s के ऐसे सेटों के लिए भी कहते हैं जिनका कोई खास मतलब हमारे मन में हो, चाहे
+उनके सारे नतीजे उनमें पहले से हों या न हों।
+
+\begin{prop}
+$\Struct{M}$ चाहे जो हो, $\Theory{M}$ कंप्लीट है।
+\end{prop}
+
+\begin{proof}
+हर !![obl]{sentence}~$!A$ के लिए या तो $\Sat{M}{!A}$ है या $\Sat{M}{\lnot !A}$, इसलिए या तो $!A \in \Theory{M}$ है या
+$\lnot !A \in \Theory{M}$।
+\end{proof}
+
+\begin{prop}\ollabel{prop:equiv}
+  अगर हर $!A \in \Theory{M}$ के लिए $\Struct{N} \models !A$ है, तो
+  $\Struct{M} \elemequiv \Struct{N}$।
+\end{prop}
+
+\begin{proof}
+हर $!A \in \Theory{M}$ के लिए $\Sat{N}{!A}$ है, इसलिए $\Theory{M} \subseteq \Theory{N}$। अगर $\Sat{N}{!A}$ है, तो
+$\Sat/{N}{\lnot !A}$, इसलिए $\lnot !A \notin \Theory{M}$। $\Theory{M}$ कंप्लीट है, इसलिए $!A \in \Theory{M}$। तो
+$\Theory{N} \subseteq \Theory{M}$, और इस तरह $\Struct{M} \elemequiv \Struct{N}$।
+\end{proof}
+
+\begin{rem}\ollabel{remark:R}
+  $\Struct{R} = \langle\Real, <\rangle$ को देखिए। इस !![obl]{structure} का डोमेन रियल नंबरों
+  का सेट $\Real$ है, और इसकी !![obl]{language} में दो जगहों वाला बस एक !!{predicate} है, जिसका
+  मतलब रियल नंबरों पर रिलेशन $<$ है। ज़ाहिर है, $\Struct{R}$ !!{nonenumerable} है। लेकिन
+  साफ है कि $\Theory{R}$ टकराव-मुक्त है, इसलिए लोवेनहाइम--स्कोलेम थ्योरम से उसका एक
+  !!{enumerable} मॉडल है। उसे $\Struct{S}$ कहिए। तब \olref{prop:equiv} से $\Struct{R}
+  \equiv \Struct{S}$। लेकिन $\Struct{R}$ और $\Struct{S}$ आइसोमॉर्फिक नहीं हैं। तो इससे पता चलता है
+  कि \olref[iso]{thm:isom} उल्टी दिशा में हर बार सही नहीं होती।
+\end{rem}
+
+\end{document}

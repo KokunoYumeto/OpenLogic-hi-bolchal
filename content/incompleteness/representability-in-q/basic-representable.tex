@@ -1,0 +1,163 @@
+% Part: incompleteness
+% Chapter: representability-in-q
+% Section: basic-representable
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[hi-bolchal]{inc}{req}{bre}
+\olsection{बुनियादी फंक्शन~$\Th{Q}$ में दर्शाए जा सकते हैं}
+
+पहले सारे बुनियादी फंक्शनों की बारी: हमें दिखाना है कि वे~$\Th{Q}$ में दर्शाए जा सकते हैं। यानी आखिर में हमें $k$ जगहों वाले हर बुनियादी फंक्शन $f(x_0,\dots,x_{k-1})$ के लिए यह बताना है कि उसे दर्शाने वाला !!{formula} $!A_f(x_0,\dots,x_{k-1},y)$ कौन-सा है।
+
+हम ज़ीरो, अगला नंबर देने वाले फंक्शन, जोड़, गुणा, बराबरी के हाँ-ना फंक्शन, और चुनने वाले फंक्शनों को दर्शा पाएँगे। हर बार दर्शाने वाला फॉर्मूला वही है जो सीधे सूझता है; मसलन, ज़ीरो को फॉर्मूला $y = \Obj 0$ दर्शाता है, अगला नंबर देने वाले फंक्शन को !!{formula} $x_0' = y$, और जोड़ को !!{formula} $(x_0 + x_1) = y$। मेहनत यह दिखाने में है कि इनसे जुड़े
+!!{sentence}s $\Th{Q}$ से निकाले जा सकते हैं; मसलन, ऊपर का !!{formula} जोड़ को दर्शाता है, यह कहने के लिए दिखाना पड़ता है कि नेचुरल नंबरों $m$ और $n$ के हर जोड़े के लिए $\Th{Q}$ से यह निकलता है:
+\begin{align*}
+& \eq[\num n + \num m][\num {n+m}] \text{ और}\\
+& \lforall[y][(\eq[(\num n + \num m)][y] \lif \eq[y][\num{n+m}])].
+\end{align*}
+
+\begin{prop}
+\ollabel{prop:rep-zero}
+ज़ीरो फंक्शन $\Zero(x) = 0$ को~$\Th{Q}$ में $!A_{\Zero}(x,y) \ident \eq[y][\Obj 0]$ दर्शाता है।
+\end{prop}
+
+\begin{prop}
+\ollabel{prop:rep-succ}
+अगला नंबर देने वाले फंक्शन $\Succ(x) = x+1$ को~$\Th{Q}$ में $!A_{\Succ}(x,y) \ident \eq[y][x']$ दर्शाता है।  
+\end{prop}
+
+\begin{prop}
+\ollabel{prop:rep-proj}
+चुनने वाले फंक्शन $\Proj{n}{i}(x_0, \dots, x_{n-1}) = x_i$ को~$\Th{Q}$ में यह फॉर्मूला दर्शाता है:
+\[!A_{\Proj{n}{i}}(x_0, \dots, x_{n-1}, y) \ident \eq[y][x_i].\]
+\end{prop}
+
+\begin{prob}
+साबित कीजिए कि $\eq[y][\Obj 0]$ फंक्शन $\Zero$ को दर्शाता है, $\eq[y][x']$ फंक्शन $\Succ$ को, और $\eq[y][x_i]$ फंक्शन $\Proj{n}{i}$ को।
+\end{prob}
+
+\begin{prop}
+\ollabel{prop:rep-id}
+$=$ के हाँ-ना फंक्शन
+\[
+\Char{=}(x_0, x_1) =
+\begin{cases}
+  1 & \text{अगर } x_0 =x_1\\
+  0 & \text{नहीं तो}
+\end{cases}
+\]
+को~$\Th{Q}$ में यह फॉर्मूला दर्शाता है:
+\[
+  !A_{\Char{=}}(x_0, x_1, y) \ident (\eq[x_0][x_1] \land \eq[y][\num{1}]) \lor (\eq/[x_0][x_1] \land
+\eq[y][\num{0}]).
+\]
+\end{prop}
+
+इसके सबूत के लिए यह लेमा चाहिए।
+
+\begin{lem}
+\ollabel{lem:q-proves-neq} $n$ और $m$ नेचुरल नंबर हों, और $n \neq m$ हो, तो $\Th{Q} \Proves \eq/[\num n][\num m]$।
+\end{lem}
+
+\begin{proof}
+$n$ पर इंडक्शन से हम दिखाते हैं कि हर $m$ के लिए, अगर $n \neq m$, तो $Q \Proves \eq/[\num n][\num m]$।
+
+पहले कदम में $n = 0$ है। अगर $m$ और $0$ बराबर नहीं हैं, तो किसी नेचुरल नंबर $k$ के लिए $m = k + 1$ है। हमारा एक एक्सियम कहता है कि $\lforall[x][\eq/[0][x']]$। क्वांटिफायर वाले एक एक्सियम से, $x$ की जगह $\num k$ रखकर, हम $\eq/[0][\num k']$ तक पहुँचते हैं। लेकिन $\num k'$ बस $\num m$ ही है।
+
+अगले कदम में हम मान सकते हैं कि बात $n$ के लिए सच है, और $n+1$ को देखते हैं। $m$ कोई भी नेचुरल नंबर हो। दो बातें हो सकती हैं: या तो $m = 0$, या किसी $k$ के लिए $m = k+1$। पहला केस ऊपर की तरह निपट जाता है। दूसरे केस में मान लीजिए कि $n+1 \neq k+1$। तब $n \neq k$। $n$ के लिए इंडक्शन के असंपशन से $\Th{Q} \Proves \eq/[\num n][\num k]$। हमारा एक
+एक्सियम कहता है कि $\lforall[x][\lforall[y][\eq[x'][y'] \lif \eq[x][y]]]$। क्वांटिफायर वाले एक एक्सियम से $\eq[\num n'][\num k'] \lif \eq[\num n][\num
+k]$ निकलता है। प्रपोज़िशनल लॉजिक से $\Th{Q}$ में यह निकल आता है: $\eq/[\num n][\num k] \lif \eq/[\num n'][\num k']$। मोडस पोनेंस से $\eq/[\num n'][\num k']$ निकलता है, और यही हम चाहते थे, क्योंकि $\num k'$ ही $\num m$ है।
+\end{proof}
+
+\begin{explain}
+ध्यान दीजिए कि यह लेमा कोई बड़ी बात नहीं कहता: असल में इतना ही कि अलग-अलग न्यूमरल अलग-अलग चीज़ों के नाम हैं, यह $\Th{Q}$ से निकाला जा सकता है। मसलन, $\Th{Q}$ से $0'' \neq 0'''$ निकलता है। लेकिन यह दिखाने में कि ऐसा हर बार होता है, थोड़ी सावधानी चाहिए। यह भी ध्यान दीजिए कि इंडक्शन से काम तो हम ले रहे हैं, लेकिन यह इंडक्शन $\Th{Q}$ के \emph{बाहर} है।
+\end{explain}
+
+\begin{proof}[\olref{prop:rep-id} का सबूत]
+अगर $n = m$ है, तो $\num{n}$ और $\num{m}$ एक ही टर्म हैं, और $\Char{=}(n, m) = 1$। लेकिन $\Th{Q} \Proves (\eq[\num{n}][\num{m}] \land \eq[\num{1}][\num{1}])$, इसलिए उससे $!A_=(\num{n}, \num{m}, \num{1})$ निकलता है। अगर $n \neq m$ है, तो $\Char=(n, m) = 0$। \olref{lem:q-proves-neq} से $\Th{Q} \Proves \eq/[\num{n}][\num{m}]$, और इसलिए $(\eq/[\num{n}][\num{m}]
+\land \Obj 0 = \Obj 0)$ भी। इस तरह $\Th{Q} \Proves !A_=(\num{n}, \num{m}, \num{0})$।
+
+दूसरे हिस्से में भी दो केस हैं। अगर $n = m$ है, तो हमें दिखाना है कि $\Th{Q} \Proves \lforall[y][(!A_=(\num{n}, \num{m}, y) \lif \eq[y][\num{1}])]$। आम भाषा में दलील यह है: मान लीजिए $!A_=(\num{n}, \num{m}, y)$, यानी
+\[
+(\eq[\num{n}][\num{n}] \land \eq[y][\num{1}]) \lor
+(\eq/[\num{n}][\num{n}] \land \eq[y][\num{0}])
+\]
+``या'' से जुड़े बाएँ हिस्से से लॉजिक के सहारे $\eq[y][\num{1}]$ निकलता है; दायाँ हिस्सा $\eq[\num{n}][\num{n}]$ से टकराता है, और वह लॉजिक से ही निकाला जा सकता है।
+
+अब मान लीजिए कि $n \neq m$ है। तब $!A_=(\num{n}, \num{m}, y)$ यह है:
+\[
+(\eq[\num{n}][\num{m}] \land \eq[y][\num{1}]) \lor
+(\eq/[\num{n}][\num{m}] \land \eq[y][\num{0}])
+\]
+यहाँ ``या'' से जुड़ा बायाँ हिस्सा $\eq/[\num{n}][\num{m}]$ से टकराता है, और वह \olref{lem:q-proves-neq} से $\Th{Q}$ में निकाला जा सकता है; दाएँ हिस्से से $\eq[y][\num{0}]$ निकलता है।
+\end{proof}
+
+\begin{prop}
+\ollabel{prop:rep-add}
+जोड़ के फंक्शन $\Add(x_0, x_1) = x_0+x_1$ को~$\Th{Q}$ में यह फॉर्मूला दर्शाता है:
+\[
+  !A_{\Add}(x_0, x_1, y) \ident \eq[y][(x_0 + x_1)].
+\]
+\end{prop}
+
+\begin{lem}
+\ollabel{lem:q-proves-add}
+$\Th{Q} \Proves \eq[(\num{n} + \num{m})][\num{n+m}]$
+\end{lem}
+
+\begin{proof}
+यह हम~$m$ पर इंडक्शन से साबित करते हैं। अगर $m = 0$ है, तो दावा यह है कि $\Th{Q} \Proves \eq[(\num{n} + \Obj 0)][\num{n}]$। यह एक्सियम~$!Q_4$ से निकलता है। अब मान लीजिए कि दावा $m$ के लिए सच है; उसे $m+1$ के लिए साबित करते हैं, यानी यह कि $\Th{Q} \Proves \eq[(\num{n} +
+  \num{m+1})][\num{n+m+1}]$। ध्यान दीजिए कि $\num{m+1}$ बस $\num{m}'$ है, और $\num{n+m+1}$ बस $\num{n+m}'$। एक्सियम $!Q_5$ से $\Th{Q}
+\Proves \eq[(\num{n} + \num{m}')][(\num{n}+\num{m})']$। इंडक्शन के असंपशन से $\Th{Q} \Proves \eq[(\num{n} + \num{m})][\num{n+m}]$। तो $\Th{Q} \Proves \eq[(\num{n} + \num{m}')][\num{n+m}']$।
+\end{proof}
+
+\begin{proof}[\olref{prop:rep-add} का सबूत]
+$\Add$ को दर्शाने वाला !!{formula}~$!A_\Add(x_0, x_1, y)$ यह है: $\eq[y][(x_0 + x_1)]$। पहले हम दिखाते हैं कि अगर $\Add(n, m) = k$, तो $\Th{Q} \Proves !A_\Add(\num{n}, \num{m}, \num{k})$, यानी $\Th{Q}
+\Proves \eq[\num{k}][(\num{n} + \num{m})]$। लेकिन $k = n + m$ है, इसलिए $\num{k}$ और $\num{n+m}$ एक ही चीज़ हैं, और \olref{lem:q-proves-add} में हम दिखा चुके हैं कि $\Th{Q} \Proves \eq[(\num{n} +
+  \num{m})][\num{n+m}]$।
+
+हमें यह भी दिखाना है कि अगर $\Add(n, m) = k$, तो
+\[
+\Th{Q} \Proves \lforall[y][(!A_\Add(\num{n}, \num{m}, y) \lif
+  \eq[y][\num{k}])].
+\]
+मान लीजिए $\eq[(\num{n} + \num{m})][y]$ है। क्योंकि
+\[
+\Th{Q} \Proves \eq[(\num{n}+\num{m})][\num{n+m}],
+\]
+इसलिए हम बाईं तरफ की जगह $\num{n+m}$ रख सकते हैं, और हमें $\eq[\num{n+m}][y]$ मिलता है, चाहे~$y$ कोई भी हो।
+\end{proof}
+
+\begin{prop}
+\ollabel{prop:rep-mult}
+गुणा के फंक्शन $\Mult(x_0, x_1) = x_0 \cdot x_1$ को~$\Th{Q}$ में यह फॉर्मूला दर्शाता है:
+\[
+  !A_{\Mult}(x_0, x_1, y) \ident y = (x_0 \times x_1).
+\]
+\end{prop}
+
+\begin{proof} यह सवाल आपके लिए है। \end{proof}
+
+\begin{lem}
+\ollabel{lem:q-proves-mult}
+$\Th{Q} \Proves \eq[(\num{n} \times \num{m})][\num{n \cdot m}]$
+\end{lem}
+
+\begin{proof} यह सवाल भी आपके लिए है। \end{proof}
+
+\begin{prob}
+\olref[inc][req][bre]{lem:q-proves-mult} साबित कीजिए।
+\end{prob}
+
+\begin{prob}
+\olref[inc][req][bre]{lem:q-proves-mult} से काम लेकर \olref[inc][req][bre]{prop:rep-mult} साबित कीजिए।
+\end{prob}
+
+\begin{explain}
+  याद कीजिए कि अंकगणित की भाषा के फंक्शन सिंबल के लिए हम $\times$ लिखते हैं, और नंबरों के आम गुणा के लिए $\cdot$। तो $\cdot$ नंबरों वाले एक्सप्रेशनों के बीच आ सकता है (जैसे $m \cdot n$ में), जबकि $\times$ सिर्फ अंकगणित की भाषा के टर्मों के बीच आता है (जैसे $(\num{m} \times
+  \num{n})$ में)। इससे भी ज़्यादा उलझाने वाली बात यह है कि $+$ !!{function} भी है और जोड़ने का ऑपरेशन भी। जब वह टर्मों के बीच आता है, जैसे $(\num{n} + \num{m})$ में, तब वह अंकगणित की भाषा का $2$ जगहों वाला !!{function} है; और जब वह नंबरों के बीच आता है, जैसे $n+m$ में, तब वह जोड़ने का ऑपरेशन है। $\num{n+m}$ वाला केस भी इसी में आता है: यह नंबर~$n+m$ का स्टैंडर्ड न्यूमरल है।
+\end{explain}
+
+\end{document}

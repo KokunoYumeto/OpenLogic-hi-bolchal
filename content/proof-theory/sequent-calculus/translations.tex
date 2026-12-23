@@ -1,0 +1,82 @@
+% Part: proof-theory
+% Chapter: sequent-calculus
+% Section: translations
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[hi-bolchal]{pt}{seq}{tr}
+
+\olsection{\Log{G1c} और \Log{G3c}: एक से दूसरे में अनुवाद}
+
+हमने बताया था कि \Log{G1c} और \Log{G3c}, दोनों क्लासिकल लॉजिक के लिए भरोसेमंद हैं और दोनों कोई नतीजा नहीं छोड़ते। यानी दोनों में से हर एक से वे सारे सीक्वेंट निकलते हैं
+जो हर !![obl]{structure} में सच हैं, और सिर्फ वही। खास तौर पर, दोनों से एक ही सीक्वेंट निकलते हैं। अब हम यह बात साउंडनेस और कंप्लीटनेस थ्योरमों का
+चक्कर लगाए बिना, सिर्फ प्रूफ थ्योरी के सहारे साबित कर सकते हैं। ऐसा सबूत हमें \emph{बदलने के तरीके} (transformation) भी देता है: \Log{G1c} के !![obl]{proof}s को \Log{G3c} के
+!![obl]{proof}s में, और \Log{G3c} के !![obl]{proof}s को \Log{G1c} के !![obl]{proof}s में।
+
+\begin{prop}
+अगर $\Log{G1c} \Proves S$, तो $\Log{G3c} \Proves S$।
+\end{prop}
+
+\begin{proof}
+  हम दिखाते हैं कि अगर !!{proof}~$\pi$ सिस्टम \Log{G1c} का है, तो \Log{G3c} में~$S$ का !!a{proof}~$\pi'$ है। यह हम $n = \pheight{\pi}$ पर इंडक्शन से करते हैं।
+
+  अगर $n = 0$ है, तो $\pi$ एक एक्सियम है। एक्सियम $\lfalse \Sequent \quad$ सिस्टम~\Log{G3c} में भी एक्सियम है (कॉन्टेक्स्ट $\Gamma, \Delta$ को खाली ले लीजिए)। \Log{G3c}
+  में $!A \Sequent !A$ जैसे एक्सियमों में कोई भी~$!A$ हो सकता है, सिर्फ एटॉमिक नहीं। लेकिन \olref[ex]{prop:G3c-axioms} में हम साबित कर चुके हैं कि ऐसे सारे
+  सीक्वेंट~\Log{G3c} में !!{provable}s हैं।
+
+  अगर $n>0$ है, तो $\pi$ किसी नियम~$R$ पर खत्म होता है। इंडक्शन का असंपशन पक्का करता है कि उस नियम के आधारों के !!{proof}s~\Log{G3c} में हैं, यानी ठीक ऊपर के
+  सब-!![obl]{proof}s का~\Log{G3c} में अनुवाद है। अगर नियम~$R$ सिस्टम \Log{G3c} का भी नियम है, तो हम उसे आधारों के अनुवाद किए हुए !![obl]{proof}s पर लगा देते हैं। और जो
+  नियम~\Log{G3c} के नहीं हैं, उनके बारे में हम पहले ही दिखा चुके हैं कि वे कम से कम जायज़ तो हैं। तो अगर~$R$ नियम $\LeftR{\land}$ या $\RightR{\lor}$ था,
+  तो \olref[adm]{prop:lor-G3-adm} लगाइए। अगर वह वीकनिंग का नियम था, तो \olref[adm]{prop:weak-G3c-adm} लगाइए। और अगर वह कॉन्ट्रैक्शन का नियम था, तो
+  \olref[inv]{prop:G3c-cont-adm} लगाइए।
+\end{proof}
+
+\begin{prop}
+अगर $\Log{G3c} \Proves S$, तो $\Log{G1c} \Proves S$।
+\end{prop}
+
+\begin{proof}
+  यहाँ भी हम $S$ के !!a{proof}~$\pi$ की !!{height} पर इंडक्शन से चलते हैं। \Log{G3c} का हर एक्सियम~\Log{G1c} में एक एक्सियम से निकाला जा सकता है, बस उसके बाद
+  \LeftR{\Weakening} और \RightR{\Weakening} नियम कई बार लगाने पड़ते हैं:
+  \[
+  \Axiom$!C \fCenter !C$
+  \RightLabel{\LeftR{\Weakening}}
+  \Deduce$!C, \Gamma \fCenter !C$
+  \RightLabel{\RightR{\Weakening}}
+  \Deduce$!C, \Gamma \fCenter \Delta, !C$
+  \DisplayProof
+\qquad
+  \Axiom$\lfalse \fCenter$
+  \RightLabel{\LeftR{\Weakening}}
+  \Deduce$\lfalse, \Gamma \fCenter$
+  \RightLabel{\RightR{\Weakening}}
+  \Deduce$\lfalse, \Gamma \fCenter \Delta$
+  \DisplayProof
+  \]
+  अगर $\pi$ किसी नियम~$R$ पर खत्म होता है, तो इंडक्शन के असंपशन से हमें \Log{G1c} में आधारों के !!{proof}s मिलते हैं, और उन !![obl]{proof}s पर हम वही
+  नियम~$R$ लगा सकते हैं। सिर्फ \LeftR{\land} और \RightR{\lor} नियमों में यह नहीं चलता, क्योंकि ये \Log{G1c} और~\Log{G3c} में अलग-अलग हैं। \Log{G3c} वाले इनके रूप
+  \Log{G1c} में इस तरह निकाले जा सकते हैं:
+  \[
+  \Axiom$!A, !B, \Gamma \fCenter \Delta$
+  \RightLabel{\LeftR{\land}}
+  \UnaryInf$!A \land !B, !B, \Gamma \fCenter \Delta$
+  \RightLabel{\LeftR{\land}}
+  \UnaryInf$!A \land !B, !A \land !B, \Gamma \fCenter \Delta$
+  \RightLabel{\LeftR{\Contraction}}
+  \UnaryInf$!A \land !B, \Gamma \fCenter \Delta$
+    \DisplayProof
+\qquad
+  \Axiom$\Gamma \fCenter \Delta, !A, !B$
+  \RightLabel{\RightR{\lor}}
+  \UnaryInf$\Gamma \fCenter \Delta, !A \lor !B, !B$
+  \RightLabel{\RightR{\lor}}
+  \UnaryInf$\Gamma \fCenter \Delta, !A \lor !B, !A \lor !B$
+  \RightLabel{\RightR{\Contraction}}
+  \UnaryInf$\Gamma \fCenter \Delta, !A \lor !B$
+    \DisplayProof
+  \]
+\end{proof}
+
+\end{document}

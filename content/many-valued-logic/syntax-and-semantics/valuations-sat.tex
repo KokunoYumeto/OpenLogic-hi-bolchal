@@ -1,0 +1,41 @@
+% Part: many-valued-logic
+% Chapter: syntax-and-semantics
+% Section: valuations-sat
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[hi-bolchal]{mvl}{syn}{val}
+
+\olsection{\usetoken{P}{valuation} और खरा उतरना}
+
+\begin{defn}[!!^{valuation}s]
+मान लीजिए $V$ सच-झूठ की वैल्युओं का एक सेट है। $\Lang{L}$ का~$V$ में \emph{!!{valuation}} ऐसा फंक्शन~$\pAssign{v}$ है
+जो भाषा के हर !![obl]{propositional variable} को~$V$ का !!a{element} देता है, यानी $\pAssign{v} \colon \PVar \to V$।
+\end{defn}
+
+\begin{defn}\ollabel{defn:pValue}
+  मान लीजिए कई वैल्युओं वाले लॉजिक~$\Log L$ की वैल्युओं के सेट~$V$ में !!a{valuation}~$\pAssign{v}$ दिया है। तब
+  !![obl]{formula}s की वैल्यू बताने वाला फंक्शन $\pValue{v} \colon \Frm[L] \to V$ कदम-दर-कदम इस तरह बनता है:
+  \begin{enumerate}
+    \item $\pValue{v}(\Obj p_n) = \pAssign{v}(\Obj p_n)$;
+    \item अगर $\star$ बिना जगह वाला ($0$-place) ऑपरेटर है, तो $\pValue{v}(\star)  = \tf{\star}[\Log L]$;
+    \item अगर $\star$ में $n$ जगहें हैं, तो
+    \[
+      \pValue{v}(\star(!A_1, \dots, !A_n)) = \tf{\star}[\Log L]
+      (\pValue{v}(!A_1), \dots, \pValue{v}(!A_n)).
+    \]
+  \end{enumerate}
+\end{defn}
+
+\begin{defn}[खरा उतरना]
+\ollabel{defn:satisfaction} !!^{formula}~$!A$ !![obl]{valuation}~$\pAssign{v}$ पर तभी और सिर्फ तभी \emph{खरा उतरता}
+  (satisfied) है, $\pSat{v}{!A}[\Log L]$, जब $\pValue{v}(!A)[\Log L] \in V^+$, जहाँ $V^+$ लॉजिक~$\Log L$ की सच गिनी
+  जाने वाली वैल्युओं का सेट है।
+
+  $\pSat/{v}{!A}[\Log L]$ लिखने का मतलब है ``$\pSat{v}{!A}[\Log L]$ नहीं''। अगर $\Gamma$ !![obl]{formula}s का सेट
+  है, तो $\pSat{v}{\Gamma}[\Log L]$ तभी और सिर्फ तभी जब हर~$!A \in \Gamma$ के लिए $\pSat{v}{!A}[\Log L]$।
+\end{defn}
+
+\end{document}

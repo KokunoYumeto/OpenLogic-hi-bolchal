@@ -1,0 +1,200 @@
+% Part: turing-machines 
+% Chapter: undecidability 
+% Section: verification
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[hi-bolchal]{tur}{und}{ver}
+\olsection{क्या वाक्य सचमुच मशीन का हाल बताता है?}
+
+\begin{explain}
+हमारा तरीका काम करता है या नहीं, यह जाँचने के लिए हमें दो बातें साबित करनी हैं। पहले यह दिखाना है कि अगर $M$ इनपुट~$w$ पर रुकती है, तो $!T(M, w) \lif !E(M, w)$ वैलिड है। फिर यही बात उल्टी दिशा में दिखानी है: अगर $!T(M, w) \lif !E(M, w)$ वैलिड है, तो इनपुट~$w$ पर चलाने से $M$ सचमुच कभी न कभी रुकती है।
+
+दोनों को साबित करने की रणनीति बिल्कुल अलग-अलग है। पहले नतीजे के लिए हमें दिखाना है कि फर्स्ट-ऑर्डर लॉजिक का एक !!a{sentence} (यानी $!T(M, w) \lif !E(M, w)$) वैलिड है। इसका सबसे आसान तरीका है एक !!a{derivation} दे देना। लेकिन हमारे सबूत को हर $M$ और हर $w$ के लिए चलना है। इसलिए ऐसा नहीं है कि एक ही !!{sentence} का !!a{derivation} देना है; ऐसे वाक्य तो अनंत हैं। तो हम ज़्यादा से ज़्यादा यही कर सकते हैं कि इंडक्शन से साबित करें कि $M$ और~$w$ चाहे जैसे हों, और इनपुट~$w$ पर रुकने में $M$ को चाहे जितने कदम लगें, $!T(M, w) \lif !E(M, w)$ का कोई न कोई !!a{derivation} होगा।
+
+ज़ाहिर है, हमारा इंडक्शन इस पर चलेगा कि रुकने वाली पूरी हालत (halting configuration) तक पहुँचने में $M$ कितने कदम लेती है। इंडक्शन वाले सबूत में हम दिखाएँगे कि इनपुट~$w$ पर $M$ की चाल के हर कदम~$n$ के लिए $!T(M, w) \Entails !C(M, w, n)$, जहाँ $!C(M, w, n)$ सही-सही बताता है कि~$w$ पर चलाने से~$n$ कदमों के बाद $M$ की पूरी हालत क्या है। अब मान लीजिए $M$ इनपुट~$w$ पर $n$ कदमों के बाद रुकती है। तब तो
+$!C(M, w, n)$ एक रुकने वाली पूरी हालत बताएगा। हम यह भी दिखाएँगे कि जब भी $!C(M, w, n)$ कोई रुकने वाली पूरी हालत बताता हो, तब $!C(M, w, n) \Entails !E(M, w)$ होता है। तो अगर $M$ इनपुट~$w$ पर रुकती है, तो किसी~$n$ के लिए $n$~कदमों के बाद $M$ रुकने वाली पूरी हालत में होगी। इसलिए $!T(M, w) \Entails !C(M, w, n)$, जहाँ $!C(M, w, n)$ एक रुकने वाली पूरी हालत बताता है। और तब $!C(M, w, n) \Entails
+!E(M, w)$ है, इसलिए हमें $!T(M, w) \Entails !E(M, w)$ मिलता है, यानी $\Entails !T(M, w) \lif !E(M, w)$।
+
+उल्टी दिशा के लिए रणनीति बिल्कुल दूसरी है। यहाँ हम मानते हैं कि $\Entails !T(M, w) \lif !E(M, w)$, और साबित करना है कि $M$ इनपुट~$w$ पर रुकती है। जो माना है, उससे निकलता है कि $!T(M, w) \Entails !E(M, w)$, यानी जिस भी !!{structure} में $!T(M, w)$ सच है, उसमें $!E(M, w)$ भी सच है। तो हम एक ऐसा !!a{structure}~$\Struct{M}$ बताएँगे जिसमें $!T(M, w)$ सच हो: उसका डोमेन $\Nat$ होगा, और सारे $\Obj Q_q$ और
+$\Obj S_\sigma$ का मतलब इनपुट~$w$ पर~$M$ की चाल की पूरी हालतों से तय होगा। जैसे, $\Sat{M}{\Obj Q_q(\num{m}, \num{n})}$ तभी और सिर्फ तभी जब $T$ को इनपुट~$w$ पर $n$ कदम चलाने के बाद वह स्टेट~$q$ में हो और खाने~$m$ को देख रही हो। अब हमने माना है कि $!T(M, w) \Entails !E(M, w)$, और स्ट्रक्चर जिस तरह बना है, उससे $\Sat{M}{!T(M, w)}$ है, इसलिए $\Sat{M}{!E(M, w)}$ है। लेकिन $\Sat{M}{!E(M, w)}$ तभी और सिर्फ
+तभी होता है जब ऐसा कोई $n \in \Domain{M} = \Nat$ हो कि इनपुट~$w$ पर चलाने से~$n$ कदमों के बाद $M$ रुकने वाली पूरी हालत में हो।
+\end{explain}
+
+\begin{defn}
+मान लीजिए $!C(M, w, n)$ यह !!{sentence} है:
+\[ 
+\Obj Q_q(\num{m}, \num{n}) \land \Obj S_{\sigma_0}(\num{0}, \num{n})
+\land \dots \land \Obj S_{\sigma_k}(\num{k}, \num{n}) \land
+\lforall[x][(\num{k} < x \lif \Obj S_\TMblank(x, \num{n}))]
+\]
+जहाँ $q$ वह स्टेट है जिसमें $M$ पल~$n$ पर है, पल~$n$ पर $M$ खाने~$m$ को देख रही है, $0 \le i \le k$ के लिए पल~$n$ पर खाने~$i$ में सिंबल~$\sigma_i$ है, और $k$ इन दोनों में से जो बड़ा हो, वह है: पल~$0$ पर टेप का सबसे दायाँ खाना जो खाली नहीं है, या वह सबसे दायाँ खाना जिस पर $n$ कदमों में हेड जा चुका है।
+\end{defn}
+
+\begin{lem}\ollabel{lem:halt-config-implies-halt}
+अगर इनपुट~$w$ पर चलाने से $n$ कदमों के बाद $M$ रुकने वाली पूरी हालत में है, तो $!C(M, w, n) \Entails !E(M, w)$।
+\end{lem}
+
+\begin{proof}
+मान लीजिए $M$ इनपुट~$w$ पर $n$ कदमों के बाद रुकती है। तब कोई स्टेट~$q$, कोई खाना~$m$ और कोई सिंबल~$\sigma$ ऐसे हैं कि:
+\begin{enumerate}
+\item $n$ कदमों के बाद $M$ स्टेट~$q$ में है और खाने~$m$ को देख रही है, जिसमें~$\sigma$ लिखा है।
+\item ट्रांज़िशन फंक्शन $\delta(q, \sigma)$ की वैल्यू नहीं है।
+\end{enumerate}
+$!C(M, w, n)$ इसी पूरी हालत का ब्योरा है, और उसमें $\Obj Q_{q}(\num{m}, \num{n})$ और $\Obj S_{\sigma}(\num{m}, \num{n})$ वाले हिस्से होंगे। इन दोनों हिस्सों को मिलाकर $!E(M, w)$ मिलता है:
+\[
+\lexists[x][\lexists[y][(\bigvee_{\tuple{q, \sigma} \in
+      X}(\Obj Q_q(x, y) \land \Obj S_\sigma(x, y)))]]
+\]
+क्योंकि $\Obj Q_{q'}(\num{m}, \num{n}) \land S_{\sigma'}(\num{m}, \num{n}) \Entails \bigvee_{\tuple{q, \sigma} \in X} (\Obj Q_q(\num{m}, \num{n}) \land \Obj S_{\sigma}(\num{m}, \num{n}))$ है, और इसकी वजह यह है कि $\tuple{q',\sigma'} \in X$।
+\end{proof}
+
+\begin{explain}
+तो अगर $M$ इनपुट $w$ पर रुकती है, तो ऐसा कोई~$n$ है कि $!C(M, w, n) \Entails !E(M,w)$। अब हम दिखाएँगे कि पल~$n$ कोई भी हो, $!T(M, w) \Entails !C(M, w, n)$।
+\end{explain}
+
+\begin{lem}
+\ollabel{lem:config}
+हर $n$ के लिए, अगर $n$ कदमों के बाद $M$ रुकी नहीं है, तो $!T(M, w) \Entails !C(M, w, n)$।
+\end{lem}
+
+\begin{proof}
+पहला कदम (induction basis): अगर $n = 0$ है, तो $!C(M, w, 0)$ के ``और'' वाले सारे हिस्से $!T(M, w)$ के भी हिस्से हैं, इसलिए वह उसका लॉजिकल नतीजा है।
+
+इंडक्शन का असंपशन (inductive hypothesis): अगर $M$ अपने $n$-वें कदम से पहले रुकी नहीं है, तो $!T(M,w) \Entails !C(M, w, n)$। हमें दिखाना है कि $!T(M, w) \Entails !C(M, w, n+1)$ (जब तक $!C(M, w, n)$ किसी रुकने वाली पूरी हालत को न बताता हो)।
+
+मान लीजिए $n > 0$ है, और $w$ पर चलाने से $n$ कदमों के बाद $M$ स्टेट~$q$ में है और खाने~$m$ को देख रही है। $M$ अपने $n$ कदमों के बाद रुकती नहीं, इसलिए~$M$ के प्रोग्राम में इन तीन में से किसी एक शक्ल का निर्देश ज़रूर होगा:
+
+\begin{enumerate}
+\item \ollabel{right} $\delta(q, \sigma) = \tuple{q', \sigma', \TMright}$
+
+\item \ollabel{left} $\delta(q, \sigma) = \tuple{q', \sigma', \TMleft}$
+
+\item \ollabel{stay} $\delta(q, \sigma) = \tuple{q', \sigma', \TMstay}$
+\end{enumerate}
+
+इन तीनों केसों को हम एक-एक करके देखेंगे।
+
+\begin{enumerate}
+\item मान लीजिए~\olref{right} की शक्ल का निर्देश है। \olref[rep]{defn:tm-descr}\olref[rep]{rep-right} से इसका मतलब है कि
+\begin{align*} 
+& \lforall[x][\lforall[y][((\Obj Q_{q}(x,
+  y) \land \Obj S_\sigma(x, y)) \lif {}]]\\
+& \qquad (\Obj Q_{q'}(x',
+  y') \land \Obj S_{\sigma'}(x, y') \land !A(x, y)))  
+\intertext{वाक्य $!T(M,w)$ का एक ``और'' वाला हिस्सा है। इससे यह !!{sentence} निकलता है (``हर'' का एक नमूना, universal instantiation: $x$ की जगह $\num{m}$ और~$y$ की जगह $\num{n}$):}
+& (\Obj Q_{q}(\num{m}, \num{n}) \land \Obj S_{\sigma}(\num{m},
+\num{n})) \lif {}\\
+& \qquad (\Obj Q_{q'}(\num{m}', \num{n}') \land
+\Obj S_{\sigma'}(\num{m}, \num{n}') \land !A(\num{m}, \num{n})).
+\intertext{इंडक्शन के असंपशन से $!T(M, w) \Entails !C(M, w, n)$, यानी}
+& \Obj Q_q(\num{m}, \num{n}) \land \Obj S_{\sigma_0}(\num{0}, \num{n})
+\land \dots \land \Obj S_{\sigma_k}(\num{k}, \num{n}) \land \\
+& \qquad\lforall[x][(\num{k} < x \lif \Obj S_\TMblank(x, \num{n}))]\\
+\intertext{$n$ कदमों के बाद टेप के खाने~$m$ में~$\sigma$ है, इसलिए वहाँ वाला हिस्सा~$\Obj S_\sigma(\num{m}, \num{n})$ है, और इससे मिलता है:}
+& \Obj Q_{q}(\num{m}, \num{n}) \land \Obj S_{\sigma}(\num{m},
+   \num{n})
+\intertext{अब हमें मिलता है}
+& \Obj Q_{q'}(\num{m}', \num{n}') \land \Obj S_{\sigma'}(\num{m},
+  \num{n}') \land {}\\
+& \qquad\Obj S_{\sigma_0}(\num{0}, \num{n}') \land \dots \land
+  \Obj S_{\sigma_k}(\num{k}, \num{n}') \land {}\\
+& \qquad \lforall[x][(\num{k} < x \lif \Obj S_\TMblank(x, \num{n}'))]
+\end{align*}
+और यह इस तरह: पहली लाइन पिछले कंडीशनल के दूसरे हिस्से से, मोडस पोनेंस के ज़रिए, सीधे निकल आती है। बीच वाली लाइन में $\Obj S_{\sigma_m}(\num{m},\num{n}')$ नहीं है, और उसका हर हिस्सा~$!C(M, w, n)$ के उसी जगह वाले हिस्से और $!A(\num{m}, \num{n})$ को मिलाकर निकलता है।
+
+अगर $m < k$ है, तो $!T(M,w) \Proves \num{m} < \num {k}$ (\olref[rep]{prop:mlessk}), और~$<$ के ट्रांज़िटिव होने से हमें $\lforall[x][(\num{k} < x \lif \num{m} < x)]$ मिलता है। अगर $m = k$ है, तो $\lforall[x][(\num{k} < x \lif \num{m} < x)]$ सिर्फ लॉजिक से ही निकल आता है। तब आखिरी लाइन इन तीन से निकलती है: $!C(M, w, n)$ का उसी जगह वाला हिस्सा, $\lforall[x][(\num{k} < x \lif \num{m} < x)]$, और $!A(\num{m},
+\num{n})$। अगर $m<k$ है, तो यही $!C(M, w, n+1)$ है।
+
+अब मान लीजिए $m=k$। तब $n+1$ कदमों के बाद हेड खाने~$k+1$ पर भी जा चुका है, और अब वही सबसे दायाँ खाना है जिस पर हेड गया है। इसलिए $!C(M, w, n+1)$ में एक नया हिस्सा है, $\Obj S_\TMblank(\num{k}',\num{n}')$, और उसका आखिरी हिस्सा $\lforall[x][(\num{k}' < x \lif \Obj S_\TMblank(x, \num{n}'))]$ है। हमें जाँचना है कि ये दो !!{sentence}s भी निकल आते हैं।
+
+$\lforall[x][(\num{k} < x \lif \Obj S_\TMblank(x, \num{n}'))]$ हमें पहले ही मिल चुका है। खास तौर पर, इससे $\num{k} < \num{k}' \lif \Obj S_\TMblank(\num{k}', \num{n}')$ मिलता है। एक्सियम $\lforall[x][x < x']$ से $\num{k} < \num{k}'$ मिलता है। और मोडस पोनेंस से $\Obj S_\TMblank(\num{k}',\num{n}')$ मिल जाता है।
+
+और $!T(M,w) \Proves \num{k} < \num{k}'$ है, इसलिए~$<$ के ट्रांज़िटिव होने वाले एक्सियम से $\lforall[x][(\num{k}' < x \lif \Obj S_\TMblank(x, \num{n}'))]$ भी मिल जाता है। (इसकी जाँच हम सवालों के लिए छोड़ते हैं।)
+
+\item मान लीजिए~\olref{left} की शक्ल का निर्देश है। तब \olref[rep]{defn:tm-descr}\olref[rep]{rep-left} से
+\begin{align*} 
+& \lforall[x][\lforall[y][((\Obj Q_{q}(x', y) \land \Obj
+    S_{\sigma}(x', y)) \lif {}]]\\
+& \qquad (\Obj Q_{q'}(x, y') \land \Obj
+  S_{\sigma'}(x', y') \land !A(x, y))) \land {}\\
+& \lforall[y][((\Obj Q_{q_i}(\num{0}, y) \land \Obj S_{\sigma}(\num{0},
+    y)) \lif {}]\\
+& \qquad (\Obj Q_{q_j}(\num{0}, y') \land \Obj S_{\sigma'}(\num{0}, y')
+  \land !A(\num{0}, y)))
+\intertext{वाक्य $!T(M,w)$ का एक ``और'' वाला हिस्सा है। अगर $m>0$ है, तो मान लीजिए $l = m - 1$ (यानी $m = l+1$)। ऊपर के !!{sentence} के पहले हिस्से से यह निकलता है:}
+& (\Obj Q_{q}(\num{l}', \num{n}) \land \Obj S_{\sigma}(\num{l}', \num{n}))
+\lif {} \\
+& \qquad (\Obj Q_{q'}(\num{l}, \num{n}') \land \Obj S_{\sigma'}(\num{l}',
+\num{n}') \land !A(\num{l}, \num{n}))
+\intertext{नहीं तो मान लीजिए $l = m = 0$, और यह !!{sentence} देखिए, जो दूसरे हिस्से से निकलता है:}
+& ((\Obj Q_{q_i}(\num{0}, \num{n}) \land \Obj S_{\sigma}(\num{0}, \num{n})) \lif {}\\
+& \qquad   (\Obj Q_{q_j}(\num{0}, \num{n}') \land \Obj S_{\sigma'}(\num{0}, \num{n}') \land
+!A(\num{0}, \num{n}))) 
+\intertext{दोनों में से किसी भी वाक्य से निकलता है}
+&  \Obj Q_{q'}(\num{l}, \num{n}') \land \Obj S_{\sigma'}(\num{m},
+  \num{n}') \land {}\\
+&\qquad  \Obj S_{\sigma_0}(\num{0}, \num{n}')\land \dots \land
+  \Obj S_{\sigma_k}(\num{k}, \num{n}')  \land {} \\
+& \qquad  \lforall[x][(\num{k} < x
+  \lif \Obj S_\TMblank(x, \num{n}'))]
+\end{align*}
+जैसे पहले हुआ था। (ध्यान दीजिए कि पहले केस में $\num{l}' \ident \num{l+1} \ident \num{m}$ है और दूसरे केस में $\num{l} \ident \num{0}$।) लेकिन यही तो $!C(M, w, n+1)$ है।
+
+\item केस \olref{stay} आपके लिए छोड़ा है।
+\end{enumerate}
+हमने दिखा दिया कि हर~$n$ के लिए $!T(M, w) \Entails !C(M, w, n)$।
+\end{proof}
+
+\begin{prob}
+\olref[tur][und][ver]{lem:config} के सबूत का केस~\olref[tur][und][ver]{stay} पूरा कीजिए।
+\end{prob}
+
+\begin{prob}
+$\Obj S_{\sigma_i}(\num{i}, \num{n})$ और $!A(m, n)$ से $\Obj S_{\sigma_i}(\num{i}, \num{n}')$ का !!a{derivation} दीजिए (यह मानकर कि $i \neq m$ है, यानी या तो $i < m$ या $m < i$)।
+\end{prob}
+
+\begin{prob}
+$\lforall[x][(\num{k} < x \lif \Obj S_\TMblank(x, \num{n}'))]$, $\lforall[x][x < x']$ और $\lforall[x][\lforall[y][\lforall[z][ ((x < y \land y < z) \lif x < z)]]]$ से $\lforall[x][(\num{k}' < x \lif \Obj S_\TMblank(x, \num{n}'))]$ का !!a{derivation} दीजिए।
+\end{prob}
+
+
+\begin{lem}
+\ollabel{lem:valid-if-halt}
+अगर $M$ इनपुट~$w$ पर रुकती है, तो $!T(M, w) \lif !E(M, w)$ वैलिड है।
+\end{lem}
+
+\begin{proof}
+\olref{lem:config} से हम जानते हैं कि पल~$n$ कोई भी हो, पल~$n$ पर $M$ की पूरी हालत का ब्योरा, यानी~$!C(M, w, n)$, वाक्य~$!T(M, w)$ का लॉजिकल नतीजा है। मान लीजिए $M$ ठीक $k$ कदमों के बाद रुकती है। उस वक्त वह किसी~$m \in \Nat$ के लिए खाने~$m$ को देख रही होगी। तब मशीन~$M$ की एक रुकने वाली पूरी हालत $!C(M, w, k)$ से बयान होती है, यानी उसके ``और'' वाले हिस्सों में $\Obj Q_q(\num{m}, \num{k})$ और $\Obj S_\sigma(\num{m}, \num{k})$ दोनों हैं,
+और $\delta(q,\sigma)$ की वैल्यू नहीं है। इसलिए \olref{lem:halt-config-implies-halt} से $!C(M, w, k) \Entails !E(M, w)$। लेकिन $!T(M, w) \Entails !C(M, w, k)$ है, इसलिए $!T(M, w) \Entails !E(M, w)$ मिलता है, और इसलिए $!T(M, w) \lif !E(M, w)$ वैलिड है।
+\end{proof}
+
+
+\begin{explain}
+अपने दावे की जाँच पूरी करने के लिए हमें दूसरी तरफ की बात भी साबित करनी है: अगर $!T(M, w) \lif !E(M, w)$ वैलिड है, तो इनपुट~$w$ पर चलाने से $M$ सचमुच रुकती है।
+\end{explain}
+
+\begin{lem}
+\ollabel{lem:halt-if-valid}
+अगर $\Entails !T(M, w) \lif !E(M, w)$, तो $M$ इनपुट~$w$ पर रुकती है।
+\end{lem}
+
+\begin{proof}
+भाषा $\Lang L_M$ का वह !!{structure}~$\Struct M$ देखिए जिसका डोमेन~$\Nat$ है, और जिसमें $\Obj 0$ का मतलब~$0$ है, $\prime$ का मतलब अगला नंबर देने वाला फंक्शन, और $<$ का मतलब ``से छोटा'' वाला रिलेशन। प्रेडिकेट $\Obj Q_q$ और~$\Obj S_\sigma$ का मतलब उसमें यह है:
+\begin{align*}
+  \Assign{\Obj Q_q}{M} & =
+\Setabs{\tuple{m, n}}{\begin{array}{ll}\text{इनपुट~$w$ पर चलाने से, $n$ कदमों के बाद}\\ \text{$M$ स्टेट $q$ में है और खाने~$m$ को देख रही है}\end{array}} \\
+\Assign{\Obj S_\sigma}{M} & = \Setabs{\tuple{m, n}}{\begin{array}{ll}
+\text{इनपुट~$w$ पर चलाने से, $n$ कदमों के बाद}\\ \text{$M$ के खाने~$m$ में सिंबल~$\sigma$ है}\end{array}}
+\end{align*}
+दूसरे शब्दों में, हम !!{structure}~$\Struct{M}$ को ऐसे बनाते हैं कि वह बताए कि इनपुट~$w$ पर चलाने से $M$ एक-एक कदम पर सचमुच क्या करती है। साफ है कि $\Sat{M}{!T(M, w)}$। अगर $\Entails !T(M, w) \lif !E(M, w)$ है, तो $\Sat{M}{!E(M, w)}$ भी है, यानी
+\[
+\Sat{M}{\lexists[x][\lexists[y][(\bigvee_{\tuple{q, \sigma} \in
+      X}(\Obj Q_q(x, y) \land \Obj S_\sigma(x, y)))]]}.
+\]
+$\Domain{M} = \Nat$ है, इसलिए ऐसे $m$, $n \in \Nat$ ज़रूर होंगे कि किसी~$q$ और~$\sigma$ के लिए $\Sat{M}{\Obj Q_q(\num{m}, \num{n}) \land \Obj S_\sigma(\num{m}, \num{n})}$ हो और $\delta(q, \sigma)$ की वैल्यू न हो। स्ट्रक्चर~$\Struct M$ की परिभाषा से इसका मतलब यह है कि इनपुट~$w$ पर चलाने से~$n$ कदमों के बाद $M$ स्टेट~$q$ में है और सिंबल~$\sigma$ पढ़ रही है, और वहाँ ट्रांज़िशन फंक्शन की वैल्यू नहीं है, यानी $M$ रुक गई है।
+\end{proof}
+
+\end{document}

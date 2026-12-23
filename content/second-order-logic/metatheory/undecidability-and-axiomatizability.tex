@@ -1,0 +1,37 @@
+% Part: second-order-logic
+% Chapter: metatheory
+% Section: undecidability-and-axiomatizability
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[hi-bolchal]{sol}{met}{nax}
+
+\olsection{सेकंड-ऑर्डर लॉजिक एक्सियमेटाइज़ेबल नहीं है}
+
+
+\begin{thm}
+\ollabel{thm:sol-undecidable}
+सेकंड-ऑर्डर लॉजिक अनडिसाइडेबल है।
+\end{thm}
+
+\begin{proof}
+फर्स्ट-ऑर्डर !!{sentence} फर्स्ट-ऑर्डर लॉजिक में तभी और सिर्फ तभी वैलिड है जब वह सेकंड-ऑर्डर लॉजिक में वैलिड हो, और फर्स्ट-ऑर्डर लॉजिक अनडिसाइडेबल है।
+\end{proof}
+
+\begin{thm}
+\ollabel{cor:sol-not-axiomatizable}
+सेकंड-ऑर्डर लॉजिक के लिए ऐसा कोई !!{derivation} सिस्टम नहीं है जो भरोसेमंद भी हो और कंप्लीट भी।
+\end{thm}
+
+\begin{proof}
+मान लीजिए $!A$ अंकगणित की भाषा का !!a{sentence} है। $\Sat{N}{!A}$ तभी और सिर्फ तभी जब $\Th{PA^2} \Entails !A$। मान लीजिए $!P$ वह वाक्य है जो~$\Th{PA^2}$ के नौ एक्सियमों को ``और'' से जोड़ने पर बनता है। $\Th{PA^2} \Entails !A$ तभी और सिर्फ तभी जब $\Entails !P \lif
+!A$, यानी $\Sat{M}{!P \lif !A}$। अब !!{sentence} $\lforall[z][\lforall[u][\lforall[u'][\lforall[u''][\lforall[L][(!P' \lif !A')]]]]]$ को देखिए। वह इस तरह बनता है: $\Obj{0}$ की जगह $z$ रखिए, $\prime$ की जगह एक जगह वाला फंक्शन वेरिएबल $u$, $+$ और $\times$ की जगह दो जगहों वाले फंक्शन वेरिएबल, इसी क्रम में $u'$ और $u''$, और $<$ की जगह दो जगहों वाला रिलेशन वेरिएबल~$L$; और फिर इन सब पर आगे ``हर'' लगा दीजिए। यह खालिस
+सेकंड-ऑर्डर लॉजिक का वैलिड वाक्य है, तभी और सिर्फ तभी जब शुरू वाला वाक्य वैलिड था। और शुरू वाला वाक्य वैलिड है, $\Th{PA^2} \Entails !A$, और $\Sat{N}{!A}$, ये तीनों एक ही बात हैं। इस तरह, अगर सेकंड-ऑर्डर लॉजिक के लिए कोई ऐसा डेरिवेशन सिस्टम होता जो भरोसेमंद और कंप्लीट हो, तो उसके सहारे हम~$\Struct{N}$ में सच !![obl]{sentence}s की एक कंप्यूटेबल लिस्ट $f\colon \Nat \to \Sent[L_A]$ बना लेते। यह फंक्शन~$\Th{Q}$
+में किसी फर्स्ट-ऑर्डर फॉर्मूले~$!B_f(x, y)$ से दर्शाया जा सकता। तब !!{formula}~$\lexists[x][!B_f(x, y)]$ उन फर्स्ट-ऑर्डर !![obl]{sentence}s का सेट बता देता जो~$\Struct{N}$ में सच हैं, और यह टार्स्की की थ्योरम से टकराता है।
+\end{proof}
+
+
+
+\end{document}

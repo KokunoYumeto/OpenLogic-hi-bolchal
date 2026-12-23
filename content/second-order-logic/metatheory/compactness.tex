@@ -1,0 +1,53 @@
+% Part: second-order-logic
+% Chapter: metatheory
+% Section: compactness
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[hi-bolchal]{sol}{met}{com}
+
+\olsection{सेकंड-ऑर्डर लॉजिक कॉम्पैक्ट नहीं है}
+
+\begin{explain}
+वाक्यों के सेट~$\Gamma$ को हम \emph{फाइनाइट हिस्सों में खरा उतर सकने वाला} (finitely satisfiable) कहेंगे, अगर उसका हर फाइनाइट सबसेट खरा उतर सकता हो। फर्स्ट-ऑर्डर लॉजिक में यह गुण है: अगर !![obl]{sentence}s का सेट~$\Gamma$ फाइनाइट हिस्सों में खरा उतर सकता है, तो वह पूरा भी खरा उतर सकता है। इस गुण को \emph{कॉम्पैक्टनेस} (compactness) कहते हैं। यही बात लॉजिकल नतीजे के सहारे यूँ भी कही जा सकती है: अगर $\Gamma \Entails
+!A$, तो किसी फाइनाइट सबसेट~$\Gamma_0 \subseteq \Gamma$ के लिए भी $\Gamma_0 \Entails
+!A$ है। इस रूप में यह कंप्लीटनेस थ्योरम से तुरंत निकल आती है: अगर $\Gamma \Entails !A$, तो कंप्लीटनेस से $\Gamma \Proves !A$। लेकिन किसी भी !![obl]{derivation} में~$\Gamma$ के जो !!{sentence}s काम आते हैं, उनकी गिनती फाइनाइट ही होती है।
+
+सेकंड-ऑर्डर लॉजिक के लिए कॉम्पैक्टनेस सच नहीं है। सेकंड-ऑर्डर !![obl]{sentence}s के ऐसे सेट हैं जो फाइनाइट हिस्सों में तो खरे उतर सकते हैं, लेकिन पूरे खरे नहीं उतर सकते; और ऐसे भी जिनका लॉजिकल नतीजा कोई~$!A$ है, लेकिन~$!A$ उनके किसी भी फाइनाइट सबसेट का नतीजा नहीं है।  
+\end{explain}
+
+
+\begin{thm}
+\ollabel{thm:sol-undecidable}
+सेकंड-ऑर्डर लॉजिक कॉम्पैक्ट नहीं है।
+\end{thm}
+
+\begin{proof}
+याद कीजिए कि यह वाक्य 
+\[
+\fn{Inf} \ident \lexists[u][(\lforall[x][\lforall[y][(\eq[u(x)][u(y)]
+      \lif \eq[x][y])]] \land \lexists[y][\lforall[x][\eq/[y][u(x)]]])]
+\]
+किसी !![obl]{structure} में तभी और सिर्फ तभी सच है जब उसका डोमेन अनंत हो। मान लीजिए $!A^{\ge n}$ ऐसा वाक्य है जो कहता है कि डोमेन में कम से कम $n$ !!{element}s हैं, जैसे
+\[
+!A^{\ge n} \ident \lexists[x_1][\dots\lexists[x_n][(\eq/[x_1][x_2]
+    \land \eq/[x_1][x_3] \land \dots \land \eq/[x_{n-1}][x_n])]].
+\]
+!![obl]{sentence}s का यह सेट देखिए:
+\[
+\Gamma = \{\lnot \fn{Inf}, !A^{\ge 1}, !A^{\ge 2}, !A^{\ge 3}, \dots\}.
+\]
+यह फाइनाइट हिस्सों में खरा उतर सकता है। वजह यह है कि हर फाइनाइट सबसेट~$\Gamma_0
+\subseteq \Gamma$ के लिए ऐसा कोई $k$ है कि $!A^{\ge k} \in \Gamma$ है, लेकिन $n>k$ के लिए कोई भी $!A^{\ge n}
+\in \Gamma$ नहीं है। अगर $\Domain{M}$ में $k$ !!{element}s हैं, तो $\Sat{M}{\Gamma_0}$। लेकिन पूरा $\Gamma$ खरा नहीं उतर सकता: अगर $\Sat{M}{\lnot \fn{Inf}}$, तो $\Domain{M}$ फाइनाइट ही होगा, मान लीजिए साइज़~$k$ का। तब $\Sat/{M}{!A^{\ge k+1}}$।
+\end{proof}
+
+\begin{prob}
+सेट~$\Gamma$ और !!{sentence}~$!A$ का ऐसा एक उदाहरण दीजिए कि $\Gamma \Entails !A$ हो, लेकिन हर फाइनाइट सबसेट~$\Gamma_0 \subseteq
+\Gamma$ के लिए $\Gamma_0 \Entails/ !A$ हो।
+\end{prob}
+
+
+\end{document}

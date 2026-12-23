@@ -1,0 +1,25 @@
+% Part: lambda-calculus
+% Chapter: introduction
+% Section: composition
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[hi-bolchal]{lam}{int}{com}
+\olsection{\usetoken{S}{lambda definable} फंक्शन कंपोज़िशन के तहत बंद हैं}
+
+\begin{lem}
+!!{lambda definable} फंक्शन कंपोज़िशन के तहत बंद हैं।
+\end{lem}
+
+\begin{proof}
+मान लीजिए फंक्शन $f$ इन फंक्शनों के कंपोज़िशन से बना है: $h$, $g_0,$ \dots,~$g_{k-1}$। यह भी मान लीजिए कि $h$, $g_0$, \dots,~$g_{k-1}$ इसी क्रम में टर्म $H$, $G_0$, \dots,~$G_{k-1}$ से लैम्ब्डा में लिखे जाते हैं। हमें ऐसा टर्म~$F$ ढूँढना है जिससे~$f$ लैम्ब्डा में लिखा जाए। लेकिन~$F$ तो हम सीधे-सीधे यही रख सकते हैं:
+\[
+F(x_0, \dots, x_{l-1}) = H(G_0(x_0, \dots, x_{l-1}),
+\dots, G_{k-1}(x_0, \dots, x_{l-1})).
+\]
+दूसरे शब्दों में, कंपोज़िशन लिखने के लिए लैम्ब्डा कैलकुलस की भाषा खूब जमती है।
+\end{proof}
+
+\end{document}

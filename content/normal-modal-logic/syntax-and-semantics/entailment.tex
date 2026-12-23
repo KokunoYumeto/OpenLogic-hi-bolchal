@@ -1,0 +1,71 @@
+% Part: normal-modal-logic
+% Chapter: syntax-and-semantics
+% Section: entailment
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[hi-bolchal]{nml}{syn}{ent}
+
+\olsection{लॉजिकल नतीजा}
+
+\begin{explain}
+  किसी दुनिया में सच होने की परिभाषा मिल गई, तो अब हम यह भी तय कर सकते हैं कि कौन-सा !!{formula} किसका लॉजिकल नतीजा
+  (entailment) है। !![obl]{formula}~$!B$ का लॉजिकल नतीजा~$!A$ तभी और सिर्फ तभी है जब ऐसा हो: जब भी $!B$ सच हो, तब
+  $!A$ भी सच हो। यहाँ ``जब भी'' में दो बातें एक साथ हैं: ``मॉडल चाहे कोई भी लें'', और ``उस मॉडल की दुनिया चाहे कोई
+  भी लें''।
+\end{explain}
+
+\begin{defn}
+  मान लीजिए $\Gamma$ !![obl]{formula}s का सेट है और $!A$ एक !!{formula}। $!A$ सेट~$\Gamma$ का \emph{लॉजिकल नतीजा}
+  है, सिंबलों में $\Gamma \Entails !A$, तभी और सिर्फ तभी जब हर मॉडल $\mModel{M} = \tuple{W, R, V}$ और हर दुनिया
+  $w \in W$ के लिए यह सही हो: अगर हर $!B \in \Gamma$ के लिए $\mSat{M}{!B}[w]$, तो $\mSat{M}{!A}[w]$। अगर
+  $\Gamma$ में एक ही !!{formula}~$!B$ हो, तो हम $!B \Entails !A$ लिखते हैं।
+\end{defn}
+
+\begin{ex}
+  एक !!{formula} दूसरे का लॉजिकल नतीजा है, यह दिखाने के लिए हमें $\mSat{M}{}[w]$ की परिभाषा के सहारे सारे मॉडलों के
+  बारे में दलील देनी पड़ती है। जैसे, $p \lif \Diamond p \Entails \Box\lnot p \lif \lnot p$ दिखाने के लिए हम यह
+  दलील दे सकते हैं: कोई मॉडल $\mModel{M} = \tuple{W, R, V}$ और कोई $w \in W$ लीजिए, और मान लीजिए
+  $\mSat{M}{p \lif \Diamond p}[w]$। हमें दिखाना है कि $\mSat{M}{\Box\lnot p \lif \lnot p}[w]$। मान लीजिए ऐसा
+  नहीं है। तब $\mSat{M}{\Box\lnot p}[w]$, और $\mSat/{M}{\lnot p}[w]$। $\mSat/{M}{\lnot p}[w]$ है, इसलिए
+  $\mSat{M}{p}[w]$। हमने माना है कि $\mSat{M}{p \lif \Diamond p}[w]$, इसलिए $\mSat{M}{\Diamond p}[w]$। अब
+  $\mSat{M}{\Diamond p}[w]$ की परिभाषा से $Rww'$ वाला कोई ऐसा $w'$ है जिसके लिए $\mSat{M}{p}[w']$। लेकिन
+  $\mSat{M}{\Box \lnot p}[w]$ भी है, इसलिए $\mSat{M}{\lnot p}[w']$, और यह टकराव है।
+
+  एक !!{formula}~$!A$ दूसरे !![obl]{formula}~$!B$ का लॉजिकल नतीजा नहीं है, यह दिखाने के लिए हमें इसकी काट
+  (counterexample) देनी पड़ती है। यानी ऐसा मॉडल $\mModel{M} = \tuple{W, R, V}$, जिसके बारे में हम दिखाएँ कि उसकी
+  किसी दुनिया~$w \in W$ में $\mSat{M}{!B}[w]$ है लेकिन $\mSat/{M}{!A}[w]$। चलिए, दिखाते हैं कि
+  $p \lif \Diamond p \Entails/ \Box p \lif p$। \olref{fig:counterex} वाला मॉडल देखिए। यहाँ
+  $\mSat{M}{\Diamond p}[w_1]$ है, और इसलिए $\mSat{M}{p \lif \Diamond p}[w_1]$। लेकिन
+  $\mSat{M}{\Box p}[w_1]$ है और $\mSat/{M}{p}[w_1]$, इसलिए $\mSat/{M}{\Box p \lif p}[w_1]$।
+  \begin{figure}
+  \begin{center}
+    \begin{tikzpicture}[modal]
+      \node[world] (w1) [label=right:\mFalse{p}]{$w_1$}; 
+      \node[world] (w2) [label=right:\mTrue{p}, above left=of w1]{$w_2$}; 
+      \node[world] (w3) [label=right:\mTrue{p}, above right=of w1] {$w_3$};
+      \draw[->] (w1) to (w2);
+      \draw[->] (w1) to (w3);
+    \end{tikzpicture}
+  \end{center}
+  \caption{$p \lif \Diamond p \Entails \Box p \lif p$ की काट।}
+  \ollabel{fig:counterex}
+  \end{figure}
+
+  अक्सर बहुत सीधी-सादी काट से ही काम चल जाता है। मॉडल $\mModel{M'} = \{W', R', V'\}$, जिसमें $W' = \{w\}$,
+  $R' = \emptyset$ और $V'(p) = \emptyset$ है, यह भी एक काट है: $\mSat/{M'}{p}[w]$ है, इसलिए
+  $\mSat{M'}{p \lif \Diamond p}[w]$। और~$w$ से किसी दुनिया तक पहुँच नहीं है, इसलिए $\mSat{M'}{\Box p}[w]$, और इस
+  तरह $\mSat/{M'}{\Box p \lif p}[w]$।
+\end{ex}
+
+\begin{prob}
+  दिखाइए कि $\Box (!A \land !B) \Entails \Box !A$।
+\end{prob}
+
+\begin{prob}
+  दिखाइए कि $\Box (p \lif q) \Entails/ p \lif \Box q$, और यह भी कि $p \lif \Box q \Entails/\Box (p \lif q)$।
+\end{prob}
+
+\end{document}

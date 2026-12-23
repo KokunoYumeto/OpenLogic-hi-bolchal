@@ -1,0 +1,160 @@
+% Part: first-order-logic
+% Chapter: completeness
+% Section: compactness
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\iftag{FOL}
+      {\olfileid[hi-bolchal]{fol}{com}{com}}
+      {\olfileid[hi-bolchal]{pl}{com}{com}}
+
+\olsection{कॉम्पैक्टनेस थ्योरम}
+
+कंप्लीटनेस थ्योरम से निकलने वाली एक अहम बात है कॉम्पैक्टनेस थ्योरम (compactness theorem)। वह कहती है कि अगर !![obl]{sentence}s
+के किसी सेट का हर \emph{फाइनाइट} सबसेट खरा उतर सकता है, तो पूरा सेट भी खरा उतर सकता है, चाहे सेट खुद अनंत ही क्यों न हो। यह बात
+साफ तो बिल्कुल नहीं है। कम से कम पहली नज़र में ऐसा कुछ नहीं दिखता जिससे यह गुंजाइश खत्म हो जाए कि !![obl]{sentence}s के ऐसे अनंत
+सेट हों जिनमें टकराव तो हो, लेकिन वह, यूँ कहिए, पैदा ही इससे होता हो कि वाक्य अनंत हैं। कॉम्पैक्टनेस थ्योरम कहती है कि ऐसा नहीं हो सकता:
+!![obl]{sentence}s का ऐसा कोई अनंत सेट नहीं है जो खुद तो कहीं खरा न उतर सके, पर जिसका हर फाइनाइट सबसेट खरा उतर सके।
+कंप्लीटनेस थ्योरम की तरह इसका भी एक रूप लॉजिकल नतीजे के बारे में है: अगर कोई बात !![obl]{sentence}s के किसी अनंत सेट का लॉजिकल
+नतीजा है, तो वह उसके किसी फाइनाइट सबसेट का भी लॉजिकल नतीजा है।
+
+\begin{defn}
+  !![obl]{formula}s का सेट $\Gamma$ तभी और सिर्फ तभी \emph{फाइनाइट हिस्सों में खरा उतर सकता है}
+  (finitely satisfiable) जब हर फाइनाइट $\Gamma_0 \subseteq \Gamma$ खरा उतर सके।
+\end{defn}
+
+\begin{thm}[कॉम्पैक्टनेस थ्योरम]
+\ollabel{thm:compactness}
+वाक्यों का सेट $\Gamma$ और वाक्य $!A$ चाहे जो हों, ये बातें सही हैं:
+\begin{enumerate}
+  \item $\Gamma \Entails !A$ तभी और सिर्फ तभी जब ऐसा कोई फाइनाइट $\Gamma_0
+    \subseteq \Gamma$ हो कि $\Gamma_0 \Entails !A$।
+  \item $\Gamma$ तभी और सिर्फ तभी खरा उतर सकता है जब वह फाइनाइट हिस्सों में खरा उतर सके।
+\end{enumerate}
+\end{thm}
+
+\begin{proof}
+हम (2) साबित करते हैं। अगर $\Gamma$ खरा उतर सकता है, तो ऐसा कोई
+\iftag{FOL}{!!{structure}~$\Struct{M}$}{!!{valuation}~$\pAssign{v}$} है कि हर $!A \in \Gamma$ के लिए
+$\iftag{FOL}{\Sat{M}}{\pSat{v}}{!A}$। ज़ाहिर है, यही $\iftag{FOL}{\Struct{M}}{\pAssign{v}}$ सेट~$\Gamma$ के हर फाइनाइट
+सबसेट के सारे वाक्यों को भी सच करता है, इसलिए $\Gamma$ फाइनाइट हिस्सों में खरा उतर सकता है।
+
+अब मान लीजिए कि $\Gamma$ फाइनाइट हिस्सों में खरा उतर सकता है। तब हर फाइनाइट सबसेट~$\Gamma_0 \subseteq \Gamma$ खरा उतर सकता
+है। साउंडनेस से
+(\iftag{FOL}{
+  \tagrefs{prfAX/{fol:axd:sou:cor:consistency-soundness},
+    prfSC/{fol:seq:sou:cor:consistency-soundness},
+    prfND/{fol:ntd:sou:cor:consistency-soundness},
+    prfTab/{fol:tab:sou:cor:consistency-soundness}}}{
+  \tagrefs{prfAX/{pl:axd:sou:cor:consistency-soundness},
+    prfSC/{pl:seq:sou:cor:consistency-soundness},
+    prfND/{pl:ntd:sou:cor:consistency-soundness},
+    prfTab/{pl:tab:sou:cor:consistency-soundness}}})
+हर फाइनाइट सबसेट टकराव-मुक्त है। तब
+\iftag{FOL}{
+  \tagrefs{prfAX/{fol:axd:ptn:prop:proves-compact},
+    prfSC/{fol:seq:ptn:prop:proves-compact},
+    prfND/{fol:ntd:ptn:prop:proves-compact},
+    prfTab/{fol:tab:ptn:prop:proves-compact}}}{
+  \tagrefs{prfAX/{pl:axd:ptn:prop:proves-compact},
+    prfSC/{pl:seq:ptn:prop:proves-compact},
+    prfND/{pl:ntd:ptn:prop:proves-compact},
+    prfTab/{pl:tab:ptn:prop:proves-compact}}}
+से खुद $\Gamma$ को भी टकराव-मुक्त होना पड़ेगा। और $\Gamma$~टकराव-मुक्त है, इसलिए कंप्लीटनेस (\olref[cth]{thm:completeness}) से
+वह खरा उतर सकता है।
+\end{proof}
+
+\tagprob{FOL}
+\begin{prob}
+\olref[fol][com][com]{thm:compactness} की बात (1) साबित कीजिए।
+\end{prob}
+\tagendprob
+
+\tagprob{notFOL}
+\begin{prob}
+\olref[pl][com][com]{thm:compactness} की बात (1) साबित कीजिए।
+\end{prob}
+\tagendprob
+
+\iftag{FOL}{
+\begin{ex}
+किसी थ्योरी~$\Gamma$ के हर मॉडल~$\Struct{M}$ में हर टर्म~$t$, ज़ाहिर है, $\Domain{M}$ के किसी !![obl]{element} की तरफ इशारा
+करता है। क्या हम इसकी भी गारंटी दे सकते हैं कि~$\Domain{M}$ के हर !![obl]{element} की तरफ कोई न कोई टर्म इशारा करे? दूसरे शब्दों
+में, क्या ऐसी थ्योरियाँ~$\Gamma$ हैं जिनके सारे मॉडल नामों वाले हों? कॉम्पैक्टनेस थ्योरम दिखाती है कि अगर $\Gamma$ के अनंत मॉडल
+हैं, तो ऐसा नहीं है। इसे यूँ देखिए: मान लीजिए $\Struct{M}$ थ्योरी~$\Gamma$ का एक अनंत मॉडल है, और $c$ ऐसा !!{constant} है
+जो~$\Gamma$ की भाषा में नहीं है। मान लीजिए $\Delta$ उन सारे वाक्यों $\eq/[c][t]$ का सेट है जिनमें $t$ थ्योरी~$\Gamma$ की
+भाषा~$\Lang{L}$ का कोई टर्म है, यानी
+  \[
+  \Delta = \Setabs{\eq/[c][t]}{t \in \Trm[L]}.
+  \]
+$\Gamma \cup \Delta$ के किसी भी फाइनाइट सबसेट को $\Gamma' \cup \Delta'$ लिखा जा सकता है, जहाँ $\Gamma' \subseteq \Gamma$ और
+$\Delta' \subseteq \Delta$। $\Delta'$ फाइनाइट है, इसलिए उसमें आने वाले टर्मों की गिनती भी फाइनाइट ही हो सकती है। मान लीजिए $a \in \Domain{M}$
+डोमेन $\Domain{M}$ का ऐसा !!{element} है जिसकी तरफ इनमें से कोई टर्म इशारा नहीं करता। और मान लीजिए $\Struct{M'}$ ऐसा
+!!{structure} है जो हूबहू $\Struct{M}$ जैसा है, बस उसमें $\Assign{c}{M'} = a$ भी है। $\Delta'$ में आने वाले हर~$t$ के लिए $a
+\neq \Value{t}{M}$ है, इसलिए $\Sat{M'}{\Delta'}$। और $\Sat{M}{\Gamma}$ है, $\Gamma' \subseteq \Gamma$ है, और
+थ्योरी~$\Gamma$ में $c$ नहीं आता, इसलिए $\Sat{M'}{\Gamma'}$ भी है। दोनों को मिलाकर, $\Gamma \cup \Delta$ के हर फाइनाइट सबसेट
+$\Gamma' \cup \Delta'$ के लिए $\Sat{M'}{\Gamma' \cup \Delta'}$। तो $\Gamma \cup \Delta$ का हर फाइनाइट सबसेट खरा उतर सकता है।
+कॉम्पैक्टनेस से खुद $\Gamma \cup \Delta$ खरा उतर सकता है। तो ऐसे मॉडल हैं कि $\Sat{M}{\Gamma \cup \Delta}$ है। ऐसा हर $\Struct{M}$
+थ्योरी~$\Gamma$ का मॉडल है, लेकिन वह नामों वाला नहीं है, क्योंकि~$\Lang{L}$ के हर टर्म~$t$ के लिए $\Value{c}{M} \neq
+\Value{t}{M}$ है।
+\end{ex}
+
+\begin{ex}
+एक ऐसी !!{language} $\Lang{L}$ देखिए जिसमें !!{predicate}~$<$ है, !!{constant}s $\Obj{0}$ और $\Obj{1}$ हैं, और !!{function}s
+$+$, $\times$ और $-$ हैं। मान लीजिए $\Gamma$ इस !![obl]{language} के उन सारे !![obl]{sentence}s का सेट है जो
+!![obl]{structure}~$\Struct{Q}$ में सच हैं, जिसका डोमेन~$\Rat$ है और जिसमें सिंबलों के मतलब वही हैं जो सबसे पहले सूझते हैं।
+यानी $\Gamma$ भाषा~$\Lang{L}$ के उन सारे !![obl]{sentence}s का सेट है जो रैशनल नंबरों के बारे में सच हैं। ज़ाहिर है,~$\Rat$ में
+(और~$\Real$ में भी) ऐसा कोई नंबर~$r$ नहीं है जो~$0$ से बड़ा हो, लेकिन हर $k \in \PosInt$ के लिए $1/k$ से छोटा हो। ऐसा नंबर
+होता, तो उसे \emph{बेइंतहा छोटा} (infinitesimal) नंबर कहते: ज़ीरो नहीं, पर छोटा इतना कि कोई हद नहीं। कॉम्पैक्टनेस थ्योरम से
+दिखाया जा सकता है कि~$\Gamma$ के ऐसे मॉडल हैं जिनमें बेइंतहा छोटे नंबर होते हैं। हमारी भाषा में भाग देने का कोई !!{function} नहीं
+है (ज़ीरो से भाग देने का कोई मतलब नहीं, और !![obl]{function}s का मतलब टोटल फंक्शन ही हो सकता है)। फिर भी हम यह कह सकते हैं कि $r
+< 1/k$, क्योंकि यह तभी और सिर्फ तभी होता है जब $r \cdot k < 1$ हो। अब मान लीजिए $c$ एक नया !!{constant} है, और $\Delta$ यह
+सेट है:
+\[
+\{\Obj{0} < c\}
+\cup \Setabs{ c \times \num k < \Obj{1} }{k \in \PosInt}
+\]
+(यहाँ $\num{k} = (\Obj{1} + (\Obj{1} + \dots + (\Obj{1} + \Obj{1})\dots))$ है, जिसमें $\Obj{1}$ कुल $k$~बार आता है।)
+$\Delta$ का फाइनाइट सबसेट~$\Delta_0$ कोई भी हो, उसके लिए ऐसा एक~$K$ है कि~$\Delta_0$ के हर !![obl]{sentence} $c \times
+\num{k} < \Obj{1}$ में $k < K$ है। अगर हम $\Struct{Q}$ का ऐसा एक्सपैंशन~$\Struct{Q'}$ लें जिसमें $\Assign{c}{Q'} = 1/K$
+हो, तो हर फाइनाइट $\Gamma_0 \subseteq \Gamma$ के लिए $\Sat{Q'}{\Gamma_0 \cup \Delta_0}$ है। इसलिए $\Gamma \cup \Delta$
+फाइनाइट हिस्सों में खरा उतर सकता है (सवाल: इसे पूरे ब्योरे के साथ साबित कीजिए)। कॉम्पैक्टनेस से $\Gamma \cup \Delta$ खरा उतर सकता
+है। और $\Gamma \cup \Delta$ का मॉडल~$\Struct{S}$ चाहे जो हो, उसमें एक बेइंतहा छोटा नंबर है, यानी~$\Assign{c}{S}$।
+\end{ex}
+}{}
+
+\tagprob{FOL}
+\begin{prob}
+अंकगणित के स्टैंडर्ड मॉडल~$\Struct{N}$ में ऐसा कोई !!{element}~$k \in \Domain{N}$ नहीं है जो~$\num{n} < x$ की शक्ल के हर
+फॉर्मूले पर खरा उतरे (यहाँ $\num{n}$ का मतलब $\Obj{0}^{\prime\dots\prime}$ है, जिसमें $\prime$ कुल $n$ बार आता है)।
+कॉम्पैक्टनेस थ्योरम से दिखाइए कि अंकगणित की भाषा के जो !!{sentence}s स्टैंडर्ड मॉडल $\Struct{N}$ में सच हैं, वे सब ऐसे किसी
+!![obl]{structure}~$\Struct{N'}$ में भी सच हैं जिसमें एक !!{element} $\num{n} < x$ की शक्ल के हर फॉर्मूले पर \emph{सचमुच} खरा
+उतरता है।
+\end{prob}
+\tagendprob
+
+\iftag{FOL}{
+\begin{ex}
+हम जानते हैं कि !![obl]{identity} वाला फर्स्ट-ऑर्डर लॉजिक यह कह सकता है कि !![obl]{domain} का साइज़ कम से कम इतना हो:
+वाक्य~$!A_{\ge n}$ (जो कहता है कि ``कम से कम $n$ अलग-अलग चीज़ें हैं'') सिर्फ उन स्ट्रक्चरों में सच है जिनके $\Domain{M}$ में कम
+से कम~$n$ चीज़ें हों। तो अगर हम यह सेट लें
+  \[
+  \Delta = \Setabs{!A_{\ge n}}{n \ge 1}
+  \]
+तो $\Delta$ के हर मॉडल को अनंत होना पड़ेगा। इस तरह किसी थ्योरी में~$\Delta$ जोड़कर हम गारंटी दे सकते हैं कि उसके सिर्फ अनंत मॉडल
+हों: $\Gamma \cup \Delta$ के मॉडल~$\Gamma$ के सारे अनंत मॉडल हैं, और सिर्फ वही।
+
+यानी फर्स्ट-ऑर्डर लॉजिक यह कह सकता है कि डोमेन अनंत है। लेकिन कॉम्पैक्टनेस थ्योरम दिखाती है कि वह यह नहीं कह सकता कि डोमेन फाइनाइट
+है। वजह यह है: मान लीजिए वाक्यों का कोई सेट $\Lambda$ सारे फाइनाइट !![obl]{structure}s में खरा उतरता है, और सिर्फ उन्हीं में। तब
+$\Delta \cup \Lambda$ फाइनाइट हिस्सों में खरा उतर सकता है। क्यों? मान लीजिए $\Delta' \cup \Lambda' \subseteq \Delta \cup
+\Lambda$ फाइनाइट है, जहाँ $\Delta' \subseteq \Delta$ और $\Lambda' \subseteq \Lambda$। मान लीजिए $n$ वह सबसे बड़ा नंबर है
+जिसके लिए $!A_{\ge n} \in \Delta'$। $\Lambda$ सारे फाइनाइट स्ट्रक्चरों में खरा उतरता है, इसलिए उसका एक ऐसा
+मॉडल~$\Struct{M}$ है जिसमें !![obl]{element}s की गिनती फाइनाइट है, लेकिन $n$ से कम नहीं। और तब $\Sat{M}{\Delta' \cup \Lambda'}$।
+कॉम्पैक्टनेस से $\Delta \cup \Lambda$ का एक अनंत मॉडल है, और यह इस असंपशन से टकराता है कि $\Lambda$ सिर्फ फाइनाइट
+!![obl]{structure}s में खरा उतरता है।
+\end{ex}
+}{}
+
+\end{document}

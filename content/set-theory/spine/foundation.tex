@@ -1,0 +1,90 @@
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[hi-bolchal]{sth}{spine}{foundation}
+
+\olsection{नींव का एक्सियम}
+
+हमारा काम सिर्फ \emph{लगभग} पूरा हुआ है, \emph{पूरा-पूरा} नहीं। वजह यह है कि $\ZFminus$ में ऐसा कुछ नहीं है जो इसकी गारंटी दे
+कि \emph{हर} सेट किसी न किसी $V_\alpha$ में है, यानी हर सेट किसी न किसी चरण पर बनता है।
+
+अब, एक काफी सीधे (गणितीय) मायने में तो हमें इसकी \emph{परवाह} ही नहीं कि सीढ़ी के बाहर सेट हैं या नहीं। (वहाँ कोई हों भी, तो हम
+उन्हें बस अनदेखा कर सकते हैं।) लेकिन सेट का अपना \emph{कॉन्सेप्ट} हमने इसी खयाल से समझाया है कि हर सेट किसी न किसी चरण पर बनता है
+(\olref[z][story]{sec} में \stageshier{} देखिए)। तो हम चाहेंगे कि ऐसे सेटों की गुंजाइश ही न रहे जो सीढ़ी के बाहर पड़ें।
+इसलिए हमें एक नया एक्सियम जोड़ना होगा, जो यह पक्का करे कि हर सेट सीढ़ी पर कहीं न कहीं आता है।
+
+हमारे चरण ये $V_\alpha$ ही हैं, तो हम सीधे-सीधे इसे एक्सियम बना लेने की सोच सकते हैं:
+
+\begin{defish}
+\emph{कायदा} (regularity)। $\forall A \exists \alpha\, A \subseteq V_\alpha$
+\end{defish}
+
+यह रास्ता भी बिल्कुल ठीक रहता। लेकिन, कुछ ऐसी वजहों से जो अगले हिस्से में बताई जाएँगी, हम इसकी जगह एक दूसरा एक्सियम लेंगे:
+
+\begin{axiom}[नींव]
+$(\forall A \neq \emptyset)(\exists B \in A)A \cap B = \emptyset$।
+\end{axiom}
+
+थोड़ी मेहनत करके हम ($\ZFminus$ में) दिखा सकते हैं कि नींव के एक्सियम (axiom of foundation) से कायदे का एक्सियम निकल आता है:
+\begin{defn}
+हर सेट $A$ के लिए मान लीजिए:
+\begin{align*}
+	\text{cl}_0(A) &= A,\\
+	\text{cl}_{n+1}(A) &= \bigcup \text{cl}_n(A),\\
+	\text{trcl}(A) &= \bigcup_{n < \omega} \text{cl}_{n}(A).
+\end{align*}
+$\text{trcl}(A)$ को हम $A$ का \emph{ट्रांज़िटिव क्लोज़र} (transitive closure) कहते हैं।
+\end{defn}
+\noindent
+``ट्रांज़िटिव क्लोज़र'' नाम इस पर ठीक बैठता है:
+\begin{prop}\ollabel{subsetoftrcl}
+$A \subseteq \trcl{A}$, और $\trcl{A}$ एक ट्रांज़िटिव सेट है।
+\end{prop}
+
+\begin{proof}
+साफ है कि $A = \text{cl}_0(A) \subseteq \text{trcl}(A)$। और अगर $x \in b \in \trcl{A}$,  तो किसी $n$ के
+लिए $b \in \text{cl}_n(A)$, इसलिए $x \in \text{cl}_{n+1}(A) \subseteq \text{trcl}(A)$।
+\end{proof}
+
+\begin{lem}\ollabel{lem:TransitiveWellFounded}
+अगर $A$ ट्रांज़िटिव सेट है, तो ऐसा कोई $\alpha$ है कि $A \subseteq V_\alpha$।
+\end{lem}
+
+\begin{proof}
+\olref[ordinals][opps]{defsupstrict} से ``$\supstrict(X)$'' की परिभाषा याद कीजिए, और इन दो सेटों को देखिए:
+\begin{align*}
+	D  &= \Setabs{x \in A}{\forall \delta\ x \nsubseteq V_\delta}\\
+	\alpha &= \supstrict\Setabs{\delta}{(\exists x \in A)
+	(x \subseteq V_\delta \land (\forall \gamma \in \delta)x \nsubseteq V_\gamma)}
+\end{align*}
+मान लीजिए $D = \emptyset$। तो अगर $x \in A$, तो ऐसा कोई $\delta$ है कि $x \subseteq V_\delta$, और, क्योंकि ऑर्डिनल
+वेल-ऑर्डर्ड हैं, $(\forall \gamma \in \delta)x \nsubseteq V_\gamma$; इसलिए $\delta \in \alpha$, और इस तरह
+\olref[spine][Valphabasic]{Valphabasicprops} से $x \in V_\alpha$। इसलिए $A \subseteq V_{\alpha}$, और यही
+चाहिए।
+
+तो इतना दिखाना काफी है कि $D = \emptyset$। उल्टा मानकर चलते हैं: मान लीजिए ऐसा नहीं है। नींव के एक्सियम से ऐसा कोई $B \in D
+\subseteq A$ है कि $D \cap B = \emptyset$। अगर $x \in B$, तो $x \in A$, क्योंकि $A$ ट्रांज़िटिव है; और $x \notin
+D$ है, इसलिए $\exists \delta\ x \subseteq V_\delta$। तो अब मान लीजिए
+\[
+	\beta = \supstrict\Setabs{\delta}{(\exists x \in b)(x \subseteq V_\delta \land (\forall \gamma < \delta)x \nsubseteq V_\gamma)}.
+\]
+पहले की तरह $B \subseteq V_\beta$, और यह इस दावे से टकराता है कि $B \in D$।
+\end{proof}
+
+\begin{thm}\ollabel{zfentailsregularity}
+कायदे का एक्सियम सच है।
+\end{thm}
+
+\begin{proof}
+कोई भी $A$ लीजिए; \olref{subsetoftrcl} से $A \subseteq \trcl{A}$, और $\trcl{A}$ ट्रांज़िटिव है। इसलिए
+\olref{lem:TransitiveWellFounded} से ऐसा कोई $\alpha$ है कि $A \subseteq \trcl{A} \subseteq V_\alpha$।
+\end{proof}
+
+ये नतीजे दिखाते हैं कि $\ZFminus$ में कंडीशनल $\emph{नींव}\Rightarrow\emph{कायदा}$ साबित होता है।
+\olref[spine][rank]{zfminusregularityfoundation} में हम दिखाएँगे कि $\ZFminus$ में $\emph{कायदा}\Rightarrow\emph{नींव}$
+भी साबित होता है। तो नींव और कायदे के एक्सियम ($\ZFminus$ को मानकर) \emph{एक ही बात} कहते हैं। लेकिन इसका मतलब यह है कि
+$\ZFminus$ हाथ में हो, तो हम नींव के एक्सियम को बस यह कहकर सही ठहरा सकते हैं कि वह कायदे के एक्सियम के बराबर है। और कायदे का एक्सियम
+\stageshier{} के बल पर तुरंत सही ठहरता है। 
+
+\end{document}

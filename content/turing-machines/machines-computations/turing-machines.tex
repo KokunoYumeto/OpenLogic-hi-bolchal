@@ -1,0 +1,44 @@
+% Part: turing-machines
+% Chapter: machines-computations
+% Section: turing-machines
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[hi-bolchal]{tur}{mac}{tur}
+\olsection{ट्यूरिंग मशीन क्या है, ठीक-ठीक}
+
+\begin{explain}
+ट्यूरिंग मशीन किसे कहते हैं, इसकी बाकायदा परिभाषा देखने में हवाई लगती है, लेकिन असल में सीधी है: ट्यूरिंग मशीन का काम तय करने के लिए जो कुछ जानना ज़रूरी है, वह सब उसमें गणित की एक ही चीज़ में बाँध दिया गया है। यानी: (1) मशीन किन-किन स्टेट में हो सकती है, (2) टेप पर कौन-कौन से सिंबल आ सकते हैं, (3) मशीन को किस स्टेट से शुरू करना है, और (4)
+मशीन के निर्देशों का सेट क्या है।
+\end{explain}
+
+\begin{defn}[ट्यूरिंग मशीन]
+\emph{ट्यूरिंग मशीन} $M$ एक टपल $\langle Q, \Sigma, q_0, \delta\rangle$ है, जिसमें ये चीज़ें हैं:
+\begin{enumerate}
+\item \emph{स्टेटों} का एक फाइनाइट सेट~$Q$,
+\item एक फाइनाइट \emph{वर्णमाला} $\Sigma$, जिसमें $\TMendtape$ और $\TMblank$ ज़रूर हों,
+\item एक \emph{शुरुआती स्टेट}~$q_0 \in Q$,
+\item \emph{निर्देशों का एक} फाइनाइट \emph{सेट} (instruction set)~$\delta\colon Q \times \Sigma \pto Q \times \Sigma \times \{\TMleft, \TMright, \TMstay\}$।
+\end{enumerate}
+पार्शियल फंक्शन~$\delta$ को~$M$ का \emph{ट्रांज़िशन फंक्शन} (transition function) भी कहते हैं।
+\end{defn}
+
+\begin{explain}
+हम मानते हैं कि टेप सिर्फ एक तरफ अनंत है। इसलिए टेप के बाएँ सिरे के निशान (end marker) के तौर पर एक खास सिंबल~$\TMendtape$ रख देना काम आता है। इससे ट्यूरिंग मशीन के प्रोग्रामों को आसानी से पता चल जाता है कि वे टेप से बाहर गिरने के ``खतरे में'' हैं। हम यह भी मान सकते थे कि इस सिंबल के ऊपर कभी कुछ और नहीं लिखा जाता, यानी
+अगर $\delta(q,\TMendtape)$ की वैल्यू है, तो $\delta(q,\TMendtape) = \tuple{q', \TMendtape, x}$ होता है। कुछ किताबें ऐसा करती हैं, हम नहीं करते। आप ट्यूरिंग मशीन बनाते समय बस इतना ध्यान रख सकते हैं कि वह~$\TMendtape$ के ऊपर कभी न लिखे। और फिर कुछ जगहें ऐसी भी हैं जहाँ इसकी छूट देने से थोड़ी सहूलियत मिल जाती है।
+\end{explain}
+
+\begin{ex}
+\emph{सम जाँचने वाली मशीन:} बाकायदा देखें, तो सम जाँचने वाली मशीन चार चीज़ों का टपल $\tuple{Q, \Sigma, q_0, \delta}$ है, जहाँ
+\begin{align*}
+Q & = \{ q_0, q_1 \} \\
+\Sigma & = \{ \TMendtape, \TMblank, \TMstroke \}, \\
+\delta(q_0, \TMstroke) & = \tuple{q_1, \TMstroke, \TMright},\\
+\delta(q_1, \TMstroke) & = \tuple{q_0, \TMstroke, \TMright},\\
+\delta(q_1, \TMblank)  & = \tuple{q_1, \TMblank, \TMright}.
+\end{align*}
+\end{ex}
+
+\end{document}

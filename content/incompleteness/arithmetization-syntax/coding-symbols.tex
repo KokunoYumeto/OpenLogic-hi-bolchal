@@ -1,0 +1,81 @@
+% Part: incompleteness
+% Chapter: arithmetization-syntax
+% Section: coding-symbols
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[hi-bolchal]{inc}{art}{cod}
+\olsection{सिंबलों के कोड}
+
+फर्स्ट-ऑर्डर लॉजिक की बुनियादी भाषा~$\Lang L$ में ये सिंबल हैं:
+\[
+\lfalse \quad \lnot \quad \lor \quad \land \quad \lif \quad \lforall
+\quad \lexists \quad \eq \quad ( \quad ) \quad ,
+\]
+और इनके साथ वेरिएबलों और !![obl]{constant}s के !!{enumerable} सेट, और !![obl]{function}s और !![obl]{predicate}s के !!{enumerable} सेट, चाहे उनमें कितनी भी जगहें हों। इनमें से हर सिंबल को हम एक \emph{कोड} दे सकते हैं, इस तरह कि हर सिंबल को उसके कोड के तौर पर एक ही नंबर मिले, और किन्हीं दो अलग सिंबलों को एक
+नंबर न मिले। हमें पता है कि यह हो सकता है: सारे सिंबलों का सेट !!{enumerable} है, इसलिए उसके और नेचुरल नंबरों के सेट के बीच एक !!{bijection} है। लेकिन हम यह भी चाहते हैं कि कोड से सिंबल वापस पाया जा सके (और उसके बारे में कुछ जानकारी भी, जैसे !![obl]{function} की जगहों की गिनती), और
+वह भी कंप्यूटेबल ढंग से। ज़ाहिर है, ऐसा करने के बहुत-से तरीके हैं। एक तरीका यह रहा, जिसमें प्रिमिटिव रिकर्सिव फंक्शन काम आते हैं। (याद कीजिए कि $\tuple{n_0, \dots, n_k}$ वह नंबर है जो नंबरों के सीक्वेंस $n_0$, \dots, $n_k$ का कोड है।)
+
+\begin{defn}
+अगर $s$ भाषा~$\Lang L$ का कोई सिंबल है, तो उसके \emph{सिंबल कोड}~$\scode s$ की परिभाषा यह है:
+\begin{enumerate}
+\item अगर $s$ लॉजिक के सिंबलों में से है, तो $\scode s$ नीचे की टेबल से मिलता है:
+\[
+\begin{array}{cccccccccc}
+  \lfalse & \lnot & \lor & \land & \lif & \lforall \\
+\tuple{0, 0} & \tuple{0, 1} & \tuple{0, 2} & \tuple{0, 3} &
+\tuple{0, 4} & \tuple{0, 5} \\
+\lexists & \eq & ( & ) & ,\\
+\tuple{0, 6} & \tuple{0, 7} &
+\tuple{0, 8} & \tuple{0, 9} & \tuple{0, 10}
+\end{array}
+\]
+\item अगर $s$ वेरिएबलों में $i$-वाँ है, यानी $\Obj v_i$, तो $\scode s = \tuple{1, i}$।
+\item अगर $s$ !![obl]{constant}s में $i$-वाँ है, यानी~$\Obj c_i$, तो $\scode s = \tuple{2, i}$।
+\item अगर $s$ उन !![obl]{function}s में $i$-वाँ है जो $n$ जगहों वाले हैं, यानी~$\Obj f_i^n$, तो $\scode s = \tuple{3, n, i}$।
+\item अगर $s$ उन !![obl]{predicate}s में $i$-वाँ है जो $n$ जगहों वाले हैं, यानी~$\Obj P_i^n$, तो $\scode s = \tuple{4, n, i}$।
+\end{enumerate}
+\end{defn}
+
+\begin{prop}
+ये रिलेशन प्रिमिटिव रिकर्सिव हैं:
+\begin{enumerate}
+\item $\fn{Fn}(x, n)$, तभी और सिर्फ तभी जब $x$ किसी~$i$ के लिए $\Obj f^n_i$ का कोड है, यानी $x$ किसी $n$ जगहों वाले !![obl]{function} का कोड है।
+\item $\fn{Pred}(x, n)$, तभी और सिर्फ तभी जब $x$ किसी~$i$ के लिए $\Obj P^n_i$ का कोड है, या $x$ सिंबल $\eq$ का कोड है और $n = 2$ है; यानी $x$ किसी $n$ जगहों वाले !![obl]{predicate} का कोड है।
+\end{enumerate}
+\end{prop}
+
+\begin{defn}
+अगर $s_0, \dots, s_{n-1}$ सिंबलों का सीक्वेंस है, तो उसका \emph{ग्योडेल नंबर} (Gödel number) $\tuple{\scode{s_0}, \dots, \scode{s_{n-1}}}$ है।
+\end{defn}
+
+\begin{explain}
+ध्यान दीजिए कि \emph{कोड} और \emph{ग्योडेल नंबर} अलग-अलग चीज़ें हैं। जैसे, वेरिएबल~$\Obj v_5$ का कोड~$\scode{\Obj v_5} = \tuple{1, 5} = 2^2\cdot 3^6$ है। लेकिन वेरिएबल~$\Obj v_5$ को टर्म मानें, तो वह सिंबलों का एक सीक्वेंस भी है (जिसकी लंबाई~$1$ है)। \emph{टर्म}~$\Obj v_5$ का \emph{ग्योडेल
+नंबर}~$\Gn{\Obj v_5}$ यह है: $\tuple{\scode{\Obj v_5}} = 2^{\scode{\Obj v_5} + 1} = 2^{2^2\cdot 3^6 + 1}$।
+\end{explain}
+
+\begin{ex}
+याद कीजिए: अगर $k_0$, \dots, $k_{n-1}$ नंबरों का सीक्वेंस है, तो प्राइम नंबरों की पावरों वाले तरीके में सीक्वेंस $\tuple{k_0, \dots, k_{n-1}}$ का कोड यह है:
+\[
+2^{k_0+1}\cdot3^{k_1+1}\cdot \dots \cdot p_{n-1}^{k_{n-1}+1},
+\]
+यहाँ $p_i$ का मतलब है $i$-वाँ प्राइम नंबर (गिनती $p_0 = 2$ से शुरू होती है)। तो, मसलन, फॉर्मूला $\eq[\Obj v_0][\Obj 0]$, या खुलकर लिखें तो ${\eq}(\Obj v_0,\Obj c_0)$, का ग्योडेल नंबर यह है:
+\[
+\tuple{\scode{\eq},\scode{(},\scode{\Obj v_0},\scode{,}, \scode{\Obj
+    c_0},\scode{)}}.
+\]
+यहाँ $\scode{\eq}$ की वैल्यू $\tuple{0,7} = 2^{0+1}\cdot 3^{7+1}$ है, $\scode{\Obj v_0}$ की वैल्यू $\tuple{1,0} = 2^{1+1}\cdot3^{0+1}$, वगैरह। तो $\Gn{=(\Obj v_0,\Obj c_0)}$ यह है:
+\begin{multline*}
+2^{\scode{=} + 1}\cdot 3^{\scode{(}+1}\cdot 5^{\scode{\Obj v_0}+1}
+\cdot 7^{\scode{,} + 1} \cdot 11^{\scode{\Obj c_0}+1} \cdot
+13^{\scode{)}+1} = \\
+2^{2^1\cdot 3^8 + 1}\cdot 3^{2^1\cdot 3^9+1}\cdot 5^{2^2\cdot 3^1+1}
+\cdot 7^{2^1\cdot 3^{11} + 1} \cdot 11^{2^3\cdot3^1+1} \cdot
+13^{2^1\cdot3^{10}+1} = \\
+2^{13\,123}\cdot 3^{39\,367}\cdot 5^{13}\cdot 7^{354\,295}\cdot11^{25}\cdot13^{118\,099}.
+\end{multline*}
+\end{ex}
+
+\end{document}

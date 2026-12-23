@@ -1,0 +1,58 @@
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[hi-bolchal]{sth}{ordinals}{wo}
+\olsection{वेल-ऑर्डरिंग}
+
+बुनियादी बात यह है:
+
+\begin{defn}
+रिलेशन $<$ सेट $A$ को तभी और सिर्फ तभी \emph{वेल-ऑर्डर करता है} (well-orders) जब वह ये दो शर्तें पूरी करे:
+\begin{enumerate}
+	\item $<$ कनेक्टेड है, यानी सभी $a, b \in A$ के लिए या तो $a < b$ है, या $a = b$, या $b < a$;
+	\item $A$ के हर ऐसे सबसेट में, जो खाली न हो, एक $<$-मिनिमल !!{element} है, यानी अगर $\emptyset \neq X \subseteq
+	A$, तो $(\exists m \in X)(\forall z \in X)z \nless m$
+\end{enumerate}
+\end{defn}
+
+देख सकते हैं कि जो तीन उदाहरण हमने अभी देखे, वे सचमुच वेल-ऑर्डर करने वाले रिलेशन थे।
+
+\begin{prob}
+\Olref[sth][ordinals][idea]{sec} में नेचुरल नंबरों पर ऑर्डर के तीन उदाहरण थे। जाँचिए कि उनमें से हर एक वेल-ऑर्डरिंग है।
+\end{prob}
+
+वेल-ऑर्डरिंग के बारे में कुछ बातें ये रहीं। वे शुरुआती हैं, लेकिन बेहद अहम।
+
+\begin{prop}\ollabel{wo:strictorder}
+अगर $<$ सेट $A$ को वेल-ऑर्डर करता है, तो $A$ के हर ऐसे सबसेट में, जो खाली न हो, $<$ के हिसाब से सबसे छोटा सदस्य होता है, और एक
+ही होता है। साथ ही, $<$ इर्रिफ्लेक्सिव, एसिमेट्रिक और ट्रांज़िटिव है।
+\end{prop}
+
+\begin{proof}
+अगर $X$ सेट $A$ का ऐसा सबसेट है जो खाली नहीं है, तो उसमें एक $<$-मिनिमल !!{element} $m$ है, यानी $(\forall z \in X)z
+\nless m$। $<$ कनेक्टेड है, इसलिए $(\forall z \in X)m \leq z$। तो $m$ ही $<$ के हिसाब से $X$ का सबसे छोटा !!{element}
+है।
+
+इर्रिफ्लेक्सिव होने के लिए कोई भी $a \in A$ लीजिए; $<$ के हिसाब से $\{a\}$ का सबसे छोटा !!{element} $a$ है, इसलिए $a
+\nless a$। ट्रांज़िटिव होने के लिए: अगर $a < b < c$, तो $<$ के हिसाब से $\{a, b, c\}$ में एक सबसे छोटा !!{element} है,
+इसलिए $a < c$। एसिमेट्रिक होना इर्रिफ्लेक्सिव और ट्रांज़िटिव होने से निकल आता है।
+\end{proof}
+
+\begin{prop}\ollabel{propwoinduction}
+अगर $<$ सेट $A$ को वेल-ऑर्डर करता है, तो हर फॉर्मूले $\phi(x)$ के लिए:
+\[
+	\text{अगर }(\forall a \in A)((\forall b < a)\phi(b) \lif 
+		\phi(a))\text{, तो }(\forall a \in A)\phi(a).
+\]
+\end{prop}
+
+\begin{proof}
+हम इसका कॉन्ट्रापॉज़िटिव साबित करेंगे। मान लीजिए $\lnot(\forall a \in A)\phi(a)$, यानी $X = \Setabs{x \in
+A}{\lnot\phi(x)} \neq \emptyset$। तब $X$ में एक $<$-मिनिमल !!{element} $a$ है। तो $(\forall b < a)\phi(b)$, लेकिन
+$\lnot \phi(a)$। \end{proof}\noindent इस आखिरी गुण से आपको नेचुरल नंबरों वाला स्ट्रॉन्ग इंडक्शन (strong induction) याद आना
+चाहिए, यानी यह: अगर $(\forall n \in \omega)((\forall m < n)\phi(m) \lif \phi(n))$, तो $(\forall n \in
+\omega)\phi(n)$। और इस गुण की वजह से वेल-ऑर्डरिंग एक बड़ी ही \emph{मज़बूत} चीज़ बन जाती है।\footnote{याद दिला दें: हर
+फॉर्मूले में पैरामीटर हो सकते हैं (जब तक साफ-साफ कुछ और न कहा गया हो)।} 
+
+\end{document}

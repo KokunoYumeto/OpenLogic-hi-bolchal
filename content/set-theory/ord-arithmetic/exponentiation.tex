@@ -1,0 +1,46 @@
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[hi-bolchal]{sth}{ord-arithmetic}{expo}
+\olsection{ऑर्डिनलों की पावर}
+
+अब हम ऑर्डिनलों की पावर पर आते हैं। अफसोस, ऑर्डिनलों की पावर के लिए ऐसी कोई \emph{सुंदर} परिभाषा नहीं है जो सीधे एक सेट
+बनाकर सामने रख दे।
+
+हाँ, सेट बनाकर सामने रखने वाली साफ-साफ परिभाषाएँ \emph{हैं} तो सही। एक यह रही। मान लीजिए $\text{finfun}(\alpha,\beta)$ उन सारे फंक्शनों
+$f \colon \alpha \to \beta$ का सेट है जिनके लिए $\Setabs{\gamma \in \alpha}{f(\gamma) \neq 0}$ किसी नेचुरल नंबर
+जितना ही बड़ा हो। $\text{finfun}(\alpha,\beta)$ पर एक वेल-ऑर्डरिंग की परिभाषा ऐसे दीजिए: $f \sqsubset g$ तभी और सिर्फ तभी
+जब $f \neq g$ और $f(\gamma_0) < g(\gamma_0)$ हो, जहाँ $\gamma_0 = \text{max}\Setabs{\gamma \in
+\alpha}{f(\gamma) \neq g(\gamma)}$ है। तब हम $\ordexpo{\alpha}{\beta}$ की परिभाषा
+$\ordtype{\text{finfun}(\alpha, \beta), \sqsubset}$ रख सकते हैं। पॉटर इसी परिभाषा से काम लेते हैं, और उसके तुरंत बाद
+समझाते हैं:
+\begin{quote}
+	यह ऑर्डर सिर्फ इसलिए चुना गया है कि हम ऑर्डिनलों की पावर की ऐसी परिभाषा चाहते हैं जो रिकर्शन की सही शर्त माने\ldots, और इसकी
+	तस्वीर मन में बनाना ऑर्डर वाले जोड़ और ऑर्डर वाले गुणनफल, दोनों से कहीं ज़्यादा मुश्किल है।
+	\citep[p.~199]{Potter2004}
+\end{quote}
+बिल्कुल। जोड़ को हमने ``$\alpha$ की एक नकल, और उसके पीछे $\beta$ की एक नकल'' कहकर समझाया था, और गुणा को ``$\alpha$ की नकलों का
+एक $\beta$-सीक्वेंस'' कहकर। लेकिन $\text{finfun}(\alpha, \gamma)$ के बारे में हमारे पास कहने को ऐसी कोई छोटी, सधी हुई बात नहीं है। तो
+इसकी जगह हम ऑर्डिनलों की पावर की परिभाषा सीधे अनंत के पार रिकर्शन \emph{से} देंगे, यानी:
+
+\begin{defn}\ollabel{ordexporecursion}
+\begin{align*}
+	\ordexpo{\alpha}{0} &= 1\\
+	\ordexpo{\alpha}{\beta\ordplus 1} &=\ordexpo{\alpha}{\beta} \ordtimes \alpha\\
+	\ordexpo{\alpha}{\beta} &= \bigcup_{\delta < \beta}\ordexpo{\alpha}{\delta}& & \text{जब $\beta$ लिमिट ऑर्डिनल हो}
+\end{align*}
+\end{defn}
+
+अगर हम सेट थ्योरी वालों \emph{की तरह} काम कर रहे होते, तो शायद ऑर्डिनलों की पावर के कुछ गुणों की छानबीन करना चाहते। लेकिन हमारे पास जोड़ने को
+कुछ खास नहीं है, सिवा इस बात के, जिसमें चौंकने जैसा कुछ नहीं, कि ऑर्डिनलों की पावर कम्यूटेटिव नहीं है। यानी $\ordexpo{2}{\omega} =
+\bigcup_{\delta < \omega}\ordexpo{2}{\delta} = \omega$, जबकि $\ordexpo{\omega}{2} = \omega \ordtimes
+\omega$। वैसे पावर के कम्यूटेटिव होने की \emph{उम्मीद} हमें करनी भी नहीं चाहिए, क्योंकि नेचुरल नंबरों में ही वह कम्यूटेटिव नहीं
+है: $\ordexpo{2}{3} = 8 < 9 = \ordexpo{3}{2}$।
+
+\begin{prob}
+अनंत के पार इंडक्शन से साबित कीजिए कि अगर हम परिभाषा $\ordexpo{\alpha}{\beta} = \ordtype{\text{finfun}(\alpha,
+\beta), \sqsubset}$ रखें, तो \olref[sth][ord-arithmetic][expo]{ordexporecursion} वाले रिकर्शन के समीकरण मिल जाते हैं।
+\end{prob}
+
+\end{document}

@@ -1,0 +1,139 @@
+% Part: first-order-logic
+% Chapter: natural-deduction
+% Section: proof-theoretic-notions
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\iftag{FOL}
+      {\olfileid[hi-bolchal]{fol}{ntd}{ptn}}
+      {\olfileid[hi-bolchal]{pl}{ntd}{ptn}}
+
+\olsection{थ्योरम, निकाला जा सकना, और टकराव-मुक्त होना}
+
+\begin{editorial}
+इस सेक्शन में नेचुरल डिडक्शन के लिए दो परिभाषाएँ इकट्ठी हैं: क्या किससे
+निकाला जा सकता है, और टकराव-मुक्त होना क्या है।
+\end{editorial}
+
+\begin{explain}
+सिमेंटिक्स की कई अहम बातों की परिभाषा हम दे चुके हैं (वैलिड होना, लॉजिकल नतीजा, खरा उतर सकना)। अब उन्हीं से मेल खाती ऐसी बातें तय करते हैं जो \emph{डेरिवेशनों से तय होती हैं} (proof-theoretic notions)। इनकी परिभाषा में यह नहीं देखा जाता कि
+!!{sentence}s !![obl]{structure}s में खरे उतरते हैं या नहीं। देखा यह जाता है कि कुछ खास !!{sentence}s दूसरे
+!![obl]{sentence}s से निकाले जा सकते हैं या नहीं। यह एक अहम खोज थी कि दोनों तरफ की ये बातें एक ही जगह पहुँचती हैं।
+\emph{साउंडनेस थ्योरम} और \emph{कंप्लीटनेस थ्योरम} यही कहती हैं।
+\end{explain}
+
+
+\begin{defn}[थ्योरम]
+!!{sentence}~$!A$ \emph{थ्योरम} है, अगर नेचुरल डिडक्शन में~$!A$ का कोई ऐसा !!{derivation} हो जिसमें सारे असंपशन निपट चुके हों।
+अगर $!A$ थ्योरम है, तो हम $\Proves !A$ लिखते हैं, और अगर नहीं है, तो $\Proves/ !A$।
+\end{defn}
+
+\begin{defn}[निकाला जा सकना]
+!!{sentence} $!A$ !![obl]{sentence}s के सेट~$\Gamma$ \emph{से !!{derivable} है}, $\Gamma \Proves !A$, अगर ऐसा कोई
+!!{derivation} हो जिसका निष्कर्ष~$!A$ है और जिसमें हर असंपशन या तो निपट चुका है या~$\Gamma$ में है। अगर $!A$ सेट $\Gamma$ से
+नहीं निकाला जा सकता, तो हम $\Gamma \Proves/ !A$ लिखते हैं।
+\end{defn}
+
+\begin{defn}[टकराव-मुक्त होना]
+!![obl]{sentence}s का सेट~$\Gamma$ तभी और सिर्फ तभी \emph{टकराव वाला} है जब $\Gamma \Proves \lfalse$ हो। अगर $\Gamma$ टकराव
+वाला नहीं है, यानी अगर $\Gamma \Proves/ \lfalse$, तो हम उसे \emph{टकराव-मुक्त} कहते हैं।
+\end{defn}
+
+\begin{prop}[रिफ्लेक्सिव होना]
+\ollabel{prop:reflexivity}
+अगर $!A \in \Gamma$, तो $\Gamma \Proves !A$।
+\end{prop}
+
+\begin{proof}
+अकेला असंपशन $!A$ अपने आप में~$!A$ का ऐसा !!{derivation} है जिसका हर !!{undischarged} असंपशन (यानी $!A$) सेट~$\Gamma$ में है।
+\end{proof}
+  
+
+\begin{prop}[मोनोटोनिसिटी]
+\ollabel{prop:monotonicity}
+अगर $\Gamma \subseteq \Delta$ और $\Gamma \Proves !A$, तो $\Delta \Proves !A$।
+\end{prop}
+
+\begin{proof}
+$\Gamma$ से $!A$ का कोई भी !!{derivation}~$\Delta$ से $!A$ का भी !!{derivation} है।
+\end{proof}
+
+\begin{prop}[ट्रांज़िटिव होना]
+\ollabel{prop:transitivity}
+अगर $\Gamma \Proves !A$ और $\{!A\} \cup \Delta \Proves !B$, तो $\Gamma \cup \Delta \Proves !B$।
+\end{prop}
+
+\begin{proof}
+अगर $\Gamma \Proves !A$ है, तो~$!A$ का ऐसा एक !!{derivation}~$\delta_0$ है जिसके सारे !!{undischarged} असंपशन~$\Gamma$ में हैं।
+अगर $\{!A\} \cup \Delta \Proves !B$ है, तो~$!B$ का ऐसा एक !!{derivation}~$\delta_1$ है जिसके सारे !!{undischarged}
+असंपशन~$\{!A\} \cup \Delta$ में हैं। अब इसे देखिए:
+\begin{prooftree}
+  \AxiomC{$\Delta, \Discharge{!A}{1}$}
+  \RightLabel{$\delta_1$}
+  \DeduceC{$!B$}
+  \DischargeRule{\Intro{\lif}}{1}
+  \UnaryInfC{$!A \lif !B$}
+  \AxiomC{$\Gamma$}
+  \RightLabel{$\delta_0$}
+  \DeduceC{$!A$}
+  \RightLabel{\Elim{\lif}}
+  \BinaryInfC{$!B$}
+\end{prooftree}
+अब सारे !!{undischarged} असंपशन $\Gamma \cup \Delta$ में से हैं, इसलिए यह दिखाता है कि $\Gamma \cup \Delta \Proves !B$।
+\end{proof}
+
+जब $\Gamma = \{!A_1, !A_2, \ldots, !A_k\}$ एक फाइनाइट सेट हो, तो $\Gamma \Proves !B$ को हम छोटे में $!A_1,!A_2,\ldots,!A_k \Proves !B$ भी लिख सकते हैं। खास तौर पर, $!A \Proves !B$ का मतलब है कि $\{!A\} \Proves !B$।
+
+ध्यान दीजिए कि अगर $\Gamma \Proves !A$ और $!A \Proves !B$, तो $\Gamma \Proves !B$। इससे यह भी निकलता है कि अगर $!A_1, \dots,
+!A_n \Proves !B$ है, और हर~$i$ के लिए $\Gamma \Proves !A_i$ है, तो $\Gamma \Proves !B$ है।
+
+\begin{prop}
+\ollabel{prop:incons}
+ये तीनों बातें इक्विवेलेंट हैं।
+    \begin{enumerate}
+      \item \( \Gamma \) टकराव वाला है।
+      \item हर !![obl]{sentence}~\( {!A} \) के लिए \( \Gamma \Proves {!A} \) है।
+      \item कम से कम एक !![obl]{sentence}~\( {!A} \) के लिए \( \Gamma \Proves {!A} \) और \( \Gamma \Proves \lnot {!A} \) दोनों हैं।
+    \end{enumerate}
+\end{prop}
+
+\begin{proof}
+यह सवाल आपके लिए है।
+\end{proof}
+
+\tagprob{FOL}
+\begin{prob}
+\olref[fol][ntd][ptn]{prop:incons} साबित कीजिए।
+\end{prob}
+\tagendprob
+
+\tagprob{notFOL}
+\begin{prob}
+\olref[pl][ntd][ptn]{prop:incons} साबित कीजिए।
+\end{prob}
+\tagendprob
+
+\begin{prop}[कॉम्पैक्टनेस]
+  \ollabel{prop:proves-compact}
+  \begin{enumerate}
+  \item अगर $\Gamma \Proves !A$, तो ऐसा कोई फाइनाइट सबसेट $\Gamma_0
+    \subseteq \Gamma$ है कि $\Gamma_0 \Proves !A$।
+  \item अगर~$\Gamma$ का हर फाइनाइट सबसेट टकराव-मुक्त है, तो $\Gamma$ टकराव-मुक्त है।
+  \end{enumerate}
+\end{prop}
+
+\begin{proof}
+  \begin{enumerate}
+    \item अगर $\Gamma \Proves !A$ है, तो~$\Gamma$ से~$!A$ का एक
+      !!{derivation}~$\delta$ है। मान लीजिए $\Gamma_0$ उन असंपशनों का सेट है
+      जो~$\delta$ में !!{undischarged} हैं। हर !!{derivation} फाइनाइट होता है, इसलिए
+      $\Gamma_0$ के !![obl]{sentence}s की गिनती भी फाइनाइट ही हो सकती है। तो $\delta$ एक
+      फाइनाइट सेट~$\Gamma_0 \subseteq \Gamma$ से~$!A$ का !!{derivation} है।
+    \item यह $!A \ident \lfalse$ वाले खास केस में (1) का कॉन्ट्रापॉज़िटिव (contrapositive) है,
+      यानी वही बात पलटकर कही हुई: यह नहीं, तो वह भी नहीं।
+  \end{enumerate}
+\end{proof}
+
+\end{document}

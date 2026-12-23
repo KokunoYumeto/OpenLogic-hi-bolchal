@@ -1,0 +1,231 @@
+% Part: normal-modal-logic
+% Chapter: tableaux
+% Section: soundness
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[hi-bolchal]{nml}{tab}{sou}
+
+\olsection{साउंडनेस: \Log{K} के टैब्लो भरोसेमंद हैं}
+
+\begin{editorial}
+  साउंडनेस के इस सबूत में क्लासिकल प्रपोज़िशनल लॉजिक वाला सबूत ही दोहराया गया है, यानी सब कुछ शुरू से साबित किया गया है। अगर
+  आपको ऐसा सबूत चाहिए जो अपने आप में पूरा हो, तो यह ठीक है। अगर आम टैब्लो की साउंडनेस आप देख चुके हैं, तो यहाँ बातें दोहराई हुई
+  लगेंगी। इरादा यह है कि आगे चलकर दो रूपों में से चुना जा सके: एक जो अपने आप में पूरा हो, और एक जो बिना मोडल ऑपरेटरों वाले मामले
+  पर खड़ा हो।
+\end{editorial}
+
+\begin{explain}
+  प्रिफिक्स वाले !!{tableau}s भरोसेमंद हैं, यह दिखाने के लिए हमें दिखाना है कि अगर
+  \[
+  \sFmla{\True}{!B_1}[1], \dots, \sFmla{\True}{!B_n}[1], \sFmla{\False}{!A}[1]
+  \]
+  का कोई बंद !!{tableau} है, तो $!B_1, \dots, !B_n \Entails !A$। इसका कॉन्ट्रापॉज़िटिव (contrapositive) साबित करना ज़्यादा
+  आसान है: अगर किसी $\mModel{M}$ और उसकी किसी दुनिया~$w$ के लिए ऐसा हो कि हर $i=1$, \dots,~$n$ के लिए $\mSat{M}{!B_i}[w]$ है
+  लेकिन $\mSat/{M}{!A}[w]$, तो कोई भी !!{tableau} बंद नहीं हो सकता। काट वाला ऐसा मॉडल दिखाता है कि !![obl]{tableau} के शुरू
+  के असंपशन खरे उतर सकते हैं। सबूत की रणनीति यह दिखाना है: जब भी !![obl]{tableau} की किसी शाखा के सारे प्रिफिक्स वाले
+  !!{formula}s खरे उतर सकते हैं, तब कोई भी नियम लगाने पर आगे बढ़ी हुई शाखाओं में से कम से कम एक ऐसी होगी जो खुद भी खरी उतर सके।
+  बंद शाखाएँ कहीं खरी नहीं उतर सकतीं। इसलिए प्रिफिक्स वाले !![obl]{formula}s का जो सेट खरा उतर सकता है, उसके हर
+  !![obl]{tableau} में कम से कम एक खुली शाखा होनी ही चाहिए।
+
+  मोडल मामले में यह रणनीति लगाने के लिए हमें ``खरा उतर सकने'' की परिभाषा को इतना बढ़ाना होगा कि उसमें मोडल मॉडल और प्रिफिक्स भी आ जाएँ। वह हाथ में आ जाए, तो सबूत सीधा है।
+\end{explain}
+
+\begin{defn}
+  मान लीजिए $P$ प्रिफिक्सों का कोई सेट है, यानी $P \subseteq (\PosInt)^*
+  \setminus \{\emptyseq\}$, और $\mModel{M}$ कोई मॉडल है। फंक्शन~$f\colon P \to W$ को हम~$\mModel{M}$ में~$P$ का
+  \emph{मतलब} (interpretation) कहते हैं, अगर यह बात सही हो: जब भी $\sigma$ और $\sigma.n$ दोनों~$P$ में हों, तब
+  $Rf(\sigma)f(\sigma.n)$ हो।
+
+  सेट~$P$ के प्रिफिक्सों का ऐसा मतलब तय हो, तो उसके हिसाब से हम कह सकते हैं:
+  \begin{enumerate}
+  \item $\mModel{M}$ में $\sFmla{\True}{!A}[\sigma]$ तभी और सिर्फ तभी खरा उतरता है जब
+    $\mSat{M}{!A}[f(\sigma)]$।
+  \item $\mModel{M}$ में $\sFmla{\False}{!A}[\sigma]$ तभी और सिर्फ तभी खरा उतरता है जब
+    $\mSat/{M}{!A}[f(\sigma)]$।
+  \end{enumerate}
+\end{defn}
+
+\begin{defn}
+  मान लीजिए $\Gamma$ प्रिफिक्स वाले !![obl]{formula}s का सेट है, और $P(\Gamma)$ उसमें आने वाले सारे प्रिफिक्सों का सेट। अगर
+  $f$ मॉडल $\mModel{M}$ में~$P(\Gamma)$ का एक मतलब है, तो हम कहते हैं कि $\Gamma$ मॉडल $\mModel{M}$ में~$f$ के हिसाब से
+  खरा उतरता है, $\mSat{M}{\Gamma}[f]$, अगर~$\Gamma$ का हर प्रिफिक्स वाला !!{formula} मॉडल $\mModel{M}$ में~$f$ के हिसाब से खरा
+  उतरे। $\Gamma$ तभी और सिर्फ तभी \emph{खरा उतर सकता है} (satisfiable) जब ऐसा कोई मॉडल~$\mModel{M}$ और $P(\Gamma)$ का ऐसा
+  कोई मतलब~$f$ हो कि $\mSat{M}{\Gamma}[f]$।
+\end{defn}
+
+\begin{prop}
+  अगर किसी !![obl]{formula}~$!A$ और किसी प्रिफिक्स~$\sigma$ के लिए $\Gamma$ में $\sFmla{\True}{!A}[\sigma]$ और
+  $\sFmla{\False}{!A}[\sigma]$ दोनों हैं, तो $\Gamma$ कहीं खरा नहीं उतर सकता।
+\end{prop}
+
+\begin{proof}
+  ऐसा कोई मॉडल~$\mModel{M}$ और $P(\Gamma)$ का ऐसा कोई मतलब~$f$ नहीं हो सकता कि $\mSat{M}{!A}[f(\sigma)]$ भी हो और
+  $\mSat/{M}{!A}[f(\sigma)]$ भी।
+\end{proof}
+
+\begin{thm}[साउंडनेस]
+  \ollabel{thm:tableau-soundness}
+  अगर $\Gamma$ का कोई बंद !!{tableau} है, तो $\Gamma$ कहीं खरा नहीं उतर सकता।
+\end{thm}
+
+\begin{proof}
+!![obl]{tableau} की शाखा के बारे में हम कहेंगे कि वह खरी उतर सकती है, अगर और सिर्फ अगर उस पर आए !![obl]{signed formula}s का सेट
+खरा उतर सकता हो। और !![obl]{tableau} के बारे में हम कहेंगे कि वह खरा उतर सकता है, अगर उसमें कम से कम एक ऐसी शाखा हो जो खरी उतर
+सके।
+
+हम यह दिखाते हैं: जो !!{tableau} खरा उतर सकता है, उसे नतीजा निकालने के किसी नियम से आगे बढ़ाएँ, तो हमेशा ऐसा ही !!{tableau}
+मिलता है जो खरा उतर सकता है। इससे थ्योरम साबित हो जाएगी। वजह यह है: हर बंद !!{tableau} उस !![obl]{tableau} पर नियम लगाते-लगाते
+बनता है जिसमें सिर्फ~$\Gamma$ के असंपशन हों। तो अगर $\Gamma$ खरा उतर सकता, तो उसका हर !!{tableau} खरा उतर सकता। लेकिन बंद
+!!{tableau} तो साफ है कि खरा नहीं उतर सकता, क्योंकि उसकी सारी शाखाएँ बंद हैं, और बंद शाखाएँ कहीं खरी नहीं उतर सकतीं।
+
+मान लीजिए हमारे पास ऐसा !!{tableau} है जो खरा उतर सकता है, यानी जिसमें कम से कम एक शाखा खरी उतर सकती है। नतीजा निकालने का नियम
+लगाने पर या तो किसी शाखा में !!{signed formula}s जुड़ते हैं, या कोई शाखा दो में बँट जाती है। अगर !![obl]{tableau} में खरी उतर
+सकने वाली कोई ऐसी शाखा है जिसे यह नियम आगे नहीं बढ़ाता, तो आगे बढ़ाए गए !![obl]{tableau} में भी वह शाखा वैसी ही रहती है और खरी
+उतर सकती है, इसलिए आगे बढ़ाया गया टैब्लो खरा उतर सकता है। तो हमें सिर्फ वह केस देखना है जिसमें नियम ऐसी शाखा पर लगे जो खरी उतर
+सकती है।
+
+मान लीजिए $\Gamma$ उस शाखा के !![obl]{signed formula}s का सेट है, और $\sFmla{S}{!A}[\sigma] \in \Gamma$ वह !!{signed
+formula} है जिस पर नियम लगा है। अगर नियम से शाखा नहीं बँटती, तो हमें दिखाना है कि आगे बढ़ी हुई शाखा, यानी $\Gamma$ और साथ में
+नियम के निष्कर्ष, अब भी खरी उतर सकती है। अगर नियम से शाखा बँटती है, तो हमें दिखाना है कि बनने वाली दो शाखाओं में से कम से कम एक
+खरी उतर सकती है।
+\tagfalse{prvDiamond}
+पहले नतीजा निकालने के वे कदम देखते हैं जिनमें एक ही आधार है।
+\begin{enumerate}
+\item शाखा को $\sFmla{\True}{\lnot !B}[\sigma] \in \Gamma$ पर $\TRule{\True}{\lnot}$
+  लगाकर आगे बढ़ाया गया है। तब आगे बढ़ी हुई शाखा में ये !!{signed formula}s हैं: $\Gamma \cup
+  \{\sFmla{\False}{!B}[\sigma]\}$। मान लीजिए $\mSat{M}{\Gamma}[f]$। तब खास तौर पर
+  $\mSat{M}{\lnot !B}[f(\sigma)]$ है। इस तरह
+  $\mSat/{M}{!B}[f(\sigma)]$, यानी $\mModel{M}$ में~$f$ के हिसाब से
+  $\sFmla{\False}{!B}[\sigma]$ खरा उतरता है।
+\item शाखा को $\sFmla{\False}{\lnot !B}[\sigma] \in \Gamma$ पर $\TRule{\False}{\lnot}$
+  लगाकर आगे बढ़ाया गया है: यह सवाल आपके लिए है।
+\item शाखा को $\sFmla{\True}{!B \land !C}[\sigma] \in \Gamma$ पर $\TRule{\True}{\land}$
+  लगाकर आगे बढ़ाया गया है। इससे शाखा पर दो नए !!{signed formula}s आते हैं:
+  $\sFmla{\True}{!B}[\sigma]$ और $\sFmla{\True}{!C}[\sigma]$। मान लीजिए
+  $\mSat{M}{\Gamma}[f]$, और इसलिए खास तौर पर $\mSat{M}{!B \land
+    !C}[f(\sigma)]$। तब $\mSat{M}{!B}[f(\sigma)]$ और
+  $\mSat{M}{!C}[f(\sigma)]$ दोनों हैं। मतलब यह कि $\sFmla{\True}{!B}[\sigma]$ और
+  $\sFmla{\True}{!C}[\sigma]$ दोनों $\mModel{M}$ में~$f$ के हिसाब से खरे उतरते हैं।
+\item शाखा को $\sFmla{\False}{!B \lor !C} \in \Gamma$ पर $\TRule{\False}{\lor}$
+  लगाकर आगे बढ़ाया गया है: यह सवाल आपके लिए है।
+\item शाखा को $\sFmla{\False}{!B \lif !C}[\sigma] \in \Gamma$ पर $\TRule{\False}{\lif}$
+  लगाकर आगे बढ़ाया गया है। इससे शाखा पर दो नए !!{signed formula}s आते हैं:
+  $\sFmla{\True}{!B}[\sigma]$ और $\sFmla{\False}{!C}[\sigma]$। मान लीजिए
+  $\mSat{M}{\Gamma}[f]$, और इसलिए खास तौर पर
+  $\mSat/{M}{!B \lif !C}[f(\sigma)]$। तब
+  $\mSat{M}{!B}[f(\sigma)]$ है और
+  $\mSat/{M}{!C}[f(\sigma)]$। मतलब यह कि $\mModel{M}, f$ के हिसाब से
+  $\sFmla{\True}{!B}[\sigma]$ और $\sFmla{\False}{!C}[\sigma]$ दोनों खरे उतरते हैं।
+
+\iftag{prvBox}{
+\item शाखा को $\sFmla{\True}{\Box !B}[\sigma] \in \Gamma$ पर $\TRule{\True}{\Box}$
+  लगाकर आगे बढ़ाया गया है:
+  \iftag{probBox}{यह सवाल आपके लिए है।}{इससे शाखा पर एक नया !!{signed
+      formula}~$\sFmla{\True}{!B}[\sigma.n]$ आता है, जहाँ
+    $\sigma.n \in P(\Gamma)$ (क्योंकि $\sigma.n$ पहले से इस्तेमाल हो चुका होना चाहिए)। मान लीजिए
+    $\mSat{M}{\Gamma}[f]$, और इसलिए खास तौर पर $\mSat{M}{\Box
+      !B}[f(\sigma)]$। $f$ प्रिफिक्सों का मतलब है, और
+    $\sigma$, $\sigma.n \in P(\Gamma)$ दोनों हैं, इसलिए हम जानते हैं कि
+    $Rf(\sigma)f(\sigma.n)$ है। तो $\mSat{M}{!B}[f(\sigma.n)]$,
+    यानी $\mModel{M}, f$ के हिसाब से $\sFmla{\True}{!B}[\sigma.n]$ खरा उतरता है।}
+
+\item शाखा को $\sFmla{\False}{\Box !B}[\sigma] \in \Gamma$ पर $\TRule{\False}{\Box}$
+  लगाकर आगे बढ़ाया गया है:
+  \iftag{probBox}{यह सवाल आपके लिए है।}{इससे एक नया !!{signed
+      formula}~$\sFmla{\False}{!A}[\sigma.n]$ आता है, जहाँ $\sigma.n$
+    शाखा पर एक नया प्रिफिक्स है, यानी $\sigma.n \notin P(\Gamma)$।
+    $\Gamma$ खरा उतर सकता है, इसलिए ऐसा कोई $\mModel{M}$ और
+    $P(\Gamma)$ का ऐसा कोई मतलब~$f$ है कि $\mSat{M}{\Gamma}[f]$,
+    और खास तौर पर $\mSat/{M}{\Box !B}[f(\sigma)]$। हमें दिखाना है
+    कि $\Gamma \cup \{\sFmla{\False}{!B}[\sigma.n]\}$ खरा उतर
+    सकता है। इसके लिए हम $P(\Gamma)
+    \cup \{\sigma.n\}$ का एक मतलब इस तरह तय करते हैं:
+
+  $\mSat/{M}{\Box !B}[f(\sigma)]$ है, इसलिए ऐसी कोई $w \in W$ है जिसके लिए $Rf(\sigma)w$ है और $\mSat/{M}{!B}[w]$ भी। मान लीजिए $f'$ हूबहू $f$ जैसा है, बस
+  उसमें $f'(\sigma.n) = w$ है। $f'(\sigma) = f(\sigma)$ है और
+  $Rf(\sigma)w$ भी, इसलिए $Rf'(\sigma)f'(\sigma.n)$ है, यानी $f'$ सचमुच
+  $P(\Gamma) \cup \{\sigma.n\}$ का एक मतलब है। ज़ाहिर है, $\mSat/{M}{!B}[f'(\sigma.n)]$ है। और हर प्रिफिक्स $\sigma' \in P(\Gamma)$ के लिए
+  $f(\sigma') = f'(\sigma')$ है, इसलिए $\mSat{M}{\Gamma}[f']$। तो
+  $\mModel{M}, f'$ के हिसाब से $\Gamma \cup
+  \{\sFmla{\False}{!B}[\sigma.n]\}$ खरा उतरता है।}
+  }{}
+
+\iftag{prvDiamond}{
+\item शाखा को $\sFmla{\True}{\Diamond !B}[\sigma] \in \Gamma$ पर $\TRule{\True}{\Diamond}$
+  लगाकर आगे बढ़ाया गया है:
+  \iftag{probDiamond}{यह सवाल आपके लिए है।}{इससे एक नया !!{signed
+      formula}~$\sFmla{\True}{!A}[\sigma.n]$ आता है, जहाँ $\sigma.n$
+    शाखा पर एक नया प्रिफिक्स है, यानी $\sigma.n \notin P(\Gamma)$।
+    $\Gamma$ खरा उतर सकता है, इसलिए ऐसा कोई $\mModel{M}$ और
+    $P(\Gamma)$ का ऐसा कोई मतलब~$f$ है कि $\mSat{M}{\Gamma}[f]$,
+    और खास तौर पर $\mSat{M}{\Diamond !B}[f(\sigma)]$। हमें दिखाना है
+    कि $\Gamma \cup \{\sFmla{\True}{!B}[\sigma.n]\}$ खरा उतर
+    सकता है। इसके लिए हम $P(\Gamma)
+    \cup \{\sigma.n\}$ का एक मतलब इस तरह तय करते हैं:
+
+  $\mSat{M}{\Diamond !B}[f(\sigma)]$ है, इसलिए ऐसी कोई $w \in W$ है जिसके लिए $Rf(\sigma)w$ है और $\mSat{M}{!B}[w]$ भी। मान लीजिए $f'$ हूबहू $f$ जैसा है, बस
+  उसमें $f'(\sigma.n) = w$ है। $f'(\sigma) = f(\sigma)$ है और
+  $Rf(\sigma)w$ भी, इसलिए $Rf'(\sigma)f'(\sigma.n)$ है, यानी $f'$ सचमुच
+  $P(\Gamma) \cup \{\sigma.n\}$ का एक मतलब है। ज़ाहिर है, $\mSat{M}{!B}[f'(\sigma.n)]$ है। और हर प्रिफिक्स $\sigma' \in P(\Gamma)$ के लिए
+  $f(\sigma') = f'(\sigma')$ है, इसलिए $\mSat{M}{\Gamma}[f']$। तो
+  $\mModel{M}, f'$ के हिसाब से $\Gamma \cup
+  \{\sFmla{\True}{!B}[\sigma.n]\}$ खरा उतरता है।}
+\item शाखा को $\sFmla{\False}{\Diamond !B}[\sigma] \in \Gamma$ पर $\TRule{\False}{\Diamond}$
+  लगाकर आगे बढ़ाया गया है:
+  \iftag{probDiamond}{यह सवाल आपके लिए है।}{इससे शाखा पर एक नया !!{signed
+      formula}~$\sFmla{\False}{!B}[\sigma.n]$ आता है, जहाँ
+    $\sigma.n \in P(\Gamma)$ (क्योंकि $\sigma.n$ पहले से इस्तेमाल हो चुका होना चाहिए)। मान लीजिए
+    $\mSat{M}{\Gamma}[f]$, और इसलिए खास तौर पर $\mSat/{M}{\Diamond
+      !B}[f(\sigma)]$। $f$ प्रिफिक्सों का मतलब है, और
+    $\sigma$, $\sigma.n \in P(\Gamma)$ दोनों हैं, इसलिए हम जानते हैं कि
+    $Rf(\sigma)f(\sigma.n)$ है। तो $\mSat/{M}{!B}[f(\sigma.n)]$,
+    यानी $\mModel{M}, f$ के हिसाब से $\sFmla{\False}{!B}[\sigma.n]$ खरा उतरता है।}
+  }{}
+\end{enumerate}
+अब वे कदम देखते हैं जिनमें दो आधार हैं।
+\begin{enumerate}
+\item शाखा को $\sFmla{\False}{!B \land !C}[\sigma] \in \Gamma$ पर $\TRule{\False}{\land}$
+  लगाकर आगे बढ़ाया गया है। इससे दो शाखाएँ बनती हैं: बाईं
+  $\sFmla{\False}{!B}[\sigma]$ से होकर आगे जाती है, और दाईं
+  $\sFmla{\False}{!C}[\sigma]$ से होकर। मान लीजिए $\mSat{M}{\Gamma}[f]$, और इसलिए
+  खास तौर पर $\mSat/{M}{!B \land !C}[f(\sigma)]$। तब
+  $\mSat/{M}{!B}[f(\sigma)]$ है या $\mSat/{M}{!C}[f(\sigma)]$। पहले
+  केस में $\mModel{M}, f$ के हिसाब से $\sFmla{\False}{!B}[\sigma]$ खरा उतरता है,
+  यानी बाईं शाखा खरी उतर सकती है। दूसरे केस में $\mModel{M}, f$ के हिसाब से
+  $\sFmla{\False}{!C}[\sigma]$ खरा उतरता है, यानी दाईं शाखा खरी
+  उतर सकती है।
+\item शाखा को $\sFmla{\True}{!B \lor !C}[\sigma] \in \Gamma$ पर $\TRule{\True}{\lor}$
+  लगाकर आगे बढ़ाया गया है: यह सवाल आपके लिए है।
+\item शाखा को $\sFmla{\True}{!B \lif !C}[\sigma] \in \Gamma$ पर $\TRule{\True}{\lif}$
+  लगाकर आगे बढ़ाया गया है: यह सवाल आपके लिए है।
+\end{enumerate}
+\end{proof}
+
+\begin{prob}
+\olref[nml][tab][sou]{thm:tableau-soundness} का सबूत पूरा कीजिए।
+\end{prob}
+
+\begin{cor}
+\ollabel{cor:entailment-soundness}
+अगर $\Gamma \Proves !A$, तो $\Gamma \Entails !A$।
+\end{cor}
+
+\begin{proof}
+  अगर $\Gamma \Proves !A$ है, तो किन्हीं $!B_1$, \dots, $!B_n \in
+  \Gamma$ के लिए $\Delta = \{\sFmla{\False}{!A}[1], \sFmla{\True}{!B_1}[1],
+  \dots, \sFmla{\True}{!B_n}[1]\}$ का एक बंद !!{tableau} है। हमें दिखाना है कि $\Gamma \Entails !A$। मान लीजिए ऐसा नहीं है।
+  तब किसी $\mModel{M}$ और $w$ के लिए $i=1$, \dots,~$n$ सबके लिए $\mSat{M}{!B_i}[w]$ है, लेकिन $\mSat/{M}{!A}[w]$। मान
+  लीजिए $f(1) = w$; तब $f$ मॉडल~$\mModel{M}$ में~$P(\Delta)$ का एक मतलब है, और~$\Delta$ मॉडल $\mModel{M}$ में~$f$ के हिसाब
+  से खरा उतरता है। लेकिन \olref{thm:tableau-soundness} से $\Delta$ कहीं खरा नहीं उतर सकता, क्योंकि उसका एक बंद !!{tableau} है,
+  और यह टकराव है। इसलिए आखिर $\Gamma \Proves !A$ होना ही पड़ेगा।
+\end{proof}
+
+\begin{cor}
+\ollabel{cor:weak-soundness}
+अगर $\Proves !A$, तो $!A$ सारे मॉडलों में सच है।
+\end{cor}
+
+\end{document}

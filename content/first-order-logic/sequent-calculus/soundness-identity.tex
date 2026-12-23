@@ -1,0 +1,36 @@
+% Part: first-order-logic
+% Chapter: sequent-calculus
+% Section: soundness-identity
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[hi-bolchal]{fol}{seq}{sid}
+
+\olsection{बराबरी जोड़ने पर भी सिस्टम भरोसेमंद है}
+
+\begin{prop}
+बराबरी के शुरुआती सीक्वेंट और नियम जोड़ने के बाद भी $\Log{LK}$ भरोसेमंद है।
+\end{prop}
+
+\begin{proof}
+${} \Sequent \eq[t][t]$ की शक्ल के शुरुआती सीक्वेंट वैलिड हैं, क्योंकि हर !![obl]{structure}~$\Struct M$ के लिए
+$\Sat{M}{\eq[t][t]}$ है। (ध्यान दीजिए कि हम टर्म $t$ को बंद मान रहे हैं, यानी उसमें कोई वेरिएबल नहीं है, इसलिए वेरिएबल
+असाइनमेंट से कोई फर्क नहीं पड़ता।)
+
+मान लीजिए !![obl]{derivation} का आखिरी नियम $=$ है। तब आधार $\eq[t_1][t_2], \Gamma \Sequent \Delta, !A(t_1)$ है और
+निष्कर्ष $\eq[t_1][t_2], \Gamma \Sequent \Delta, !A(t_2)$। कोई भी !!{structure}~$\Struct M$ लीजिए। हमें दिखाना है कि
+निष्कर्ष वैलिड है, यानी यह कि अगर $\Sat{M}{\eq[t_1][t_2]}$ और $\Sat{M}{\Gamma}$ हैं, तो या तो कम से कम एक $!C \in \Delta$ के
+लिए $\Sat{M}{!C}$ है, या $\Sat{M}{!A(t_2)}$ है।
+
+इंडक्शन के असंपशन से आधार वैलिड है। मतलब यह कि अगर $\Sat{M}{\eq[t_1][t_2]}$ और $\Sat{M}{\Gamma}$ हैं, तो या तो (a) कम से कम एक
+$!C \in \Delta$ के लिए $\Sat{M}{!C}$ है, या (b) $\Sat{M}{!A(t_1)}$ है। केस (a) में काम हो गया। अब केस (b) देखिए। मान लीजिए
+$s$ ऐसा वेरिएबल असाइनमेंट है कि $s(x) = \Value{t_1}{M}$। \olref[syn][ass]{prop:sentence-sat-true} से
+$\Sat{M}{!A(t_1)}[s]$। $\varAssign{s}{s}{x}$ है, इसलिए \olref[syn][ext]{prop:ext-formulas} से $\Sat{M}{!A(x)}[s]$।
+$\Sat{M}{\eq[t_1][t_2]}$ है, इसलिए $\Value{t_1}{M} = \Value{t_2}{M}$ है, और इस तरह $s(x) = \Value{t_2}{M}$।
+\olref[syn][ext]{prop:ext-formulas} को एक बार फिर लगाएँ, तो हमें $\Sat{M}{!A(t_2)}[s]$ भी मिलता है। और
+\olref[syn][ass]{prop:sentence-sat-true} से $\Sat{M}{!A(t_2)}$।
+\end{proof}
+
+\end{document}

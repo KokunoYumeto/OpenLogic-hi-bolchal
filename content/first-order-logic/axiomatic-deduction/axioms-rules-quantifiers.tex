@@ -1,0 +1,33 @@
+% Part: first-order-logic
+% Chapter: axiomatic-deduction
+% Section: axioms-rules-quantifiers
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[hi-bolchal]{fol}{axd}{qua}
+
+\olsection{क्वांटिफायरों के एक्सियम और नियम}
+
+\begin{defn}[क्वांटिफायरों के एक्सियम]
+क्वांटिफायर जिन \emph{एक्सियमों} पर चलते हैं, वे इन दो साँचों के सारे नमूने हैं:
+\begin{align}
+\ollabel{ax:q1} & \lforall[x][!B] \lif !B(t), \\
+\ollabel{ax:q2} & !B(t) \lif \lexists[x][!B].
+\end{align}
+यहाँ~$t$ कोई भी बंद टर्म है।
+\end{defn}
+
+\begin{defn}[क्वांटिफायरों के नियम]
+\begin{enumerate}
+\item अगर !![obl]{derivation} में $!B \lif !A(a)$ पहले से आ चुका है, और $a$ न~$\Gamma$ में
+  आता है, न~$!B$ में, तो $!B \lif \lforall[x][!A(x)]$ जायज़ लाइन है।
+\item अगर !![obl]{derivation} में $!A(a) \lif !B$ पहले से आ चुका है, और $a$ न~$\Gamma$ में
+  आता है, न~$!B$ में, तो $\lexists[x][!A(x)] \lif !B$ जायज़ लाइन है।
+\end{enumerate}
+\end{defn}
+
+इन दोनों में से चाहे जो नियम हो, उसे हम छोटे में ``\QR'' लिखेंगे।
+
+\end{document}

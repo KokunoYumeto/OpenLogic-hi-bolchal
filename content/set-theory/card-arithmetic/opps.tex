@@ -1,0 +1,146 @@
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[hi-bolchal]{sth}{card-arithmetic}{opps}
+\olsection{बुनियादी ऑपरेशनों की परिभाषा}
+
+यहाँ हमें क्रम का हिसाब नहीं रखना पड़ता, इसलिए कार्डिनलों के अंकगणित की परिभाषा देना ऑर्डिनलों के अंकगणित से काफी आसान है। जोड़, गुणा
+और पावर, तीनों की परिभाषा हम एक साथ देंगे।
+
+\begin{defn}
+जब $\cardfont{a}$ और $\cardfont{b}$ कार्डिनल हों:
+\begin{align*}
+	\cardfont{a} \cardplus \cardfont{b} &\defis 
+	\card{\cardfont{a} \disjointsum \cardfont{b}}\\
+	\cardfont{a} \cardtimes \cardfont{b} &\defis 
+	\card{\cardfont{a} \times \cardfont{b}}\\
+	\cardexpo{\cardfont{a}}{\cardfont{b}} &\defis 
+	\card{\funfromto{\cardfont{b}}{\cardfont{a}}}
+\end{align*}
+यहाँ $\funfromto{X}{Y} = \Setabs{f}{f \text{ एक फंक्शन है: } X \to Y}$। (यह दिखाना आसान है कि सेट $X$ और $Y$ कोई
+भी हों, सेट $\funfromto{X}{Y}$ होता है; यह हम आप पर छोड़ते हैं।)
+\end{defn}
+
+\begin{prob}
+$\Zminus$ में साबित कीजिए कि सेट $X$ और~$Y$ कोई भी हों, सेट $\funfromto{X}{Y}$ होता है। $\ZF$ में काम करते हुए, $\setrank{X}$
+और $\setrank{Y}$ से $\setrank{\funfromto{X}{Y}}$ का हिसाब लगाइए, उसी ढंग से जैसे
+\olref[sth][ord-arithmetic][using-addition]{rankcomputation} में।
+\end{prob}
+
+इस परिभाषा को ज़रा समझा दें, तो शायद अच्छा रहे। जोड़ की बात करें, तो इसमें वह डिसजॉइंट जोड़ $\disjointsum$ काम आता है जिसकी परिभाषा
+\olref[ord-arithmetic][add]{defdissum} में है; और देख सकते हैं कि फाइनाइट मामलों में इस परिभाषा से सही जवाब निकलता है। गुणा की
+बात करें, तो \olref[sfr][set][pai]{cardnmprod} बताता है कि अगर $A$ के $n$ सदस्य हैं और $B$ के $m$, तो $A \times B$ के
+$n \cdot m$ सदस्य हैं। तो हमारी परिभाषा बस इसी खयाल को अनंत के पार वाले गुणा तक ले जाती है। पावर में भी ऐसा ही है: फाइनाइट वाले
+खयाल को हम बस अनंत के पार ले जा रहे हैं। असल में कुछ मायनों में तो अनंत के पार कार्डिनलों का अंकगणित ``आम'' अंकगणित जैसा कहीं ज़्यादा
+लगता है, और अनंत के पार ऑर्डिनलों का अंकगणित उतना नहीं:
+
+\begin{prop}\ollabel{cardplustimescommute}
+$\cardplus$ और $\cardtimes$ कम्यूटेटिव भी हैं और एसोसिएटिव भी।
+\end{prop}
+
+\begin{proof}
+कम्यूटेटिव होने के लिए, \olref[cardinals][cardsasords]{lem:CardinalsBehaveRight} के हिसाब से इतना देख लेना काफी है कि
+$\cardeq{(\cardfont{a} \disjointsum \cardfont{b})}{(\cardfont{b} \disjointsum \cardfont{a})}$ और
+$\cardeq{(\cardfont{a} \times \cardfont{b})}{(\cardfont{b} \times \cardfont{a})}$। एसोसिएटिव होना हम आप पर
+छोड़ते हैं।
+\end{proof}
+
+\begin{prob}
+साबित कीजिए कि $\cardplus$ और $\cardtimes$ एसोसिएटिव हैं।
+\end{prob}
+
+\begin{prop}\ollabel{cardopsmonotone}
+मान लीजिए $\cardfont{a}, \cardfont{b}, \cardfont{c}$ कार्डिनल हैं।
+\begin{enumerate}
+	\item\ollabel{cardopsmonotone1} अगर $\cardfont{b} \leq \cardfont{c}$, तो $\cardfont{a} \cardplus
+	\cardfont{b} \leq \cardfont{a} \cardplus \cardfont{c}$ और $\cardfont{a} \cardtimes \cardfont{b} \leq
+	\cardfont{a} \cardtimes \cardfont{c}$।
+	\item\ollabel{cardopsmonotone2} अगर $2 \leq \cardfont{b} \leq \cardfont{a}$, तो $\cardfont{a} \cardplus
+	\cardfont{b} \leq \cardfont{a} \cardtimes \cardfont{b}$।
+\end{enumerate}
+\end{prop}
+
+\begin{proof}
+\olref{cardopsmonotone1} के लिए मान लीजिए $\cardfont{b} \leq \cardfont{c}$। कार्डिनल ऑर्डिनल ही हैं, इसलिए
+$\cardfont{b} \subseteq \cardfont{c}$, और इस तरह $\cardfont{a} \disjointsum \cardfont{b} \subseteq
+\cardfont{a} \disjointsum \cardfont{c}$ और $\cardfont{a} \times \cardfont{b} \subseteq \cardfont{a} \times
+\cardfont{c}$। तो \olref[cardinals][cardsasords]{lem:CardinalsBehaveRight} से दावा मिल जाता है।
+
+\olref{cardopsmonotone2} के लिए मान लीजिए $2 \leq \cardfont{b} \leq \cardfont{a}$। \olref{cardopsmonotone1}
+से $\cardfont{a} \cardplus \cardfont{b} \leq \cardfont{a} \cardplus \cardfont{a}$। $2 = \{0, 1\}$ है, इसलिए
+$\cardfont{a} \disjointsum \cardfont{a} = \cardfont{a} \times 2$, और इस तरह $\cardfont{a} \cardplus
+\cardfont{a} = \cardfont{a} \cardtimes 2$। आखिर में, फिर से \olref{cardopsmonotone1} से $\cardfont{a}
+\cardtimes 2 \leq \cardfont{a} \cardtimes \cardfont{b}$।
+\end{proof}
+
+\begin{prop}
+$A$ तभी और सिर्फ तभी अनंत है जब $\card{A} \cardplus 1 = 1 \cardplus \card{A} = \card{A}$।
+\end{prop}
+
+\begin{proof}
+जैसे \olref[cardinals][classing]{generalinfinitycharacter} में, वैसे ही
+\olref[ord-arithmetic][using-addition]{ordinfinitycharacter} और
+\olref[cardinals][cardsasords]{lem:CardinalsBehaveRight} से।
+\end{proof}
+
+इससे समझ में आता है कि ऑर्डिनलों के जोड़ और गुणा के लिए और कार्डिनलों के जोड़ और गुणा के लिए हमें अलग-अलग सिंबल क्यों चाहिए: ये सचमुच
+\emph{अलग-अलग} ऑपरेशन हैं। अगले दो नतीजे दिखाते हैं कि ऑर्डिनलों की पावर और कार्डिनलों की पावर भी अलग-अलग ऑपरेशन हैं। (याद कीजिए कि
+\olref[z][infinity-again]{defnomega} से $2 = \{0, 1\}$ मिलता है):
+
+\begin{lem}\ollabel{lem:SizePowerset2Exp}
+$A$ कोई भी हो, $\card{\Pow{A}} = \cardexpo{2}{\card{A}}$।
+\end{lem}
+
+\begin{proof}
+हर एक सबसेट $B \subseteq A$ के लिए $\chi_B \in \funfromto{A}{2}$ की परिभाषा ऐसे रखिए:
+\begin{align*}
+	\chi_{B}(x) &\defis
+	\begin{cases}
+		1 & \text{अगर }x\in B\\
+		0 & \text{नहीं तो।}
+	\end{cases}
+\end{align*}
+अब मान लीजिए $f(B) = \chi_B$; इससे एक !!{bijection} $f \colon \Pow{A} \to \funfromto{A}{2}$ मिलता है। तो
+$\cardeq{\Pow{A}}{\funfromto{A}{2}}$। इसलिए $\cardeq{\Pow{A}}{\funfromto{\card{A}}{2}}$, और इस तरह
+$\card{\Pow{A}} = \card{\funfromto{\card{A}}{2}} = 2^{\card{A}}$।
+\end{proof}
+
+यह झटपट सबूत असल में \olref[sfr][siz][red-alt]{sec} की सारी बात को अपने अंदर समेट लेता है। वहाँ हमने दिखाया था कि
+$\Pow{\omega}$ के अनकाउंटेबल होने के सवाल को 0 और 1 की अनंत स्ट्रिंगों के सेट $\Bin^\omega$ के अनकाउंटेबल होने के सवाल में कैसे
+``बदला'' जाए। असल में $\Bin^{\omega}$ बस $\funfromto{\omega}{2}$ ही है; और अभी के सबूत ने दिखाया कि जो दलील हमने
+\olref[sfr][siz][red-alt]{sec} में दी थी, वह~$\omega$ की जगह कोई भी सेट~$A$ रखने पर भी चलेगी। इसी नतीजे से कार्डिनलों की पावर के
+बारे में एक बात झट से मिल जाती है:
+
+\begin{cor}\ollabel{cantorcor}
+हर कार्डिनल~$\cardfont{a}$ के लिए $\cardfont{a} < \cardexpo{2}{\cardfont{a}}$।
+\end{cor}
+
+\begin{proof}
+कांटोर की थ्योरम (\olref[sfr][siz][car]{thm:cantor}) और \olref{lem:SizePowerset2Exp} से।
+\end{proof}
+\noindent
+तो $\omega < \cardexpo{2}{\omega}$। लेकिन ध्यान दीजिए: यह \emph{कार्डिनलों} की पावर के बारे में नतीजा है। इसे
+\emph{ऑर्डिनलों} की पावर के सामने रखकर देखना चाहिए, क्योंकि वहाँ $\omega = \ordexpo{2}{\omega}$ है
+(\olref[ord-arithmetic][expo]{sec} देखिए)।
+
+जब कार्डिनलों की पावर की बात चल ही रही है, तो हम थोड़ा और ठीक-ठीक यह भी कह सकते हैं कि $\Real$ ``किस तरह'' !!{nonenumerable} है।
+
+\begin{thm}\ollabel{continuumis2aleph0}
+$\card{\Real} = \cardexpo{2}{\omega}$
+\end{thm}
+
+\begin{proof}[सबूत का ढाँचा]
+इसे साबित करने के बहुत-से तरीके हैं। सबसे सीधा यह है: पहले दिखाया जाए कि $\cardle{\Pow{\omega}}{\Real}$ और
+$\cardle{\Real}{\Pow{\omega}}$। फिर श्रोडर--बर्नस्टीन से $\cardeq{\Real}{\Pow{\omega}}$ मिलेगा, और
+\olref[card-arithmetic][opps]{lem:SizePowerset2Exp} से $\card{\Real} = \cardexpo{2}{\omega}$। वन-वन फंक्शन $f
+\colon \Pow{\omega} \to \Real$ और $g \colon \Real \to \Pow{\omega}$ की परिभाषा देना हम आप पर छोड़ते हैं (इस सवाल से
+बहुत कुछ समझ में आता है)।
+\end{proof}
+
+\begin{prob}
+\olref[sth][card-arithmetic][opps]{continuumis2aleph0} का सबूत पूरा कीजिए, यह दिखाकर कि
+$\cardle{\Pow{\omega}}{\Real}$ और $\cardle{\Real}{\Pow{\omega}}$।
+\end{prob}
+
+\end{document}

@@ -1,0 +1,321 @@
+% Part: first-order-logic
+% Chapter: syntax-and-semantics
+% Section: assignments
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[hi-bolchal]{fol}{syn}{ass}
+
+\olsection{वेरिएबल असाइनमेंट}
+
+\begin{explain}
+!!{variable} असाइनमेंट~$s$ \emph{हर} वेरिएबल को एक वैल्यू देता है, और वेरिएबल तो अनंत हैं। ज़ाहिर है, इसकी ज़रूरत नहीं
+थी। !!{variable} असाइनमेंट से हम सारे !![obl]{variable}s को वैल्यू सिर्फ इसलिए दिलवाते हैं कि इससे काम बहुत आसान हो
+जाता है। टर्म~$t$ की वैल्यू क्या है, यह सिर्फ इससे तय होता है कि~$s$ टर्म~$t$ के !![obl]{variable}s को क्या देता है।
+और !!{formula}~$!A$ किसी !![obl]{structure} में~$s$ पर खरा उतरता है या नहीं, यह सिर्फ इससे तय होता है
+कि~$s$ फॉर्मूले~$!A$ के खुले !![obl]{variable}s को क्या देता है। अगले दो नतीजों में यही बात है। ``सिर्फ इससे तय
+होता है'' को सटीक बनाने के लिए हम यह दिखाते हैं: जो दो वेरिएबल असाइनमेंट~$t$ के सारे वेरिएबलों पर एकमत हों, उनसे टर्म
+की वैल्यू एक ही मिलती है; और अगर दो वेरिएबल असाइनमेंट~$!A$ के सारे खुले वेरिएबलों पर एकमत हों, तो $!A$ एक पर तभी और
+सिर्फ तभी खरा उतरता है जब वह दूसरे पर खरा उतरता हो।
+\end{explain}
+
+\begin{prop}\ollabel{prop:valindep}
+अगर टर्म~$t$ के सारे !!{variable}s $x_1$, \dots,~$x_n$ में से हों, और $i = 1$, \dots,~$n$ के लिए $s_1(x_i) =
+s_2(x_i)$ हो, तो $\Value{t}{M}[s_1] = \Value{t}{M}[s_2]$।
+\end{prop}
+
+\begin{proof}
+टर्म~$t$ की पेचीदगी (complexity) पर इंडक्शन से। पहले कदम में $t$ या तो कोई !!{constant} हो सकता है, या
+वेरिएबलों~$x_1$, \dots,~$x_n$ में से एक। अगर $t = c$, तो $\Value{t}{M}[s_1] = \Assign{c}{M} = \Value{t}{M}[s_2]$।
+अगर $t = x_i$, तो हमने माना ही है कि $s_1(x_i) = s_2(x_i)$, और इसलिए $\Value{t}{M}[s_1] = s_1(x_i) =
+s_2(x_i) = \Value{t}{M}[s_2]$।
+
+अगले कदम के लिए मान लीजिए कि $t = \Atom{f}{t_1, \dots, t_k}$ है, और यह बात $t_1$, \dots, $t_k$ के लिए सही है। तब
+\begin{align*}
+  \Value{t}{M}[s_1] & = \Value{\Atom{f}{t_1, \dots, t_k}}{M}[s_1] \\
+  & = \Assign{f}{M}(\Value{t_1}{M}[s_1], \dots, \Value{t_k}{M}[s_1]).
+\intertext{$j = 1$, \dots,~$k$ के लिए~$t_j$ के सारे !!{variable}s $x_1$, \dots,~$x_n$ में से हैं। इंडक्शन के असंपशन से $\Value{t_j}{M}[s_1] = \Value{t_j}{M}[s_2]$। तो}
+\Value{t}{M}[s_1] & = \Value{\Atom{f}{t_1, \dots, t_k}}{M}[s_1] \\
+  & = \Assign{f}{M}(\Value{t_1}{M}[s_1], \dots, \Value{t_k}{M}[s_1]) \\
+  & = \Assign{f}{M}(\Value{t_1}{M}[s_2], \dots, \Value{t_k}{M}[s_2]) \\
+  & = \Value{\Atom{f}{t_1, \dots, t_k}}{M}[s_2] = \Value{t}{M}[s_2].
+\end{align*}
+\end{proof}
+
+\begin{prop}\ollabel{prop:satindep}
+अगर $!A$ के सारे खुले !!{variable}s $x_1$, \dots,~$x_n$ में से हों, और $i = 1$, \dots,~$n$ के लिए $s_1(x_i) =
+s_2(x_i)$ हो, तो $\Sat{M}{!A}[s_1]$ तभी और सिर्फ तभी जब $\Sat{M}{!A}[s_2]$।
+\end{prop}
+
+\begin{proof}
+हम $!A$ की पेचीदगी पर इंडक्शन लगाते हैं। पहले कदम में $!A$ एटॉमिक है, यानी $!A$ इनमें से कोई हो सकता है:
+\iftag{prvTrue}{$\ltrue$,}{}
+\iftag{prvFalse}{$\lfalse$,}{}
+$\Atom{R}{t_1, \dots, t_k}$, जहाँ $R$ एक $k$ जगहों वाला प्रेडिकेट सिंबल है और $t_1$, \dots,~$t_k$ टर्म हैं, या
+$\eq[t_1][t_2]$, जहाँ $t_1$ और~$t_2$ टर्म हैं। आखिरी दो केसों में हम !![obl]{biconditional} का सिर्फ बाएँ से दाएँ
+वाला हिस्सा दिखाते हैं, क्योंकि दाएँ से बाएँ वाले का सबूत हूबहू वैसा ही है।
+
+\begin{enumerate}
+\tagitem{prvTrue}{
+  \indcase{!A}{\ltrue}{$\Sat{M}{\indfrm}[s_1]$ और
+    $\Sat{M}{\indfrm}[s_2]$, दोनों सही हैं।}}{}
+
+\tagitem{prvFalse}{
+  \indcase{!A}{\lfalse}{$\Sat/{M}{!A}[s_1]$ और
+    $\Sat/{M}{!A}[s_2]$, दोनों सही हैं।}}{}
+
+\item
+  \indcase{!A}{\Atom{R}{t_1, \ldots, t_k}}{मान लीजिए
+    $\Sat{M}{\indfrm}[s_1]$। तब
+    \[
+    \langle \Value{t_1}{M}[s_1], \ldots, \Value{t_k}{M}[s_1] \rangle
+    \in \Assign{R}{M}.
+    \]
+    \olref{prop:valindep} से, $i = 1$, \dots,~$k$ के लिए $\Value{t_i}{M}[s_1] =
+    \Value{t_i}{M}[s_2]$। तो
+    $\langle \Value{t_i}{M}[s_2], \ldots, \Value{t_k}{M}[s_2] \rangle
+    \in \Assign{R}{M}$ भी सही है, और इसलिए $\Sat{M}{\indfrm}[s_2]$।}
+\item
+  \indcase{!A}{\eq[t_1][t_2]}{मान लीजिए $\Sat{M}{\indfrm}[s_1]$।
+    तब $\Value{t_1}{M}[s_1] = \Value{t_2}{M}[s_1]$। तो
+    \begin{align*}
+      \Value{t_1}{M}[s_2] & = \Value{t_1}{M}[s_1]
+      & \text{(\olref{prop:valindep} से)} \\
+      & = \Value{t_2}{M}[s_1] 
+      & \text{(क्योंकि $\Sat{M}{\eq[t_1][t_2]}[s_1]$)}\\
+      &= \Value{t_2}{M}[s_2]
+      & \text{(\olref{prop:valindep} से),}
+    \end{align*}
+    इसलिए $\Sat{M}{\eq[t_1][t_2]}[s_2]$।}
+\end{enumerate}
+
+अब मान लीजिए कि~$!A$ से कम पेचीदा सारे !![obl]{formula}s $!B$ के लिए यह बात सही है: $\Sat{M}{!B}[s_1]$ तभी और सिर्फ
+तभी जब $\Sat{M}{!B}[s_2]$। अगले कदम में हम~$!A$ के मुख्य ऑपरेटर के हिसाब से केस बाँटते हैं। हर केस में हम
+!![obl]{biconditional} का सिर्फ बाएँ से दाएँ वाला हिस्सा दिखाते हैं; दूसरी दिशा का सबूत हूबहू वैसा ही है। क्वांटिफायरों
+को छोड़कर बाकी सारे केसों में हम इंडक्शन का असंपशन~$!A$ के सब-!![obl]{formula}s~$!B$ पर लगाते हैं।~$!B$ के खुले
+वेरिएबल~$!A$ के खुले वेरिएबलों में से ही हैं। इसलिए अगर $s_1$ और $s_2$ फॉर्मूले~$!A$ के खुले वेरिएबलों पर एकमत हैं, तो
+वे~$!B$ वालों पर भी एकमत हैं, और इंडक्शन का असंपशन~$!B$ पर लागू होता है।
+
+\begin{enumerate}
+\tagitem{defNot}{}{
+  \iftag{probNot}{
+    \indcase!{!A}{\lnot !B}{}}{
+    \indcase{!A}{\lnot !B}{अगर $\Sat{M}{\indfrm}[s_1]$ है, तो
+      $\Sat/{M}{!B}[s_1]$। तो इंडक्शन के असंपशन से
+      $\Sat/{M}{!B}[s_2]$, और इसलिए $\Sat{M}{\indfrm}[s_2]$।}}}
+
+\tagitem{defAnd}{}{
+  \iftag{probAnd}{
+    \indcase!{!A}{!B \land !C}{}}{
+    \indcase{!A}{!B \land !C}{अगर $\Sat{M}{\indfrm}[s_1]$ है, तो
+      $\Sat{M}{!B}[s_1]$ और $\Sat{M}{!C}[s_1]$। तो इंडक्शन के
+      असंपशन से $\Sat{M}{!B}[s_2]$ और $\Sat{M}{!C}[s_2]$। इसलिए
+      $\Sat{M}{\indfrm}[s_2]$।}}}
+
+\tagitem{defOr}{}{
+  \iftag{probOr}{
+    \indcase!{!A}{!B \lor !C}{}}{
+    \indcase{!A}{!B \lor !C}{अगर $\Sat{M}{\indfrm}[s_1]$ है, तो
+      $\Sat{M}{!B}[s_1]$ या $\Sat{M}{!C}[s_1]$। इंडक्शन के असंपशन से
+      $\Sat{M}{!B}[s_2]$ या $\Sat{M}{!C}[s_2]$, इसलिए $\Sat{M}{\indfrm}[s_2]$।}}}
+
+\tagitem{defIf}{}{
+  \iftag{probIf}{
+    \indcase!{!A}{!B \lif !C}{}}{
+    \indcase{!A}{!B \lif !C}{अगर $\Sat{M}{\indfrm}[s_1]$ है, तो
+    $\Sat/{M}{!B}[s_1]$ या $\Sat{M}{!C}[s_1]$। इंडक्शन के असंपशन से
+    $\Sat/{M}{!B}[s_2]$ या $\Sat{M}{!C}[s_2]$, इसलिए $\Sat{M}{\indfrm}[s_2]$।}}}
+
+\tagitem{defIff}{}{
+  \iftag{probIff}{
+    \indcase!{!A}{!B \liff !C}{}}{
+    \indcase{!A}{!B \liff !C}{अगर $\Sat{M}{\indfrm}[s_1]$ है, तो या तो
+      $\Sat{M}{!B}[s_1]$ और $\Sat{M}{!C}[s_1]$, या $\Sat/{M}{!B}[s_1]$ और
+      $\Sat/{M}{!C}[s_1]$। इंडक्शन के असंपशन से या तो
+      $\Sat{M}{!B}[s_2]$ और $\Sat{M}{!C}[s_2]$, या $\Sat/{M}{!B}[s_2]$
+      और $\Sat/{M}{!C}[s_2]$। दोनों ही हाल में $\Sat{M}{\indfrm}[s_2]$।}}}
+
+\tagitem{defEx}{}{
+  \iftag{probEx}{
+    \indcase!{!A}{\lexists[x][!B]}{}}{
+    \indcase{!A}{\lexists[x][!B]}{अगर $\Sat{M}{\indfrm}[s_1]$ है, तो ऐसा
+      कोई $m \in \Domain{M}$ है कि $\Sat{M}{!B}[\Subst{s_1}{m}{x}]$।
+      मान लीजिए $s_1' = \Subst{s_1}{m}{x}$ और $s_2' =
+      \Subst{s_2}{m}{x}$।~$!B$ के सारे खुले वेरिएबल $x_1$,
+      \dots, $x_n$ और $x$ में से हैं। $s_1'(x_i) = s_2'(x_i)$ है, क्योंकि $s_1'$
+      असाइनमेंट $s_1$ का और $s_2'$ असाइनमेंट~$s_2$ का $x$ पर बदला असाइनमेंट है, और
+      दी हुई शर्त से $s_1(x_i) = s_2(x_i)$। और $s_1'$ और~$s_2'$ को हमने जिस तरह तय किया है,
+      उससे $s_1'(x) = s_2'(x) = m$। तब इंडक्शन का असंपशन
+      $!B$ और $s_1'$, $s_2'$ पर लागू होता है, इसलिए
+      $\Sat{M}{!B}[s_2']$। और $s_2' = \Subst{s_2}{m}{x}$ है, इसलिए
+      ऐसा कोई $m \in \Domain{M}$ है कि
+      $\Sat{M}{!B}[\Subst{s_2}{m}{x}]$, और इस तरह
+      $\Sat{M}{\indfrm}[s_2]$।}}}
+
+\tagitem{defAll}{}{
+  \iftag{probAll}{
+    \indcase!{!A}{\lforall[x][!B]}{}}{
+    \indcase{!A}{\lforall[x][!B]}{अगर $\Sat{M}{\indfrm}[s_1]$ है, तो
+      हर $m \in \Domain{M}$ के लिए $\Sat{M}{!B}[\Subst{s_1}{m}{x}]$। हमें
+      दिखाना है कि हर $m \in \Domain{M}$ के लिए
+      $\Sat{M}{!B}[\Subst{s_2}{m}{x}]$ भी सही है। तो कोई भी $m \in \Domain{M}$
+      लीजिए, और $s_1' = \Subst{s}{m}{x}$ और $s_2' =
+      \Subst{s}{m}{x}$ को देखिए। हमें पता है कि $\Sat{M}{!B}[s_1']$।~$!B$ के सारे
+      खुले वेरिएबल $x_1$, \dots, $x_n$ और $x$ में से हैं।
+      $s_1'(x_i) = s_2'(x_i)$ है, क्योंकि $s_1'$ असाइनमेंट $s_1$ का और $s_2'$
+      असाइनमेंट~$s_2$ का $x$ पर बदला असाइनमेंट है, और दी हुई शर्त से
+      $s_1(x_i) = s_2(x_i)$। और $s_1'$ और~$s_2'$ को हमने जिस तरह तय किया है,
+      उससे $s_1'(x) = s_2'(x) = m$। तब इंडक्शन का असंपशन
+      $!B$ और~$s_1'$, $s_2'$ पर लागू होता है, और हमें
+      $\Sat{M}{!B}[s_2']$ मिलता है। यह हर $m \in \Domain{M}$ के लिए सही है,
+      यानी हर~$m \in \Domain{M}$ के लिए $\Sat{M}{!B}[\Subst{s_2}{m}{x}]$।
+      इसलिए $\Sat{M}{\indfrm}[s_2]$।}}}
+\end{enumerate}
+इंडक्शन से हमें यह मिलता है: जब भी $!A$ के सारे खुले !!{variable}s $x_1$, \dots, $x_n$ में से हों और $i = 1$,
+\dots,~$n$ के लिए $s_1(x_i)=s_2(x_i)$ हो, तब $\Sat{M}{!A}[s_1]$ तभी और सिर्फ तभी जब $\Sat{M}{!A}[s_2]$।
+\end{proof}
+
+\begin{probtag}{probNot,probOr,probAnd,probIf,probIff,probEx,probAll}
+\olref[fol][syn][ass]{prop:satindep} का सबूत पूरा कीजिए।
+\end{probtag}
+
+\begin{explain}
+!![obl]{sentence}s में कोई खुला वेरिएबल नहीं होता। इसलिए कोई भी दो वेरिएबल असाइनमेंट किसी भी वाक्य के सारे (यानी शून्य)
+खुले वेरिएबलों को एक ही चीज़ देते हैं। तो जो नतीजा हमने अभी साबित किया, उसका मतलब यह हुआ कि !!{sentence} किसी
+स्ट्रक्चर में किसी वेरिएबल असाइनमेंट पर खरा उतरता है या नहीं, इसमें असाइनमेंट का कोई हाथ ही नहीं है। इस बात को हम
+लिख लेते हैं। इसी से आगे की वह परिभाषा जायज़ ठहरती है जिसमें हम, वेरिएबल असाइनमेंट का नाम लिए बिना, बताते हैं कि
+!!{sentence} किसी !![obl]{structure} में कब खरा उतरता है।
+\end{explain}
+
+\begin{cor}
+\ollabel{cor:sat-sentence}
+अगर $!A$ !!{sentence} है और $s$ कोई वेरिएबल असाइनमेंट, तो $\Sat{M}{!A}[s]$ तभी और सिर्फ तभी जब हर वेरिएबल
+असाइनमेंट~$s'$ के लिए $\Sat{M}{!A}[s']$ हो।
+\end{cor}
+
+\begin{proof}
+  कोई भी वेरिएबल असाइनमेंट $s'$ लीजिए। $!A$ !!{sentence} है, इसलिए उसमें कोई खुला वेरिएबल नहीं है। तो हर वेरिएबल
+  असाइनमेंट~$s'$ अपने आप ही~$!A$ के सारे खुले वेरिएबलों को वही देता है जो~$s$ देता है। इस तरह \olref{prop:satindep}
+  की शर्त पूरी हो जाती है, और हमें मिलता है कि $\Sat{M}{!A}[s]$ तभी और सिर्फ तभी जब $\Sat{M}{!A}[s']$।
+\end{proof}
+
+\begin{defn}
+\ollabel{defn:satisfaction}
+अगर $!A$ !!{sentence} है, तो हम कहते हैं कि~$!A$ !!{structure}~$\Struct M$ में \emph{खरा उतरता है}, $\Sat{M}{!A}$,
+तभी और सिर्फ तभी जब हर वेरिएबल असाइनमेंट~$s$ के लिए $\Sat{M}{!A}[s]$ हो।
+\end{defn}
+
+अगर $\Sat{M}{!A}$ हो, तो हम सीधे यह भी कहते हैं कि \emph{$!A$ स्ट्रक्चर~$\Struct{M}$ में सच है।} खरा उतरने की बात
+एक-एक !![obl]{sentence} से आगे !![obl]{sentence}s के सेटों पर भी अपने आप लागू हो जाती है।
+
+\begin{defn}
+\ollabel{defn:sat}
+अगर $\Gamma$ !![obl]{sentence}s का सेट है, तो हम कहते हैं कि~$\Gamma$ !!{structure}~$\Struct M$ में \emph{खरा उतरता
+है}, $\Sat{M}{\Gamma}$, तभी और सिर्फ तभी जब हर $!A \in \Gamma$ के लिए $\Sat{M}{!A}$ हो।
+\end{defn}
+
+\begin{prop}\ollabel{prop:sentence-sat-true}
+  मान लीजिए $\Struct{M}$ एक !!{structure} है, $!A$ एक !!{sentence} है, और $s$ एक वेरिएबल असाइनमेंट। तब
+  $\Sat{M}{!A}$ तभी और सिर्फ तभी जब $\Sat{M}{!A}[s]$।
+\end{prop}
+
+\begin{proof}
+यह सवाल आपके लिए है।
+\end{proof}
+
+\begin{prob}
+\olref[fol][syn][ass]{prop:sentence-sat-true} साबित कीजिए।
+\end{prob}
+
+\begin{prop}\ollabel{prop:sat-quant}
+  मान लीजिए $!A(x)$ में $x$ के सिवा कोई खुला वेरिएबल नहीं है, और $\Struct M$ एक !!{structure} है। तब:
+  \begin{tagenumerate}{prvEx,prvAll}
+    \tagitem{prvEx}{$\Sat{M}{\lexists[x][!A(x)]}$ तभी और सिर्फ तभी जब कम से कम एक वेरिएबल
+      असाइनमेंट~$s$ के लिए $\Sat{M}{!A(x)}[s]$ हो।}{}
+    \tagitem{prvAll}{$\Sat{M}{\lforall[x][!A(x)]}$ तभी और सिर्फ तभी जब हर वेरिएबल
+      असाइनमेंट~$s$ के लिए $\Sat{M}{!A(x)}[s]$ हो।}{}
+\end{tagenumerate}
+\end{prop}
+
+\begin{proof}
+इसका सबूत आप खुद दीजिए।
+\end{proof}
+
+\begin{prob}
+\olref[fol][syn][ass]{prop:sat-quant} साबित कीजिए।
+\end{prob}
+
+\begin{prob}
+\DeclareRobustCommand{\VDash}{\mathrel{||}\joinrel\Relbar}  
+मान लीजिए $\Lang L$ ऐसी भाषा है जिसमें कोई !!{function} नहीं है। कोई !!{structure}~$\Struct M$, कोई !!{constant}
+$c$ और कोई $a \in \Domain M$ दिए हों, तो $\Struct M[a/c]$ हम उस !![obl]{structure} को कहेंगे जो
+हूबहू~$\Struct M$ जैसा है, बस उसमें $\Assign{c}{M[a/c]} = a$ है। !![obl]{sentence}s~$!A$ के लिए $\Struct M \VDash
+!A$ की परिभाषा यह है:
+\begin{enumerate}
+\tagitem{prvFalse}{
+  \indcase{!A}{\lfalse}{$\Struct{M} \VDash \indfrm$ नहीं।}}{}
+
+\tagitem{prvTrue}{
+  \indcase{!A}{\ltrue}{$\Struct{M} \VDash \indfrm$।}}{}
+
+\item \indcase{!A}{\Atom{R}{d_1, \dots, d_n}}{$\Struct M \VDash \indfrm$
+  तभी और सिर्फ तभी जब $\langle \Assign{d_1}{M}, \dots, \Assign{d_n}{M} \rangle \in
+  \Assign{R}{M}$।}
+
+\item \indcase{!A}{\eq[d_1][d_2]}{$\Struct M \VDash \indfrm$ तभी और सिर्फ तभी जब
+  $\Assign{d_1}{M} = \Assign{d_2}{M}$।}
+
+\tagitem{prvNot}{
+  \indcase{!A}{\lnot !B}{$\Struct{M} \VDash \indfrm$ तभी और सिर्फ तभी जब
+    $\Struct{M} \VDash {!B}$ न हो।}}{}
+
+\tagitem{prvAnd}{
+  \indcase{!A}{(!B \land !C)}{$\Struct{M} \VDash
+    \indfrm$ तभी और सिर्फ तभी जब $\Struct{M} \VDash!B$ और $\Struct{M} \VDash !C$, दोनों हों।}}{}
+
+\tagitem{prvOr}{
+  \indcase{!A}{(!B \lor !C)}{$\Struct{M} \VDash \indfrm$ तभी और सिर्फ तभी जब
+    $\Struct{M} \VDash !B$ हो या $\Struct{M} \VDash !C$ हो (या दोनों)।}}{}
+
+\tagitem{prvIf}{
+  \indcase{!A}{(!B \lif !C)}{$\Struct{M} \VDash \indfrm$ तभी और सिर्फ तभी जब
+    $\Struct {M} \VDash !B$ न हो या $\Struct M \VDash !C$ हो (या दोनों)।}}{}
+
+\tagitem{prvIff}{
+  \indcase{!A}{(!B \liff !C)}{$\Struct{M} \VDash {\indfrm}$ तभी और सिर्फ तभी जब या तो
+    $\Struct{M} \VDash {!B}$ और $\Struct{M} \VDash {!C}$ दोनों हों, या
+    न $\Struct{M} \VDash {!B}$ हो, न $\Struct{M} \VDash {!C}$।}}{}
+
+\tagitem{prvAll}{
+  \indcase{!A}{\lforall[x][!B]}{$\Struct{M} \VDash {\indfrm}$ तभी और सिर्फ तभी जब
+    हर $a \in \Domain{M}$ के लिए $\Struct{M[a/c]} \VDash \Subst{!B}{c}{x}$ हो,
+    जहाँ $c$ फॉर्मूले~$!B$ में न आता हो।}}{}
+
+\tagitem{prvEx}{
+  \indcase{!A}{\lexists[x][!B]}{$\Struct{M} \VDash
+  {\indfrm}$ तभी और सिर्फ तभी जब ऐसा कोई $a \in \Domain M$ हो कि
+  $\Struct{M[a/c]} \VDash \Subst{!B}{c}{x}$, जहाँ $c$
+  फॉर्मूले~$!B$ में न आता हो।}}{}
+\end{enumerate}
+मान लीजिए~$!A$ के सारे खुले !!{variable}s $x_1$, \dots, $x_n$ हैं, $c_1$, \dots, $c_n$ ऐसे कॉन्स्टेंट सिंबल हैं
+जो~$!A$ में नहीं आते, $a_1$, \dots, $a_n \in \Domain M$, और $s(x_i) = a_i$।
+
+दिखाइए कि $\Sat{M}{!A}[s]$ तभी और सिर्फ तभी जब $\Struct M[a_1/c_1,\dots,a_n/c_n]
+\VDash \Subst{\Subst{!A}{c_1}{x_1}\dots}{c_n}{x_n}$।
+
+(यह सवाल दिखाता है कि फर्स्ट-ऑर्डर लॉजिक की ऐसी सिमेंटिक्स भी दी जा सकती है जिसका काम वेरिएबल असाइनमेंट के बिना चल
+जाए।)
+\end{prob}
+
+\begin{prob}
+मान लीजिए $f$ ऐसा फंक्शन सिंबल है जो~$!A(x,y)$ में नहीं आता। दिखाइए कि ऐसा !!{structure}~$\Struct{M}$, जिसके लिए
+$\Sat{M}{\lforall[x][\lexists[y][!A(x,y)]]}$ हो, तभी और सिर्फ तभी होता है जब ऐसा कोई~$\Struct M'$ हो जिसके लिए
+$\Sat{M'}{\lforall[x][!A(x,f(x))]}$।
+
+(यह सवाल स्कोलेम की थ्योरम का एक खास केस है; $\lforall[x][!A(x,f(x))]$ को $\lforall[x][\lexists[y][!A(x,y)]]$ का
+\emph{स्कोलेम नॉर्मल फॉर्म} (Skolem normal form) कहते हैं।)
+\end{prob}
+
+\end{document}

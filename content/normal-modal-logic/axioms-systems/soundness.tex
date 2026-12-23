@@ -1,0 +1,42 @@
+% Part: normal-modal-logic
+% Chapter: axioms-systems
+% Section: soundness
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[hi-bolchal]{nml}{prf}{snd}
+
+\olsection{साउंडनेस: सिस्टम भरोसेमंद है}
+
+!!{derivation} सिस्टम को भरोसेमंद (sound) कहते हैं अगर उससे जो कुछ निकाला जा सके, वह सब वैलिड हो। मोडल सिस्टमों में, यानी जब
+!![obl]{derivation}s में \Ax{K} के अलावा कुछ !![obl]{formula}s $!A_1$, \dots,~$!A_n$ के नमूने भी काम में लाए जा सकें, हम यह चाहते हैं: जो भी फॉर्मूला !!{derivable} हो, वह हर उस मॉडल में सच हो जिसमें $!A_1$, \dots, $!A_n$ सच हैं।
+
+\begin{thm}[साउंडनेस थ्योरम]\ollabel{thm:soundness}
+  मान लीजिए $!A_1$, \dots, $!A_n$ के सारे नमूने इसी क्रम में मॉडलों की क्लासों $\mClass{C}_1$, \dots,
+  $\mClass{C}_n$ में वैलिड हैं। तब अगर $\Log{K}!A_1\dots !A_n \Proves !B$, तो $!B$ मॉडलों की क्लास
+  $\mClass{C}_1 \cap \dots \cap \mClass{C}_n$ में वैलिड है।
+\end{thm}
+
+\begin{proof}
+  डेरिवेशनों की लंबाई पर इंडक्शन से। छोटे में लिखने के लिए मान लीजिए $\mClass{C} = \mClass{C}_1 \cap \dots \cap
+  \mClass{C}_n$।
+  \begin{enumerate}
+  \item पहला कदम: अगर $!B$ का कोई डेरिवेशन लंबाई~$1$ का है, तो वह या तो टॉटोलॉजी का नमूना है, या~\Ax{K}
+    का नमूना,\iftag{prvDiamond}{ या~\Dual{} का,}{} या $!A_1$, \dots,~$!A_n$ में से किसी एक का नमूना। पहले केस में $!B$
+    क्लास $\mClass{C}$ में वैलिड है, क्योंकि \olref[syn][tau]{prop:valid-taut} से टॉटोलॉजी के नमूने मॉडलों की
+    \emph{किसी भी} क्लास में वैलिड हैं। इसी तरह दूसरे केस में भी, \olref[syn][sch]{prop:Kvalid}\iftag{prvDiamond}{
+      और \olref[syn][sch]{prop:Dual-valid}}{} से। आखिर में तीसरे केस में, $!B$ क्लास $\mClass{C}_i$ में वैलिड है और
+    $\mClass{C} \subseteq \mClass{C}_i$ है, इसलिए \olref[syn][val]{prop:subset-class} से $!B$ क्लास $\mClass{C}$
+    में भी वैलिड है।
+  \item अगला कदम: मान लीजिए $!B$ का एक डेरिवेशन लंबाई $k>1$ का है। अगर $!B$ टॉटोलॉजी का नमूना है, या $!A_1$, \dots,
+    $!A_n$ में से किसी एक का, तो हम वैसे ही चलते हैं जैसे पिछले कदम में। तो मान लीजिए $!B$ \MP{} के ज़रिए पहले आए
+    !![obl]{formula}s $!C \lif !B$ और $!C$ से मिलता है। तब $!C \lif !B$ और $!C$ के डेरिवेशनों की लंबाई $<k$ है, और
+    इंडक्शन के असंपशन से वे~$\mClass{C}$ में वैलिड हैं। \olref[syn][sch]{prop:soundMP} से $!B$ भी $\mClass{C}$ में
+    वैलिड है। आखिर में मान लीजिए $!B$ \Nec{} के ज़रिए $!C$ से मिलता है (यानी $!B = \Box!C$ है)। इंडक्शन के असंपशन से
+    $!C$ क्लास $\mClass{C}$ में वैलिड है, और \olref[syn][val]{prop:Nec-rule} से~$!B$ भी।
+  \end{enumerate}
+\end{proof}
+
+\end{document}

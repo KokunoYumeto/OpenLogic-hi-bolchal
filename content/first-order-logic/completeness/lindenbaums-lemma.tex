@@ -1,0 +1,79 @@
+% Part: first-order-logic
+% Chapter: completeness
+% Section: lindenbaums-lemma
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\iftag{FOL}
+      {\olfileid[hi-bolchal]{fol}{com}{lin}}
+      {\olfileid[hi-bolchal]{pl}{com}{lin}}
+
+\olsection{लिंडेनबाउम का लेमा: सेट को कंप्लीट बनाना}
+
+\begin{explain}
+अब हम एक लेमा साबित करते हैं। वह दिखाता है कि !![obl]{sentence}s का हर टकराव-मुक्त सेट वाक्यों के किसी ऐसे सेट के अंदर बैठता है जो
+सिर्फ टकराव-मुक्त नहीं, !!{complete} भी है। सबूत ऐसे चलता है: हम एक-एक करके !!{sentence}s जोड़ते हैं, और हर बार पक्का कर लेते हैं
+कि सेट टकराव-मुक्त बना रहे। हम यह इस तरह करते हैं कि हर $!A$ के लिए किसी न किसी चरण पर या तो $!A$ जुड़ जाए या $\lnot !A$। तब
+इन सारे चरणों के यूनियन में या तो $!A$ होता है या उसका नेगेशन~$\lnot !A$, इसलिए वह कंप्लीट है। और वह टकराव-मुक्त भी है, क्योंकि
+हर चरण पर हम ध्यान रखते हैं कि कोई टकराव न घुस आए।
+\end{explain}
+
+\begin{lem}[लिंडेनबाउम का लेमा]
+\ollabel{lem:lindenbaum} भाषा~$\Lang{L}$ के हर टकराव-मुक्त सेट~$\Gamma$ को बढ़ाकर ऐसा सेट~$\Gamma^*$ बनाया जा सकता है जो
+!!{complete} भी हो और टकराव-मुक्त भी।
+\end{lem}
+
+\begin{proof}
+मान लीजिए $\Gamma$ टकराव-मुक्त है। और मान लीजिए $!A_0$, $!A_1$, \dots{} भाषा~$\Lang L$ के सारे !![obl]{sentence}s की एक लिस्ट
+है। $\Gamma_0 = \Gamma$ रखिए, और
+\[
+\Gamma_{n+1} =
+\begin{cases}
+\Gamma_n \cup \{ !A_n \} & \textrm{अगर $\Gamma_n \cup \{!A_n\}$ टकराव-मुक्त हो;} \\
+\Gamma_n \cup \{ \lnot !A_n \} & \textrm{नहीं तो।}
+\end{cases}
+\]
+अब $\Gamma^* = \bigcup_{n \geq 0} \Gamma_n$ लीजिए।
+
+हर $\Gamma_n$ टकराव-मुक्त है। $\Gamma_0$ तो परिभाषा से ही टकराव-मुक्त है। अगर $\Gamma_{n+1} = \Gamma_n \cup \{!A_n\}$ है, तो
+इसीलिए कि यह दूसरा सेट टकराव-मुक्त है। अगर वह टकराव-मुक्त नहीं है, तो $\Gamma_{n+1} = \Gamma_n \cup \{\lnot !A_n\}$। हमें
+जाँचना है कि तब $\Gamma_n \cup \{\lnot !A_n\}$ टकराव-मुक्त है। मान लीजिए नहीं है। तब $\Gamma_n \cup \{!A_n\}$ और $\Gamma_n \cup
+\{\lnot !A_n\}$, \emph{दोनों} टकराव वाले हैं। इसका मतलब है कि
+\iftag{FOL}{
+  \tagrefs{prfAX/{fol:axd:prv:prop:provability-exhaustive},
+    prfSC/{fol:seq:prv:prop:provability-exhaustive},
+    prfND/{fol:ntd:prv:prop:provability-exhaustive},
+    prfTab/{fol:tab:prv:prop:provability-exhaustive}}}{
+  \tagrefs{prfAX/{pl:axd:prv:prop:provability-exhaustive},
+    prfSC/{pl:seq:prv:prop:provability-exhaustive},
+    prfND/{pl:ntd:prv:prop:provability-exhaustive},
+    prfTab/{pl:tab:prv:prop:provability-exhaustive}}}
+से $\Gamma_n$ टकराव वाला होता, और यह इंडक्शन के असंपशन के खिलाफ है।
+
+हर~$n$ और हर $i < n$ के लिए $\Gamma_i \subseteq \Gamma_n$ है। यह~$n$ पर एक सीधे-सादे इंडक्शन से निकलता है। $n=0$ के लिए कोई $i <
+0$ है ही नहीं, इसलिए दावा अपने आप सही है। अगले कदम के लिए मान लीजिए कि~$n$ के लिए यह सच है। हम दिखाते हैं कि अगर $i < n+1$, तो
+$\Gamma_i \subseteq \Gamma_{n+1}$। हमने सेट बनाए ही ऐसे हैं कि $\Gamma_{n+1} = \Gamma_n \cup \{!A_n\}$ है या $=
+\Gamma_n \cup \{\lnot !A_n\}$। तो $\Gamma_n \subseteq \Gamma_{n+1}$। अगर $i < n+1$ है, तो $\Gamma_i \subseteq \Gamma_n$:
+$i < n$ हो, तो इंडक्शन के असंपशन से, और $i = n$ हो, तो इस मामूली बात से कि $\Gamma_n \subseteq \Gamma_n$। और~$\subseteq$
+ट्रांज़िटिव है, इसलिए हमें $\Gamma_i \subseteq \Gamma_{n+1}$ मिलता है।
+
+इससे यह मिलता है कि $\Gamma^*$ टकराव-मुक्त है। वजह यह है: मान लीजिए $\Gamma' \subseteq \Gamma^*$ फाइनाइट है। हर $!B \in
+\Gamma'$ किसी~$i$ के लिए~$\Gamma_i$ में भी है। मान लीजिए इन $i$ में सबसे बड़ा $n$ है। जब $i \le n$ हो, तब $\Gamma_i \subseteq
+\Gamma_n$ होता है। इसलिए हर $!B \in \Gamma'$ सेट~$\Gamma_n$ में भी है, यानी $\Gamma' \subseteq \Gamma_n$, और
+$\Gamma_n$~टकराव-मुक्त है। तो हर फाइनाइट सबसेट $\Gamma' \subseteq \Gamma^*$ टकराव-मुक्त है। \iftag{FOL}{
+  \tagrefs{prfAX/{fol:axd:ptn:prop:proves-compact},
+    prfSC/{fol:seq:ptn:prop:proves-compact},
+    prfND/{fol:ntd:ptn:prop:proves-compact},
+    prfTab/{fol:tab:ptn:prop:proves-compact}}}{
+  \tagrefs{prfAX/{pl:axd:ptn:prop:proves-compact},
+    prfSC/{pl:seq:ptn:prop:proves-compact},
+    prfND/{pl:ntd:ptn:prop:proves-compact},
+    prfTab/{pl:tab:ptn:prop:proves-compact}}} से $\Gamma^*$ टकराव-मुक्त है।
+
+$\Frm[L]$ का हर !!{sentence} उस लिस्ट में आता है जिससे हमने~$\Gamma^*$ बनाया। अगर $!A_n \notin \Gamma^*$ है, तो इसीलिए कि
+$\Gamma_n \cup \{!A_n\}$ टकराव वाला था। लेकिन तब $\lnot !A_n \in \Gamma^*$ है, इसलिए $\Gamma^*$ !!{complete} है।
+\end{proof}
+
+\end{document}

@@ -1,0 +1,247 @@
+% Part: lambda-calculus
+% Chapter: syntax
+% Section: alpha
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[hi-bolchal]{lam}{syn}{alp}
+\olsection{$\alpha$-कन्वर्ज़न}
+
+$\lambd[x][x]$ और $\lambd[y][y]$ का आपस में क्या रिश्ता है? दोनों आइडेंटिटी फंक्शन को ही लिखते हैं। ज़ाहिर है, लिखावट
+के हिसाब से ये अलग-अलग टर्म हैं। फर्क सिर्फ बँधे वेरिएबल के नाम का है: एक में बँधे वेरिएबल का ``नाम बदल'' दें, तो
+दूसरा मिल जाता है। इसे \emph{$\alpha$-कन्वर्ज़न} (conversion) कहते हैं।
+
+\begin{defn}[बँधे वेरिएबल का नाम बदलना, $\aconvone$]
+  मान लीजिए किसी टर्म $M$ में एक जगह $\lambd[x][N]$ आता है, $y \notin \FV{N}$, और $\Subst{N}{y}{x}$ बनता है। अगर उस
+  जगह $\lambd[x][N]$ को हटाकर
+  \begin{equation*}
+    \lambd[y][\Subst{N}{y}{x}]
+  \end{equation*}
+  रख दें, तो एक टर्म $M'$ मिलता है। इसे \emph{बँधे वेरिएबल का नाम बदलना} (change of bound variable) कहते हैं, और $M
+  \redone[\alpha] M'$ लिखते हैं।
+\end{defn}
+
+\begin{defn}[कम्पैटिबल रिलेशन]
+  टर्मों के बीच का रिलेशन $R$ \emph{कम्पैटिबल} (compatible) कहलाता है अगर वह ये शर्तें पूरी करे:
+  \begin{enumerate}
+  \item अगर $R N N'$, तो $R \lambd[x][N] \lambd[x][N']$
+  \item अगर $R P P'$, तो $R (PQ) (P'Q)$
+  \item अगर $R Q Q'$, तो $R (PQ) (PQ')$
+  \end{enumerate}
+\end{defn}
+
+तो परिभाषा को अब हम दूसरे शब्दों में कहते हैं:
+\begin{defn}[बँधे वेरिएबल का नाम बदलना, $\aconvone$]
+  \emph{बँधे वेरिएबल का नाम बदलना} ($\redone[\alpha]$) टर्मों के बीच का सबसे छोटा कम्पैटिबल रिलेशन है जो यह शर्त पूरी
+  करता है:
+  \begin{align*}
+    &\lambd[x][N] \redone[\alpha] \lambd[y][\Subst{N}{y}{x}] && \text{अगर $x \neq y$, $y \notin \FV{N}$} \\
+    & &&\text{और $\Subst{N}{y}{x}$ बनता हो}
+  \end{align*}
+\end{defn}
+
+``सबसे छोटा'' का मतलब यहाँ यह है कि रिलेशन में सिर्फ वे जोड़े हैं जो कम्पैटिबल होने के लिए और इस अलग से दी गई शर्त
+के लिए ज़रूरी हैं, और उनके सिवा कुछ नहीं। इसलिए इस रिलेशन की परिभाषा ऐसे भी दी जा सकती है:
+
+\begin{defn}[बँधे वेरिएबल का नाम बदलना, $\aconvone$] \ollabel{defn:aconvone}
+  \emph{बँधे वेरिएबल का नाम बदलना} ($\aconvone$) कदम-दर-कदम इस तरह तय होता है:
+  \begin{enumerate}
+  \item अगर $N \aconvone N'$, तो $\lambd[x][N] \aconvone
+    \lambd[x][N']$ \ollabel{defn:aconvone1}
+  \item अगर $P \aconvone P'$, तो $(PQ) \aconvone (P'Q)$ \ollabel{defn:aconvone2}
+  \item अगर $Q \aconvone Q'$, तो $(PQ) \aconvone (PQ')$ \ollabel{defn:aconvone3}
+  \item अगर $x \neq y$, $y \notin \FV{N}$ और $\Subst{N}{y}{x}$ बनता हो, तो
+    $\lambd[x][N] \redone[\alpha] \lambd[y][\Subst{N}{y}{x}]$।
+    \ollabel{defn:aconvone4}
+  \end{enumerate}
+\end{defn}
+
+ये परिभाषाएँ एक ही बात कहती हैं, लेकिन इसका सबूत हम आपके लिए छोड़ते हैं। अब से हम कदम-दर-कदम वाली परिभाषा से काम
+लेंगे।
+
+\begin{defn}[$\alpha$-कन्वर्ज़न, $\aconv$]
+  \emph{$\alpha$-कन्वर्ज़न} ($\aconv$) टर्मों के बीच का सबसे छोटा रिफ्लेक्सिव और ट्रांज़िटिव रिलेशन है जिसमें
+  $\aconvone$ शामिल है।
+\end{defn}
+
+ऊपर की तरह, ``सबसे छोटा'' का मतलब है कि रिलेशन में सिर्फ वे जोड़े हैं जो ट्रांज़िटिव होने के लिए ज़रूरी हैं या
+$\aconvone$ से आते हैं। इससे हमें यही बात कहने वाली एक और परिभाषा मिलती है:
+
+\begin{defn}[$\alpha$-कन्वर्ज़न, $\aconv$] \ollabel{defn:aconv}
+  \emph{$\alpha$-कन्वर्ज़न} ($\aconv$) कदम-दर-कदम इस तरह तय होता है:
+  \begin{enumerate}
+  \item अगर $P \aconv Q$ और $Q \aconv R$, तो $P \aconv R$।
+    \ollabel{defn:aconv1}
+  \item अगर $P \aconvone Q$, तो $P \aconv Q$। \ollabel{defn:aconv2}
+  \item $P \aconv P$। \ollabel{defn:aconv3}
+  \end{enumerate}
+\end{defn}
+
+\begin{ex}
+  $\lambd[x][f x]$ के $\alpha$-कन्वर्ज़न से $\lambd[y][f y]$ मिलता है, और $\lambd[y][f y]$ के $\alpha$-कन्वर्ज़न से
+  $\lambd[x][f x]$। मोटे तौर पर कहें, तो दोनों ऐसे फंक्शन हैं जो एक इनपुट लेते हैं और उस पर $f$ की वैल्यू
+  लौटाते हैं, और $f$ से दोनों का इशारा माहौल के वेरिएबल~$f$ की तरफ है।
+
+  $\lambd[x][f x]$ के $\alpha$-कन्वर्ज़न से $\lambd[x][g x]$ नहीं मिलता। मोटे तौर पर कहें, तो पहले का इशारा माहौल के
+  वेरिएबल $f$ की तरफ है और दूसरे का~$g$ की तरफ, और इसी से वे अलग-अलग फंक्शन हो जाते हैं: जिस माहौल में $f$ और $g$
+  अलग हों, वहाँ दोनों अलग-अलग काम करते हैं।
+\end{ex}
+
+\begin{prob}
+  क्या इन जोड़ों के टर्म $\alpha$-कन्वर्ज़न से एक-दूसरे में बदले जा सकते हैं?
+  \begin{enumerate}
+  \item $\lambd[x][\lambd[y][x]]$ और $\lambd[y][\lambd[x][y]]$
+  \item $\lambd[x][\lambd[y][x]]$ और $\lambd[c][\lambd[b][a]]$
+  \item $\lambd[x][\lambd[y][x]]$ और $\lambd[c][\lambd[b][a]]$
+  \end{enumerate}
+\end{prob}
+
+\begin{lem}\ollabel{lem:fv-one}
+  अगर $P \aconvone Q$, तो $\FV{P} = \FV{Q}$।
+\end{lem}
+
+\begin{proof}
+  $P \aconvone Q$ के !![obl]{derivation} पर इंडक्शन से।
+  \begin{enumerate}
+  \item अगर आखिरी नियम \olref{defn:aconvone4} है, तो $P$ की शक्ल $\lambd[x][N]$ है और $Q$ की शक्ल
+    $\lambd[y][\Subst{N}{y}{x}]$; साथ ही $x \neq y$, $y \notin \FV{N}$ और $\Subst{N}{y}{x}$ बनता है। अब देखना है कि $x
+    \in \FV{N}$ है या नहीं, और दोनों को अलग-अलग लेते हैं:
+    \begin{enumerate}
+    \item अगर $x \in FV(N)$, तो:
+      \begin{align*}
+        \FV{\lambd[y][\Subst{N}{y}{x}]} &=
+        \FV{\Subst{N}{y}{x}} \setminus \{y\} \\
+        & = ((\FV{N} \setminus \{x\}) \cup \{y\}) \setminus \{y\}
+         && \text{ \olref[sub]{thm:infv} से} \\
+        & = \FV{N} \setminus \{x\} \\
+        & = \FV{\lambd[x][N]}
+      \end{align*}
+    \item अगर $x \notin FV(N)$, तो:
+      \begin{align*}
+        \FV{\lambd[y][\Subst{N}{y}{x}]}
+        & = \FV{\Subst{N}{y}{x}} \setminus \{y\} \\
+        & = \FV{N} \setminus \{x\}
+         && \text{\olref[sub]{thm:notinfv} से} \\
+        & = \FV{\lambd[x][N]}.
+      \end{align*}
+    \end{enumerate}
+  \item बाकी तीनों केस आपके लिए हैं।
+  \end{enumerate}
+\end{proof}
+
+\begin{prob}
+  \olref[lam][syn][alp]{lem:fv-one} का सबूत पूरा कीजिए।
+\end{prob}
+
+\begin{lem}\ollabel{lem:inv}
+  अगर $P \aconvone Q$, तो $Q \aconvone P$।
+\end{lem}
+
+\begin{proof}
+  $P \aconvone Q$ के !![obl]{derivation} पर इंडक्शन से।
+  \begin{enumerate}
+  \item अगर आखिरी नियम \olref{defn:aconvone4} है, तो $P$ की शक्ल $\lambd[x][N]$ है और $Q$ की शक्ल
+    $\lambd[y][\Subst{N}{y}{x}]$, और यहाँ $x \neq y$, $y \notin \FV{N}$ और $\Subst{N}{y}{x}$ बनता है। पहले,
+    \olref[sub]{thm:clr} से $y \notin \FV{\Subst{N}{y}{x}}$। \olref[sub]{thm:inv} से
+    $\Subst{\Subst{N}{y}{x}}{x}{y}$ बनता तो है ही, साथ ही वह~$N$ के बराबर भी है। तब \olref{defn:aconvone4} से
+    हमें मिलता है $\lambd[y][\Subst{N}{y}{x}] \aconvone \lambd[x][\Subst{\Subst{N}{y}{x}}{x}{y}] = \lambd[x][N]$।
+  \end{enumerate}
+\end{proof}
+
+\begin{prob}
+  \olref[lam][syn][alp]{lem:inv} का सबूत पूरा कीजिए।
+\end{prob}
+
+\begin{thm}
+  $\alpha$-कन्वर्ज़न टर्मों के बीच एक इक्विवेलेंस रिलेशन है, यानी वह रिफ्लेक्सिव, सिमेट्रिक और ट्रांज़िटिव है।
+\end{thm}
+
+\begin{proof}
+  \begin{enumerate}
+  \item $M$ कोई भी टर्म हो, $M$ से $M$ तक पहुँचने के लिए बँधे वेरिएबल का नाम \emph{शून्य} बार बदलना पड़ता है।
+  \item अगर बँधे वेरिएबलों के नाम एक के बाद एक बदलकर $P$ के $\alpha$-कन्वर्ज़न से $Q$ मिलता है, तो $Q$ से शुरू करके
+    हम इन्हीं बदलावों को उल्टे क्रम में एक-एक करके पलट सकते हैं (\olref{lem:inv} से), और~$P$ तक पहुँच जाते हैं।
+  \item अगर ऐसे बदलावों के एक सिलसिले में $P$ के $\alpha$-कन्वर्ज़न से $Q$ मिलता है, और एक दूसरे सिलसिले में $Q$ से
+    $R$, तो पहले पहला सिलसिला और फिर दूसरा लगाकर हम $P$ को $R$ में बदल सकते हैं।
+  \end{enumerate}
+\end{proof}
+
+अब से हम कहेंगे कि $M$ और $N$ \emph{$\alpha$-इक्विवेलेंट} हैं, यानी $M \aeq N$, तभी और सिर्फ तभी जब $M$ के
+$\alpha$-कन्वर्ज़न से $N$ मिलता हो (और अभी-अभी हमने दिखाया कि ऐसा तभी और सिर्फ तभी होता है जब $N$ के
+$\alpha$-कन्वर्ज़न से~$M$ मिलता हो)।
+
+\begin{thm}\ollabel{thm:fv}
+  अगर $M \aeq N$, तो $\FV{M} = \FV{N}$।
+\end{thm}
+
+\begin{proof}
+  यह \olref{lem:fv-one} से तुरंत निकलता है।
+\end{proof}
+
+\begin{lem}\ollabel{lem:sub:R}
+  अगर $R \aeq R'$ और $\Subst{M}{R}{y}$ बनता हो, तो $\Subst{M}{R'}{y}$ भी बनता है, और वह $\Subst{M}{R}{y}$ का
+  $\alpha$-इक्विवेलेंट है।
+\end{lem}
+
+\begin{proof}
+  इसका सबूत आप खुद दीजिए।
+\end{proof}
+
+\begin{prob}
+  \olref[lam][syn][alp]{lem:sub:R} साबित कीजिए।
+\end{prob}
+
+याद कीजिए कि \olref[sub]{sec} में कुछ केस ऐसे थे जिनमें वेरिएबल की जगह टर्म रखा ही नहीं जा सकता। लेकिन टर्मों पर
+$\alpha$-कन्वर्ज़न करके, यानी बँधे वेरिएबलों के नाम बदलकर, हम ऐसा कर सकते हैं कि वह हमेशा रखा जा सके। जो टर्म
+मिलते हैं, वे तब भी $\alpha$-इक्विवेलेंट रहते हैं, जैसा कि यह थ्योरम दिखाती है:
+
+\begin{thm}\ollabel{thm:sub}
+  $M$, $R$ और~$y$ कोई भी हों, ऐसा $M'$ होता है कि $M \aeq M'$ और $\Subst{M'}{R}{y}$ बनता है। इतना ही नहीं, अगर कोई
+  और जोड़ा $M'' \aeq M$ और $R''$ हो जिसके लिए $\Subst{M''}{R''}{y}$ बनता हो और $R'' \aeq R$, तो $\Subst{M'}{R}{y}
+  \aeq \Subst{M''}{R''}{y}$।
+\end{thm}
+
+\begin{proof}
+  $M$ की बनावट पर इंडक्शन से:
+  \begin{enumerate}
+  \item $M$ एक वेरिएबल~$z$ है: यह आप खुद कीजिए।
+  \item मान लीजिए $M$ की शक्ल $\lambd[x][N]$ है। ऐसा वेरिएबल $z$ चुनिए जो $x$ और $y$ दोनों से अलग हो, और जिसके लिए $z
+    \notin \FV{N}$ और $z \notin \FV{R}$। इंडक्शन के असंपशन से ऐसा $N'$ है कि $N' \aeq N$ और $\Subst{N'}{z}{x}$ बनता
+    है। तब \olref{defn:aconvone}\olref{defn:aconvone1} से $\lambd[x][N] \aeq \lambd[x][N']$ भी सही है। अब
+    \olref{defn:aconvone}\olref{defn:aconvone4} से $\lambd[x][N'] \aeq \lambd[z][\Subst{N'}{z}{x}]$। यह हम कर सकते
+    हैं, क्योंकि $z \ne x$, $z \notin FV(N')$ और $\Subst{N'}{z}{x}$ बनता है। आखिर में,
+    $\Subst{\lambd[z][\Subst{N'}{z}{x}]}{R}{y}$ बनता है, क्योंकि $z \neq y$ और $z \notin FV(R)$।
+
+    इतना ही नहीं, अगर कोई और $N''$ और $R''$ हों जो यही शर्तें पूरी करते हों, तो
+    \begin{multline*}
+      \Subst{(\lambd[z][\Subst{N''}{z}{x}])}{R''}{y} =\\
+    \begin{aligned}
+      &= \lambd[z][\Subst{\Subst{N''}{z}{x}}{R''}{y}] \\
+      &= \lambd[z][\Subst{\Subst{N''}{z}{x}}{R}{y}] && \text{\olref{lem:sub:R} से}\\
+      &=\lambd[z][\Subst{\Subst{N'}{z}{x}}{R}{y}]
+      && \text{इंडक्शन के असंपशन से}\\
+      &=\Subst{(\lambd[z][\Subst{N'}{z}{x}])}{R}{y}
+    \end{aligned}
+    \end{multline*}
+    \item $M$ की शक्ल $(PQ)$ है: यह भी आपके लिए है।
+  \end{enumerate}
+\end{proof}
+
+\begin{prob}
+  \olref[lam][syn][alp]{thm:sub} का सबूत पूरा कीजिए।
+\end{prob}
+
+\begin{cor}\ollabel{cor:sub}
+  $M$, $R$ और~$y$ कोई भी हों, ऐसे $M'$ और $R'$ का जोड़ा होता है कि $M' \aeq M$, $R \aeq R'$ और $\Subst{M'}{R'}{y}$
+  बनता है। इतना ही नहीं, अगर कोई और जोड़ा $M'' \aeq M$ और $R''$ हो, और $\Subst{M'}{R'}{y}$ बनता हो, तो
+  $\Subst{M'}{R'}{y} \aeq \Subst{M''}{R''}{y}$।
+\end{cor}
+
+\begin{proof}
+  यह \olref{thm:sub} से तुरंत निकलता है।
+\end{proof}
+
+\end{document}
+

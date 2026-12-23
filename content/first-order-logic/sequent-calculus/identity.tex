@@ -1,0 +1,74 @@
+% Part: first-order-logic
+% Chapter: sequent-calculus
+% Section: equality
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[hi-bolchal]{fol}{seq}{ide}
+
+\olsection{बराबरी वाले डेरिवेशन}
+
+!!{identity} वाले !![obl]{derivation}s के लिए कुछ और शुरुआती सीक्वेंट और नतीजा निकालने के कुछ और नियम चाहिए।
+
+\begin{defn}[$\eq$ के शुरुआती सीक्वेंट]
+अगर $t$ एक बंद टर्म है, तो ${} \Sequent \eq[t][t]$ एक शुरुआती सीक्वेंट है।
+\end{defn}
+
+$\eq$ के नियम ये हैं ($t_1$ और $t_2$ बंद टर्म हैं):
+
+\begin{defish}
+\Axiom$ \eq[t_1][t_2], \Gamma \fCenter \Delta, !A(t_1) $
+\RightLabel{$\eq$}
+\UnaryInf$\eq[t_1][t_2], \Gamma \fCenter \Delta, !A(t_2)$
+\DisplayProof
+\hfill
+\Axiom$\eq[t_1][t_2], \Gamma \fCenter \Delta, !A(t_2) $
+\RightLabel{$\eq$}
+\UnaryInf$\eq[t_1][t_2], \Gamma  \fCenter \Delta, !A(t_1)$
+\DisplayProof
+\end{defish}
+
+\begin{ex}
+अगर $s$ और $t$ बंद टर्म हैं, तो $\eq[s][t], !A(s) \Proves !A(t)$:
+\begin{prooftree}
+\Axiom$ !A(s) \fCenter !A(s)$
+\RightLabel{\LeftR{\Weakening}}
+\UnaryInf$\eq[s][t], !A(s)  \fCenter !A(s)$
+\RightLabel{$\eq$}
+\UnaryInf$\eq[s][t], !A(s)  \fCenter !A(t)$
+\end{prooftree}
+हो सकता है आप इसे इस नाम से जानते हों: बराबर चीज़ों को एक-दूसरे की जगह रख सकने का नियम, या लाइब्नित्स का नियम (Leibniz'
+Law)।
+
+$\eq$ सिमेट्रिक भी है और ट्रांज़िटिव भी, यह $\Log{LK}$ में निकलता है:
+\begin{prooftree}
+\Axiom$ \fCenter \eq[t_1][t_1] $
+\RightLabel{\LeftR{\Weakening}}
+\UnaryInf$ \eq[t_1][t_2] \fCenter \eq[t_1][t_1] $
+\RightLabel{$\eq$}
+\UnaryInf$ \eq[t_1][t_2] \fCenter \eq[t_2][t_1]$
+\DisplayProof\qquad\bottomAlignProof
+\Axiom$ \eq[t_1][t_2] \fCenter \eq[t_1][t_2] $
+\RightLabel{\LeftR{\Weakening}}
+\UnaryInf$\eq[t_2][t_3], \eq[t_1][t_2]  \fCenter \eq[t_1][t_2] $
+\RightLabel{$\eq$}
+\UnaryInf$\eq[t_2][t_3], \eq[t_1][t_2]  \fCenter \eq[t_1][t_3]$
+\RightLabel{\LeftR{\Exchange}}
+\UnaryInf$\eq[t_1][t_2], \eq[t_2][t_3]  \fCenter \eq[t_1][t_3]$
+\end{prooftree}
+बाईं तरफ के !![obl]{derivation} में हमारा $!A(x)$ फॉर्मूला~$\eq[x][t_1]$ है। दाईं तरफ हम $!A(x)$ की जगह~$\eq[t_1][x]$ लेते हैं।
+\end{ex}
+
+\begin{prob}
+इन सीक्वेंटों के !!{derivation}s दीजिए:
+\begin{enumerate}
+\item $\Sequent \lforall[x][\lforall[y][((x = y \land !A(x)) \lif !A(y))]]$
+\item $\lexists[x][!A(x)] \land \lforall[y][\lforall[z][((!A(y) \land
+    !A(z)) \lif y = z)]] \Sequent 
+\lexists[x][(!A(x) \land \lforall[y][(!A(y) \lif y = x)])]$
+\end{enumerate}
+\end{prob}
+
+\end{document}

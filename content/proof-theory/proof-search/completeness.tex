@@ -1,0 +1,134 @@
+% Part: proof-theory
+% Chapter: proof-search
+% Section: completeness
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[hi-bolchal]{pt}{ps}{cpl}
+
+\olsection{कंप्लीटनेस: खोज से कुछ नहीं छूटता}
+
+अब हम दिखाते हैं कि डेरिवेशन खोजने का यह एल्गोरिदम अचूक है, यानी अगर वह बीच में छोड़ दिया जाए या कभी रुके ही नहीं, तो शुरू वाले
+सीक्वेंट~$\Gamma \Sequent \Delta$ का कोई !!{proof} नहीं है। इसके लिए हम एक ऐसा !!{structure}~$\Struct M$ बनाते हैं कि हर $!A
+\in \Gamma$ के लिए $\Sat{M}{!A}$ हो, और हर~$!A \in \Delta$ के लिए $\Sat/{M}{!A}$। दूसरे शब्दों में,~$\Struct M$
+में~$\Gamma$ के सारे !!{formula}s सच हैं और~$\Delta$ के सारे !!{formula}s झूठ, यानी $\Gamma \Sequent \Delta$ वैलिड नहीं है।
+\Log{G3c} भरोसेमंद है, इसलिए $\Gamma \Sequent \Delta$ का कोई !!{proof} नहीं है।
+
+$\Struct{M}$ को हम !![obl]{formula}s की एक जोड़ी $\Theta, \Xi$ और !![obl]{constant}s के एक सेट~$C$ से बनाते हैं। $\Theta,
+\Xi$ और~$C$ हमें उस खोज की \emph{नाकाम शाखा} (failure branch) से मिलते हैं जो नाकाम रही (यानी छोड़ दी गई या कभी रुकी नहीं)।
+नाकाम शाखा सीक्वेंटों $\Pi_n \Sequent \Lambda_n$ और !![obl]{constant}s के सेटों~$C_n$ का ऐसा सीक्वेंस है: $\Pi_0 \Sequent
+\Lambda_0$ आखिरी सीक्वेंट $\Gamma \Sequent \Delta$ है, और $\Pi_{n+1} \Sequent \Lambda_{n+1}$ सीक्वेंट $\Pi_n
+\Sequent \Lambda_n$ का ऐसा आधार है जो चरण~$n+1$ पर बना और जिसका !!a{proof} एल्गोरिदम को नहीं मिलता। ज़ाहिर है, हर~$n$ के लिए ऐसा आधार होगा ही, वरना एल्गोरिदम को !!a{proof} मिल चुका होता। $C_n$ हम !![obl]{constant}s के उस सेट को कहते हैं
+जो~$\Pi_n \Sequent \Delta_n$ के साथ जुड़ा है।
+
+अगर एल्गोरिदम सबसे ऊपर के किसी ऐसे सीक्वेंट पर छोड़ दिया जाता है जिसमें सिर्फ एटॉमिक !!{formula}s हैं, तो उस सीक्वेंट पर खत्म होने
+वाली शाखा नाकाम शाखा है। अगर एल्गोरिदम कभी नहीं रुकता, तो वह पहले से बड़े, और फिर उनसे भी बड़े पेड़ बनाता चला जाता है। यूँ समझिए कि ये सब मिलकर एक अनंत पेड़ उगा रहे हैं (वह पेड़ जो एल्गोरिदम के अनंत कदम चल चुकने पर होता)। पेड़ तो यह अनंत होगा, लेकिन हर नोड पर फाइनाइट टहनियों वाला होगा (हर नोड के सिर्फ एक या दो बच्चे हैं, यानी उसके ठीक ऊपर के सीक्वेंट)। कोनिग के लेमा से, हर नोड पर फाइनाइट टहनियों वाला पेड़ अगर अनंत हो, तो उसमें एक अनंत शाखा होनी ही चाहिए। जिस केस में खोज का एल्गोरिदम हमेशा चलता रहता है, उसमें यही अनंत शाखा नाकाम शाखा होगी।
+
+अगर $\Pi_n \Sequent \Lambda_n$ और $C_n$ का सीक्वेंस नाकाम शाखा है, तो मान लीजिए $\Theta = \bigcup_n \Pi_n$ और $\Xi =
+\bigcup_n \Lambda_n$ (इंडेक्स हटाकर, और कोई !!{formula} कई बार आता हो, तो उसे एक ही बार रखकर), और $C = \bigcup_n C_n$।
+
+अब हम~$\Struct{M}$ बनाने के लिए तैयार हैं।
+\begin{enumerate}
+\item डोमेन $\Domain{M}$ उन टर्मों का सेट है जो~$C$ से और~$\Gamma \Sequent \Delta$ के !![obl]{function}s से (अगर वे हों) बनाए
+जा सकते हैं, लेकिन जिनमें कोई !!{variable} न हो।
+\item अगर $c \in \Domain{M}$, तो $\Assign{c}{M} = c$।
+\item अगर $f$ सीक्वेंट $\Gamma \Sequent \Delta$ में आने वाला $m$ जगहों का !!a{function} है, और $t_1$, \dots, $t_m \in
+\Domain{M}$, तो $\Assign{f}{M}(t_1, \dots, t_m) = f(t_1, \dots, t_n)$।
+\item अगर $R$ सीक्वेंट $\Gamma \Sequent \Delta$ में आने वाला $m$ जगहों का !!a{predicate} है, तो $\Assign{R}{M} =
+\Setabs{\tuple{t_1, \dots, t_m} \in \Domain{M}^n}{R(t_1, \dots, t_n) \in \Theta}$।
+\end{enumerate}
+$\Struct{M}$ एक \emph{टर्म मॉडल} (term model) है: उसका डोमेन टर्मों का सेट है, और !![obl]{constant}s और
+!![obl]{function}s को मतलब इस तरह दिया गया है कि $\Value{t}{M} = t$ होना पक्का रहे। $\Assign{R}{M}$ को~$\Theta$ के एटॉमिक
+!![obl]{formula}s से इस तरह बनाया गया है कि $\Sat{M}{R(t_1, \dots, t_n)}$ तभी और सिर्फ तभी हो जब $R(t_1, \dots, t_n)
+\in \Theta$।
+
+\begin{lem}\ollabel{lem:truth}
+हर $!A \in \Theta \cup \Xi$ के लिए:
+\begin{enumerate}
+  \item अगर $!A \in \Theta$, तो $\Sat{M}{!A}$।
+  \item अगर $!A \in \Xi$, तो $\Sat/{M}{!A}$।
+\end{enumerate}
+\end{lem}
+
+\begin{proof}
+  $\depth{!A}$ पर इंडक्शन से।
+
+पहले मान लीजिए कि $!A$ एटॉमिक है, यानी या तो $!A \ident \lfalse$ या $!A \ident R(t_1, \dots, t_m)$।
+
+$\Pi_n \Sequent \Lambda_n$ नाकाम शाखा है, इसलिए किसी भी $\Pi_n$ में $\lfalse$ नहीं हो सकता (वरना $\Pi_n \Sequent
+\Lambda_n$ एक्सियम होता)।~$\Struct{M}$ की परिभाषा से, $\Sat{M}{R(t_1, \dots, t_m)}$ तभी और सिर्फ तभी जब $R(t_1,
+\dots, t_m) \in \Theta$। दोनों को मिलाकर: अगर $!A \in \Theta$, तो $\Sat{M}{!A}$।
+
+अगर $!A$ एटॉमिक है और $!A \in \Pi_n$, तो $!A \in \Pi_{n+1}$ भी, और अगर $!A \in \Lambda_n$, तो $!A \in \Lambda_{n+1}$
+भी। (यह बात इसी से निकलती है कि खोज का एल्गोरिदम अगले सीक्वेंट कैसे बनाता है।) इसलिए अगर $!A \in \Theta \cap \Xi$, तो किसी~$n$ के
+लिए $!A \in \Pi_n \cap \Lambda_n$। इसका मतलब है कि $\Pi_n \Sequent \Lambda_n$ एक्सियम है, और नाकाम शाखा में कोई एक्सियम हो
+नहीं सकता। तो $\Theta$ और~$\Xi$ जिस तरह बने हैं, उसी से एटॉमिक~$!A$ के लिए $!A \notin \Theta \cap \Xi$, और इसलिए अगर $!A \in \Xi$, तो $!A
+\notin \Theta$। और इससे,~$\Struct{M}$ की परिभाषा से, यह निकलता है: अगर $!A \in \Xi$, तो $\Sat/{M}{!A}$।
+
+अगले कदम के लिए मान लीजिए कि~$!A$ से कम !![obl]{depth} वाले सारे !![obl]{formula}s के लिए (1) और (2) सही हैं। $!A$ के लिए (1)
+और (2) हम केस बाँटकर साबित करते हैं।
+
+पहले यह ध्यान दीजिए: $!A^i$ जब $\Pi_n \Sequent \Lambda_n$ में आता है, तब वही $!A^i$ सीक्वेंट $\Pi_{n+1} \Sequent
+\Lambda_{n+1}$ में भी आता है, जब तक $i$ सीक्वेंट $\Pi_n \Sequent \Lambda_n$ का सबसे छोटा इंडेक्स न हो। हर चरण पर सबसे ऊपर जो सीक्वेंट जोड़े जाते हैं,
+उनमें सबसे छोटा इंडेक्स बढ़ता जाता है। इसलिए कभी न कभी हम ऐसे $\Pi_n \Sequent \Lambda_n$ तक पहुँचते ही हैं जिसमें $!A^i$ आता
+है और $i$ सबसे छोटा इंडेक्स है। चरण $n+1$ पर एल्गोरिदम~$!A^i$ को तोड़ता है। दूसरे शब्दों में, अगर $!A \in \Theta$, तो किसी $n$
+के लिए $\Pi_n = \Pi_n', !A^i$, और $i$ सबसे छोटा इंडेक्स है। और अगर $!A \in \Xi$, तो किसी $n$ के लिए $\Lambda_n =
+\Lambda_n', !A^i$, और $i$~सबसे छोटा इंडेक्स है।
+
+\begin{enumerate}
+  \item $!A \in \Theta$ और $!A \ident !B \land !C$। तब किसी $n$ के लिए $\Pi_n = \Pi_n', (!B \land !C)^i$। $\Pi_{n+1}
+  \Sequent \Lambda_{n+1}$ इसी पर लगे~\LeftR{\land} का आधार है, यानी $\Pi_{n+1} = \Pi_n', !B^k, !C^{k+1}$। इसलिए $!B, !C
+  \in \Theta$। इंडक्शन के असंपशन से, $\Sat{M}{!B}$ और $\Sat{M}{!C}$। $\Sat{M}{}$ की परिभाषा से, $\Sat{M}{!B \land
+  !C}$।
+
+  \item $!A \in \Xi$ और $!A \ident !B \land !C$। तब किसी $n$ के लिए $\Lambda_n = \Lambda_n', !B \land !C$। $\Pi_{n+1}
+  \Sequent \Lambda_{n+1}$ उस~\RightR{\land} के दो आधारों में से एक है जिसका निष्कर्ष $\Pi_n \Sequent \Lambda'_n, !B \land
+  !C$ है, यानी $\Lambda_{n+1} = \Lambda_n', !B^k$ या $\Lambda_{n+1} = \Lambda_n', !C^k$। इसलिए या तो $!B \in \Xi$ या
+  $!C \in \Xi$। इंडक्शन के असंपशन से, या तो $\Sat/{M}{!B}$ या $\Sat/{M}{!C}$। $\Sat{M}{}$ की परिभाषा से, $\Sat/{M}{!B
+  \land !C}$।
+  
+  \item जिन केसों में $!A \ident \lnot !B$, $!A \ident !B \lor !C$ या $!A \ident !B \lif !C$ हो, वे भी ऐसे ही हैं, और उन्हें आप खुद करके देखिए।
+
+  \item $!A \in \Theta$ और $!A \ident \lexists[x][!B(x)]$। तब किसी $n$ के लिए $\Pi_n = \Pi_n',
+  \lexists[x][!B(x)]^i$। $\Pi_{n+1} \Sequent \Lambda_{n+1}$ इसी पर लगे~\LeftR{\lexists} का आधार है, यानी किसी~$c$ के
+  लिए $\Pi_{n+1} = \Pi_n', !B(c)^k$। इसलिए $!B(c) \in \Theta$ और~$c \in C$। इंडक्शन के असंपशन से, $\Sat{M}{!B(c)}$।
+  $\Sat{M}{}$ की परिभाषा से, $\Sat{M}{\lexists[x][!B(x)]}$।
+
+  \item $!A \in \Xi$ और $!A \ident \lexists[x][!B(x)]$। तब किसी $n$ के लिए $\Lambda_n = \Lambda_n',
+  \lexists[x][!B(x)]^i$। जब भी $\lexists[x][!B(x)]$ को तोड़ा जाता है, तब आधार वाले सीक्वेंट की दाईं तरफ $\lexists[x][!B(x)]$
+  एक नए इंडेक्स के साथ फिर भी बना रहता है। इसलिए नाकाम शाखा में अगर $\lexists[x][!B(x)]$ दाईं तरफ आता है, तो वहाँ वह अनंत बार
+  तोड़ा जाता है। नाकाम शाखा पर हर टर्म $t \in \Domain{M}$ कभी न कभी वह टर्म बनता है जो ``सिर्फ~$C_n$ के कॉन्स्टेंट सिंबलों से
+  बना वह पहला टर्म है जो दाईं तरफ $\lexists[x][!B(x)]$ को तोड़ने में अब तक इस्तेमाल न हुआ हो''। इसलिए हर $t \in \Domain{M}$ के
+  लिए, किसी~$n$ के लिए $!B(t) \in \Lambda_n$, और इसलिए $!B(t) \in \Xi$। इंडक्शन के असंपशन से, हर $t \in \Domain{M}$ के लिए
+  $\Sat/{M}{!B(t)}$। $\Sat{M}{}$ की परिभाषा से, $\Sat/{M}{\lexists[x][!B(x)]}$।
+
+  \item जिन केसों में $!A \ident \lforall[x][!B(x)]$ हो, वे भी ऐसे ही हैं, और उन्हें आप खुद करके देखिए।
+\end{enumerate}
+\end{proof}
+
+\begin{cor}\ollabel{cor:complete} \Log{G3c} के लिए डेरिवेशन खोजने का एल्गोरिदम कोई नतीजा नहीं छोड़ता: अगर वह बीच में छोड़ दिया
+जाए या कभी न रुके, तो शुरू वाला सीक्वेंट~$\Gamma \Sequent \Delta$ वैलिड नहीं है, और इसलिए उसका कोई !!{proof} नहीं है।
+\end{cor}
+
+\begin{proof}
+  अगर एल्गोरिदम बीच में छोड़ दिया जाए या कभी न रुके, तो एक नाकाम शाखा है जिससे $\Struct{M}$ बनाया जा सकता है। \olref{lem:truth}
+  से, हर $!A \in \Gamma$ के लिए $\Sat{M}{!A}$, और हर $!A \in \Delta$ के लिए $\Sat/{M}{!A}$। (याद कीजिए कि $\Pi_0 =
+  \Gamma$ और $\Lambda_0 = \Delta$, इसलिए $\Gamma \subseteq \Theta$ और $\Delta \subseteq \Xi$।) तो $\Gamma \Sequent
+  \Delta$ वैलिड नहीं है। और~\Log{G3c} भरोसेमंद है, इसलिए $\Gamma \Sequent \Delta$ का कोई !!{proof} नहीं है।
+\end{proof}
+
+\begin{cor}
+\Log{G3c} कोई नतीजा नहीं छोड़ता: अगर $\Gamma \Sequent \Delta$ वैलिड है, तो $\Log{G3c} \Proves \Gamma \Sequent
+\Delta$।
+\end{cor}
+
+\begin{proof}
+  हम इसका कॉन्ट्रापॉज़िटिव साबित करते हैं। मान लीजिए $\Log{G3c} \Proves/ \Gamma \Sequent \Delta$। तब डेरिवेशन खोजने का
+  एल्गोरिदम या तो बीच में छोड़ना पड़ेगा या वह कभी नहीं रुकेगा, क्योंकि ढूँढने के लिए कोई !!{proof} है ही नहीं।
+  \olref{cor:complete} से, $\Gamma \Sequent \Delta$ वैलिड नहीं है।
+\end{proof}
+
+
+\end{document}

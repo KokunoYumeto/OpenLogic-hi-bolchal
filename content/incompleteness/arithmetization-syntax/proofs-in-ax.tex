@@ -1,0 +1,147 @@
+% Part: incompleteness
+% Chapter: arithmetization-syntax
+% Section: proofs-in-ax
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[hi-bolchal]{inc}{art}{pax}
+\olsection{एक्सियमों वाले \usetoken{P}{derivation}, नंबरों की शक्ल में}
+
+\begin{explain}
+एक्सियमों वाले !![obl]{derivation}s को अंकगणित में लाना है, तो उन्हें भी नंबरों से दिखाना होगा। यहाँ !!{derivation}s बस !![obl]{formula}s के सीक्वेंस हैं, इसलिए सीधा रास्ता यही है कि हर !![obl]{derivation} का कोड उसके !![obl]{formula}s के कोडों के सीक्वेंस का कोड हो।
+\end{explain}
+
+\begin{defn}
+अगर $\delta$ एक्सियमों वाला !!{derivation} है जो !![obl]{formula}s $!A_1$, \dots,~$!A_n$ से बना है, तो $\Gn{\delta}$ यह है:
+\[
+\tuple{\Gn{!A_1}, \dots, \Gn{!A_n}}.
+\]
+\end{defn}
+
+\begin{ex}
+  यह बहुत सीधा-सादा !!{derivation} देखिए:
+  \begin{derivation}
+  1. & $!B \lif (!B \lor !A)$ \\
+  2. & $(!B \lif (!B \lor !A)) \lif (!A  \lif (!B \lif (!B \lor !A)))$\\
+  3. & $!A  \lif (!B \lif (!B \lor !A))$
+  \end{derivation}
+  इस !![obl]{derivation} का ग्योडेल नंबर यह होगा:
+  \begin{align*}
+  \openTuple\, 
+    & \Gn{!B \lif (!B \lor !A)}, \\
+    &\Gn{(!B \lif (!B \lor !A)) \lif (!A  \lif (!B \lif (!B \lor !A)))},\\
+    & \Gn{!A  \lif (!B \lif (!B \lor !A))} \,\closeTuple.
+  \end{align*}
+\end{ex}
+
+\begin{explain}
+!![obl]{derivation}s को नंबरों से दिखाने का तरीका तय हो गया। अब हमें यह भी दिखाना है कि ऐसे !![obl]{derivation}s के साथ हम प्रिमिटिव रिकर्सिव ढंग से काम कर सकते हैं, और उनके अहम गुण और रिलेशन भी इसी ढंग से कह सकते हैं। कुछ ऑपरेशन सीधे-सादे हैं: जैसे, !!{derivation} का ग्योडेल नंबर~$d$ दिया हो, तो $(d)_{\len{d}-1}$ हमें उसके आखिरी
+!![obl]{formula} का ग्योडेल नंबर दे देता है। कुछ और बातें इससे कहीं मुश्किल हैं। लेकिन उनका खाका तो हम खींच ही देंगे। हमारी मंज़िल यह दिखाना है कि ``$\delta$ एक ऐसा !!{derivation} है जो~$\Gamma$ से~$!A$ तक पहुँचता है'', यह $\delta$ और~$!A$ के ग्योडेल नंबरों के बीच एक प्रिमिटिव रिकर्सिव रिलेशन है।
+\end{explain}
+
+\begin{prop}
+\ollabel{prop:followsby}
+ये रिलेशन प्रिमिटिव रिकर्सिव हैं:
+\begin{enumerate}
+\item $!A$ एक एक्सियम है।
+\item $\delta$ की $i$-वीं लाइन मोडस पोनेंस से निकलती है।
+\item $\delta$ की $i$-वीं लाइन \QR{} से निकलती है।
+\item $\delta$ एक सही !!{derivation} है।
+\end{enumerate}
+\end{prop}
+
+\begin{proof}
+हमें दिखाना है कि !![obl]{formula}s के ग्योडेल नंबरों और !![obl]{derivation}s के ग्योडेल नंबरों के बीच इनसे जुड़े रिलेशन प्रिमिटिव रिकर्सिव हैं।
+\begin{enumerate}
+\item एक्सियमों के साँचों की एक तय लिस्ट हमारे सामने है, और $!A$ एक्सियम है अगर वह इनमें से किसी एक साँचे में ढला हो। साँचों की लिस्ट फाइनाइट है, इसलिए इतना दिखाना काफी है कि एक्सियम के हर साँचे के लिए हम प्रिमिटिव रिकर्सिव ढंग से जाँच सकते हैं कि $!A$ उस शक्ल का है या नहीं। उदाहरण के लिए एक्सियम का यह साँचा देखिए:
+  \[
+  !B \lif (!C \lif !B).
+  \]
+  $!A$ एक्सियम के इस साँचे का नमूना है, अगर ऐसे !!{formula}s $!B$ और $!C$ हों कि इन टुकड़ों को इसी क्रम में सिरे से सिरा जोड़ने पर (concatenation) $!A$ बन जाए: `$($', $!B$, `$\lif$', `$($', $!C$, `$\lif$', $!B$ और~`$))$'। यही गुण~$!A$ के ग्योडेल नंबर $n$ के लिए भी हम जाँच सकते हैं। सीक्वेंसों को सिरे से सिरा जोड़ना प्रिमिटिव
+  रिकर्सिव है। और $!B$ और $!C$ के ग्योडेल नंबर~$!A$ के ग्योडेल नंबर से छोटे ही होंगे, क्योंकि जब यह रिलेशन सही है, तब $!B$ और $!C$ दोनों~$!A$ के सब-!!{formula}s हैं, यानी उसके अंदर के !!{formula}s। इसलिए परिभाषा यूँ दी जा सकती है:
+  \begin{multline*}
+  \fn{IsAx}_{!B \lif (!C \lif !B)}(n) \defiff \bexists{b< n}{
+    \bexists{c < n}{(\fn{Sent}(b) \land \fn{Sent}(c) \land {}}}\\ n =
+  \Gn{(} \concat b \concat \Gn{\lif} \concat \Gn{(} \concat c \concat
+  \Gn{\lif} \concat b \concat \Gn{))}).
+  \end{multline*}
+  एक्सियम के हर साँचे के लिए ऐसी परिभाषा हो, तो उन सबको ``या'' से जोड़ देने पर गुण $\fn{IsAx}(n)$ की परिभाषा मिल जाती है: ``$n$~किसी एक्सियम का ग्योडेल नंबर है''।
+\item $\delta$ की $i$-वीं लाइन मोडस पोनेंस से निकलती है, तभी और सिर्फ तभी जब लाइन $i$ से पहले ऐसी लाइनें $j$ और $k < i$ हों कि लाइन~$j$ का !!{sentence} कोई फॉर्मूला $!A$ हो, लाइन~$k$ का वाक्य $!A \lif !B$, और लाइन~$i$ का वाक्य~$!B$।
+  \begin{multline*}
+    \fn{MP}(d, i) \defiff \bexists{j < i}{\bexists{k < i}{}}\\
+    (d)_k = \Gn{(} \concat (d)_j
+      \concat \Gn{\lif} \concat (d)_i \concat \Gn{)}
+  \end{multline*}
+  हद वाले क्वांटिफायर, सिरे से सिरा जोड़ना और $=$, तीनों प्रिमिटिव रिकर्सिव हैं, इसलिए यह एक प्रिमिटिव रिकर्सिव रिलेशन की परिभाषा है।
+\item $\delta$ की कोई लाइन \QR{} से निकलती है, अगर वह $!B \lif \lforall[x][!A(x)]$ की शक्ल की हो, उससे पहले की कोई लाइन किसी !!{constant}~$c$ के लिए $!B \lif !A(c)$ हो, और $c$ वाक्य~$!B$ में न आता हो। ऐसा तभी और सिर्फ तभी होता है जब
+  \begin{enumerate}
+  \item एक !!{sentence}~$!B$ हो, और
+  \item एक !!{formula}~$!A(x)$ हो जिसमें अकेला वेरिएबल~$x$ खुला हो, इस तरह कि
+  \item लाइन $i$ में $!B \lif \lforall[x][!A(x)]$ हो
+  \item और किसी लाइन $j < i$ में $!B \lif \Subst{!A}{c}{x}$ हो, जहाँ~$c$ एक कॉन्स्टेंट सिंबल है
+  \item जो~$!B$ में नहीं आता।
+  \end{enumerate}
+  यह सब प्रिमिटिव रिकर्सिव ढंग से जाँचा जा सकता है, क्योंकि $!B$, $!A(x)$ और $x$ के ग्योडेल नंबर लाइन~$i$ के फॉर्मूले के ग्योडेल नंबर से छोटे हैं, और $a$ का ग्योडेल नंबर लाइन~$j$ के फॉर्मूले के ग्योडेल नंबर से छोटा है:
+  \begin{multline*}
+    \fn{QR}_1(d, i) \defiff \bexists{b < (d)_i}{\bexists{x <
+        (d)_i}{\bexists{a < (d)_i}{\bexists{c < (d)_j}{(}}}}
+    \\ \fn{Var}(x) \land \fn{Const}(c) \land {} \\
+    (d)_i = \Gn{(} \concat
+    b \concat \Gn{\lif} \concat \Gn{\lforall} \concat x \concat a
+    \concat \Gn{)} \land {}\\
+    (d)_j = \Gn{(} \concat b \concat
+    \Gn{\lif} \concat \fn{Subst}(a,c,x) \concat \Gn{)} \land {}\\ \fn{Sent}(b)
+    \land \fn{Sent}(\fn{Subst}(a,c,x)) \land {} \bforall{k <
+      \len{b}}{(b)_k \neq (c)_0})
+  \end{multline*}
+  यहाँ हम मान रहे हैं कि $c$ और $x$ उस वेरिएबल और उस कॉन्स्टेंट सिंबल के ग्योडेल नंबर हैं, और दोनों को टर्म माना गया है (यानी ये उनके सिंबल कोड नहीं हैं)। $x$ ही~$!A(x)$ का इकलौता खुला वेरिएबल है, यह हम यूँ जाँचते हैं कि $\Subst{!A(x)}{c}{x}$ !!a{sentence} है या नहीं। और $c$ वाक्य $!B$ में न आए, इसके लिए हम यह शर्त रखते हैं कि~$!B$
+का हर सिंबल~$c$ से अलग हो।
+
+  \QR{} का दूसरा रूप हम आप पर छोड़ते हैं।
+\item $d$ किसी सही !![obl]{derivation} का ग्योडेल नंबर है, तभी और सिर्फ तभी जब उसकी हर लाइन या तो एक्सियम हो, या मोडस पोनेंस से निकलती हो, या~\QR{} से। इसलिए:
+  \[
+  \fn{Deriv}(d) \defiff \bforall{i < \len{d}}{(\fn{IsAx}((d)_i) \lor
+    \fn{MP}(d,i) \lor \fn{QR}(d, i))}
+  \]
+\end{enumerate}
+\end{proof}
+
+\begin{prob}
+\olref[inc][art][pax]{prop:followsby} की तरह इन रिलेशनों की परिभाषाएँ दीजिए:
+\begin{enumerate}
+\item $\fn{IsAx}_{!A \lif (!B \lif (!A \land !B))}(n)$,
+\item $\fn{IsAx}_{\lforall[x][!A(x)] \lif !A(t)}(n)$,
+\item $\fn{QR}_{2}(d, i)$ (\QR{} के दूसरे रूप के लिए)।
+\end{enumerate}
+\end{prob}
+
+\begin{prop}
+मान लीजिए $\Gamma$ !![obl]{sentence}s का प्रिमिटिव रिकर्सिव सेट है। तब रिलेशन $\Prf[\Gamma](x, y)$ प्रिमिटिव रिकर्सिव है। वह यह कहता है: ``$x$ किसी ऐसे !!{derivation}~$\delta$ का कोड है जो सेट~$\Gamma$ से $!A$ तक पहुँचता है, और $y$ फॉर्मूले~$!A$ का ग्योडेल नंबर है''।
+\end{prop}
+
+\begin{proof}
+मान लीजिए प्रिमिटिव रिकर्सिव प्रेडिकेट~$R_\Gamma(y)$ बताता है कि ``$y \in \Gamma$'' कब सही है। रिलेशन $\Prf[\Gamma](x, y)$ तभी और सिर्फ तभी सही है जब $y$ किसी !!{sentence}~$!A$ का ग्योडेल नंबर हो और $x$ सेट~$\Gamma$ से~$!A$ के किसी !![obl]{derivation} का कोड हो। हमें दिखाना है कि $\Prf[\Gamma](x, y)$ प्रिमिटिव रिकर्सिव है।
+
+पिछली प्रपोज़िशन से गुण $\fn{Deriv}(x)$, जो तभी और सिर्फ तभी सही है जब $x$ किसी सही !!{derivation}~$\delta$ का कोड हो, प्रिमिटिव रिकर्सिव है। लेकिन उस परिभाषा में इसका ध्यान नहीं रखा गया कि !![obl]{derivation} की कोई लाइन सेट $\Gamma$ से भी आ सकती है। और लाइन \QR{} से निकलती है या नहीं, हमारी इस प्रिमिटिव रिकर्सिव जाँच में यह शर्त भी छूट गई
+थी कि कॉन्स्टेंट सिंबल~$c$ सेट~$\Gamma$ में कहीं न आए। परिभाषा को इस तरह सुधारा जा सकता है कि उसमें $\Gamma$ का सीधे ध्यान रखा जाए, लेकिन इससे आसान यह है कि $\fn{Deriv}$ और डिडक्शन थ्योरम (deduction theorem) से काम लिया जाए। $\Gamma \Proves !A$ तभी और सिर्फ तभी जब !![obl]{sentence}s की कोई ऐसी फाइनाइट लिस्ट $!B_1$, \dots, $!B_n \in \Gamma$ हो कि $\{!B_1, \dots,
+!B_n\} \Proves !A$। और डिडक्शन थ्योरम से, यह तब होता है जब $\Proves (!B_1 \lif (!B_2 \lif \cdots (!B_n \lif !A)\cdots))$। ग्योडेल नंबर~$z$ वाला !!{sentence} इस शक्ल का है या नहीं, यह प्रिमिटिव रिकर्सिव ढंग से जाँचा जा सकता है। तो $x$ को हम ग्योडेल नंबर~$y$ वाले !![obl]{sentence} के उस !![obl]{derivation} का ग्योडेल नंबर नहीं मानते जो
+\emph{$\Gamma$ से} शुरू होता है; हम $x$ को ऊपर की शक्ल वाले, एक के अंदर एक रखे कंडीशनलों से बने वाक्य के ऐसे !![obl]{derivation} का ग्योडेल नंबर मानते हैं जो~$\emptyset$ से शुरू होता है।
+
+पहली बात: !![obl]{sentence}s का कोई सीक्वेंस हो, तो हम प्रिमिटिव रिकर्सिव ढंग से वह कंडीशनल बना सकते हैं जिसके पहले हिस्सों में ये सारे वाक्य हैं और दूसरा हिस्सा कोई दिया हुआ !!{sentence} है:
+\begin{align*}
+  \fn{hCond}(s, y, 0) & = y \\
+  \fn{hCond}(s, y, n+1) & = \Gn{(} \concat (s)_{n} \concat \Gn{\lif}
+  \concat \fn{Cond}(s, y, n) \concat \Gn{)}\\
+  \fn{Cond}(s, y) & = \fn{hCond}(s, y, \len{s})\\
+  \intertext{तो $\Prf[\Gamma](x, y)$ की परिभाषा यूँ दी जा सकती है:}
+  \Prf[\Gamma](x, y) & \defiff \bexists{s < \fn{sequenceBound}(x,x)}{(} \\
+  &\qquad (x)_{\len{x}-1} = \fn{Cond}(s,y) \land {} \\
+  &\qquad\bforall{i<\len{s}}{(s)_i \in \Gamma} \land {} \\
+  &\qquad\fn{Deriv}(x)).
+\end{align*}
+$s$ की हद हमें इस बात से मिलती है कि हर $(s)_i$ !![obl]{derivation} की आखिरी लाइन के किसी सब-!![obl]{formula} का ग्योडेल नंबर है, यानी $(x)_{\len{x}-1}$ से छोटा है। ऐसे पहले हिस्से $!B \in \Gamma$ कितने हैं, यानी~$s$ की लंबाई कितनी है, यह गिनती~$x$ की आखिरी लाइन की लंबाई से छोटी है।
+\end{proof}
+
+\end{document}

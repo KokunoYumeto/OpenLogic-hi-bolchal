@@ -1,0 +1,81 @@
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+	
+\olfileid[hi-bolchal]{sth}{replacement}{finiteaxiomatizability}
+\olsection{अलग से: क्या एक्सियमों की फाइनाइट लिस्ट काफी है?}
+इस अध्याय के आखिर में हम बदलने के साँचे से कुछ नतीजे पाते हैं। पहला नतीजा \citet{Montague1961} का है; ध्यान दीजिए कि यह $\ZF$ के
+\emph{अंदर} का सबूत नहीं है, $\ZF$ के \emph{बारे में} एक सबूत है:
+\begin{thm}\ollabel{zfnotfinitely}
+	$\ZF$ के लिए एक्सियमों की कोई फाइनाइट लिस्ट काफी नहीं है (not finitely axiomatizable)। सच इससे भी ज़्यादा है: अगर थ्योरी $\Th{T}$
+	फाइनाइट है और $\Th{T} \Proves \ZF$, तो $\Th{T}$ में टकराव है।
+
+	(यहाँ हम बिना कहे खुद को फर्स्ट-ऑर्डर लॉजिक के उन वाक्यों तक सीमित रखते हैं जिनमें लॉजिक से बाहर का बुनियादी सिंबल सिर्फ $\in$ है।
+	और $\Th{T} \Proves \ZF$ लिखकर हम यह कहते हैं कि हर $\phi \in \ZF$ के लिए $\Th{T} \Proves \phi$।)
+\end{thm}
+\begin{proof}
+	कोई भी ऐसी फाइनाइट $\Th{T}$ लीजिए जिसके लिए $\Th{T} \Proves \ZF$ हो। तो $\Th{T}$ में झलक का साँचा साबित होता है, यानी
+	\olref[sth][replacement][ref]{reflectionschema}। $\Th{T}$ फाइनाइट है, इसलिए हम उसे एक ही ``और'' वाले फॉर्मूले $\theta$ की
+	शक्ल में लिख सकते हैं। इस फॉर्मूले की झलक लें, तो $\Th{T} \Proves \exists \beta(\theta \liff \theta^{V_\beta})$। और
+	$\Th{T} \Proves \theta$ तो साफ ही है, इसलिए $\Th{T} \Proves \exists \beta\ \theta^{V_\beta}$।
+
+	अब, इसे छोटा करके $\psi(X)$ लिखते हैं:
+	\[
+		\theta^X \land X\text{ ट्रांज़िटिव है} \land (\forall Y \in X)(Y\text{ ट्रांज़िटिव है}\lif \lnot \theta^{Y})
+	\]
+	मोटे तौर पर यह कहता है: $X$ फॉर्मूले $\theta$ का एक ट्रांज़िटिव मॉडल है, और ऐसे मॉडलों में $\in$-मिनिमल है। अब याद कीजिए कि
+	$\Th{T} \Proves \exists \beta\ \theta^{V_\beta}$। रैंक के बारे में जो बुनियादी बातें $\ZF$ के अंदर, और इसलिए $\Th{T}$ के
+	अंदर भी, सच हैं, उनसे हमें यह मिलता है:
+	\begin{equation}
+		\Th{T} \Proves \exists M \psi(M). \tag{*}\label{Mpsi}
+	\end{equation}
+	$\psi(X)$ के ``और'' वाले पहले हिस्से से, जब भी $\Th{T} \Proves \sigma$ हो, तब $\Th{T} \Proves \forall X(\psi(X) \lif
+	\sigma^X)$ भी होता है। तो \eqref{Mpsi} से:
+	\begin{align*}
+		\Th{T} &\Proves \forall X(\psi(X) \lif (\exists N \psi(N))^X)\\
+	\intertext{इससे, और फिर से \eqref{Mpsi} से:}
+		\Th{T} &\Proves \exists M(\psi(M) \land (\exists N \psi(N))^M)
+	\intertext{तो खास तौर पर:}
+		\Th{T} &\Proves \exists M(\psi(M) \land (\exists N \in M)((N\text{ ट्रांज़िटिव है})^N \land (\theta^N)^M))
+	\intertext{तो ट्रांज़िटिव होने के बारे में शुरुआती दलील से:}
+		\Th{T} &\Proves \exists M(\psi(M) \land (\exists N \in M)(N\text{ ट्रांज़िटिव है} \land \theta^N))
+	\end{align*}
+	और इस तरह $\Th{T}$ में टकराव है।\footnote{इस ``शुरुआती दलील'' में ट्रांज़िटिव सेटों के लिए कुछ ``अटल होने की बातें'' साबित करनी
+	पड़ती हैं।}
+\end{proof}
+
+ऐसा ही एक नतीजा यह है, जिस पर \citet[223]{Potter2004} ने ध्यान दिलाया:
+
+\begin{prop}\ollabel{finiteextensionofZ}
+	मान लीजिए $\Z$ में कुछ नए एक्सियम, जिनकी गिनती फाइनाइट है, जोड़कर थ्योरी $\Th{T}$ बनी है। अगर $\Th{T} \Proves \ZF$, तो $\Th{T}$ में टकराव है।
+	(यहाँ भी हम बिना कहे वही सीमाएँ मान रहे हैं जो \olref{zfnotfinitely} में थीं।)
+\end{prop}
+\begin{proof}
+	छाँटने के साँचे के (अनंत) नमूनों को \emph{छोड़कर} $\Th{T}$ के बाकी सारे एक्सियमों से बने ``और'' वाले फॉर्मूले को $\theta$ कहिए।
+	$\theta$ से $\psi$ की परिभाषा वैसे ही दें जैसे \olref{zfnotfinitely} में दी थी, तो हम दिखा सकते हैं कि $\Th{T} \Proves
+	\exists M \psi(M)$।
+
+	\olref{zfnotfinitely} की तरह ही हम यह साँचा साबित कर सकते हैं: जब भी $\Th{T} \Proves \sigma$ हो, तब $\Th{T} \Proves
+	\forall X(\psi(X) \lif \sigma^X)$ भी होता है। फिर हम अपना सबूत ठीक \olref{zfnotfinitely} की तरह पूरा कर देते हैं।
+
+	लेकिन इस साँचे को साबित करने में \olref{zfnotfinitely} से थोड़ी ज़्यादा मेहनत लगती है। आखिर छाँटने के साँचे के नमूने $\Th{T}$ में
+	तो हैं, लेकिन वे $\theta$ के ``और'' वाले हिस्से नहीं हैं। यह रुकावट हम यह साबित करके पार कर सकते हैं कि छाँटने के साँचे के हर नमूने
+	$\sigma$ के लिए $\Th{T} \Proves \forall X(X\text{ ट्रांज़िटिव है} \lif \sigma^X)$ होता है। यह हम पढ़ने वाले पर छोड़ते हैं।
+\end{proof}
+\begin{prob}
+	दिखाइए कि छाँटने के साँचे के हर नमूने $\sigma$ के लिए: $\Z \Proves \forall X(X\text{ ट्रांज़िटिव है} \lif \sigma^X)$।
+	(यह साँचा हमने \olref[sth][replacement][finiteaxiomatizability]{finiteextensionofZ} में इस्तेमाल किया था।)
+\end{prob}
+\begin{prob}
+	दिखाइए कि हर $\phi \in \Z$ के लिए $\ZF \Proves \phi^{V_{\omega+\omega}}$।
+\end{prob}
+\begin{prob}
+	\olref[sth][replacement][finiteaxiomatizability]{zfnotfinitely} और
+	\olref[sth][replacement][finiteaxiomatizability]{finiteextensionofZ} के सबूतों में साँचे की शक्ल वाले जो बाकी नतीजे काम आए, उन्हें जाँचकर पक्का कीजिए।
+\end{prob}
+
+जैसा \olref[sth][replacement][absinf]{sec} में कहा था, इससे पता चलता है कि बदलने का साँचा
+\olref[ordinals][ordtype]{thmOrdinalRepresentation} से सचमुच ज़्यादा ताकतवर है। या, ज़रा और बारीकी से कहें: अगर $\Z$ + ``हर
+वेल-ऑर्डरिंग ठीक एक ऑर्डिनल से आइसोमॉर्फिक है'' टकराव-मुक्त है, तो बदलने के साँचे का कोई न कोई नमूना ऐसा है जो उसमें साबित नहीं होता।
+
+\end{document}

@@ -1,0 +1,48 @@
+% part: intuitionistic-logic
+% chapter: semantics
+% section: propositions
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[hi-bolchal]{int}{sem}{pro}
+
+\olsection{प्रपोज़िशन: वे दुनियाएँ जिनमें फॉर्मूला सच है}
+
+!!{relational model}~$\mModel{M}$ की जिन दुनियाओं में कोई !!{formula}~$!A$ सच है, उनके सेट का कोई नाम हो, तो कभी-कभी काम आता है। हम
+उसे~$!A$ से तय होने वाली \emph{प्रपोज़िशन} (proposition) कहते हैं, और $\Prop{M}{!A}$ लिखते हैं।
+
+\begin{defn}
+  फंक्शन $V$ को बढ़ाकर हम फंक्शन $\Prop{M}{!A} \colon \Frm
+  \to \Pow{W}$ बनाते हैं, जो कदम-दर-कदम इस तरह तय होता है:
+  \begin{enumerate}
+  \item $\Prop{M}{\lfalse} = \emptyset$
+  \item $\Prop{M}{p} = V(p)$
+  \item $\Prop{M}{\lnot !B} = {}$
+    \[
+      \Setabs{w \in W}{\text{जिस-जिस $w'$ के लिए $Rww'$ हो, उसके लिए $w' \notin \Prop{M}{!B}$ हो}}.
+    \]
+  \item $\Prop{M}{!B \land !C} = \Prop{M}{!B} \cap \Prop{M}{!C}$।
+  \item $\Prop{M}{!B \lor !C} = \Prop{M}{!B} \cup \Prop{M}{!C}$।
+  \item $\Prop{M}{!B \lif !C} = {}$
+    \[
+      \Setabs{w \in W}{\text{जिस-जिस $w'$ के लिए $Rww'$ हो, उसके लिए: अगर $w' \in \Prop{M}{!B}$, तो $w' \in \Prop{M}{!C}$ हो}}.
+    \]
+  \end{enumerate}
+\end{defn}
+
+\begin{prop}
+  \ollabel{prop:propositions-true}
+  $\mSat{M}{!A}[w]$ तभी और सिर्फ तभी जब $w \in \Prop{M}{!A}$
+\end{prop}
+
+\begin{proof}
+  यह सवाल आपके लिए है।
+\end{proof}
+
+\begin{prob}
+  \olref[int][sem][pro]{prop:propositions-true} साबित कीजिए।
+\end{prob}
+
+\end{document}

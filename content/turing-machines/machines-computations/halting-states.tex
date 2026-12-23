@@ -1,0 +1,60 @@
+% Part: turing-machines
+% Chapter: machines-computations
+% Section: halting-states
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[hi-bolchal]{tur}{mac}{hal}
+\olsection{जिस स्टेट में मशीन रुक जाए}
+
+\begin{explain}
+हमारी परिभाषा में मशीनें तभी रुकती हैं जब करने को कोई निर्देश न बचे। लेकिन ट्यूरिंग मशीनों को आम तौर पर ऐसे भी दिखाया जाता है कि उनमें रुकने के लिए ही एक अलग \emph{रुकने वाली स्टेट} (halting state)~$h$ हो, यानी $h \in Q$।
+
+रुकने वाली स्टेट के पीछे की सोच सीधी है: जब मशीन अपना काम पूरा कर ले (वह इनपुट मंज़ूर करने को तैयार हो, या आउटपुट लिख चुकी हो), तो वह स्टेट~$h$ में चली जाती है और वहाँ रुक जाती है। कुछ मशीनों में रुकने वाली दो स्टेट होती हैं: एक जो इनपुट मंज़ूर करती है, और एक जो नामंज़ूर।
+\end{explain}
+
+\begin{ex}\emph{रुकने वाली स्टेट}।
+यह बात साफ करने के लिए पहले सम जाँचने वाली मशीन में थोड़ा बदलाव करते हैं। लकीरों की गिनती सम होने पर मशीन स्टेट~$q_0$ में रुके, इसकी जगह हम एक निर्देश जोड़ सकते हैं जो मशीन को रुकने वाली स्टेट में भेज दे।
+\[
+\begin{tikzpicture}[->,>=stealth',shorten >=1pt,auto,node distance=2.8cm,
+                    semithick]
+  \tikzstyle{every state}=[fill=none,draw=black,text=black]
+
+  \node[initial, state]         (A)                     {$q_0$};
+  \node[state]         (B) [right of=A] {$q_1$};
+  \node[state]         (C) [below of=A] {$h$};
+
+  \path (A) edge [bend left] node {\TMtrans{\TMstroke}{\TMstroke}{R}} (B)
+  	    edge node {\TMtrans{\TMblank}{\TMblank}{N}} (C)
+        (B) edge [loop above] node {\TMtrans{\TMblank}{\TMblank}{R}} (B)
+            edge [bend left] node {\TMtrans{\TMstroke}{\TMstroke}{R}} (A);
+\end{tikzpicture}
+\]
+
+उदाहरण को थोड़ा और बढ़ाते हैं। जब मशीन को पता चलता है कि इनपुट में लकीरों की गिनती विषम है, तब वह कभी नहीं रुकती। हम मशीन में एक \emph{नामंज़ूर} करने वाली स्टेट भी डाल सकते हैं: चक्कर कटवाने वाले निर्देश को हटाकर उसकी जगह एक निर्देश रख दीजिए जो नामंज़ूर करने वाली स्टेट~$r$ में ले जाए।
+\[
+\begin{tikzpicture}[->,>=stealth',shorten >=1pt,auto,node distance=2.8cm,
+                    semithick]
+  \tikzstyle{every state}=[fill=none,draw=black,text=black]
+
+  \node[initial,state]         (A)                     {$q_0$};
+  \node[state]         (B) [right of=A] {$q_1$};
+  \node[state]         (C) [below of=A] {$h$};
+  \node[state]         (D) [below of=B] {$r$};
+
+  \path (A) edge [bend left] node {\TMtrans{\TMstroke}{\TMstroke}{R}} (B)
+  	    edge node {\TMtrans{\TMblank}{\TMblank}{N}} (C)
+        (B) edge node {\TMtrans{\TMblank}{\TMblank}{N}} (D)
+            edge [bend left] node {\TMtrans{\TMstroke}{\TMstroke}{R}} (A);
+\end{tikzpicture}
+\]
+\end{ex}
+
+\begin{explain}
+ऐसी जगहों पर रुकने के लिए अलग से एक स्टेट रखना फायदे का हो सकता है, क्योंकि तब साफ दिखता है कि मशीन किन इनपुट को मंज़ूर करती है और किन्हें नामंज़ूर। लेकिन यह ध्यान रखना ज़रूरी है कि अलग से रुकने वाली स्टेट जोड़ने से हिसाब लगाने की ताकत ज़रा भी नहीं बढ़ती। इसी तरह, रुकने की थोड़ी ढीली-ढाली परिभाषा के भी अपने फायदे हैं। इस अध्याय में रुकने की जो परिभाषा अब तक
+चली है, उससे \emph{रुकने के सवाल} वाला सबूत समझ में भी आता है और दिखाना भी आसान रहता है। इसलिए हम अपनी पहली वाली परिभाषा पर ही चलेंगे।
+\end{explain}
+
+\end{document}

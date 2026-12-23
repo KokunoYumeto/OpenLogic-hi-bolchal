@@ -1,0 +1,72 @@
+% Part: applied-modal-logic
+% Chapter: epistemic-logic
+% Section: public-announcement-logic-lang
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[hi-bolchal]{aml}{el}{pal}
+
+\olsection{खुले एलान का लॉजिक}
+
+डायनेमिक एपिस्टेमिक लॉजिकों से हम यह दिखा सकते हैं कि लोगों की जानकारी वक्त के साथ, या नई जानकारी मिलने पर, कैसे बदलती है। इनमें से
+बहुत-से लॉजिक जानकारी के बदलाव को जानकारी की \emph{घटनाओं} (event) या \emph{अपडेट} (update) से दिखाते हैं। सबसे बुनियादी
+अपडेट है खुला एलान (public announcement): किसी फॉर्मूले का सच्चा एलान होता है, और सारे लोग एक साथ उसके गवाह होते हैं। इसके लिए
+हम भाषा को इस तरह बढ़ाते हैं:
+
+\begin{defn}
+मान लीजिए $G$ ऐसे सिंबलों का सेट है जो लोगों के लिए आते हैं। कई लोगों और खुले एलान वाले एपिस्टेमिक लॉजिक की बुनियादी भाषा में ये
+चीज़ें हैं:
+\begin{enumerate}
+  \tagitem{prvFalse}{!!{falsity} का प्रपोज़िशनल कॉन्स्टेंट~$\lfalse$।}{}
+  \tagitem{prvTrue}{!!{truth} का प्रपोज़िशनल कॉन्स्टेंट~$\ltrue$।}{}
+  \item !![obl]{propositional variable}s का एक !!{denumerable} सेट: $\Obj
+    p_0$, $\Obj p_1$, $\Obj p_2$, \dots
+  \item प्रपोज़िशनल लॉजिक के ऑपरेटर: \startycommalist
+  \iftag{prvNot}{\ycomma $\lnot$ (नेगेशन)}{}
+  \iftag{prvAnd}{\ycomma $\land$ (और)}{}
+  \iftag{prvOr}{\ycomma $\lor$ (या)}{}
+  \iftag{prvIf}{\ycomma $\lif$ (!!{conditional})}{}
+  \item जानकारी का ऑपरेटर $\Knows_a$, जहाँ $a \in G$।
+  \item खुले एलान का ऑपरेटर $[!B]$, जहाँ $!B$ !!{formula} है।
+\end{enumerate}
+\end{defn}
+
+खुले एलान का ऑपरेटर बॉक्स की तरह काम करता है, और इंडक्शन से भाषा की हमारी परिभाषा भी उसी हिसाब से है:
+
+\begin{defn}
+  एपिस्टेमिक भाषा के \emph{!!{formula}s} इंडक्शन से इस तरह तय होते हैं:
+  \begin{enumerate}
+  \tagitem{prvFalse}{$\lfalse$ एक एटॉमिक !!{formula} है।}{}
+
+  \tagitem{prvTrue}{$\ltrue$ एक एटॉमिक !!{formula} है।}{}
+
+  \item हर प्रपोज़िशनल वेरिएबल $\Obj p_i$ एक (एटॉमिक) !!{formula} है।
+
+  \tagitem{prvNot}{अगर $!A$ !!{formula} है, तो $\lnot !A$ भी !!{formula} है।}{}
+
+  \tagitem{prvAnd}{अगर $!A$ और $!B$ !!{formula}s हैं, तो $(!A \land !B)$ भी
+  !!{formula} है।}{}
+
+  \tagitem{prvOr}{अगर $!A$ और $!B$ !!{formula}s हैं, तो $(!A \lor !B)$ भी
+  !!{formula} है।}{}
+
+  \tagitem{prvIf}{अगर $!A$ और $!B$ !!{formula}s हैं, तो $(!A \lif !B)$ भी
+  !!{formula} है।}{}
+
+  \tagitem{prvIff}{अगर $!A$ और $!B$ !!{formula}s हैं, तो $(!A \liff !B)$ भी
+  !!{formula} है।}{}
+
+  \item अगर $!A$ !!{formula} है और $a \in G$, तो $\Knows_a !A$ भी !!{formula} है।
+
+  \item अगर $!A$ और $!B$ !!{formula}s हैं, तो $[!A] !B$ भी !!{formula} है।
+
+  \tagitem{limitClause}{इनके सिवा कुछ भी !!{formula} नहीं है।}{}
+\end{enumerate}
+\end{defn}
+
+!![obl]{formula} $[!A] !B$ को यूँ पढ़ना है: ``$!A$ के सच्चे एलान के बाद $!B$~सही होता है।'' खुले एलानों के साथ कभी-कभी साझी जानकारी
+की बात करना भी काम आएगा, इसलिए भाषा में साझी जानकारी का ऑपरेटर~$\CKnows_G !A$ भी हो सकता है।
+
+\end{document}

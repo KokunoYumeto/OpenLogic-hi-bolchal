@@ -1,0 +1,511 @@
+% Part: proof-theory
+% Chapter: cut-elimination
+% Section: ce-topmost
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[hi-bolchal]{pt}{cut}{top}
+
+\olsection{सबसे ऊपर वाले कट हटाना}
+
+\begin{defn}
+ऐसा !!a{proof}~$\pi$ लीजिए जो \CutCS{} नियम पर खत्म होता है,
+\[
+\AxiomC{}
+\RightLabel{$\pi_1$}
+\Deduce$\Gamma \fCenter \Delta, !A$
+\AxiomC{}
+\RightLabel{$\pi_2$}
+\Deduce$!A, \Gamma \fCenter \Delta$
+\RightLabel{\CutCS}
+\BinaryInf$\Gamma \fCenter \Delta$
+\DisplayProof
+\]
+और जिसमें \CutCS{} का और कोई कदम नहीं है।~$\pi$ की \emph{कट-ऊँचाई} (cut height) $\cheight{\pi} = \pheight{\pi_1} + \pheight{\pi_2}$ है।~$\pi$ की
+\emph{कट-रैंक} (cut rank) $\cutrank{\pi} = \depth{!A}$ है।
+\end{defn}
+
+\begin{lem}\ollabel{lem:cut-adm-G3c}
+\CutCS{} नियम~\Log{G3c} में जायज़ है। दूसरे शब्दों में, अगर $\pi$ ऐसा !!a{proof} है जिसके आखिर में एक ही बार~\CutCS{} लगा है, और बाकी जगह
+सिर्फ~$\Log{G3c}$ के नियम लगे हैं, तो~\Log{G3c} में उसी आखिरी सीक्वेंट का !!a{proof}~$\pi'$ है।
+\end{lem}
+
+\begin{proof}
+यह सबूत कट-ऊँचाई और कट-रैंक, दोनों पर एक साथ, यानी दोहरे इंडक्शन (double induction) से चलता है। !!{proof}~$\pi$ इस तरह खत्म होता है:
+\[
+\AxiomC{}
+\RightLabel{$\pi_1$}
+\Deduce$\Gamma \fCenter \Delta, !A$
+\AxiomC{}
+\RightLabel{$\pi_2$}
+\Deduce$!A, \Gamma \fCenter \Delta$
+\RightLabel{\CutCS}
+\BinaryInf$\Gamma \fCenter \Delta$
+\DisplayProof
+\]
+
+पहला कदम: $\cheight{\pi} = 0$ और $\cutrank{\pi} = 0$। $\cheight{\pi} = \pheight{\pi_1} + \pheight{\pi_2} = 0$ है, इसलिए $\Gamma \Sequent \Delta, !A$ और $!A, \Gamma
+\Sequent \Delta$, दोनों एक्सियम हैं। दो केस हैं: (a)~या तो $!A$ इनमें से किसी एक में मुख्य नहीं है, या (b)~$!A$ दोनों में मुख्य है। नीचे हम दिखाएँगे कि दोनों
+केसों में $\Gamma \Sequent \Delta$ को एक्सियम होना ही है (और यह दिखाने के लिए हमें इंडक्शन के असंपशन की ज़रूरत नहीं)।
+
+अब हम कई केस अलग-अलग करेंगे। बँटवारा इस हिसाब से है कि $\pi_1$ और $\pi_2$ एक्सियम हैं या किसी कदम पर खत्म होते हैं, और उस कदम में $!A$~मुख्य है या नहीं। पहला कदम केस
+A और~B में आ जाता है। अगले कदम में हम मानते हैं कि $\cheight{\pi} > 0$ है या $\cutrank{\pi} > 0$ (या दोनों)। वहाँ हम इंडक्शन का असंपशन काम में ला सकते हैं। वह यह है: जो
+भी !!{proof} एक अकेले~\CutCS{} पर खत्म होता हो, उससे यह आखिरी~\CutCS{} हटाया जा सकता है, बशर्ते या तो उसकी कट-रैंक $= \cutrank{\pi}$ हो और कट-ऊँचाई $<
+\cheight{\pi}$, या उसकी कट-रैंक~$< \cutrank{\pi}$ हो। जिस केस में $\cheight{\pi} = 0$ है (यानी दोनों आधार एक्सियम हैं), वह केस~A और~B में आ जाता है। जिन केसों में
+$\cheight{\pi} > 0$ है, वे केस C--D में आते हैं।
+
+\paragraph{केस A:}
+कोई $!B$ ऐसा है जो $\Gamma$ और~$\Delta$, दोनों में आता है। तब $\Gamma \Sequent \Delta$ एक्सियम है (अगर $!B$~एटॉमिक हो), या फिर \olref[seq][ex]{prop:G3c-axioms} से \Log{G3c} में
+उसका बिना \CutCS{} वाला !!a{proof}~$\pi'$ है। पहले कदम का केस~(a) इसमें आ जाता है: अगर सीक्वेंट $\Gamma \Sequent \Delta, !A$ में या $!A, \Gamma \Sequent \Delta$ में $!A$ मुख्य नहीं
+है, और ये एक्सियम हैं, तो कोई दूसरा एटॉमिक~$!B$ होना ही चाहिए जो $\Gamma$ और~$\Delta$, दोनों में आता हो। अगले कदम का वह हिस्सा भी इसी में आ जाता है जिसमें एक आधार ऐसा एक्सियम हो जिसमें $!A$
+मुख्य नहीं है (चाहे दूसरा आधार किसी नियम का निष्कर्ष ही क्यों न हो)।
+
+\paragraph{केस B:} दोनों आधार एक्सियम हैं, और $!A$ मुख्य है, इसलिए एटॉमिक है। बाएँ आधार $\Gamma \Sequent \Delta, !A$ को देखिए। $!A$ मुख्य है, इसलिए उसे $\Gamma$ में आना ही चाहिए (वरना
+$\Gamma \Sequent \Delta, !A$ एक्सियम न होता)। इसी तरह $!A$ को $\Delta$ में भी आना चाहिए, वरना $!A, \Gamma \Sequent \Delta$ एक्सियम न होता। इस तरह $!A$ एटॉमिक है और $\Gamma$ और $\Delta$,
+दोनों में आता है, यानी $\Gamma \Sequent \Delta$ एक्सियम है। पहले कदम का केस~(b) इसमें आ जाता है।
+
+\begin{center}
+केस A और B दूसरे ढंग से
+\end{center}
+
+\paragraph{केस A:} कट का एक आधार $!C, \Gamma' \Sequent \Delta', !C$ की शक्ल का एक्सियम है, जिसमें $!C$~एटॉमिक है। अगर $!C$ कट-!!{formula}~$!A$ नहीं है, तो $!C$ को $\Gamma$ और~$\Delta$,
+दोनों में आना ही चाहिए। तब $\Gamma \Sequent \Delta$ एक्सियम है, और उसी को हम~$\pi'$ मान सकते हैं। अगर $!C \ident !A$ ही कट-!!{formula} है, तो दो बातें हो सकती हैं। या तो (जब बायाँ आधार
+एक्सियम हो) $!A \in \Gamma$ है और $\Gamma = \Gamma', !A$, या (जब दायाँ आधार एक्सियम हो) $!A \in \Delta$ है और $\Delta = \Delta', !A$। पहली हालत में !!{proof}~$\pi_2$ सीक्वेंट $!A, !A, \Gamma' \Sequent \Delta$
+का है, और \LeftR{\Contraction} के जायज़ होने से (\olref[seq][inv]{prop:G3c-cont-adm}) $\Gamma \Sequent \Delta$ का !!a{proof} है। दूसरी हालत में !!{proof}~$\pi_2$ सीक्वेंट $\Gamma \Sequent
+\Delta', !A, !A$ का है, और \RightR{\Contraction} के जायज़ होने से हमें $\Gamma \Sequent \Delta$ का !!a{proof} मिल जाता है।
+
+\paragraph{केस B:} एक आधार~$\lfalse, \Gamma' \Sequent \Delta'$ की शक्ल का एक्सियम है। अगर ऐसा एक्सियम बायाँ आधार है, तो $\lfalse \in \Gamma$ है, और $\Gamma \Sequent \Delta$ भी एक्सियम है। अगर
+ऐसा एक्सियम दायाँ आधार है, तो या तो $\lfalse \in \Gamma$ है (और तब $\Gamma \Sequent \Delta$ फिर से एक्सियम है), या $!A \ident \lfalse$ है। इस दूसरी हालत में !!{proof}~$\pi_1$ सीक्वेंट $\Gamma \Sequent \Delta,
+\lfalse$ का है। इसे हम~$\Gamma \Sequent \Delta$ के !![obl]{proof} में बदल सकते हैं:~$\pi_1$ के हर सीक्वेंट के दाएँ हिस्से से~$\lfalse$ की एक कॉपी मिटा दीजिए।
+(सवाल:~$\pheight{\pi_1}$ पर इंडक्शन से इसकी जाँच कीजिए।)
+
+अब मान लीजिए कि न केस~A लागू होता है, न केस~B। बचे हुए केसों में $\cheight{\pi} > 0$ है, यानी कम से कम एक आधार किसी कदम का निष्कर्ष है।
+
+\paragraph{केस C और D: कटों की अदला-बदली।}
+केस~C और~D में जो-जो सूरतें देखी जाएँगी, उन सबका ढर्रा एक ही है। हम ऐसे !![obl]{proof} से शुरू करते हैं जो~\CutCS{} पर खत्म होता है, और जिसमें एक आधार ऐसे नियम~$R$ से मिला है जिसमें
+कट-!!{formula}~$!A$ मुख्य नहीं है (मुख्य कोई और !!{formula}~$!D$ है)। इस !![obl]{proof} में नियम~$R$ के बाद \CutCS{} आता है, और साँचे के तौर पर वह ऐसा दिखता है:
+\[
+\AxiomC{}
+\RightLabel{$\pi_1$}
+\Deduce$\Gamma \fCenter \Delta', !D, !A$
+\AxiomC{}
+\RightLabel{$\pi_3$}
+\Deduce$!A, \Gamma, \Pi \fCenter \Delta', \Lambda$
+\RightLabel{$R$}
+\UnaryInf$!A, \Gamma \fCenter \Delta', !D$
+\RightSubproofLabel{$\pi_2$}
+\RightLabel{\CutCS}
+\BinaryInf$\Gamma \fCenter \Delta', !D$
+\DisplayProof
+\]
+इसमें सिर्फ वह केस आता है जिसमें $R$~एक आधार वाला और दाईं तरफ का नियम है, नियम~$R$ का मुख्य !!{formula} $A$ नहीं है, और जो !!{formula}~$!D$ मुख्य \emph{है}, वह~\CutCS{} के दाएँ आधार के दाएँ
+हिस्से में आता है। अगर $!D$~बाएँ हिस्से में आता (यानी $R$ बाईं तरफ का नियम होता), या~\CutCS{} के बाएँ आधार में आता, तो, ज़ाहिर है, तस्वीर कुछ और होती। $\Pi$ और~$\Lambda$ में जो
+!!{formula}s हैं, वे नियम~$R$ के एक्टिव !![obl]{formula}s की जगह खड़े हैं।
+
+हम यह क्रम उलट देते हैं, और ऐसा !!a{proof} लेते हैं जिसमें कट~\CutCS{} के बाद नियम $R$ आता है:
+\[
+\AxiomC{}
+\RightLabel{$\pi_1'$}
+\Deduce$\Gamma, \Pi \fCenter \Delta', !D, \Lambda, !A$
+\AxiomC{}
+\RightLabel{$\pi_3'$}
+\Deduce$!A, \Gamma, \Pi \fCenter \Delta', !D, \Lambda$
+\RightLabel{\CutCS}
+\BinaryInf$\Gamma, \Pi \fCenter \Delta', !D, \Lambda$
+\RightLabel{$R$}
+\UnaryInf$\Gamma, \fCenter \Delta', !D, !D$
+\DisplayProof
+\]
+$\pi_1$ और $\pi_3$ से $\pi_1'$ और $\pi_3'$ पाने के लिए हम !!{hp} वीकनिंग लगाते हैं।
+
+यहाँ हम \CutCS{} और~$R$ का क्रम बदलते हैं, इसलिए इसे ``कट को~$R$ के पार ऊपर ले जाना'' (permuting a cut upwards) कहते हैं। इससे उस !![obl]{proof} की ऊँचाई घटती है जो~\CutCS{} के दाएँ आधार पर
+खत्म होता है, और इसलिए कट-ऊँचाई घटती है। मतलब यह कि नए \CutCS{} पर खत्म होने वाले सब-!![obl]{proof}s के बारे में हम मान सकते हैं कि उनकी !!{height} $\pi_1$ और $\pi_3$ से ज़्यादा नहीं है,
+इसलिए कट-ऊँचाई कम हो जाती है (दाईं तरफ से हमने एक कदम हटा दिया है)। अब इंडक्शन का असंपशन लागू होता है, जो हमें बताता है कि यह \CutCS{} कदम हटाया जा सकता है। आखिर में हम~$!D$ की फालतू कॉपी
+हटा देते हैं, और यह इसलिए हो पाता है कि~$\RightR{\Contraction}$ जायज़ है।
+
+\paragraph{केस C:}
+$\pi_1$ और $\pi_2$ में से कम से कम एक किसी ऐसे एक आधार वाले नियम~$R$ पर खत्म होता है जिसमें $!A$~मुख्य नहीं है। कुल 18 केस हैं। ये इस पर टिके हैं कि कट~\CutCS{} के बाएँ आधार में $!A$ मुख्य नहीं
+है या दाएँ में, और इस पर कि एक आधार वाले नौ नियमों (\LeftR{\lnot}, \RightR{\lnot}, \RightR{\lor}, \LeftR{\land}, \RightR{\lif}, और क्वांटिफायरों के चार नियम) में से नियम~$R$ कौन-सा
+है। हम सिर्फ दो उदाहरण देखते हैं: दोनों में !![obl]{proof}~$\pi_2$ के आखिरी कदम में $!A$ मुख्य नहीं है। एक में यह आखिरी नियम~$\RightR{\lif}$ है, दूसरे में~\LeftR{\lexists}। बाकी केस ऐसे ही
+हैं, और उन्हें आप खुद देखिए।
+
+मान लीजिए $\pi$ इस तरह खत्म होता है:
+\[
+\AxiomC{}
+\RightLabel{$\pi_1$}
+\Deduce$\Gamma \fCenter \Delta', !B \lif !C, !A$
+\AxiomC{}
+\RightLabel{$\pi_3$}
+\Deduce$!A, !B, \Gamma \fCenter \Delta', !C$
+\RightLabel{$\RightR{\lif}$}
+\UnaryInf$!A, \Gamma \fCenter \Delta', !B \lif !C$
+\RightSubproofLabel{$\pi_2$}
+\RightLabel{\CutCS}
+\BinaryInf$\Gamma \fCenter \Delta', !B \lif !C$
+\DisplayProof
+\]
+यहाँ $\Delta = \Delta', !B \lif !C$ है। $\pi_1$ पर हम !!{hp} वीकनिंग (\olref[seq][adm]{prop:weak-G3c-adm}) लगाते हैं, और $!B, \Gamma \fCenter \Delta', !B \lif !C, !C, !A$ का
+!!a{proof} $\pi_1'$ पाते हैं (वीकनिंग से बाईं तरफ $!B$ आया और दाईं तरफ $!C$)। इसी तरह~$\pi_3$ पर \olref[seq][adm]{prop:weak-G3c-adm} लगाकर हमें $!A, !B, \Gamma \fCenter \Delta', !B \lif
+!C, !C$ का !!a{proof}~$\pi_3'$ मिलता है (वीकनिंग से दाईं तरफ $!B \lif !C$ आया)। अब इंडक्शन का असंपशन इस पर लागू होता है,
+\[
+\AxiomC{}
+\RightLabel{$\pi_1'$}
+\Deduce$!B, \Gamma \fCenter \Delta', !B \lif !C, !C, !A$
+\AxiomC{}
+\RightLabel{$\pi_3'$}
+\Deduce$!A, !B, \Gamma \fCenter \Delta', !B \lif !C, !C$
+\RightLabel{\CutCS}
+\BinaryInf$!B, \Gamma \fCenter \Delta', !B \lif !C, !C$
+\DisplayProof
+\]
+जिसका कट-!!{formula}~$!A$ है: इस !![obl]{proof} की कट-रैंक वही है जो~$\pi$ की, और कट-ऊँचाई~$\pi$ से कम। इससे हमें \Log{G3c} में~$!B, \Gamma \fCenter \Delta', !B \lif !C, !C$ का बिना \CutCS{} वाला
+!!a{proof}~$\pi_4$ मिलता है। इस पर $\RightR{\lif}$ लगाइए, और $\Gamma \fCenter \Delta', !B \lif !C, !B \lif !C$ का !!a{proof} मिल जाता है:
+\[
+\AxiomC{}
+\RightLabel{$\pi_4$}
+\Deduce$!B, \Gamma \fCenter \Delta', !B \lif !C, !C$
+\RightLabel{$\RightR{\lif}$}
+\UnaryInf$\Gamma \fCenter \Delta', !B \lif !C, !B \lif !C$
+\DisplayProof
+\]
+हमें $\Gamma \Sequent \Delta$ का, यानी $\Gamma \fCenter \Delta', !B \lif !C$ का !!a{proof}~$\pi'$ चाहिए। वह \olref[seq][inv]{prop:G3c-cont-adm} (यानी कॉन्ट्रैक्शन के जायज़ होने) से मिल जाता है।
+
+अब मान लीजिए $\pi$ इस तरह खत्म होता है:
+\[
+\AxiomC{}
+\RightLabel{$\pi_1$}
+\Deduce$\lexists[x][!B(x)], \Gamma' \fCenter \Delta, !A$
+\AxiomC{}
+\RightLabel{$\pi_3$}
+\Deduce$!A, !B(c), \Gamma' \fCenter \Delta$
+\RightLabel{$\LeftR{\lexists}$}
+\UnaryInf$!A, \lexists[x][!B(x)], \Gamma' \fCenter \Delta$
+\RightSubproofLabel{$\pi_2$}
+\RightLabel{\CutCS}
+\BinaryInf$\Gamma' \fCenter \Delta$
+\DisplayProof
+\]
+फिर से हम इंडक्शन का असंपशन लगाते हैं, इस बार इस पर:
+\[
+\AxiomC{}
+\RightLabel{$\pi_1[!B(c) \Sequent {}]$}
+\Deduce$\lexists[x][!B(x)], !B(c), \Gamma' \fCenter \Delta, !A$
+\AxiomC{}
+\LeftLabel{$\pi_3[\lexists[x][!B(x)] \Sequent {}]$}
+\Deduce$!A, \lexists[x][!B(x)], !B(c), \Gamma' \fCenter \Delta$
+\RightLabel{\CutCS}
+\BinaryInf$\lexists[x][!B(x)], !B(c), \Gamma' \fCenter \Delta$
+\RightLabel{\LeftR{\lexists}}
+\UnaryInf$\lexists[x][!B(x)], \lexists[x][!B(x)], \Gamma' \fCenter \Delta$
+\DisplayProof
+\]
+ध्यान दीजिए कि आइगनवेरिएबल की शर्त पूरी होती है। वजह यह है कि~$\pi_2$ के~\LeftR{\lexists} पर लगी आइगनवेरिएबल की शर्त पक्का करती है कि $c$ न $\lexists[x][!B(x)]$ में आता है, न $\Gamma'$ में,
+न~$\Delta$ में। आखिर में \olref[seq][inv]{prop:G3c-cont-adm} लगाइए।
+
+
+\paragraph{केस D:}
+$\pi_1$ और $\pi_2$ में से कम से कम एक किसी ऐसे दो आधारों वाले नियम~$R$ पर खत्म होता है जिसमें $!A$ मुख्य नहीं है। कुल 6 केस हैं। हम वह केस देखते हैं जिसमें !![obl]{proof}~$\pi_2$ के आखिरी कदम में $!A$ मुख्य नहीं
+है, और $\pi_2$ का आखिरी नियम~$\RightR{\land}$ है; बाकी केस ऐसे ही हैं।
+
+मान लीजिए $\pi$ इस तरह खत्म होता है:
+\[
+\AxiomC{}
+\RightLabel{$\pi_1$}
+\Deduce$\Gamma \fCenter \Delta', !B \land !C, !A$
+\AxiomC{}
+\RightLabel{$\pi_3$}
+\Deduce$!A, \Gamma \fCenter \Delta', !B$
+\AxiomC{}
+\RightLabel{$\pi_4$}
+\Deduce$!A, \Gamma \fCenter \Delta', !C$
+\RightLabel{$\RightR{\land}$}
+\BinaryInf$!A, \Gamma \fCenter \Delta', !B \land !C$
+\RightSubproofLabel{$\pi_2$}
+\RightLabel{\CutCS}
+\BinaryInf$\Gamma \fCenter \Delta$
+\DisplayProof
+\]
+इंडक्शन का असंपशन इन दो !![obl]{proof}s पर लागू होता है:
+\[
+\AxiomC{}
+\RightLabel{$\pi_1'$}
+\Deduce$\Gamma \fCenter \Delta', !B \land !C, !B, !A$
+\AxiomC{}
+\RightLabel{$\pi_3'$}
+\Deduce$!A, \Gamma \fCenter \Delta', !B \land !C, !B$
+\RightLabel{\CutCS}
+\BinaryInf$\Gamma \fCenter \Delta', !B \land !C, !B$
+\DisplayProof
+\]
+और
+\[
+\AxiomC{}
+\RightLabel{$\pi_1''$}
+\Deduce$\Gamma \fCenter \Delta, !B \land !C, !C, !A$
+\AxiomC{}
+\RightLabel{$\pi_4'$}
+\Deduce$!A, \Gamma \fCenter \Delta', !B \land !C, !C$
+\RightLabel{\CutCS}
+\BinaryInf$\Gamma \fCenter \Delta', !B \land !C, !C$
+\DisplayProof
+\]
+यहाँ \Log{G3c} के !!{proof}s $\pi_1'$ और $\pi_1''$ हमें !!{proof}~$\pi_1$ से मिले हैं, जिस पर हमने !!{hp} वीकनिंग (\olref[seq][adm]{prop:weak-G3c-adm}) लगाई (एक बार दाईं तरफ $!B$ लाकर, और एक बार $!C$)।
+!!{proof}s $\pi_3'$ और~$\pi_4'$ भी $\pi_3$ और~$\pi_4$ पर !!{hp} वीकनिंग लगाकर ही मिले हैं: $\pi_3$ से $\pi_3'$ मिला, और~$\pi_4$ से $\pi_4'$ (दोनों बार दाईं तरफ $!B \land !C$ लाकर)।
+
+इंडक्शन के असंपशन से हमें \Log{G3c} में $\Gamma \fCenter \Delta', !B \land !C, !B$ का !!{proof}~$\pi_5$ मिलता है और $\Gamma \fCenter \Delta', !B \land !C, !C$ का !!{proof}~$\pi_6$। इन दोनों को हम
+नियम~$\RightR{\land}$ से जोड़कर $\Gamma \Sequent \Delta', !B \land !C, !B \land !C$ का !!a{proof} बना लेते हैं:
+\[
+\AxiomC{}
+\RightLabel{$\pi_5$}
+\Deduce$\Gamma \fCenter \Delta', !B \land !C, !B$
+\AxiomC{}
+\RightLabel{$\pi_6$}
+\Deduce$\Gamma \fCenter \Delta', !B \land !C, !C$
+\RightLabel{\RightR{\land}}
+\BinaryInf$\Gamma \fCenter \Delta, !B \land !C, !B \land !C$
+\DisplayProof
+\]
+हमें $\Gamma \Sequent \Delta$ का, यानी $\Gamma \fCenter \Delta', !B \land !C$ का !!a{proof} चाहिए, और वह \olref[seq][inv]{prop:G3c-cont-adm} (यानी कॉन्ट्रैक्शन के जायज़ होने) से मिल जाता है।
+
+\paragraph{केस E: कटों को रिड्यूस करना।}
+आखिरी केस उस हालत का है जिसमें $\pi_1$ और $\pi_2$, दोनों ऐसे कदमों पर खत्म होते हैं जिनमें $!A$ मुख्य है। छह केस हैं:~$!A$ का !!{main operator} जो-जो हो सकता है, उनमें से हर एक के लिए एक।
+
+हर केस में हम ऐसे \CutCS{} को, जिसका कट-!!{formula}~$!A$ है, एक या ज़्यादा ऐसे कटों में बदल देते हैं जो~$!A$ के सब-!![obl]{formula}s पर, यानी उसके अंदर के !![obl]{formula}s पर लगे हैं। ये सब-!!{formula}s वही हैं जो उन कदमों के एक्टिव !!{formula}s
+थे जिनका मुख्य !!{formula}~$!A$ है। इसीलिए इन केसों को अक्सर कट वाले कदम का ``रिडक्शन'' (reduction) या ``कन्वर्ज़न'' भी कहते हैं।
+
+\begin{enumerate}
+\item अगर $!A \ident \lnot !B$ है, तो $\pi$ इस तरह खत्म होता है:
+\[
+\AxiomC{}
+\RightLabel{$\pi_1'$}
+\Deduce$!B, \Gamma \fCenter \Delta$
+\RightLabel{\RightR{\lnot}}
+\UnaryInf$\Gamma \fCenter \Delta, \lnot !B$
+\LeftSubproofLabel{$\pi_1$}
+\AxiomC{}
+\RightLabel{$\pi_2'$}
+\Deduce$\Gamma \fCenter \Delta, !B$
+\RightLabel{\LeftR{\lnot}}
+\UnaryInf$\lnot !B, \Gamma \fCenter \Delta$
+\RightSubproofLabel{$\pi_2$}
+\RightLabel{\CutCS}
+\BinaryInf$\Gamma \fCenter \Delta$
+\DisplayProof
+\]
+इंडक्शन के असंपशन से इस !![obl]{proof} में से \CutCS{} हटाया जा सकता है:
+\[
+\AxiomC{}
+\RightLabel{$\pi_2'$}
+\Deduce$\Gamma \fCenter \Delta, !B$
+\AxiomC{}
+\RightLabel{$\pi_1'$}
+\Deduce$!B, \Gamma \fCenter \Delta$
+\RightLabel{\CutCS}
+\BinaryInf$\Gamma \fCenter \Delta$
+\DisplayProof
+\]
+
+\item
+अगर $!A \ident (!B \lor !C)$ है, तो $\pi$ इस तरह खत्म होता है:
+\[
+\AxiomC{}
+\RightLabel{$\pi_1'$}
+\Deduce$\Gamma \fCenter \Delta, !B, !C$
+\RightLabel{\RightR{\lor}}
+\UnaryInf$\Gamma \fCenter \Delta, !B \lor !C$
+\LeftSubproofLabel{$\pi_1$}
+\AxiomC{}
+\RightLabel{$\pi_2'$}
+\Deduce$!B, \Gamma \fCenter \Delta$
+\AxiomC{}
+\RightLabel{$\pi_2''$}
+\Deduce$!C, \Gamma \fCenter \Delta$
+\RightLabel{\LeftR{\lor}}
+\BinaryInf$!B \lor !C, \Gamma \fCenter \Delta$
+\RightSubproofLabel{$\pi_2$}
+\RightLabel{\CutCS}
+\BinaryInf$\Gamma \fCenter \Delta$
+\DisplayProof
+\]
+\CutCS{} पर खत्म होने वाला यह !!{proof} देखिए:
+\[
+\AxiomC{}
+\RightLabel{$\pi_1'$}
+\Deduce$\Gamma \fCenter \Delta, !B, !C$
+\AxiomC{}
+\RightLabel{$\pi_2'''$}
+\Deduce$!C, \Gamma \fCenter \Delta, !B$
+\RightLabel{\CutCS}
+\BinaryInf$\Gamma \fCenter \Delta, !B$
+\DisplayProof
+\]
+यहाँ $\pi_2'''$ हमें $\pi_2''$ पर !!{hp} वीकनिंग लगाकर मिला है। इस !![obl]{proof} की कट-रैंक $< \cutr{\pi}$ है, क्योंकि $\depth{!C} < \depth{!B \lor !C}$। इसलिए इंडक्शन के असंपशन से \Log{G3c} में
+$\Gamma \fCenter \Delta, !B$ का !!a{proof} $\pi_1''$ मिलता है। अब \CutCS{} पर खत्म होने वाला यह !!{proof} देखिए:
+\[
+\AxiomC{}
+\RightLabel{$\pi_1''$}
+\Deduce$\Gamma \fCenter \Delta, !B$
+\AxiomC{}
+\RightLabel{$\pi_2'$}
+\Deduce$!B, \Gamma \fCenter \Delta$
+\RightLabel{\CutCS}
+\BinaryInf$\Gamma \fCenter \Delta$
+\DisplayProof
+\]
+इसकी कट-रैंक $= \depth{!B} < \depth{!B \lor !C}$ है। इसलिए इंडक्शन का असंपशन फिर लागू होता है, और $\Gamma \fCenter \Delta$ का !!a{proof} $\pi'$ मिल जाता है।
+
+\item $!A \ident (!B \land !C)$। यह केस आपके लिए है।
+
+\item अगर $!A \ident (!B \lif !C)$ है, तो $\pi$ इस तरह खत्म होता है:
+\[
+\AxiomC{}
+\RightLabel{$\pi_1'$}
+\Deduce$!B, \Gamma \fCenter \Delta, !C$
+\RightLabel{\RightR{\lif}}
+\UnaryInf$\Gamma \fCenter \Delta, !B \lif !C$
+\LeftSubproofLabel{$\pi_1$}
+\AxiomC{}
+\RightLabel{$\pi_2'$}
+\Deduce$\Gamma \fCenter \Delta, !B$
+\AxiomC{}
+\RightLabel{$\pi_2''$}
+\Deduce$!C, \Gamma \fCenter \Delta$
+\RightLabel{\LeftR{\lif}}
+\BinaryInf$!B \lif !C, \Gamma \fCenter \Delta$
+\RightSubproofLabel{$\pi_2$}
+\RightLabel{\CutCS}
+\BinaryInf$\Gamma \fCenter \Delta$
+\DisplayProof
+\]
+\CutCS{} पर खत्म होने वाला यह !!{proof} देखिए:
+\[
+\AxiomC{}
+\RightLabel{$\pi_1'$}
+\Deduce$!B, \Gamma \fCenter \Delta, !C$
+\AxiomC{}
+\RightLabel{$\pi_2''$}
+\Deduce$!C, \Gamma \fCenter \Delta$
+\RightLabel{\CutCS}
+\BinaryInf$!B, \Gamma \fCenter \Delta$
+\DisplayProof
+\]
+इसकी कट-रैंक~$\pi$ से कम है। इंडक्शन के असंपशन से $!B, \Gamma \fCenter \Delta$ का !!a{proof}~$\pi_1''$ मिलता है। अब यह दूसरा !!{proof} देखिए, जो~\CutCS{} पर ही खत्म होता है:
+\[
+\AxiomC{}
+\RightLabel{$\pi_2'$}
+\Deduce$\Gamma \fCenter \Delta, !B$
+\AxiomC{}
+\RightLabel{$\pi_1''$}
+\Deduce$!B, \Gamma \fCenter \Delta$
+\RightLabel{\CutCS}
+\BinaryInf$\Gamma \fCenter \Delta$
+\DisplayProof
+\]
+इसकी कट-रैंक भी~$\pi$ की कट-रैंक से कम है। इसलिए इंडक्शन के असंपशन से $\Gamma \fCenter \Delta$ का एक \Log{G3c}-!!{proof}~$\pi'$ मिल जाता है।
+\item अगर $!A \ident \lforall[x][!B(x)]$ है, तो $\pi$ इस तरह खत्म होता है:
+\[
+\AxiomC{}
+\RightLabel{$\pi_1'$}
+\Deduce$\Gamma \fCenter \Delta, !B(c)$
+\RightLabel{\RightR{\lforall}}
+\UnaryInf$\Gamma \fCenter \Delta, \lforall[x][!B(x)]$
+\LeftSubproofLabel{$\pi_1$}
+\AxiomC{}
+\RightLabel{$\pi_2'$}
+\Deduce$!B(t), \lforall[x][!B(x)], \Gamma \fCenter \Delta$
+\RightLabel{\LeftR{\lforall}}
+\UnaryInf$\lforall[x][!B(x)], \Gamma \fCenter \Delta$
+\RightSubproofLabel{$\pi_2$}
+\RightLabel{\CutCS}
+\BinaryInf$\Gamma \fCenter \Delta$
+\DisplayProof
+\]
+इंडक्शन के असंपशन से इस !![obl]{proof} में से \CutCS{} हटाया जा सकता है:
+\[
+\AxiomC{}
+\RightLabel{$\pi_1''$}
+\Deduce$!B(t), \Gamma \fCenter \Delta, \lforall[x][!B(x)]$
+\AxiomC{}
+\RightLabel{$\pi_2'$}
+\Deduce$!B(t), \lforall[x][!B(x)], \Gamma \fCenter \Delta$
+\RightLabel{\CutCS}
+\BinaryInf$!B(t), \Gamma \fCenter \Delta$
+\DisplayProof
+\]
+इसमें $\pi_1''$ हमें $\pi_1$ पर (न कि~$\pi_1'$ पर!) !!{hp} वीकनिंग लगाकर मिला है। (इस !![obl]{proof} की कट-रैंक वही है, लेकिन कट-ऊँचाई कम है।) इससे हमें $!B(t), \Gamma \fCenter \Delta$ का
+!!a{proof}~$\pi_2''$ मिलता है।
+
+!!{proof}~$\pi_1'$ का आखिरी सीक्वेंट $\Gamma \Sequent \Delta, !B(c)$ है, और $c$~एक~$\RightR{\lforall}$ कदम का आइगनवेरिएबल है। इसलिए $c$~न~$!B(x)$ में आता है, न $\Gamma$ में, न~$\Delta$ में। हम मानकर चल रहे हैं
+कि !!{proof}~$\pi$ रेगुलर है। इसलिए $c$~सिर्फ इसके ठीक बाद वाले~$\RightR{\lforall}$ कदम का आइगनवेरिएबल है और सिर्फ उसी के ऊपर आता है, यानी वह सिर्फ~$\pi_1'$ में आता है और~$\pi_1'$ के किसी कदम का
+आइगनवेरिएबल नहीं है। अब !![obl]{proof}~$\pi_2$ में $c$ नहीं आता, इसलिए वह~$t$ में भी नहीं आ सकता। \olref[seq][qua]{lem:subst-regular} से !!{proof}~$\Subst{\pi_1'}{t}{c}$ सीक्वेंट $\Gamma \Sequent \Delta, !B(t)$ का
+है। अब हम इंडक्शन का असंपशन इस !![obl]{proof} पर लगाते हैं:
+\[
+\AxiomC{}
+\RightLabel{$\Subst{\pi_1'}{t}{c}$}
+\Deduce$\Gamma \fCenter \Delta, !B(t)$
+\AxiomC{}
+\RightLabel{$\pi_2''$}
+\Deduce$!B(t), \Gamma \fCenter \Delta$
+\RightLabel{\CutCS}
+\BinaryInf$\Gamma \fCenter \Delta$
+\DisplayProof
+\]
+(इंडक्शन का असंपशन इसलिए लागू होता है कि कट-!!{formula}~$!B(t)$ है, और इसलिए इस !![obl]{proof} की कट-रैंक~$\pi$ से कम है।)
+\item $!A \ident \lexists[x][!B(x)]$ वाला केस हम आपके लिए छोड़ते हैं।
+\end{enumerate}
+\end{proof}
+
+\begin{prob}
+\olref{lem:cut-adm-G3c} के सबूत में केस~D का वह हिस्सा जाँचिए जिसमें !![obl]{proof}~$\pi_1$ के आखिरी कदम में $!A$ मुख्य नहीं है, और यह कदम~$\LeftR{\lif}$ है। (ध्यान दीजिए: इस सवाल का एक हिस्सा यह है कि आप साफ-साफ बताएँ कि
+आपको साबित क्या करना है, यानी इस केस में $\pi$ की शक्ल क्या है।)
+\end{prob}
+
+\begin{prob}
+\olref{lem:cut-adm-G3c} के सबूत में केस~D का वह हिस्सा जाँचिए जिसमें !![obl]{proof}~$\pi_1$ के आखिरी कदम में $!A$ मुख्य नहीं है, और यह कदम~$\LeftR{\lforall}$ है।
+\end{prob}
+
+\begin{prob}
+\olref{lem:cut-adm-G3c} के सबूत में केस~E का वह हिस्सा जाँचिए जिसमें $!A$ मुख्य है, और वह भी $\pi_1$ और $\pi_2$, दोनों के आखिरी कदमों में, और $!A \ident (!B \land !C)$ है।
+\end{prob}
+
+\begin{prob}
+\olref{lem:cut-adm-G3c} के सबूत में केस~E का वह हिस्सा जाँचिए जिसमें $!A$ मुख्य है, और वह भी $\pi_1$ और $\pi_2$, दोनों के आखिरी कदमों में, और $!A \ident \lexists[x][!B(x)]$ है।
+\end{prob}
+
+ध्यान दीजिए कि केस~E में \CutCS{} पर खत्म होने वाले जिस !![obl]{proof} पर हम इंडक्शन का असंपशन लगाते हैं, उसकी कट-ऊँचाई शुरू वाले !![obl]{proof} की कट-ऊँचाई से ज़्यादा भी हो सकती है। जैसे, $!A \ident (!B \lif !C)$ वाले केस
+में हमने $\pi$ को ऐसे !![obl]{proof} में बदला जिसमें \CutCS{} के दो कदम हैं:
+\[
+\AxiomC{}
+\RightLabel{$\pi_2'$}
+\Deduce$\Gamma \fCenter \Delta, !B$
+\AxiomC{}
+\RightLabel{$\pi_1'$}
+\Deduce$!B, \Gamma \fCenter \Delta, !C$
+\AxiomC{}
+\RightLabel{$\pi_2''$}
+\Deduce$!C, \Gamma \fCenter \Delta$
+\RightLabel{\CutCS}
+\BinaryInf$!B, \Gamma \fCenter \Delta$
+\RightSubproofLabel{$\pi_1''$}
+\RightLabel{\CutCS}
+\BinaryInf$!B, \Gamma \fCenter \Delta$
+\DisplayProof
+\]
+ऊपर वाले \CutCS{} की, जो $\pi_1'$ और $\pi_2''$ के बीच है, कट-रैंक भी~$\pi$ से कम है और कट-ऊँचाई भी। लेकिन !!{proof}~$\pi_1''$ (जो इंडक्शन का असंपशन लगाने से मिला) की कट-ऊँचाई अब~$\pi$ से कम नहीं रह जाती। फिर भी नीचे वाले
+\CutCS{} का कट-!!{formula} $!B$ है, इसलिए उसकी कट-\emph{रैंक}~$\pi$ की कट-रैंक से कम है।
+
+\olref{lem:cut-adm-G3c} से पता चलता है कि !![obl]{proof} से सबसे ऊपर वाला एक \CutCS{} कदम हटाया जा सकता है। अब हम दिखा सकते हैं कि !![obl]{proof} से \CutCS{} के कितने भी कदम हटाए जा सकते हैं: बस इस लेमा को एक के बाद एक
+उन सबसे ऊपर वाले सब-!![obl]{proof}s पर लगाते जाइए जो~\CutCS{} पर खत्म होते हैं।
+
+\begin{thm}\ollabel{thm:cut-elim-G3c-topmost} $\Log{G3c} + \CutCS$ के हर !!{proof} $\pi$ को~\Log{G3c} के !![obl]{proof} में बदला जा सकता है।
+\end{thm}
+
+\begin{proof}
+  इंडक्शन इस पर है कि~$\pi$ में \CutCS{} के कितने कदम हैं; मान लीजिए यह गिनती~$n$ है। अगर $n=0$ है, तो करने को कुछ है ही नहीं: $\pi$ पहले से~\Log{G3c} का !!a{proof} है। नहीं तो वह सब-!!{proof}~$\pi'$ लीजिए जो \CutCS{} के किसी
+  सबसे ऊपर वाले कदम पर खत्म होता है। उसमें \CutCS{} नियम एक ही बार लगा है, और वह भी आखिरी कदम में। \olref{lem:cut-adm-G3c} लगाकर उसे बिना \CutCS{} वाले !![obl]{proof}~$\pi''$ में बदल दीजिए, और सब-!!{proof}~$\pi'$ की जगह~$\pi''$ रख
+  दीजिए। इससे ऐसा !!a{proof} मिलता है जिसमें \CutCS{} के $n-1$ कदम हैं, और उस पर इंडक्शन का असंपशन लागू होता है।
+\end{proof}
+
+\end{document}

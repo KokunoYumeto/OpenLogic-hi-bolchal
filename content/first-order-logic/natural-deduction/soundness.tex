@@ -1,0 +1,236 @@
+% Part: first-order-logic
+% Chapter: natural-deduction
+% Section: soundness
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\iftag{FOL}
+      {\olfileid[hi-bolchal]{fol}{ntd}{sou}}
+      {\olfileid[hi-bolchal]{pl}{ntd}{sou}}
+      
+\olsection{साउंडनेस: सिस्टम भरोसेमंद है}
+
+\begin{explain}
+कोई !!{derivation} सिस्टम, जैसे नेचुरल डिडक्शन, \emph{भरोसेमंद} है अगर उससे ऐसी कोई चीज़ न निकल सके जो असल में लॉजिकल नतीजा न
+हो। तो साउंडनेस एक तरह से इस बात की गारंटी है कि !!{derivation} सिस्टम
+हमें धोखा नहीं देगा। डेरिवेशनों से तय होने वाली किस बात को हम देख रहे हैं,
+उसके हिसाब से हम इस तरह की बातें
+पक्के तौर पर जानना चाहेंगे:
+\begin{enumerate}
+\item जो भी !!{sentence} निकाला जा सकता है, वह \iftag{FOL}{वैलिड}{टॉटोलॉजी} है;
+\item अगर कोई !!{sentence} कुछ दूसरे !![obl]{sentence}s से निकाला जा सकता है, तो वह
+  उनका लॉजिकल नतीजा भी है;
+\item अगर !![obl]{sentence}s का कोई सेट टकराव वाला है, तो वह कहीं खरा नहीं उतर सकता।
+\end{enumerate}
+ये !!{derivation} सिस्टम के अहम गुण हैं। इनमें से एक भी सही न हो, तो !!{derivation} सिस्टम में खोट है: उससे ज़रूरत से ज़्यादा
+निकल आएगा। इसलिए यह साबित करना बेहद ज़रूरी है कि !!{derivation} सिस्टम भरोसेमंद है।
+\end{explain}
+
+\begin{thm}[साउंडनेस]
+\ollabel{thm:soundness}
+अगर $!A$ !!{undischarged} असंपशनों $\Gamma$ से निकाला जा सकता है, तो $\Gamma \Entails !A$।
+\end{thm}
+
+\begin{proof}
+मान लीजिए $\delta$ वाक्य $!A$ का एक !!{derivation} है। हम इस पर इंडक्शन करते हैं कि~$\delta$ में नियम कुल कितनी बार लगे हैं।
+
+पहला कदम यह है कि यह गिनती~$0$ हो, और हम दिखाते हैं कि तब दावा सही है। इस केस में $\delta$ बस एक अकेला !!{sentence}~$!A$ है,
+यानी एक असंपशन। यह असंपशन !!{undischarged} है, क्योंकि असंपशन नियमों से ही निपटते हैं, और यहाँ कोई नियम लगा ही नहीं। तो जिस किसी
+\iftag{FOL}{!![obl]{structure}~$\Struct{M}$ में}{!![obl]{valuation}~$\pAssign{v}$ पर} डेरिवेशन के सारे !!{undischarged} असंपशन खरे उतरते हैं, वहाँ~$!A$ भी खरा उतरता है।
+
+अब अगला कदम। मान लीजिए $\delta$ में नियम~$n$ बार लगे हैं। सबसे नीचे लगे नियम के आधार (या उसका एक ही आधार) ऐसे छोटे
+!![obl]{derivation}s से निकले हैं जो $\delta$ के अंदर हैं और जिनमें से हर एक में नियम~$n$ से कम बार लगे हैं। हम इंडक्शन का असंपशन
+मान लेते हैं: सबसे नीचे लगे नियम का हर आधार, उस पर खत्म होने वाले सब-!![obl]{derivation} के !!{undischarged} असंपशनों का
+लॉजिकल नतीजा है। हमें दिखाना है कि निष्कर्ष~$!A$ पूरे डेरिवेशन के !!{undischarged} असंपशनों का लॉजिकल नतीजा है।
+
+हम इस हिसाब से केस बाँटते हैं कि सबसे नीचे कौन-सा नियम लगा है। पहले उन नियमों को देखते हैं जिनका एक ही आधार होता है।
+
+\begin{enumerate}
+\item मान लीजिए आखिरी नियम \Intro{\lnot} है। तब !!{derivation} की शक्ल यह है:
+  \begin{prooftree}
+    \AxiomC{$\Gamma, \Discharge{!A}{n}$}
+    \RightLabel{$\delta_1$}
+    \DeduceC{$\lfalse$}
+    \DischargeRule{\Intro{\lnot}}{n}
+    \UnaryInfC{$\lnot !A$}
+  \end{prooftree}
+  इंडक्शन के असंपशन से $\lfalse$ डेरिवेशन~$\delta_1$ के !!{undischarged} असंपशनों $\Gamma \cup
+  \{!A\}$ का लॉजिकल नतीजा है। कोई भी \iftag{FOL}{!!{structure}~$\Struct{M}$}{!!{valuation}~$\pAssign{v}$} लीजिए। हमें दिखाना है कि अगर $\iftag{FOL}{\Sat{M}}{\pSat{v}}{\Gamma}$, तो $\iftag{FOL}{\Sat{M}}{\pSat{v}}{\lnot
+  !A}$। उल्टा मानकर चलते हैं: मान लीजिए $\iftag{FOL}{\Sat{M}}{\pSat{v}}{\Gamma}$ है, लेकिन $\iftag{FOL}{\Sat/{M}}{\pSat/{v}}{\lnot !A}$, यानी $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!A}$। इसका
+  मतलब होगा कि $\iftag{FOL}{\Sat{M}}{\pSat{v}}{\Gamma \cup \{!A\}}$। और यह हमारे इंडक्शन के असंपशन से टकराता है। इसलिए $\iftag{FOL}{\Sat{M}}{\pSat{v}}{\lnot
+  !A}$।
+
+\item आखिरी नियम \Elim{\land} है। इसके दो रूप हैं: आधार $!A \land !B$ से $!A$ निकाला गया हो सकता
+  है, या $!B$। पहला केस देखिए। !!{derivation}~$\delta$ ऐसा दिखता है:
+  \begin{prooftree}
+    \AxiomC{$\Gamma$}
+    \RightLabel{$\delta_1$}
+    \DeduceC{$!A \land !B$}
+    \RightLabel{\Elim{\land}}
+    \UnaryInfC{$!A$}
+  \end{prooftree}
+  इंडक्शन के असंपशन से $!A \land !B$ डेरिवेशन~$\delta_1$ के !!{undischarged} असंपशनों~$\Gamma$
+  का लॉजिकल नतीजा है। कोई भी !!{structure}~\iftag{FOL}{$\Struct{M}$}{$\pAssign{v}$} लीजिए। हमें दिखाना है कि अगर $\iftag{FOL}{\Sat{M}}{\pSat{v}}{\Gamma}$, तो
+  $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!A}$। मान लीजिए $\iftag{FOL}{\Sat{M}}{\pSat{v}}{\Gamma}$। इंडक्शन के असंपशन ($\Gamma \Entails !A \land !B$) से हमें पता
+  है कि $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!A \land !B}$। और परिभाषा से, $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!A \land !B}$ तभी और सिर्फ तभी जब $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!A}$ और $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!B}$
+  दोनों हों। (जिस केस में $!A \land !B$ से $!B$ निकाला गया है, वह भी ऐसे ही चलता है।)
+  
+\item आखिरी नियम \Intro{\lor} है। इसके दो रूप हैं: $!A \lor !B$ आधार~$!A$ से निकाला गया हो सकता है,
+  या आधार~$!B$ से। पहला केस देखिए। !!{derivation} की शक्ल यह है:
+  \begin{prooftree}
+    \AxiomC{$\Gamma$}
+    \RightLabel{$\delta_1$}
+    \DeduceC{$!A$}
+    \RightLabel{\Intro{\lor}}
+    \UnaryInfC{$!A \lor !B$}
+  \end{prooftree}
+  इंडक्शन के असंपशन से $!A$ डेरिवेशन~$\delta_1$ के !!{undischarged} असंपशनों~$\Gamma$ का लॉजिकल
+  नतीजा है। कोई भी \iftag{FOL}{!!{structure}~$\Struct{M}$}{!!{valuation}~$\pAssign{v}$} लीजिए। हमें दिखाना है कि अगर $\iftag{FOL}{\Sat{M}}{\pSat{v}}{\Gamma}$, तो $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!A \lor !B}$। मान लीजिए
+  $\iftag{FOL}{\Sat{M}}{\pSat{v}}{\Gamma}$। तब $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!A}$, क्योंकि $\Gamma \Entails !A$ (यही इंडक्शन का असंपशन है)। इसलिए $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!A
+  \lor !B}$ भी होना ही चाहिए। (जिस केस में $!A \lor !B$ को~$!B$ से निकाला गया है, वह भी ऐसे ही चलता
+  है।)
+  
+\item आखिरी नियम \Intro{\lif} है। तब $!A \lif !B$ एक ऐसे सब-डेरिवेशन से निकाला गया है जिसका
+  असंपशन~$!A$ है और निष्कर्ष~$!B$, यानी:
+  \begin{prooftree}
+    \AxiomC{$\Gamma, \Discharge{!A}{n}$}
+    \RightLabel{$\delta_1$}
+    \DeduceC{$!B$}
+    \DischargeRule{\Intro{\lif}}{n}
+    \UnaryInfC{$!A \lif !B$}
+  \end{prooftree}
+  इंडक्शन के असंपशन से $!B$ डेरिवेशन~$\delta_1$ के !!{undischarged} असंपशनों का लॉजिकल नतीजा है,
+  यानी $\Gamma \cup \{!A\} \Entails !B$। कोई भी \iftag{FOL}{!!{structure}~$\Struct{M}$}{!!{valuation}~$\pAssign{v}$} लीजिए।~$\delta$ के !!{undischarged}
+  असंपशन बस $\Gamma$ हैं, क्योंकि $!A$ आखिरी नियम पर निपट जाता है। तो हमें दिखाना है कि $\Gamma
+  \Entails !A \lif !B$। उल्टा मानकर चलते हैं: मान लीजिए किसी \iftag{FOL}{!![obl]{structure}~$\Struct{M}$}{!![obl]{valuation}~$\pAssign{v}$} के लिए $\iftag{FOL}{\Sat{M}}{\pSat{v}}{\Gamma}$ है, लेकिन
+  $\iftag{FOL}{\Sat/{M}}{\pSat/{v}}{!A \lif !B}$। तब $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!A}$ है और $\iftag{FOL}{\Sat/{M}}{\pSat/{v}}{!B}$। लेकिन इंडक्शन के असंपशन से $!B$ सेट $\Gamma \cup \{!A\}$
+  का लॉजिकल नतीजा है, यानी $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!B}$, और यह टकराव है। इसलिए $\Gamma \Entails !A \lif !B$।
+
+\item आखिरी नियम \FalseInt{} है। यहाँ $\delta$ यूँ खत्म होता है:
+  \begin{prooftree}
+    \AxiomC{$\Gamma$}
+    \RightLabel{$\delta_1$}
+    \DeduceC{$\lfalse$}
+    \RightLabel{\FalseInt}
+    \UnaryInfC{$!A$}
+  \end{prooftree}
+  इंडक्शन के असंपशन से $\Gamma \Entails \lfalse$। हमें दिखाना है कि $\Gamma \Entails !A$। मान
+  लीजिए ऐसा नहीं है। तब किसी~$\iftag{FOL}{\Struct{M}}{\pAssign{v}}$ के लिए $\iftag{FOL}{\Sat{M}}{\pSat{v}}{\Gamma}$ है और
+    $\iftag{FOL}{\Sat/{M}}{\pSat/{v}}{!A}$। लेकिन $\iftag{FOL}{\Sat/{M}}{\pSat/{v}}{\lfalse}$ तो हमेशा सही है। तो इसका मतलब होगा कि $\Gamma \Entails/
+    \lfalse$, और यह इंडक्शन के असंपशन से टकराता है।
+
+\item आखिरी नियम \FalseCl{} है: यह सवाल आपके लिए है।
+
+\iftag{FOL}{
+\item आखिरी नियम \Intro{\lforall} है। तब $\delta$ की शक्ल यह है:
+  \begin{prooftree}
+    \AxiomC{$\Gamma$}
+    \RightLabel{$\delta_1$}
+    \DeduceC{$!A(a)$}
+    \RightLabel{\Intro{\lforall}}
+    \UnaryInfC{$\lforall[x][!A(x)]$}
+  \end{prooftree}
+  इंडक्शन के असंपशन से आधार $!A(a)$ !!{undischarged} असंपशनों $\Gamma$ का लॉजिकल नतीजा है। कोई ऐसा
+  स्ट्रक्चर $\Struct{M}$ लीजिए कि $\Sat{M}{\Gamma}$। हमें दिखाना है कि
+  $\Sat{M}{\lforall[x][!A(x)]}$। $\lforall[x][!A(x)]$ !!{sentence} है, इसलिए इसका मतलब है कि हमें
+  हर वेरिएबल असाइनमेंट~$s$ के लिए $\Sat{M}{!A(x)}[s]$ दिखाना है
+  (\olref[syn][ass]{prop:sat-quant})। $\Gamma$ में सब के सब वाक्य ही हैं, इसलिए
+  \olref[syn][sat]{defn:satisfaction} से हर $!B \in \Gamma$ के लिए $\Sat{M}{!B}[s]$ है। मान
+  लीजिए $\Struct{M'}$ हूबहू $\Struct{M}$ जैसा है, बस उसमें $\Assign{a}{M'} = s(x)$ है। $a$
+  सेट~$\Gamma$ में कहीं नहीं आता, इसलिए \olref[syn][ext]{cor:extensionality-sent} से
+  $\Sat{M'}{\Gamma}$। $\Gamma \Entails !A(a)$ है, इसलिए $\Sat{M'}{!A(a)}$। $!A(a)$
+  !!{sentence} है, इसलिए \olref[syn][ass]{prop:sentence-sat-true} से $\Sat{M'}{!A(a)}[s]$।
+  \olref[syn][ext]{prop:ext-formulas} से $\Sat{M'}{!A(x)}[s]$ तभी और सिर्फ तभी जब
+  $\Sat{M'}{!A(a)}$ (याद कीजिए कि $!A(a)$ बस $\Subst{!A(x)}{a}{x}$ ही है)। इसलिए
+  $\Sat{M'}{!A(x)}[s]$। $a$ फॉर्मूले~$!A(x)$ में नहीं आता, इसलिए
+  \olref[syn][ext]{prop:extensionality} से $\Sat{M}{!A(x)}[s]$। लेकिन $s$ कोई भी वेरिएबल
+  असाइनमेंट हो सकता था, इसलिए $\Sat{M}{\lforall[x][!A(x)]}$।
+  
+\item आखिरी नियम \Intro{\lexists} है: यह सवाल आपके लिए है।
+
+\item आखिरी नियम \Elim{\forall} है: यह सवाल आपके लिए है।
+}{}
+\end{enumerate}
+
+अब उन नियमों को देखते हैं जिनके एक से ज़्यादा आधार होते हैं: \Elim{\lor}, \Intro{\land}, \iftag{FOL}{\Elim{\lif} और
+  \Elim{\lexists}}{और \Elim{\lif}}।
+\begin{enumerate}
+
+\item आखिरी नियम \Intro{\land} है। तब $!A \land !B$ आधारों $!A$ और $!B$ से निकाला गया है, और
+  $\delta$ की शक्ल यह है:
+  \begin{prooftree}
+    \AxiomC{$\Gamma_1$}
+    \RightLabel{$\delta_1$}
+    \DeduceC{$!A$}
+    \AxiomC{$\Gamma_2$}
+    \RightLabel{$\delta_2$}
+    \DeduceC{$!B$}
+    \RightLabel{\Intro{\land}}
+    \BinaryInfC{$!A \land !B$}
+  \end{prooftree}
+  इंडक्शन के असंपशन से $!A$ डेरिवेशन~$\delta_1$ के !!{undischarged} असंपशनों~$\Gamma_1$ का लॉजिकल
+  नतीजा है, और $!B$ डेरिवेशन~$\delta_2$ के !!{undischarged} असंपशनों~$\Gamma_2$ का।~$\delta$ के
+  !!{undischarged} असंपशन $\Gamma_1 \cup \Gamma_2$ हैं, इसलिए हमें दिखाना है कि $\Gamma_1 \cup
+  \Gamma_2 \Entails !A \land !B$। ऐसा कोई \iftag{FOL}{!!{structure}~$\Struct{M}$}{!!{valuation}~$\pAssign{v}$} लीजिए जिसके लिए $\iftag{FOL}{\Sat{M}}{\pSat{v}}{\Gamma_1 \cup \Gamma_2}$ हो।
+  $\iftag{FOL}{\Sat{M}}{\pSat{v}}{\Gamma_1}$ है और $\Gamma_1 \Entails !A$, इसलिए $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!A}$ होना ही चाहिए। और $\iftag{FOL}{\Sat{M}}{\pSat{v}}{\Gamma_2}$ है
+  और $\Gamma_2 \Entails !B$, इसलिए $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!B}$। दोनों को मिलाकर $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!A \land !B}$।
+  
+\item आखिरी नियम \Elim{\lor} है: यह सवाल आपके लिए है।
+
+\item आखिरी नियम \Elim{\lif} है। तब $!B$ आधारों $!A \lif !B$ और~$!A$ से निकाला गया है।
+  !!{derivation}~$\delta$ ऐसा दिखता है:
+  \begin{prooftree}
+    \AxiomC{$\Gamma_1$}
+    \RightLabel{$\delta_1$}
+    \DeduceC{$!A \lif !B$}
+    \AxiomC{$\Gamma_2$}
+    \RightLabel{$\delta_2$}
+    \DeduceC{$!A$}
+    \RightLabel{\Elim{\lif}}
+    \BinaryInfC{$!B$}
+  \end{prooftree}
+  इंडक्शन के असंपशन से $!A \lif !B$ डेरिवेशन~$\delta_1$ के !!{undischarged} असंपशनों~$\Gamma_1$
+  का लॉजिकल नतीजा है, और $!A$ डेरिवेशन~$\delta_2$ के !!{undischarged} असंपशनों~$\Gamma_2$ का। कोई
+  भी \iftag{FOL}{!!{structure}~$\Struct{M}$}{!!{valuation}~$\pAssign{v}$} लीजिए। हमें दिखाना है कि अगर $\iftag{FOL}{\Sat{M}}{\pSat{v}}{\Gamma_1 \cup \Gamma_2}$, तो $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!B}$। मान लीजिए
+  $\iftag{FOL}{\Sat{M}}{\pSat{v}}{\Gamma_1 \cup \Gamma_2}$। $\Gamma_1 \Entails !A \lif !B$ है, इसलिए $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!A \lif !B}$।
+  $\Gamma_2 \Entails !A$ है, इसलिए $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!A}$। इसका मतलब है कि $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!B}$। (क्योंकि अगर $\iftag{FOL}{\Sat/{M}}{\pSat/{v}}{!B}$ होता, तो
+  $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!A}$ होने से $\iftag{FOL}{\Sat/{M}}{\pSat/{v}}{!A \lif !B}$ भी होता, और यह~$\iftag{FOL}{\Sat{M}}{\pSat{v}}{!A \lif !B}$ से टकराता है।)
+
+\item आखिरी नियम \Elim{\lnot} है: यह सवाल आपके लिए है।
+  
+\tagitem{FOL}{आखिरी नियम \Elim{\lexists} है: यह सवाल आपके लिए है।}{}
+\end{enumerate}
+\end{proof}
+
+\tagprob{FOL}
+\begin{prob}
+\olref[fol][ntd][sou]{thm:soundness} का सबूत पूरा कीजिए।
+\end{prob}
+\tagendprob
+
+\tagprob{notFOL}
+\begin{prob}
+\olref[pl][ntd][sou]{thm:soundness} का सबूत पूरा कीजिए।
+\end{prob}
+\tagendprob
+
+\begin{cor}
+\ollabel{cor:weak-soundness}
+अगर $\Proves !A$, तो $!A$ \iftag{FOL}{वैलिड}{टॉटोलॉजी} है।
+\end{cor}
+
+\begin{cor}
+\ollabel{cor:consistency-soundness}
+अगर $\Gamma$ खरा उतर सकता है, तो वह टकराव-मुक्त है।
+\end{cor}
+
+\begin{proof}
+हम इसका कॉन्ट्रापॉज़िटिव साबित करते हैं: जो टकराव-मुक्त नहीं, वह खरा भी नहीं उतर सकता। मान लीजिए $\Gamma$ टकराव-मुक्त नहीं है। तब
+$\Gamma \Proves \lfalse$, यानी $\lfalse$ का एक ऐसा !!{derivation} है जिसके !!{undischarged} असंपशन~$\Gamma$ में हैं।
+\olref{thm:soundness} से जिस भी \iftag{FOL}{!![obl]{structure}~$\Struct{M}$ में}{!![obl]{valuation}~$\pAssign{v}$ पर} $\Gamma$ खरा उतरे, वहाँ $\lfalse$ को भी खरा उतरना पड़ेगा। लेकिन हर \iftag{FOL}{!![obl]{structure}~$\Struct{M}$}{!![obl]{valuation}~$\pAssign{v}$} के लिए
+$\iftag{FOL}{\Sat/{M}}{\pSat/{v}}{\lfalse}$ है। इसलिए $\Gamma$ किसी भी \iftag{FOL}{$\Struct{M}$ में}{$\pAssign{v}$ पर} खरा नहीं उतर सकता, यानी $\Gamma$ कहीं खरा नहीं उतर सकता।
+\end{proof}
+
+\end{document}

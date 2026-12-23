@@ -1,0 +1,63 @@
+% Part: normal-modal-logic
+% Chapter: syntax-and-semantics
+% Section: modal-validity
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[hi-bolchal]{nml}{syn}{val}
+
+\olsection{वैलिड होना}
+
+\begin{explain}
+  जो !!{formula}s सारे मॉडलों में सच हों, यानी हर मॉडल की हर दुनिया में सच हों, वे खास तौर पर दिलचस्प हैं। वे उन मोडल
+  बातों को दिखाते हैं जो सच ही रहती हैं, चाहे $\Box$ और $\Diamond$ को कोई भी मतलब दिया जाए। शर्त बस इतनी है कि
+  वह मतलब ``नॉर्मल'' हो, यानी मुमकिन दुनियाओं के बीच पहुँच के किसी रिलेशन से बना हो। ऐसे !![obl]{formula}s को हम
+  \emph{वैलिड} (valid) कहते हैं। जैसे, $\Box(p \land q) \lif \Box p$ वैलिड है। लेकिन कुछ !!{formula}s ऐसे भी
+  हैं जिनके वैलिड होने की उम्मीद $\Box$ के एलेथिक मतलब को देखकर हो सकती है, जैसे $\Box p \lif p$, फिर भी वे वैलिड
+  नहीं हैं। रिलेशनल मॉडलों में दिलचस्पी की एक वजह यह भी है कि $\Box$ और $\Diamond$ के अलग-अलग मतलब पहुँच के
+  अलग-अलग तरह के रिलेशनों से दिखाए जा सकते हैं। इससे यह सूझता है कि वैलिड होने की परिभाषा सिर्फ \emph{सारे} मॉडलों
+  के हिसाब से न दी जाए, \emph{किसी एक तरह के} सारे मॉडलों के हिसाब से भी दी जाए। आगे पता चलेगा कि, मसलन,
+  $\Box p \lif p$ उन सारे मॉडलों में सच है जिनमें हर दुनिया से खुद उसी तक पहुँच हो, यानी जिनमें $R$ रिफ्लेक्सिव
+  हो। वैलिड होने की परिभाषा मॉडलों की क्लासों के हिसाब से दें, तो यह बात थोड़े में कही जा सकती है: $\Box p \lif p$
+  रिफ्लेक्सिव मॉडलों की क्लास में वैलिड है।
+\end{explain}
+
+\begin{defn}
+  !!{formula}~$!A$ मॉडलों की क्लास $\mClass{C}$ में \emph{वैलिड} है अगर वह~$\mClass{C}$ के हर मॉडल में सच हो
+  (यानी~$\mClass{C}$ के हर मॉडल की हर दुनिया में सच हो)। $!A$ क्लास~$\mClass{C}$ में वैलिड हो, तो हम
+  $\mClass{C} \Entails !A$ लिखते हैं। और $!A$ \emph{सारे} मॉडलों की क्लास में वैलिड हो, तो हम $\Entails !A$
+  लिखते हैं।
+\end{defn}
+
+\begin{prop}\ollabel{prop:subset-class}
+  अगर $!A$ क्लास $\mClass{C}$ में वैलिड है, तो वह हर क्लास $\mClass{C}' \subseteq \mClass{C}$ में भी वैलिड है।
+\end{prop}
+
+\begin{prop}\ollabel{prop:Nec-rule}
+  अगर $!A$ वैलिड है, तो $\Box!A$ भी वैलिड है।
+\end{prop}
+
+\begin{proof}
+  मान लीजिए $\Entails !A$। $\Entails \Box!A$ दिखाने के लिए कोई मॉडल $\mModel{M} = \tuple{W, R, V}$ और कोई
+  $w \in W$ लीजिए। अगर $Rww'$, तो $\mSat{M}{!A}[w']$, क्योंकि $!A$ वैलिड है, और इसलिए $\mSat{M}{\Box!A}[w]$ भी।
+  $\mModel{M}$ और $w$ कोई भी हो सकते थे, इसलिए $\Entails \Box!A$।
+\end{proof}
+
+\begin{prob}
+  दिखाइए कि ये !!{formula}s वैलिड हैं:
+  \begin{enumerate}
+  \item $\Box p \lif \Box (q \lif p)$;
+  \item $\Box \lnot \lfalse$;
+  \item $\Box p \lif (\Box q \lif \Box p)$।
+  \end{enumerate}
+\end{prob}
+
+\begin{prob}
+  दिखाइए कि $!A \lif \Box!A$ उन मॉडलों $\mModel{M} = \tuple{W, R, V}$ की क्लास $\mClass{C}$ में वैलिड है जिनमें
+  $W = \{w\}$ हो। इसी तरह दिखाइए कि $!B \lif \Box !A$ और $\Diamond !A \lif !B$ उन मॉडलों
+  $\mModel{M} = \tuple{W, R, V}$ की क्लास में वैलिड हैं जिनमें $R = \emptyset$ हो।
+\end{prob}
+
+\end{document}

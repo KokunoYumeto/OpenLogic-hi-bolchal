@@ -1,0 +1,41 @@
+% Part: second-order-logic
+% Chapter: metatheory
+% Section: loewenheim-skolem
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[hi-bolchal]{sol}{met}{lst}
+
+\olsection{सेकंड-ऑर्डर लॉजिक में लोवेनहाइम--स्कोलेम थ्योरम नहीं चलती}
+
+\begin{explain}
+(नीचे जाने वाली, यानी छोटे मॉडल की तरफ ले जाने वाली) लोवेनहाइम--स्कोलेम थ्योरम कहती है कि !![obl]{sentence}s के जिस भी सेट का कोई अनंत मॉडल है, उसका एक !!{enumerable} मॉडल भी है। यह भी कंप्लीटनेस थ्योरम से निकलती है: कंप्लीटनेस का सबूत !![obl]{sentence}s के हर टकराव-मुक्त सेट के लिए एक मॉडल बना देता है, और वह मॉडल !!{enumerable} होता है। ऊपर जाने वाली, यानी बड़े मॉडल की तरफ ले जाने वाली लोवेनहाइम--स्कोलेम थ्योरम भी है, जो कहती है कि अगर !![obl]{sentence}s के
+किसी सेट का !!a{denumerable} मॉडल है, तो उसका एक !!{nonenumerable} मॉडल भी है। सेकंड-ऑर्डर लॉजिक में दोनों थ्योरमें नहीं चलतीं।
+\end{explain}
+
+
+\begin{thm}
+\ollabel{thm:sol-no-ls} सेकंड-ऑर्डर लॉजिक में लोवेनहाइम--स्कोलेम थ्योरम नहीं चलती: ऐसे !!{sentence}s हैं जिनके अनंत मॉडल तो हैं, लेकिन !!{enumerable} मॉडल एक भी नहीं।
+\end{thm}
+
+\begin{proof}
+याद कीजिए कि यह वाक्य 
+\[
+\fn{Count} \ident \lexists[z][\lexists[u][\lforall[X][((X(z) \land
+      \lforall[x][(X(x) \lif X(u(x)))]) \lif \lforall[x][X(x)])]]]
+\]
+!![obl]{structure}~$\Struct{M}$ में तभी और सिर्फ तभी सच है जब $\Domain{M}$ !!{enumerable} हो। इसलिए $\lnot\fn{Count}$ स्ट्रक्चर~$\Struct{M}$ में तभी और सिर्फ तभी सच है जब $\Domain{M}$ !!{nonenumerable} हो। ऐसे !!{structure}s हैं: कोई भी !!{nonenumerable} सेट !!{domain} बना लीजिए, जैसे $\Pow{\Nat}$ या~$\Real$। तो $\lnot \fn{Count}$ के अनंत मॉडल हैं, लेकिन !!{enumerable} मॉडल एक भी नहीं।
+\end{proof}
+
+\begin{thm}
+ऐसे !!{sentence}s हैं जिनके !!{denumerable} मॉडल हैं, लेकिन !!{nonenumerable} मॉडल एक भी नहीं।
+\end{thm}
+
+\begin{proof}
+$\fn{Count} \land \fn{Inf}$ डोमेन $\Nat$ में सच है, लेकिन ऐसे किसी भी !!{structure}~$\Struct{M}$ में नहीं जिसका $\Domain{M}$ !!{nonenumerable} हो।
+\end{proof}
+
+
+\end{document}

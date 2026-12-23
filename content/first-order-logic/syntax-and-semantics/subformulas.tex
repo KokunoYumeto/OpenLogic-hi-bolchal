@@ -1,0 +1,95 @@
+% Part: first-order-logic
+% Chapter: syntax-and-semantics
+% Section: subformulas
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[hi-bolchal]{fol}{syn}{sbf}
+
+\olsection{सब-फॉर्मूले}
+
+\begin{explain}
+यह देखना अक्सर काम आता है कि कोई !!{formula} किन !![obl]{formula}s से ``मिलकर बना है''। इन्हें हम उसके
+\emph{!!{subformula}s} (subformula) कहते हैं। हर !!{formula} खुद अपना !!{subformula} भी गिना जाता है। $!A$ का जो
+सब-फॉर्मूला खुद $!A$ न हो, वह उसका \emph{प्रॉपर !!{subformula}} (proper subformula) है।
+\end{explain}
+
+\begin{defn}[सीधे सब-फॉर्मूले]
+अगर $!A$ !!{formula} है, तो $!A$ के \emph{सीधे !!{subformula}s} (immediate subformula) इंडक्शन से इस तरह तय होते
+हैं:
+\begin{enumerate}
+\item एटॉमिक !![obl]{formula}s के कोई सीधे !!{subformula}s नहीं होते।
+
+\tagitem{prvNot}{\indcase{!A}{\lnot !B}{$\indfrm$ का सीधा !!{subformula}
+    सिर्फ~$!B$ है।}}{}
+
+\item \indcase{!A}{(!B \ast !C)}{$\indfrm$ के सीधे !!{subformula}s
+  $!B$ और $!C$ हैं ($\ast$ दो जगहों वाले ऑपरेटरों में से कोई भी
+  एक है)।}
+
+\tagitem{prvAll}{\indcase{!A}{\lforall[x][!B]}{$\indfrm$ का सीधा !!{subformula}
+    सिर्फ~$!B$ है।}}{}
+
+\tagitem{prvEx}{\indcase{!A}{\lexists[x][!B]}{$\indfrm$ का सीधा !!{subformula}
+    सिर्फ~$!B$ है।}}{}
+\end{enumerate}
+\end{defn}
+
+\begin{defn}[प्रॉपर सब-फॉर्मूले]
+अगर $!A$ !!{formula} है, तो $!A$ के \emph{प्रॉपर !!{subformula}s} की रिकर्सिव परिभाषा यह है:
+\begin{enumerate}
+\item एटॉमिक !![obl]{formula}s के कोई प्रॉपर !!{subformula}s नहीं होते।
+
+\tagitem{prvNot}{\indcase{!A}{\lnot !B}{$\indfrm$ के प्रॉपर !!{subformula}s
+    ये हैं:~$!B$, और साथ में~$!B$ के सारे प्रॉपर !!{subformula}s।}}{}
+
+\item \indcase{!A}{(!B \ast !C)}{$\indfrm$ के प्रॉपर !!{subformula}s
+  ये हैं: $!B$, $!C$, और साथ में $!B$ के और~$!C$ के सारे प्रॉपर !!{subformula}s।}
+
+\tagitem{prvAll}{\indcase{!A}{\lforall[x][!B]}{$\indfrm$ के प्रॉपर !!{subformula}s
+    ये हैं:~$!B$, और साथ में~$!B$ के सारे प्रॉपर !!{subformula}s।}}{}
+
+\tagitem{prvEx}{\indcase{!A}{\lexists[x][!B]}{$\indfrm$ के प्रॉपर !!{subformula}s
+    ये हैं:~$!B$, और साथ में~$!B$ के सारे प्रॉपर !!{subformula}s।}}{}
+\end{enumerate}
+\end{defn}
+
+\begin{defn}[सब-फॉर्मूले]
+$!A$ के !!{subformula}s ये हैं: खुद $!A$, और साथ में उसके सारे प्रॉपर !!{subformula}s।
+\end{defn}
+
+\begin{explain}
+सीधे !![obl]{subformula}s और प्रॉपर !![obl]{subformula}s की परिभाषा हमने जिस तरह दी, उसमें एक बारीक फर्क है; उस पर
+ध्यान दीजिए। पहली बार हमने~$!A$ की हर मुमकिन शक्ल के लिए सीधे-सीधे बता दिया कि फॉर्मूले~$!A$ के सीधे !!{subformula}s
+कौन-से हैं। यह केस-दर-केस दी गई सीधी परिभाषा है, और इसके केस !![obl]{formula}s के सेट की इंडक्शन वाली परिभाषा की राह
+चलते हैं। दूसरी बार भी हम उसी राह चले जिससे सारे !![obl]{formula}s का सेट तय होता है। लेकिन इस बार हर केस में हमने छोटे
+!!{formula}s $!B$, $!C$ के साथ-साथ उनके प्रॉपर !!{subformula}s भी ले लिए। इसी से यह परिभाषा \emph{रिकर्सिव} हो जाती
+है। इंडक्शन से तय हुए किसी सेट (हमारे यहाँ !!{formula}s) पर किसी फंक्शन की परिभाषा रिकर्सिव तब कहलाती है जब उस परिभाषा
+के केसों में खुद वही फंक्शन इस्तेमाल हुआ हो। लेकिन फंक्शन साफ-साफ तय हो, इसके लिए हमें पक्का करना होगा कि हम उसकी
+वैल्यू सिर्फ उन्हीं इनपुट पर लें जो उस इनपुट से ``पहले'' आते हैं जिसके लिए हम अभी परिभाषा दे रहे हैं। हमारे यहाँ, $(!B
+\ast !C)$ के लिए ``प्रॉपर !!{subformula}'' तय करते समय हम सिर्फ ``पहले वाले'' !![obl]{formula}s $!B$ और $!C$ के प्रॉपर !![obl]{subformula}s से काम लेते हैं।
+\end{explain}
+
+\begin{prop}
+\ollabel{prop:subfrm-trans}
+मान लीजिए $!B$ फॉर्मूले $!A$ का सब-फॉर्मूला है, और $!C$ फॉर्मूले $!B$ का। तब $!C$ फॉर्मूले $!A$ का भी सब-फॉर्मूला है।
+दूसरे शब्दों में, सब-फॉर्मूला होने का रिलेशन ट्रांज़िटिव है।
+\end{prop}
+
+\begin{prob}
+\olref[fol][syn][sbf]{prop:subfrm-trans} साबित कीजिए।
+\end{prob}
+
+\begin{prop}
+\ollabel{prop:count-subfrms}
+मान लीजिए $!A$ ऐसा फॉर्मूला है जिसमें ऑपरेटर और क्वांटिफायर मिलाकर $n$ हैं। तब $!A$ के ज़्यादा से ज़्यादा $2n+1$
+सब-फॉर्मूले हैं।
+\end{prop}
+
+\begin{prob}
+\olref[fol][syn][sbf]{prop:count-subfrms} साबित कीजिए।
+\end{prob}
+
+\end{document}

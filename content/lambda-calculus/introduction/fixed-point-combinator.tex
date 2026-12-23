@@ -1,0 +1,39 @@
+% Part: lambda-calculus
+% Chapter: introduction
+% Section: fixed-point-combinator
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[hi-bolchal]{lam}{int}{fix}
+\olsection{फिक्स्ड पॉइंट कॉम्बिनेटर}
+
+मान लीजिए आपके पास एक लैम्ब्डा टर्म $g$ है, और आपको ऐसा टर्म $k$ चाहिए कि $k$ और $gk$ आपस में $\beta$-इक्विवेलेंट हों।
+लिखने के हमारे तय तरीके से, ये टर्म लीजिए:
+\[
+\fn{diag}(x) = xx
+\]
+और
+\[
+l(x) = g(\fn{diag}(x))
+\]
+यानी $l$ टर्म $\lambd[x][g(xx)]$ है। अब $k$ की जगह टर्म $ll$ लीजिए। तब हमें मिलता है
+\begin{align*}
+k & = (\lambd[x][g(xx)])(\lambd[x][g(xx)]) \\
+& \red  g((\lambd[x][g(xx)])(\lambd[x][g(xx)])) \\
+& = gk.
+\end{align*}
+अगर हम
+\[
+Y = \lambd[g][((\lambd[x][g(xx)])(\lambd[x][g(xx)]))]
+\]
+लें, तो $Yg$ और $g(Yg)$ रिड्यूस होकर एक ही टर्म तक पहुँचते हैं; इसलिए $Yg \equiv_\beta g(Yg)$। इसे ``करी का
+कॉम्बिनेटर'' (Curry's combinator) कहते हैं। और अगर इसकी जगह
+\[
+Y = (\lambd[xg][g(xxg)])(\lambd[xg][g(xxg)])
+\]
+लें, तो $Yg$ खुद ही रिड्यूस होकर $g(Yg)$ बन जाता है, और यह पहले से ज़्यादा मज़बूत बात है। $Y$ के इस दूसरे रूप
+को ``ट्यूरिंग का कॉम्बिनेटर'' कहते हैं।
+
+\end{document}

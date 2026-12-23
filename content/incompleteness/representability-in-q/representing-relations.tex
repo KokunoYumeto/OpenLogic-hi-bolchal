@@ -1,0 +1,45 @@
+% Part: incompleteness
+% Chapter: representability-in-q
+% Section: representing-relations
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[hi-bolchal]{inc}{req}{rel}
+
+\olsection{रिलेशनों को दर्शाना}
+
+अब बताते हैं कि \emph{रिलेशन} के दर्शाए जा सकने का मतलब क्या है।
+
+\begin{defn}
+\ollabel{defn:representing-relations} नेचुरल नंबरों पर रिलेशन $R(x_0,\dots,x_k)$ {\em $\Th{Q}$ में दर्शाया जा सकता है}, अगर ऐसा एक फॉर्मूला $!A_R(x_0,\dots,x_k)$ हो कि जब भी $R(n_0,\dots,n_k)$ सच हो, तब $\Th{Q}$ से $!A_R(\num{n_0},\dots,\num{n_k})$ निकले, और जब भी $R(n_0,\dots,n_k)$ झूठ हो, तब $\Th{Q}$ से $\lnot !A_R(\num{n_0},
+\dots, \num{n_k})$ निकले।
+\end{defn}
+
+\begin{thm}
+\ollabel{thm:representing-rels} रिलेशन $\Th{Q}$ में तभी और सिर्फ तभी दर्शाया जा सकता है जब वह कंप्यूटेबल हो।
+\end{thm}
+
+\begin{proof}
+पहले सीधी दिशा। मान लीजिए $R(x_0,\dots,x_k)$ को फॉर्मूला $!A_R(x_0,\dots,x_k)$ दर्शाता है। $R$ का हिसाब लगाने का एल्गोरिदम यह रहा: इनपुट $n_0$, \dots,~$n_k$ पर एक साथ दो चीज़ें खोजिए, $!A_R(\num{n_0}, \dots, \num{n_k})$ का डेरिवेशन और $\lnot !A_R(\num{n_0}, \dots, \num{n_k})$ का डेरिवेशन। हमने जो माना है, उसके मुताबिक इस खोज में दोनों में से एक मिलेगा ही; अगर पहला मिले,
+तो जवाब ``हाँ'' दीजिए, और नहीं तो ``ना''।
+
+अब दूसरी दिशा। मान लीजिए $R(x_0, \dots, x_k)$ कंप्यूटेबल है। परिभाषा से इसका मतलब है कि फंक्शन $\Char{R}(x_0, \dots, x_k)$ कंप्यूटेबल है। \olref[int]{thm:representable-iff-comp} से $\Char{R}$ को कोई फॉर्मूला दर्शाता है, मान लीजिए $!A_{\Char{R}}(x_0, \dots, x_k,
+y)$। अब $!A_R(x_0, \dots, x_k)$ यह फॉर्मूला हो: $!A_{\Char{R}}(x_0,
+\dots, x_k, \num{1})$। तब $n_0$, \dots,~$n_k$ कोई भी हों, अगर $R(n_0,
+\dots, n_k)$ सच है, तो $\Char{R}(n_0, \dots, n_k) = 1$; तब $\Th{Q}$ से $!A_{\Char{R}}(\num{n_0}, \dots, \num{n_k},
+\num{1})$ निकलता है, और इसलिए $\Th{Q}$ से $!A_R(\num{n_0}, \dots,
+\num{n_k})$ निकलता है। दूसरी तरफ, अगर $R(n_0, \dots, n_k)$ झूठ है, तो $\Char{R}(n_0, \dots, n_k) = 0$। इसका मतलब है कि $\Th{Q}$ से यह निकलता है:
+\[
+\lforall[y][(!A_{\Char{R}}(\num{n_0}, \dots, \num{n_k}, y) \lif y =
+  \num{0})].
+\]
+$\Th{Q}$ से $\eq/[\num{0}][\num{1}]$ निकलता है, इसलिए $\Th{Q}$ से $\lnot !A_{\Char{R}}(\num{n_0}, \dots, \num{n_k}, \num{1})$ निकलता है, और इसलिए $\lnot !A_R(\num{n_0}, \dots, \num{n_k})$ भी।
+\end{proof}
+
+\begin{prob}
+दिखाइए कि अगर $R$ थ्योरी~$\Th{Q}$ में दर्शाया जा सकता है, तो~$\Char{R}$ भी दर्शाया जा सकता है।
+\end{prob}
+
+\end{document}

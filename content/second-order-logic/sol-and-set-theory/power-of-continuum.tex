@@ -1,0 +1,111 @@
+% Part: second-order-logic
+% Chapter: sol-and-set-theory
+% Section: power-of-continuum
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[hi-bolchal]{sol}{set}{pow}
+
+\olsection{कंटीन्यूअम की ताकत}
+
+\begin{explain}
+सेकंड-ऑर्डर लॉजिक में हम !![obl]{domain} के सबसेटों पर ``हर'' और ``कोई'' कह सकते हैं, लेकिन !![obl]{domain} के सबसेटों के सेटों पर नहीं। यह सीधे करना हो, तो \emph{थर्ड-ऑर्डर} लॉजिक (third-order logic) चाहिए होगा। जैसे, मान लीजिए हम कांटोर की थ्योरम कहना चाहते हैं: किसी सेट के पावर सेट से खुद उस सेट में जाने वाला कोई !!{injective} फंक्शन नहीं होता। हम उसे यूँ कहने की कोशिश कर सकते हैं: ``हर सेट~$X$ और हर सेट~$P$ के लिए, अगर $P$ सेट~$X$ का
+पावर सेट है, तो $\cardle{P}{X}$ नहीं है''। और $P$ सेट~$X$ का पावर सेट है, यह कहने के लिए हमें फॉर्मल ढंग से कहना होगा कि $P$ के !!{element}s~$X$ के सारे सबसेट हैं, और सिर्फ वही; यानी कुछ ऐसा: $\lforall[Y][(P(Y)
+  \liff Y \subseteq X)]$। दिक्कत $P(Y)$ में है: वह सेकंड-ऑर्डर लॉजिक का !!a{formula} है ही नहीं, क्योंकि~$P$ जैसे एक जगह वाले रिलेशन वेरिएबल के अंदर सिर्फ टर्म आ सकते हैं।
+
+फिर भी, अगर डोमेन काफी बड़ा हो, तो सेटों के सेटों पर ``हर'' और ``कोई'' कहने की हम \emph{नकल} कर सकते हैं। सोच यह है कि इस बात से काम लिया जाए: दो जगहों वाला रिलेशन~$R$ !![obl]{domain} के !![obl]{element}s को !![obl]{domain} के !![obl]{element}s से जोड़ता है। ऐसा कोई~$R$ दिया हो, तो किसी~$x$ के लिए हम वे सारे !!{element}s इकट्ठे कर सकते हैं जिनसे वह $R$ में जुड़ा है: $\Setabs{y \in
+  \Domain{M}}{R(x,y)}$ वह सेट है जिसका ``कोड''~$x$ है। अब दूसरी दिशा से: अगर $Z \subseteq \Pow{\Domain{M}}$ डोमेन~$\Domain{M}$ के सबसेटों का कोई संग्रह है, और~$\Domain{M}$ के !!{element}s कम से कम उतने हैं जितने~$Z$ में सेट हैं, तो ऐसा एक रिलेशन~$R \subseteq \Domain{M}^2$ भी है कि हर $Y \in Z$ का कोड,~$R$ के सहारे, कोई न कोई~$x$ है।
+\end{explain}
+
+\begin{defn}
+अगर $R \subseteq \Domain{M}^2$, तो हम कहते हैं कि \emph{$R$ के सहारे $x$} सेट $\Setabs{y
+  \in \Domain{M}}{R(x, y)}$ \emph{का कोड है} ($R$-codes)।
+\end{defn}
+
+अगर $R$ के सहारे !!a{element}~$x \in \Domain{M}$ सेट $Z \subseteq
+\Domain{M}$ का कोड है, तो सेट $Y \subseteq \Domain{M}$ सेटों के एक सेट का कोड है: उन सेटों का जिनके कोड~$Y$ के !!{element}s हैं। तो $R$ के सहारे सेट $Y$ पावर सेट $\Pow{X}$ का कोड हो सकता है। वह ऐसा तभी और सिर्फ तभी है जब हर $Z \subseteq X$ के लिए कोई $x
+\in Y$ हो जो $R$ के सहारे~$Z$ का कोड है, और हर $x \in Y$ इसी तरह $R$ के सहारे किसी~$Z \subseteq X$ का कोड हो।
+
+\begin{prop}
+यह !!{formula}
+  \[
+  \fn{Codes}(x, R, Z) \ident \lforall[y][(Z(y) \liff
+    R(x, y))]
+  \]
+कहता है कि $s(R)$ के सहारे $s(x)$ सेट $s(Z)$ का कोड है। और यह !!{formula} 
+\begin{multline*}
+  \fn{Pow}(Y, R, X) \ident \\
+  \lforall[Z][(Z \subseteq X \lif \lexists[x][(Y(x) \land
+    \fn{Codes}(x, R, Z))])] \land {} \\ \lforall[x][(Y(x) \lif
+  \lforall[Z][(\fn{Codes}(x, R, Z) \lif Z \subseteq X)]]
+\end{multline*}
+कहता है कि $s(R)$ के सहारे $s(Y)$ सेट~$s(X)$ के पावर सेट का कोड है, यानी $s(R)$ के सहारे $s(Y)$ के सदस्य ठीक $s(X)$ के सबसेटों के कोड हैं।
+\end{prop}
+
+\begin{explain}
+इस तरकीब से हम पावर सेट के बारे में दावे इस तरह कह सकते हैं कि ``हर'' और ``कोई'' खुद सबसेटों पर नहीं, उनके कोडों पर कहा जाए। मसलन, कांटोर की थ्योरम अब यूँ कही जा सकती है:~$X$ के पावर सेट का कोड जो भी रिलेशन हो, उसके डोमेन से खुद~$X$ में जाने वाला कोई !!{injective} फंक्शन नहीं है।
+\end{explain}
+
+\begin{prop}
+यह वाक्य
+\begin{multline*}
+  \lforall[X][\lforall[Y][\lforall[R][(\fn{Pow}(Y, R, X) \lif \\
+      \lnot \lexists[u][(\lforall[x][\lforall[y][(\eq[u(x)][u(y)] \lif
+            \eq[x][y])]] \land {}\\
+        \lforall[x][(Y(x) \lif X(u(x)))])])]]]
+\end{multline*}
+वैलिड है।
+\end{prop}
+
+\begin{explain}
+!!^{denumerable} सेट का पावर सेट !!{nonenumerable} होता है, इसलिए उसका कार्डिनल किसी भी !!{denumerable} सेट के कार्डिनल से (जो $\aleph_0$ है) बड़ा है। $\Pow{\Nat}$ के साइज़ को ``कंटीन्यूअम की ताकत'' (power of the continuum) कहते हैं, क्योंकि वह उतना ही है जितने रियल नंबरों की लाइन~$\Real$ के पॉइंट हैं। अगर !!{domain} इतना बड़ा है कि उसमें किसी !!{denumerable} सेट के पावर सेट का कोड बन सके, तो कोई सेट कंटीन्यूअम के साइज़ का है, यह हम
+यूँ कह सकते हैं: वह उसी साइज़ का है जिस साइज़ का वह सेट~$Y$ है जो साइज़~$\aleph_0$ के किसी सेट~$X$ के पावर सेट का कोड है। (अगर डोमेन इतना बड़ा नहीं है, यानी उसमें ऐसा कोई सबसेट नहीं है जो~$\Real$ के ही साइज़ का हो, तो ऐसा कोई रिलेशन भी नहीं हो सकता जो~$\Pow{X}$ का कोड हो।)
+\end{explain}
+
+\begin{prop}
+अगर $\cardle{\Real}{\Domain{M}}$, तो यह !!{formula}
+\begin{multline*}
+\fn{Cont}(Y) \ident 
+\lexists[X][\lexists[R][((\fn{Aleph}_0(X) \land
+      \fn{Pow}(Y, R, X)) \land \\ 
+      \lforall[x][\lforall[y][((Y(x) \land {} 
+      Y(y) \land \lforall[z][(R(x,z) \liff R(y,z))]) \lif \eq[x][y])]])]]
+\end{multline*}
+कहता है कि $\cardeq{s(Y)}{\Real}$।
+\end{prop}
+
+\begin{proof}
+  $\fn{Pow}(Y, R, X)$ कहता है कि $s(R)$ के सहारे $s(Y)$ सेट~$s(X)$ के पावर सेट का कोड है, और $\fn{Aleph}_0(X)$ कहता है कि $s(X)$ काउंटेबल है। तो $s(Y)$ कम से कम उतना बड़ा है जितनी कंटीन्यूअम की ताकत है, हालाँकि वह उससे बड़ा भी हो सकता है (अगर~$X$ के एक ही सबसेट के कोड $s(Y)$ के कई सदस्य हों)। ``और'' से जुड़ा आखिरी हिस्सा यह गुंजाइश खत्म कर देता है: उसमें यह शर्त है कि $s(R)$ से $s(Y)$ के सदस्यों और $s(Z)$ के सबसेटों के बीच जो नाता बनता है, वह
+  !!{injective} हो।
+\end{proof}
+
+\begin{prop}
+$\cardeq{\Domain{M}}{\Real}$ तभी और सिर्फ तभी जब
+\begin{multline*}
+  \Sat{M}{\lexists[X][\lexists[Y][\lexists[R][(\fn{Aleph}_0(X) \land \fn{Pow}(Y, R, X) \land \\
+          \lexists[u][(\lforall[x][\lforall[y][(\eq[u(x)][u(y)] \lif \eq[x][y])]] \land {} \\\lforall[y][(Y(y) \lif \lexists[x][\eq[y][u(x)]])])])]]]}.
+        \end{multline*}
+  \end{prop}
+
+\begin{explain}
+कंटीन्यूअम का अनुमान (Continuum Hypothesis) यह दावा है कि कंटीन्यूअम का साइज़ सबसे पहला !!{nonenumerable} कार्डिनल है, यानी $\Pow{\Nat}$ का साइज़~$\aleph_1$ है। 
+\end{explain}
+
+\begin{prop}
+कंटीन्यूअम का अनुमान तभी और सिर्फ तभी सच है जब यह वाक्य वैलिड हो:
+\[\fn{CH} \ident
+\lforall[X][(\fn{Aleph}_1(X) \liff \fn{Cont}(X))]\]
+\end{prop}
+
+ध्यान दीजिए, यह सच नहीं है कि $\lnot \fn{CH}$ तभी और सिर्फ तभी वैलिड है जब कंटीन्यूअम का अनुमान झूठ हो। !!^{enumerable} डोमेन में न तो साइज़~$\aleph_1$ का कोई सबसेट होता है, न कंटीन्यूअम के साइज़ का, इसलिए !!{enumerable} डोमेन में $\fn{CH}$ हमेशा सच है। लेकिन हम एक दूसरा वाक्य दे सकते हैं जो तभी और सिर्फ तभी वैलिड है जब कंटीन्यूअम का अनुमान झूठ हो:
+
+\begin{prop}
+कंटीन्यूअम का अनुमान तभी और सिर्फ तभी झूठ है जब यह वाक्य वैलिड हो:
+\[\fn{NCH} \ident
+\lforall[X][(\fn{Cont}(X) \lif \lexists[Y][(Y \subseteq X \land \lnot
+    \fn{Count}(Y) \land \lnot \cardeq{X}{Y})])]\]
+\end{prop}
+
+\end{document}

@@ -1,0 +1,94 @@
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[hi-bolchal]{sth}{cardinals}{cardsasords}
+\olsection{कार्डिनल भी ऑर्डिनल ही हैं}
+
+असल में हमारी कार्डिनलों की थ्योरी बस हमारी ऑर्डिनलों की थ्योरी से (बेशर्मी से) काम चला लेगी। यानी: हम कार्डिनलों की परिभाषा बस यह
+दे देंगे कि वे कुछ खास ऑर्डिनल हैं। खास तौर पर, हम यह परिभाषा रखेंगे:
+
+\begin{defn}\ollabel{defcardinalasordinal}
+अगर $A$ को वेल-ऑर्डर किया जा सकता है, तो $\card{A}$ वह सबसे छोटा ऑर्डिनल $\gamma$ है जिसके लिए $\cardeq{A}{\gamma}$ हो।
+ऑर्डिनल $\gamma$ कोई भी हो, हम कहते हैं कि $\gamma$ तभी और सिर्फ तभी \emph{कार्डिनल} है जब $\gamma = \card{\gamma}$।
+\end{defn}
+
+हमने अभी कहा ``$A$ को वेल-ऑर्डर किया जा सकता है''। गणित में लगभग हमेशा यही होता है कि ऐसी जगह ``सकना'' बस ढीली ज़बान में ``ऐसा कुछ है'' वाला दावा है: ``$A$ को वेल-ऑर्डर किया जा सकता है'' कहने का मतलब बस इतना है कि ``ऐसा एक रिलेशन है जो~$A$ को वेल-ऑर्डर करता है''।
+
+लेकिन \olref{defcardinalasordinal} में एक पेंच है। हम चाहेंगे कि \emph{हर} सेट का एक साइज़ हो, यानी हर~$A$ के लिए $\card{A}$
+हो। मगर अभी जो परिभाषा हमने दी, वह एक ``अगर'' से शुरू होती है: ``\emph{अगर} $A$ को वेल-ऑर्डर किया जा सकता है\ldots''। अगर कोई
+ऐसा सेट $A$ है जिसे वेल-ऑर्डर नहीं किया जा सकता, तो हमारी परिभाषा से कोई चीज़~$\card{A}$ तय ही नहीं होगी।
+
+तो \olref{defcardinalasordinal} से काम लेने के लिए हमें इसकी गारंटी चाहिए कि हर सेट को वेल-ऑर्डर किया जा सकता है। अफसोस, यह
+गारंटी~$\ZF$ में नहीं मिलती। तो अगर हमें \olref{defcardinalasordinal} से काम लेना है, तो इसके सिवा कोई चारा नहीं कि एक नया
+एक्सियम जोड़ा जाए, जैसे यह:
+\begin{axiom}[वेल-ऑर्डरिंग]
+हर सेट को वेल-ऑर्डर किया जा सकता है।
+\end{axiom}
+वेल-ऑर्डरिंग का एक्सियम मानने लायक है या नहीं, इस पर हम \olref[choice][]{chap} में बात करेंगे। लेकिन अब से हम उसे बस मान ही लेंगे। और उससे यह साबित करना काफी सीधा है कि कार्डिनल (जैसी उनकी परिभाषा \olref{defcardinalasordinal} में है) होते हैं, और उनका बर्ताव भी अच्छा है:
+
+\begin{lem}\ollabel{lem:CardinalsExist}
+हर सेट $A$ के लिए:
+\begin{enumerate}
+	\item\ollabel{cardaexists} $\card{A}$ होता है, और एक ही होता है;
+	\item\ollabel{cardaapprox}  $\cardeq{\card{A}}{A}$;
+	\item\ollabel{cardaidem}  $\card{A}$ एक कार्डिनल है, यानी $\card{A} = \card{\card{A}}$;
+\end{enumerate}
+\end{lem}
+
+\begin{proof}
+कोई भी $A$ लीजिए। वेल-ऑर्डरिंग के एक्सियम से एक वेल-ऑर्डरिंग $\tuple{A, R}$ है।
+\olref[ordinals][ordtype]{thmOrdinalRepresentation} से $\tuple{A, R}$ ठीक एक ऑर्डिनल $\beta$ से आइसोमॉर्फिक है। इसलिए
+$\cardeq{A}{\beta}$। अनंत के पार इंडक्शन से ऐसे ऑर्डिनलों में, जिनके लिए $\cardeq{A}{\gamma}$ हो, एक सबसे छोटा $\gamma$
+है, और एक ही है। तो $\card{A} = \gamma$, और इससे \olref{cardaexists} और \olref{cardaapprox} साबित हुए। \olref{cardaidem}
+के लिए ध्यान दीजिए: अगर $\delta \in \gamma$, तो $\cardless{\delta}{A}$, क्योंकि $\gamma$ को हमने चुना ही ऐसे है। इसलिए
+$\cardless{\delta}{\gamma}$ भी, क्योंकि बराबर बड़ा होना एक इक्विवेलेंस रिलेशन है
+(\olref[sfr][siz][equ]{equinumerosityisequi})। इसलिए $\gamma = \card{\gamma}$।
+\end{proof}
+
+अगला नतीजा कांटोर के नियम की गारंटी देता है, और उससे ज़्यादा भी। (ध्यान दीजिए कि कार्डिनलों को अपना ऑर्डर ऑर्डिनलों से मिलता है, यानी
+$\cardfont{a} < \cardfont{b}$ तभी और सिर्फ तभी जब $\cardfont{a} \in \cardfont{b}$। इसे लिखते हुए हम उन चीज़ों के लिए
+फ्राक्टूर अक्षर (पुरानी जर्मन छपाई वाले) लेंगे जिनके बारे में हमें पता है कि वे कार्डिनल हैं। यह काफी आम चलन है। एक दूसरा आम तरीका यह है कि ग्रीक अक्षर लिए
+जाएँ, क्योंकि कार्डिनल ऑर्डिनल ही हैं, लेकिन वर्णमाला के बीच वाले, जैसे: $\kappa, \lambda$।):
+\begin{lem}\ollabel{lem:CardinalsBehaveRight}
+सेट $A$ और $B$ कोई भी हों:
+\begin{align*}
+	\cardeq{A}{B} &\text{ तभी और सिर्फ तभी जब } \card{A} = \card{B}\\
+	\cardle{A}{B} &\text{ तभी और सिर्फ तभी जब } \card{A} \leq \card{B}\\
+	\cardless{A}{B}&\text{ तभी और सिर्फ तभी जब } \card{A} < \card{B}
+\end{align*}
+\end{lem}
+
+\begin{proof}
+हम दूसरे दावे को बाएँ से दाएँ वाली तरफ साबित करेंगे (बाकी केस इसी तरह हैं, और आपके लिए छोड़े गए हैं)। तो यह चित्र देखिए:
+\begin{center}
+	\begin{tikzpicture}
+	\node (nodea) {$A$};
+	\node[right = 6em of nodea] (nodeb) {$B$};
+	\node[below = 2em of nodea] (nodecarda) {$\card{A}$};
+	\node[below = 2em of nodeb] (nodecardb) {$\card{B}$};
+	\draw[->] (nodea)--(nodeb);
+	\draw[<->] (nodea)--(nodecarda);
+	\draw[<->] (nodeb)--(nodecardb);
+	\draw[->, dashed] (nodecarda)--(nodecardb);
+\end{tikzpicture}
+\end{center}
+दोनों तरफ नोक वाले तीर !!{bijection}s दिखाते हैं, और वे होते हैं, इसकी गारंटी \olref{lem:CardinalsExist} से मिलती है। हमने
+माना है कि $\cardle{A}{B}$, इसलिए एक !!{injection}  $A\to B$ है। अब तीरों का पीछा करते हुए $\card{A}$ से $A$, वहाँ से
+$B$, और वहाँ से $\card{B}$ तक जाएँ, तो हमें एक !!{injection} $\card{A} \to \card{B}$ मिल जाता है (टूटी लकीर वाला तीर)।
+\end{proof}\noindent \olref{lem:CardinalsBehaveRight} से हम श्रोडर--बर्नस्टीन को दोबारा भी साबित कर सकते हैं। वह दावा यह है
+कि अगर $\cardle{A}{B}$ और $\cardle{B}{A}$, तो $\cardeq{A}{B}$। इसे हमने \olref[sfr][siz][sb]{thm:schroder-bernstein}
+में लिखा था, लेकिन पहली बार साबित किया---थोड़ी मेहनत से---\olref[sfr][infinite][card-sb]{sec} में। अब यह देखिए:
+
+\begin{proof}[श्रोडर--बर्नस्टीन का दोबारा सबूत]
+अगर $\cardle{A}{B}$ और $\cardle{B}{A}$, तो \olref{lem:CardinalsBehaveRight} से $\card{A} \leq \card{B}$ और
+$\card{B} \leq \card{A}$। इसलिए ट्राइकोटॉमी से $\card{A} = \card{B}$, और \olref{lem:CardinalsBehaveRight} से
+$\cardeq{A}{B}$।
+\end{proof}
+\noindent
+यह सबूत है तो बहुत सीधा, लेकिन बिना कहे यह दो चीज़ों पर टिका है: बदलने के साँचे पर
+(\olref[ordinals][ordtype]{thmOrdinalRepresentation} के लिए) और वेल-ऑर्डरिंग के एक्सियम पर
+(\olref{lem:CardinalsBehaveRight} की गारंटी के लिए)। इसके उलट, \olref[sfr][infinite][card-sb]{sec} वाला सबूत कहीं ज़्यादा
+अपने पैरों पर खड़ा था (सच तो यह है कि वह~$\Zminus$ में ही किया जा सकता है)।
+
+\end{document}

@@ -1,0 +1,28 @@
+% Part: incompleteness
+% Chapter: theories-computability
+% Section: introduction
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[hi-bolchal]{inc}{tcp}{int}
+
+\olsection{अब तक हमारे हाथ में क्या है}
+
+\begin{editorial}
+यह सेक्शन दोबारा लिखा जाना चाहिए।  
+\end{editorial}
+
+हमारे हाथ में ये चीज़ें हैं:
+\begin{enumerate}
+\item इस बात की परिभाषा कि $\Th{Q}$ में फंक्शन के दर्शाए जा सकने का मतलब क्या है (\olref[req][int]{defn:representable-fn}),
+\item इस बात की परिभाषा कि $\Th{Q}$ में रिलेशन के दर्शाए जा सकने का मतलब क्या है (\olref[req][rel]{defn:representing-relations}),
+\item एक थ्योरम जो कहती है कि $\Th{Q}$ में दर्शाए जा सकने वाले फंक्शन ठीक वही हैं जो कंप्यूटेबल हैं (\olref[req][int]{thm:representable-iff-comp}),
+\item एक थ्योरम जो कहती है कि $\Th{Q}$ में दर्शाए जा सकने वाले रिलेशन ठीक वही हैं जो कंप्यूटेबल हैं (\olref[req][rel]{thm:representing-rels})।
+\end{enumerate}
+
+{\em थ्योरी} वाक्यों का ऐसा सेट है जो डिडक्शन के तहत बंद हो (deductively closed), यानी जिसमें यह गुण हो कि जब भी $T$ से $!A$ निकलता है, तब $!A$ खुद $T$ में होता है। शायद सबसे अच्छा यह है कि थ्योरी को वाक्यों का एक संग्रह समझा जाए, और साथ में वे सारी बातें भी जो इन वाक्यों से निकलती हैं। अब से $\Th{Q}$ से हमारा मतलब वह {\em थ्योरी} होगी जिसमें वे सारे वाक्य हैं जो
+\olref[req][int]{sec} के आठ एक्सियमों से निकाले जा सकते हैं। याद रखिए कि $\Th{Q}$ के फॉर्मूलों को हम नंबरों के कोड में बदल सकते हैं; अगर $!A$ ऐसा कोई फॉर्मूला है, तो $!A$ के कोड नंबर को हम $\Gn{!A}$ लिखते हैं। कोड की यह बात मानकर अब हम पूछ सकते हैं कि फॉर्मूलों के तरह-तरह के सेट कंप्यूटेबल हैं या नहीं।
+
+\end{document}

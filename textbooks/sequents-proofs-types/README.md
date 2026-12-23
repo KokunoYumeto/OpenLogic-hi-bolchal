@@ -1,0 +1,31 @@
+# सीक्वेंट, सबूत, टाइप
+
+प्रूफ थ्योरी का एक खुला परिचय. यह रिचर्ड ज़ाक की किताब _[Sequents, Proofs, Types](https://builds.openlogicproject.org/textbooks/sequents-proofs-types)_ है, बोलचाल की हिंदी में।
+
+प्रूफ थ्योरी की किताब: सीक्वेंट कैलकुलस और कट हटाना, नेचुरल डिडक्शन और नॉर्मल फॉर्म, बातें टाइप की तरह और सबूत प्रोग्राम की तरह, और सबूत की खोज।
+
+- [स्क्रीन पर पढ़ने के लिए (PDF)](https://github.com/KokunoYumeto/OpenLogic-hi-bolchal/releases/latest/download/spt-screen-hi-bolchal.pdf)
+- [छापने के लिए (PDF)](https://github.com/KokunoYumeto/OpenLogic-hi-bolchal/releases/latest/download/spt-print-hi-bolchal.pdf), और उसका [कवर (PDF)](https://github.com/KokunoYumeto/OpenLogic-hi-bolchal/releases/latest/download/spt-print-cover-hi-bolchal.pdf)
+
+इस फोल्डर में सिर्फ वे फाइलें हैं जो इसी किताब की हैं। अध्याय [बोलचाल की हिंदी वाले Open Logic Text](https://github.com/KokunoYumeto/OpenLogic-hi-bolchal) से आते हैं।
+
+## PDF खुद बनाना
+
+आपको चाहिए TeX Live, [OpenLogic](https://github.com/OpenLogicProject/OpenLogic), और उसकी तस्वीरें:
+
+```sh
+git clone https://github.com/OpenLogicProject/OpenLogic.git
+cd OpenLogic/assets
+git clone https://github.com/OpenLogicProject/portraits.git
+git clone https://github.com/OpenLogicProject/photos.git
+cd ../locale
+git clone https://github.com/KokunoYumeto/OpenLogic-hi-bolchal.git hi-bolchal
+cd hi-bolchal/textbooks/sequents-proofs-types
+latexmk -r ../../latexmkrc spt-screen.tex
+```
+
+`spt-screen.tex` से स्क्रीन वाली रंगीन किताब बनती है, `spt-print.tex` से छपाई वाली काली-सफेद किताब।
+
+अनुवाद AI ने किया है, और किसी इंसान ने इसे जाँचा नहीं है। किसने क्या किया, यह [मुख्य पेज](https://github.com/KokunoYumeto/OpenLogic-hi-bolchal) पर लिखा है।
+
+लाइसेंस: [क्रिएटिव कॉमन्स एट्रिब्यूशन 4.0 इंटरनेशनल](https://creativecommons.org/licenses/by/4.0/deed.hi)।

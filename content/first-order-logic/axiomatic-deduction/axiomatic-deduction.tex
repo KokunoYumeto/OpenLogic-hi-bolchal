@@ -1,0 +1,58 @@
+% Part: first-order-logic
+% Chapter: axiomatic-deduction
+
+\documentclass[../../../include/open-logic-chapter]{subfiles}
+
+\begin{document}
+
+\iftag{FOL}
+      {\olchapter{fol}{axd}{एक्सियमों वाले डेरिवेशन}}
+      {\olchapter{pl}{axd}{एक्सियमों वाले डेरिवेशन}}
+
+\begin{editorial}
+  कुछ टैग यह बताते हैं कि कौन-से ऑपरेटर और क्वांटिफायर बुनियादी हैं और कौन-से
+  परिभाषा से बने। इस अध्याय की सामग्री इन टैगों के हिसाब से चलती है या नहीं, इस पर अभी
+  कोई मेहनत नहीं हुई है: सबको बुनियादी माना गया है, सिवाय $\liff$ के, जिसे परिभाषा से बना
+  माना गया है। अगर FOL टैग चालू हो, तो अध्याय क्वांटिफायरों के साथ बनता है, नहीं तो उनके
+  बिना।
+\end{editorial}
+
+\olimport{rules-and-proofs}
+
+\olimport{axioms-rules-propositional}
+
+\iftag{FOL}{
+  \olimport{axioms-rules-quantifiers}
+}{}
+
+\olimport{proving-things}
+
+\iftag{FOL}{
+  \olimport{proving-things-quant}
+}{}
+
+\olimport{proof-theoretic-notions}
+
+\olimport{deduction-theorem}
+
+\iftag{FOL}{
+  \olimport{deduction-theorem-quantifiers}
+}{}
+
+\olimport{provability-consistency}
+
+\olimport{provability-propositional}
+
+\iftag{FOL}{
+  \olimport{provability-quantifiers}
+}{}
+
+\olimport{soundness}
+
+\iftag{FOL}{
+  \olimport{identity}
+}{}
+
+\OLEndChapterHook
+
+\end{document}

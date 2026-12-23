@@ -1,0 +1,29 @@
+% Part: lambda-calculus
+% Chapter: introduction
+% Section: basic-pr-lambda
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[hi-bolchal]{lam}{int}{bas}
+\olsection{बुनियादी प्रिमिटिव रिकर्सिव फंक्शन \usetoken{S}{lambda definable} हैं}
+
+\begin{lem}
+फंक्शन $\Zero$, $\Succ$ और $\Proj{n}{i}$ !!{lambda definable} हैं।
+\end{lem}
+
+\begin{proof}
+$\Zero$ तो बस $\lambd[x][\lambd[y][y]]$ है।
+
+अगला नंबर देने वाले फंक्शन~$\Succ$ की परिभाषा यह है: $\fn{Succ}(u) = \lambd[x][\lambd[y][x(uxy)]]$। यह काम
+क्यों करता है, इस पर ज़रा सोचिए। हर न्यूमरल $\num{n}$ को दोहराने वाला मानकर देखिए, और कोई भी फंक्शन~$f$ लीजिए।
+तब $\fn{Succ}(\num{n},f)$ वह फंक्शन है जो इनपुट~$y$ मिलने पर~$y$ से शुरू करके $f$ को $n$ बार लगाता है, और फिर
+एक बार और लगा देता है।
+
+चुनने वाले फंक्शनों (projection) के बारे में कहने को कुछ है ही नहीं: $\fn{Proj}^n_i(x_0, \dots, x_{n-1}) =
+x_i$। यानी, लिखने के बारे में हमने जो बातें तय की हैं, उनके हिसाब से $\fn{Proj}^n_i$ लैम्ब्डा टर्म
+$\lambd[x_0][\dots \lambd[x_{n-1}][x_i]]$ है।
+\end{proof}
+
+\end{document}

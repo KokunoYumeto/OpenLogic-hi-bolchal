@@ -1,0 +1,122 @@
+% Part: applied-modal-logic
+% Chapter: temporal-logic
+% Section: temporal-logic-semantics
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[hi-bolchal]{aml}{tl}{sem}
+
+\olsection{टेम्पोरल लॉजिक की सिमेंटिक्स}
+
+\begin{defn}
+टेम्पोरल लॉजिक की बुनियादी भाषा में ये चीज़ें हैं:
+\begin{enumerate}
+  \tagitem{prvFalse}{!!{falsity} का प्रपोज़िशनल कॉन्स्टेंट~$\lfalse$।}{}
+  \tagitem{prvTrue}{!!{truth} का प्रपोज़िशनल कॉन्स्टेंट~$\ltrue$।}{}
+  \item !![obl]{propositional variable}s का एक !!{denumerable} सेट: $\Obj
+    p_0$, $\Obj p_1$, $\Obj p_2$, \dots
+  \item प्रपोज़िशनल लॉजिक के ऑपरेटर: \startycommalist
+  \iftag{prvNot}{\ycomma $\lnot$ (नेगेशन)}{}
+  \iftag{prvAnd}{\ycomma $\land$ (और)}{}
+  \iftag{prvOr}{\ycomma $\lor$ (या)}{}
+  \iftag{prvIf}{\ycomma $\lif$ (!!{conditional})}{}
+  \iftag{prvIff}{\ycomma $\liff$ (!!{biconditional})}{}।
+  \item बीते वक्त के ऑपरेटर $\Ptemp$ और $\Htemp$।
+  \item आने वाले वक्त के ऑपरेटर $\Ftemp$ और $\Gtemp$।
+\end{enumerate}
+\end{defn}
+
+आगे चलकर हम देखेंगे कि इनमें दूसरी तरह के मोडल ऑपरेटर भी जोड़े जा सकते हैं।
+
+\begin{defn}
+टेम्पोरल भाषा के \emph{!!{formula}s} इंडक्शन से इस तरह तय होते हैं:
+\begin{enumerate}
+\tagitem{prvFalse}{$\lfalse$ एक एटॉमिक !!{formula} है।}{}
+
+\tagitem{prvTrue}{$\ltrue$ एक एटॉमिक !!{formula} है।}{}
+
+\item हर प्रपोज़िशनल वेरिएबल $\Obj p_i$ एक (एटॉमिक) !!{formula} है।
+
+\tagitem{prvNot}{अगर $!A$ !!{formula} है, तो $\lnot !A$ भी !!{formula} है।}{}
+
+\tagitem{prvAnd}{अगर $!A$ और $!B$ !!{formula}s हैं, तो $(!A \land !B)$ भी
+  !!{formula} है।}{}
+
+\tagitem{prvOr}{अगर $!A$ और $!B$ !!{formula}s हैं, तो $(!A \lor !B)$ भी
+  !!{formula} है।}{}
+
+\tagitem{prvIf}{अगर $!A$ और $!B$ !!{formula}s हैं, तो $(!A \lif !B)$ भी
+  !!{formula} है।}{}
+
+\tagitem{prvIff}{अगर $!A$ और $!B$ !!{formula}s हैं, तो $(!A \liff !B)$ भी
+  !!{formula} है।}{}
+
+\item अगर $!A$ !!{formula} है, तो $\Ptemp  !A$, $\Htemp  !A$, $\Ftemp !A$, $\Gtemp  !A$, ये सब भी
+  !!{formula}s हैं।
+
+\tagitem{limitClause}{इनके सिवा कुछ भी !!{formula} नहीं है।}{}
+\end{enumerate}
+\end{defn}
+
+टेम्पोरल लॉजिकों की सिमेंटिक्स रिलेशनल मॉडलों से दी जाती है, जैसे इस खानदान (intensional logic) के दूसरे लॉजिकों की।
+
+\begin{defn}
+  टेम्पोरल भाषा का \emph{मॉडल} तीन चीज़ों से बनता है,
+  $\mModel{M} = \tuple{T, \prec, V}$, जहाँ
+  \begin{enumerate}
+  \item $T$ एक सेट है जो खाली नहीं है; इसकी चीज़ों को हम समय के पल समझते हैं।
+  \item $\prec$ सेट $T$ पर दो जगहों वाला एक रिलेशन है।
+  \item $V$ एक फंक्शन है जो हर !!{propositional variable}~$p$ को समय के पलों का एक सेट $V(p)$ देता है।
+  \end{enumerate}
+  जब $t \prec t'$ सही हो, तब हम कहते हैं कि पल $t$ पल~$t'$ से \emph{पहले} आता है। जब $t \in V(p)$ हो, तब हम कहते हैं
+  कि $p$ पल~$t$ पर \emph{सच} है।
+\end{defn}
+
+आप देखेंगे कि पहले आने के रिलेशन $\prec$ पर हमने अभी कोई शर्त नहीं लगाई है। मतलब यह कि फिलहाल हमारे टेम्पोरल मॉडलों की
+बनावट पर कोई रोक नहीं है। इसलिए ऐसे मॉडल भी हो सकते हैं जिनमें समय सीधी लाइन में चलता है, ऐसे भी जिनमें उसकी शाखाएँ
+फूटती हैं, ऐसे भी जिनमें वह गोल घूमता है, और ऐसे भी जिनमें उसकी बनावट कुछ भी हो।
+
+नॉर्मल मोडल लॉजिक की तरह ही, हर टेम्पोरल मॉडल तय कर देता है कि उसके किस पल पर कौन-कौन से !!{formula}s सच गिने जाएँगे।
+रिलेशनल सिमेंटिक्स की इस बुनियादी बात को हम यहाँ भी वैसे ही लिखते हैं: ``मॉडल $\mModel{M}$ में !!{formula}~$!A$ पल~$t$
+पर सच है''। इसकी परिभाषा इंडक्शन से दी जाती है, और जो ऑपरेटर मोडल नहीं हैं, उन सबके लिए वह हूबहू नॉर्मल
+मोडल लॉजिक वाली ही है।
+
+\begin{defn}\ollabel{defn:tmodels}
+  \emph{मॉडल~$\mModel M$ में !!{formula}~$!A$ पल~$t$ पर सच है}, सिंबलों में $\mSat{M}{!A}[t]$: इसकी परिभाषा
+  इंडक्शन से यह है:
+  \begin{enumerate}
+  \tagitem{prvFalse}{\indcase{!A}{\lfalse}{$\mSat{M}{\lfalse}[t]$ कभी नहीं}।}{}
+  \tagitem{prvTrue}{\indcase{!A}{\ltrue}{$\mSat{M}{\ltrue}[t]$ हमेशा}।}{}
+  \item $\mSat{M}{p}[t]$ तभी और सिर्फ तभी जब $t \in V(p)$।
+  \tagitem{prvNot}{\indcase{!A}{\lnot !B}{$\mSat{M}{\indfrm}[t]$ तभी और सिर्फ तभी जब
+    $\mSat/{M}{!B}[t]$}।}{}
+  \tagitem{prvAnd}{\indcase{!A}{(!B \land !C)}{$\mSat{M}{\indfrm}[t]$ तभी और सिर्फ तभी जब
+    $\mSat{M}{!B}[t]$ और $\mSat{M}{!C}[t]$, दोनों हों}।}{}
+  \tagitem{prvOr}{\indcase{!A}{(!B \lor !C)}{$\mSat{M}{\indfrm}[t]$ तभी और सिर्फ तभी जब
+    $\mSat{M}{!B}[t]$ या $\mSat{M}{!C}[t]$} (या दोनों)।}{}
+  \tagitem{prvIf}{\indcase{!A}{(!B \lif !C)}{$\mSat{M}{\indfrm}[t]$ तभी और सिर्फ तभी जब
+    $\mSat/{M}{!B}[t]$ या $\mSat{M}{!C}[t]$}।}{}
+  \tagitem{prvIff}{\indcase{!A}{(!B \liff !C)}{$\mSat{M}{\indfrm}[t]$ तभी और सिर्फ तभी जब
+    या तो $\mSat{M}{!B}[t]$ और $\mSat{M}{!C}[t]$ दोनों हों, या
+    न $\mSat{M}{!B}[t]$ हो, न $\mSat{M}{!C}[t]$}।}{}
+  \item\ollabel{defn:sub:mmodels-p}
+    \indcase{!A}{\Ptemp  !B}{$\mSat{M}{\indfrm}[t]$ तभी और सिर्फ तभी जब
+    $t' \prec t$ वाले कम से कम एक $t' \in T$ के लिए $\mSat{M}{!B}[t']$ हो।}
+\item\ollabel{defn:sub:mmodels-h}
+    \indcase{!A}{\Htemp  !B}{$\mSat{M}{\indfrm}[t]$ तभी और सिर्फ तभी जब
+    $t' \prec t$ वाले हर $t' \in T$ के लिए $\mSat{M}{!B}[t']$ हो।}
+   \item\ollabel{defn:sub:mmodels-f}
+    \indcase{!A}{\Ftemp  !B}{$\mSat{M}{\indfrm}[t]$ तभी और सिर्फ तभी जब
+    $t \prec t'$ वाले कम से कम एक $t' \in T$ के लिए $\mSat{M}{!B}[t']$ हो।}
+\item\ollabel{defn:sub:mmodels-g}
+    \indcase{!A}{\Gtemp  !B}{$\mSat{M}{\indfrm}[t]$ तभी और सिर्फ तभी जब
+    $t \prec t'$ वाले हर $t' \in T$ के लिए $\mSat{M}{!B}[t']$ हो।}
+  \end{enumerate}
+\end{defn}
+
+इस सिमेंटिक्स को देखकर शायद आपको दिख जाए कि $\Ptemp$ और~$\Htemp$ आपस में जोड़ीदार ऑपरेटर हैं, और $\Ftemp$ और $\Gtemp$
+भी। इसलिए हम $\Htemp  !A$ की परिभाषा $\lnot \Ptemp \lnot !A$ से दे सकते थे, और इसी तरह $\Gtemp$ की~$\Ftemp$ से।
+
+\end{document}

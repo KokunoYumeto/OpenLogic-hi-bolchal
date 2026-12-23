@@ -1,0 +1,283 @@
+% Part: first-order-logic
+% Chapter: sequent-calculus
+% Section: soundness.tex
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\iftag{FOL}
+      {\olfileid[hi-bolchal]{fol}{seq}{sou}}
+      {\olfileid[hi-bolchal]{pl}{seq}{sou}}
+
+\olsection{साउंडनेस: सिस्टम भरोसेमंद है}
+
+\begin{explain}
+कोई !!{derivation} सिस्टम, जैसे सीक्वेंट कैलकुलस, \emph{भरोसेमंद} है अगर उससे ऐसी कोई चीज़ न निकल सके जो असल में सही न हो। तो साउंडनेस एक तरह से इस बात की गारंटी है कि !!{derivation} सिस्टम
+हमें धोखा नहीं देगा। डेरिवेशनों से तय होने वाली किस बात को हम देख रहे हैं, उसके हिसाब से हम इस तरह की बातें
+पक्के तौर पर जानना चाहेंगे:
+\begin{enumerate}
+\item जो भी~$!A$ निकाला जा सकता है, वह \iftag{FOL}{वैलिड}{टॉटोलॉजी} है;
+\item अगर कोई !!{sentence} कुछ दूसरे !![obl]{sentence}s से निकाला जा सकता है, तो वह
+  उनका लॉजिकल नतीजा भी है;
+\item अगर !![obl]{sentence}s का कोई सेट टकराव वाला है, तो वह कहीं खरा नहीं उतर सकता।
+\end{enumerate}
+ये !!{derivation} सिस्टम के अहम गुण हैं। इनमें से एक भी सही न हो, तो !!{derivation} सिस्टम में खोट है: उससे ज़रूरत से ज़्यादा
+निकल आएगा। इसलिए यह साबित करना बेहद ज़रूरी है कि !!{derivation} सिस्टम भरोसेमंद है।
+
+डेरिवेशनों से तय होने वाली इन सारी बातों की परिभाषा इससे दी गई है कि सीक्वेंट कैलकुलस में कुछ खास सीक्वेंट निकाले जा सकते हैं या
+नहीं। इसलिए ऊपर की (1)--(3) साबित करने के लिए हमें यह साबित करना होगा कि जो सीक्वेंट निकाले जा सकते हैं, उनमें मतलब के हिसाब से
+कौन-सा गुण होता है। पहले हम तय करेंगे कि सीक्वेंट का \emph{वैलिड} होना क्या है, और फिर दिखाएँगे कि जो भी सीक्वेंट निकाला जा सकता
+है, वह वैलिड है। तब (1)--(3) इस नतीजे से सीधे-सीधे निकल आएँगी।
+\end{explain}
+
+\begin{defn}
+सीक्वेंट $\Gamma \Sequent \Delta$ \iftag{FOL}{!![obl]{structure}~$\Struct M$ में}{!![obl]{valuation}~$\pAssign{v}$ पर} तभी और सिर्फ तभी \emph{खरा उतरता है} जब या तो कम से कम एक $!A \in \Gamma$ के लिए
+$\iftag{FOL}{\Sat/{M}}{\pSat/{v}}{!A}$ हो, या कम से कम एक $!A \in \Delta$ के लिए $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!A}$ हो।
+
+सीक्वेंट तभी और सिर्फ तभी \emph{वैलिड} है जब वह हर \iftag{FOL}{!![obl]{structure}~$\Struct M$ में}{!![obl]{valuation}~$\pAssign{v}$ पर} खरा उतरे।
+\end{defn}
+
+\begin{thm}[साउंडनेस]
+\ollabel{thm:sequent-soundness} अगर $\Log{LK}$ में $\Theta \Sequent \Xi$ निकाला जा सकता है, तो $\Theta \Sequent \Xi$ वैलिड
+है।
+\end{thm}
+
+\begin{proof}
+मान लीजिए $\pi$ सीक्वेंट $\Theta \Sequent \Xi$ का एक !!{derivation} है। हम इस पर इंडक्शन करते हैं कि~$\pi$ में नियम कुल कितनी
+बार लगे हैं; यह गिनती~$n$ है।
+
+अगर यह गिनती~$0$ है, तो $\pi$ में सिर्फ एक शुरुआती सीक्वेंट है। ज़ाहिर है कि हर शुरुआती सीक्वेंट $!A \Sequent !A$ वैलिड है,
+क्योंकि हर \iftag{FOL}{$\Struct M$}{$\pAssign{v}$} के लिए या तो $\iftag{FOL}{\Sat/{M}}{\pSat/{v}}{!A}$ होता है या $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!A}$।
+
+अगर यह गिनती~0 से ज़्यादा है, तो हम इस हिसाब से केस बाँटते हैं कि सबसे नीचे कौन-सा नियम लगा है। इंडक्शन के असंपशन से हम मान सकते
+हैं कि उस नियम के आधार वैलिड हैं, क्योंकि किसी भी आधार के !![obl]{derivation} में नियम~$n$ से कम बार लगे हैं।
+
+पहले उन नियमों को देखते हैं जिनका एक ही आधार होता है।
+\begin{enumerate}
+\item आखिरी नियम वीकनिंग है। तब $\Theta \Sequent \Xi$ या तो $!A, \Gamma
+  \Sequent \Delta$ है (अगर आखिरी नियम \LeftR{\Weakening} है) या $\Gamma \Sequent
+  \Delta, !A$ (अगर वह \RightR{\Weakening} है), और !!{derivation} इन दो में से किसी एक
+  तरह खत्म होता है:
+  \begin{prooftree}
+    \AxiomC{}
+    \Deduce$\Gamma \fCenter \Delta$
+    \RightLabel{\LeftR{\Weakening}}
+    \UnaryInf$!A, \Gamma \fCenter \Delta$
+    \DisplayProof\qquad\bottomAlignProof
+    \AxiomC{}
+    \Deduce$\Gamma \fCenter \Delta$
+    \RightLabel{\RightR{\Weakening}}
+    \UnaryInf$\Gamma \fCenter \Delta, !A$
+  \end{prooftree}
+  इंडक्शन के असंपशन से $\Gamma \Sequent \Delta$ वैलिड है, यानी हर \iftag{FOL}{!![obl]{structure}~$\Struct{M}$}{!![obl]{valuation}~$\pAssign{v}$} के लिए या तो ऐसा कोई
+  $!C \in \Gamma$ है कि $\iftag{FOL}{\Sat/{M}}{\pSat/{v}}{!C}$, या ऐसा कोई $!C \in \Delta$ है कि $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!C}$।
+  
+  अगर कम से कम एक $!C \in \Gamma$ के लिए $\iftag{FOL}{\Sat/{M}}{\pSat/{v}}{!C}$ है, तो $\Theta = !A, \Gamma$ होने से
+  $!C \in \Theta$ भी है, और इसलिए कम से कम एक $!C \in \Theta$ के लिए $\iftag{FOL}{\Sat/{M}}{\pSat/{v}}{!C}$ है। इसी तरह, अगर
+  कम से कम एक $!C \in \Delta$ के लिए $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!C}$ है, तो $!C \in \Xi$ होने से कम से कम एक $!C \in
+  \Xi$ के लिए $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!C}$ है। इसलिए $\Theta \Sequent \Xi$ वैलिड है।
+\item आखिरी नियम \LeftR{\lnot} है। तब आखिरी नियम का आधार $\Gamma \Sequent
+  \Delta, !A$ है और निष्कर्ष $\lnot !A, \Gamma \Sequent \Delta$, यानी !!{derivation}
+  यूँ खत्म होता है:
+  \begin{prooftree}
+    \AxiomC{}
+    \Deduce$\Gamma \fCenter \Delta, !A$
+    \RightLabel{\LeftR{\lnot}}
+    \UnaryInf$\lnot !A, \Gamma \fCenter \Delta$
+  \end{prooftree}
+  और $\Theta = \lnot !A, \Gamma$ है, जबकि $\Xi = \Delta$।
+
+  इंडक्शन का असंपशन हमें बताता है कि $\Gamma \Sequent \Delta, !A$ वैलिड है। यानी हर \iftag{FOL}{$\Struct{M}$}{$\pAssign{v}$} के लिए
+  इनमें से कोई एक बात सही है: (a) कम से कम एक $!C \in \Gamma$ के लिए $\iftag{FOL}{\Sat/{M}}{\pSat/{v}}{!C}$, या (b) कम से कम
+  एक $!C \in \Delta$ के लिए $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!C}$, या (c) $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!A}$। हमें दिखाना है कि $\Theta \Sequent
+  \Xi$ भी वैलिड है। मान लीजिए \iftag{FOL}{$\Struct{M}$ एक !!{structure}}{$\pAssign{v}$ एक
+  !!{valuation}} है। अगर (a) सही है, तो ऐसा कोई $!C \in \Gamma$ है कि $\iftag{FOL}{\Sat/{M}}{\pSat/{v}}{!C}$, और यह $!C
+  \in \Theta$ भी है। अगर (b) सही है, तो ऐसा कोई $!C \in \Delta$ है कि $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!C}$, और यह $!C \in
+  \Xi$ भी है। आखिर में, अगर $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!A}$ है, तो $\iftag{FOL}{\Sat/{M}}{\pSat/{v}}{\lnot !A}$। और $\lnot !A \in \Theta$ है,
+  इसलिए ऐसा कोई $!C \in \Theta$ है कि $\iftag{FOL}{\Sat/{M}}{\pSat/{v}}{!C}$। इसलिए $\Theta \Sequent \Xi$ वैलिड है।
+\item आखिरी नियम \RightR{\lnot} है: यह सवाल आपके लिए है।
+\item आखिरी नियम \LeftR{\land} है। इसके दो रूप हैं: बाईं तरफ $!A \land !B$ या तो आधार की बाईं
+  तरफ के $!A$ से निकाला गया हो सकता है, या वहाँ के $!B$ से। पहले केस में $\pi$ यूँ खत्म होता है:
+  \begin{prooftree}
+    \AxiomC{}
+    \Deduce$!A, \Gamma \fCenter \Delta$
+    \RightLabel{\LeftR{\land}}
+    \UnaryInf$!A \land !B, \Gamma \fCenter \Delta$
+  \end{prooftree}
+  और $\Theta = !A \land !B, \Gamma$ है, जबकि $\Xi = \Delta$। कोई भी \iftag{FOL}{!!{structure}~$\Struct M$}{!!{valuation}~$\pAssign{v}$} लीजिए। इंडक्शन के असंपशन
+  से $!A, \Gamma \Sequent \Delta$ वैलिड है, इसलिए इनमें से कोई एक बात सही है: (a) $\iftag{FOL}{\Sat/{M}}{\pSat/{v}}{!A}$, या (b)
+  कम से कम एक $!C \in \Gamma$ के लिए $\iftag{FOL}{\Sat/{M}}{\pSat/{v}}{!C}$, या (c)~कम से कम एक $!C \in \Delta$ के लिए
+  $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!C}$। केस (a) में $\iftag{FOL}{\Sat/{M}}{\pSat/{v}}{!A \land !B}$ है, इसलिए ऐसा कोई $!C \in \Theta$ है (वही $!A \land
+  !B$) कि $\iftag{FOL}{\Sat/{M}}{\pSat/{v}}{!C}$। केस (b) में ऐसा कोई $!C \in \Gamma$ है कि $\iftag{FOL}{\Sat/{M}}{\pSat/{v}}{!C}$, और यह $!C \in \Theta$ भी
+  है। केस (c) में ऐसा कोई $!C \in \Delta$ है कि $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!C}$, और $\Xi = \Delta$ होने से यह $!C \in
+  \Xi$ भी है। तो हर केस में $!A \land !B, \Gamma \Sequent \Delta$, यानी $\Theta \Sequent \Xi$,
+  \iftag{FOL}{$\Struct M$ में}{$\pAssign{v}$ पर} खरा उतरता है। \iftag{FOL}{$\Struct{M}$}{$\pAssign{v}$} कोई भी हो सकता था, इसलिए $\Theta \Sequent \Xi$ वैलिड है। जिस केस में $!A
+  \land !B$ को $!B$ से निकाला गया है, वह भी ऐसे ही चलता है; बस $!A$ की जगह~$!B$ रख दीजिए।
+\item आखिरी नियम \RightR{\lor} है। इसके दो रूप हैं: दाईं तरफ $!A \lor !B$ या तो आधार की दाईं
+  तरफ के $!A$ से निकाला गया हो सकता है, या वहाँ के $!B$ से। पहले केस में $\pi$ यूँ खत्म होता है:
+  \begin{prooftree}
+    \AxiomC{}
+    \Deduce$\Gamma \fCenter \Delta, !A$
+    \RightLabel{\RightR{\lor}}
+    \UnaryInf$\Gamma \fCenter \Delta, !A \lor !B$
+  \end{prooftree}
+  अब $\Theta = \Gamma$ है और $\Xi = \Delta, !A \lor !B$। कोई भी \iftag{FOL}{!!{structure}~$\Struct{M}$}{!!{valuation}~$\pAssign{v}$} लीजिए। $\Gamma \Sequent
+  \Delta, !A$ वैलिड है, इसलिए इनमें से कोई एक बात सही है: (a) $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!A}$, या (b) कम से कम एक $!C \in
+  \Gamma$ के लिए $\iftag{FOL}{\Sat/{M}}{\pSat/{v}}{!C}$, या (c)~कम से कम एक $!C \in \Delta$ के लिए $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!C}$। केस (a) में $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!A
+  \lor !B}$ है। केस (b) में ऐसा कोई $!C \in \Gamma$ है कि $\iftag{FOL}{\Sat/{M}}{\pSat/{v}}{!C}$। केस (c) में ऐसा कोई $!C \in
+  \Delta$ है कि $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!C}$। तो हर केस में $\Gamma \Sequent \Delta, !A \lor !B$, यानी $\Theta
+  \Sequent \Xi$, \iftag{FOL}{$\Struct{M}$ में}{$\pAssign{v}$ पर} खरा उतरता है। \iftag{FOL}{$\Struct{M}$}{$\pAssign{v}$} कोई भी हो सकता था, इसलिए $\Theta \Sequent \Xi$ वैलिड है।
+  जिस केस में $!A \lor !B$ को $!B$ से निकाला गया है, वह भी ऐसे ही चलता है; बस $!A$ की जगह~$!B$ रख
+  दीजिए।
+\item आखिरी नियम \RightR{\lif} है। तब $\pi$ यूँ खत्म होता है:
+  \begin{prooftree}
+    \AxiomC{}
+    \Deduce$!A, \Gamma \fCenter \Delta, !B$
+    \RightLabel{\RightR{\lif}}
+    \UnaryInf$\Gamma \fCenter \Delta, !A \lif !B$
+  \end{prooftree}
+  यहाँ भी इंडक्शन का असंपशन कहता है कि आधार वैलिड है; हमें दिखाना है कि निष्कर्ष भी वैलिड है। कोई भी \iftag{FOL}{$\Struct{M}$}{$\pAssign{v}$}
+  लीजिए। $!A, \Gamma \Sequent \Delta, !B$ वैलिड है, इसलिए इन केसों में से कम से कम एक सही है:
+  (a)~$\iftag{FOL}{\Sat/{M}}{\pSat/{v}}{!A}$, (b)~$\iftag{FOL}{\Sat{M}}{\pSat{v}}{!B}$, (c)~कम से कम एक~$~!C \in \Gamma$ के लिए $\iftag{FOL}{\Sat/{M}}{\pSat/{v}}{!C}$, या (d)~कम से
+  कम एक $!C \in \Delta$ के लिए $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!C}$। केस (a) और~(b) में $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!A \lif !B}$ है, और इसलिए ऐसा कोई
+  $!C \in \Delta, !A \lif !B$ है कि $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!C}$। केस~(c) में कम से कम एक $!C \in \Gamma$ के लिए
+  $\iftag{FOL}{\Sat/{M}}{\pSat/{v}}{!C}$ है। केस~(d) में कम से कम एक $!C \in \Delta$ के लिए $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!C}$ है। हर केस में $\Gamma
+  \Sequent \Delta, !A \lif !B$, यानी $\Theta \Sequent \Xi$, \iftag{FOL}{$\Struct{M}$ में}{$\pAssign{v}$ पर} खरा उतरता है। \iftag{FOL}{$\Struct{M}$}{$\pAssign{v}$} कोई भी हो सकता
+  था, इसलिए $\Theta \Sequent \Xi$ वैलिड है।  \iftag{FOL}{
+\item आखिरी नियम \LeftR{\lforall} है। तब ऐसा !!{formula}~$!A(x)$ और ऐसा बंद टर्म~$t$ है कि $\pi$
+  यूँ खत्म होता है:
+  \begin{prooftree}
+    \AxiomC{}
+    \Deduce$!A(t), \Gamma \fCenter \Delta$
+    \RightLabel{\LeftR{\lforall}}
+    \UnaryInf$\lforall[x][!A(x)], \Gamma \fCenter \Delta$
+  \end{prooftree}
+  हमें दिखाना है कि निष्कर्ष $\lforall[x][!A(x)], \Gamma \Sequent \Delta$ वैलिड है। कोई भी
+  !!{structure}~$\Struct M$ लीजिए। आधार $!A(t), \Gamma \Sequent \Delta$ वैलिड है, इसलिए इनमें से
+  कोई एक बात सही है: (a)~$\Sat/{M}{!A(t)}$, या (b)~कम से कम एक $!C \in \Gamma$ के लिए
+  $\Sat/{M}{!C}$, या (c)~कम से कम एक $!C \in \Delta$ के लिए $\Sat{M}{!C}$। केस~(a) देखिए।
+  \olref[syn][sem]{prop:quant-terms} कहता है कि अगर $\Sat{M}{\lforall[x][!A(x)]}$, तो
+  $\Sat{M}{!A(t)}$। लेकिन $\Sat/{M}{!A(t)}$ है, इसलिए $\Sat/{M}{\lforall[x][!A(x)]}$ है। केस
+  (b) और~(c) में भी $\lforall[x][!A(x)], \Gamma \Sequent \Delta$ स्ट्रक्चर $\Struct{M}$ में खरा
+  उतरता है। $\Struct M$ कोई भी हो सकता था, इसलिए $\lforall[x][!A(x)], \Gamma \Sequent \Delta$,
+  यानी $\Theta \Sequent \Xi$, वैलिड है।
+\item आखिरी नियम \RightR{\lexists} है: यह सवाल आपके लिए है।
+\item आखिरी नियम \RightR{\lforall} है। तब ऐसा !!{formula}~$!A(x)$ और ऐसा !!{constant}~$a$ है कि
+  $\pi$ यूँ खत्म होता है:
+  \begin{prooftree}
+    \AxiomC{}
+    \Deduce$\Gamma \fCenter \Delta, !A(a)$
+    \RightLabel{\RightR{\lforall}}
+    \UnaryInf$\Gamma \fCenter \Delta, \lforall[x][!A(x)]$
+  \end{prooftree}
+  और आइगनवेरिएबल की शर्त पूरी होती है, यानी $a$ न $!A(x)$ में आता है, न $\Gamma$ में, न $\Delta$ में।
+  इंडक्शन के असंपशन से आखिरी नियम का आधार वैलिड है। हमें दिखाना है कि निष्कर्ष भी वैलिड है, यानी किसी भी
+  !!{structure}~$\Struct M$ के लिए इनमें से कोई एक बात सही है: (a)~$\Sat{M}{\lforall[x][!A(x)]}$,
+  या (b)~कम से कम एक $!C \in \Gamma$ के लिए $\Sat/{M}{!C}$, या (c)~कम से कम एक $!C \in \Delta$
+  के लिए $\Sat{M}{!C}$।
+
+  मान लीजिए $\Struct{M}$ कोई भी !!{structure} है। अगर (b) या~(c) सही है, तो काम हो गया। तो मान लीजिए
+  दोनों में से कोई सही नहीं है: हर $!C \in \Gamma$ के लिए $\Sat{M}{!C}$ है, और हर $!C \in \Delta$
+  के लिए $\Sat/{M}{!C}$। हमें दिखाना है कि (a)~सही है, यानी $\Sat{M}{\lforall[x][!A(x)]}$।
+  \olref[syn][ass]{prop:sat-quant} से इतना दिखाना काफी है कि हर वेरिएबल असाइनमेंट~$s$ के लिए
+  $\Sat{M}{!A(x)}[s]$ है। तो कोई भी वेरिएबल असाइनमेंट $s$ लीजिए। अब वह स्ट्रक्चर~$\Struct{M'}$ देखिए
+  जो हूबहू~$\Struct{M}$ जैसा है, बस उसमें $\Assign{a}{M'} = s(x)$ है। $a$ सेट~$\Gamma$ में कहीं
+  नहीं आता, इसलिए \olref[syn][ext]{cor:extensionality-sent} से हर $!C \in \Gamma$ के लिए
+  $\Sat{M'}{!C}$ है, और हर $!C \in \Delta$ के लिए $\Sat/{M'}{!C}$। लेकिन आधार वैलिड है, इसलिए
+  $\Sat{M'}{!A(a)}$। $!A(a)$ वाक्य है, इसलिए \olref[syn][ass]{prop:sentence-sat-true} से
+  $\Sat{M'}{!A(a)}[s]$। अब $\varAssign{s}{s}{x}$ है, और $s(x) = \Value{a}{M'}[s]$ भी, क्योंकि
+  $\Struct{M'}$ को हमने ठीक इसी तरह तय किया है। इसलिए \olref[syn][ext]{prop:ext-formulas} यहाँ लागू
+  होता है, और हमें $\Sat{M'}{!A(x)}[s]$ मिलता है। $a$ फॉर्मूले~$!A(x)$ में नहीं आता, इसलिए
+  \olref[syn][ext]{prop:extensionality} से $\Sat{M}{!A(x)}[s]$। $s$ कोई भी हो सकता था, इसलिए यह
+  साबित हो गया कि हर वेरिएबल असाइनमेंट के लिए $\Sat{M}{!A(x)}[s]$ है।
+\item आखिरी नियम \LeftR{\lexists} है: यह सवाल आपके लिए है।
+}{}
+\end{enumerate}
+अब उन नियमों को देखते हैं जिनके दो आधार होते हैं।
+\begin{enumerate}
+\item आखिरी नियम कट है। तब $\pi$ यूँ खत्म होता है:
+  \begin{prooftree}
+    \AxiomC{}
+    \Deduce$\Gamma \fCenter \Delta, !A$
+    \AxiomC{}
+    \Deduce$!A, \Pi \fCenter \Lambda$
+    \RightLabel{\Cut}
+    \BinaryInf$\Gamma, \Pi \fCenter \Delta, \Lambda$
+  \end{prooftree}
+  मान लीजिए \iftag{FOL}{$\Struct{M}$ एक !!{structure}}{$\pAssign{v}$ एक !!{valuation}} है। इंडक्शन के
+  असंपशन से दोनों आधार वैलिड हैं, इसलिए दोनों \iftag{FOL}{$\Struct{M}$ में}{$\pAssign{v}$ पर} खरे उतरते हैं। अब दो केस हैं: (a)~$\iftag{FOL}{\Sat/{M}}{\pSat/{v}}{!A}$ और
+  (b)~$\iftag{FOL}{\Sat{M}}{\pSat{v}}{!A}$। केस~(a) में बायाँ आधार \iftag{FOL}{$\Struct{M}$ में}{$\pAssign{v}$ पर} तभी खरा उतर सकता है जब $\Gamma \Sequent \Delta$ वहाँ खरा
+  उतरे। लेकिन तब निष्कर्ष भी वहाँ खरा उतरता है। केस~(b) में दायाँ आधार \iftag{FOL}{$\Struct{M}$ में}{$\pAssign{v}$ पर} तभी खरा उतर सकता है जब $\Pi
+  \Sequent \Lambda$ वहाँ खरा उतरे। तो इस बार भी निष्कर्ष \iftag{FOL}{$\Struct{M}$ में}{$\pAssign{v}$ पर} खरा उतरता है।
+\item आखिरी नियम \RightR{\land} है। तब $\pi$ यूँ खत्म होता है:
+  \begin{prooftree}
+    \AxiomC{}
+    \Deduce$\Gamma \fCenter \Delta, !A$
+    \AxiomC{}
+    \Deduce$\Gamma \fCenter \Delta, !B$
+    \RightLabel{\RightR{\land}}
+    \BinaryInf$\Gamma \fCenter \Delta, !A \land !B$
+  \end{prooftree}
+  कोई भी \iftag{FOL}{!!{structure}~$\Struct M$}{!!{valuation}~$\pAssign{v}$} लीजिए। अगर $\Gamma \Sequent \Delta$ \iftag{FOL}{स्ट्रक्चर~$\Struct{M}$ में}{वैल्यूएशन~$\pAssign{v}$ पर} खरा उतरता है, तो काम हो गया। तो मान लीजिए
+  ऐसा नहीं है। इंडक्शन के असंपशन से $\Gamma \Sequent \Delta, !A$ वैलिड है, इसलिए $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!A}$। इसी तरह,
+  $\Gamma \Sequent \Delta, !B$ वैलिड है, इसलिए $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!B}$। लेकिन तब $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!A \land !B}$।
+\item आखिरी नियम \LeftR{\lor} है: यह सवाल आपके लिए है।
+\item आखिरी नियम \LeftR{\lif} है। तब $\pi$ यूँ खत्म होता है:
+  \begin{prooftree}
+    \AxiomC{}
+    \Deduce$\Gamma \fCenter \Delta, !A$
+    \AxiomC{}
+    \Deduce$!B, \Pi \fCenter \Lambda$
+    \RightLabel{\LeftR{\lif}}
+    \BinaryInf$!A \lif !B, \Gamma, \Pi \fCenter \Delta, \Lambda$
+  \end{prooftree}
+  यहाँ भी कोई \iftag{FOL}{!!{structure}~$\Struct{M}$}{!!{valuation}~$\pAssign{v}$} लीजिए, और मान लीजिए कि $\Gamma, \Pi \Sequent \Delta, \Lambda$ \iftag{FOL}{स्ट्रक्चर~$\Struct{M}$ में}{वैल्यूएशन~$\pAssign{v}$ पर} खरा नहीं उतरता।
+  हमें दिखाना है कि $\iftag{FOL}{\Sat/{M}}{\pSat/{v}}{!A \lif !B}$। जब $\Gamma, \Pi \Sequent \Delta, \Lambda$ \iftag{FOL}{स्ट्रक्चर~$\Struct{M}$ में}{वैल्यूएशन~$\pAssign{v}$ पर} खरा नहीं
+  उतरता, तब वहाँ न $\Gamma \Sequent \Delta$ खरा उतरता है, न $\Pi \Sequent \Lambda$। $\Gamma
+  \Sequent \Delta, !A$ वैलिड है, इसलिए $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!A}$। $!B, \Pi \Sequent \Lambda$ वैलिड है, इसलिए
+  $\iftag{FOL}{\Sat/{M}}{\pSat/{v}}{!B}$। लेकिन तब $\iftag{FOL}{\Sat/{M}}{\pSat/{v}}{!A \lif !B}$, और यही हमें दिखाना था।
+\end{enumerate}
+\end{proof}
+
+\tagprob{FOL}
+\begin{prob}
+\olref[fol][seq][sou]{thm:sequent-soundness} का सबूत पूरा कीजिए।
+\end{prob}
+\tagendprob
+
+\tagprob{notFOL}
+\begin{prob}
+\olref[pl][seq][sou]{thm:sequent-soundness} का सबूत पूरा कीजिए।
+\end{prob}
+\tagendprob
+
+\begin{cor}
+\ollabel{cor:weak-soundness}
+अगर $\Proves !A$, तो $!A$ \iftag{FOL}{वैलिड}{टॉटोलॉजी} है।
+\end{cor}
+
+\begin{cor}
+\ollabel{cor:entailment-soundness}
+अगर $\Gamma \Proves !A$, तो $\Gamma \Entails !A$।
+\end{cor}
+
+\begin{proof}
+अगर $\Gamma \Proves !A$ है, तो किसी फाइनाइट सबसेट $\Gamma_0 \subseteq \Gamma$ के लिए $\Gamma_0 \Sequent !A$ का एक
+!!{derivation} है। \olref{thm:sequent-soundness} से हर \iftag{FOL}{!![obl]{structure}~$\Struct{M}$ में}{!![obl]{valuation}~$\pAssign{v}$ पर} या तो कम से कम एक $!B \in \Gamma_0$ झूठ है, या $!A$ सच है।
+इसलिए अगर $\iftag{FOL}{\Sat{M}}{\pSat{v}}{\Gamma}$, तो $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!A}$ भी।
+\end{proof}
+
+\begin{cor}
+\ollabel{cor:consistency-soundness}
+अगर $\Gamma$ खरा उतर सकता है, तो वह टकराव-मुक्त है।
+\end{cor}
+
+\begin{proof}
+हम इसका कॉन्ट्रापॉज़िटिव (contrapositive) साबित करते हैं: जो टकराव-मुक्त नहीं, वह खरा भी नहीं उतर सकता। मान लीजिए $\Gamma$
+टकराव-मुक्त नहीं है। तब ऐसा कोई फाइनाइट $\Gamma_0 \subseteq \Gamma$ है कि $\Gamma_0 \Sequent \quad$ का एक !!{derivation} है। \olref{thm:sequent-soundness} से $\Gamma_0 \Sequent \quad$ वैलिड है। दूसरे शब्दों में, हर \iftag{FOL}{!![obl]{structure}~$\Struct{M}$}{!![obl]{valuation}~$\pAssign{v}$} के लिए ऐसा कोई $!C \in
+\Gamma_0$ है कि $\iftag{FOL}{\Sat/{M}}{\pSat/{v}}{!C}$, और $\Gamma_0 \subseteq \Gamma$ होने से यह $!C$ सेट~$\Gamma$ में भी है। इस तरह $\Gamma$ किसी भी
+\iftag{FOL}{$\Struct{M}$ में}{$\pAssign{v}$ पर} खरा नहीं उतरता, यानी $\Gamma$ कहीं खरा नहीं उतर सकता।
+\end{proof}
+
+\end{document}

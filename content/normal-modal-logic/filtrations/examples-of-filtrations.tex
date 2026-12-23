@@ -1,0 +1,208 @@
+% Part: normal-modal-logic
+% Chapter: filtrations
+% Section: examples-of-filtrations
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[hi-bolchal]{nml}{fil}{exf}
+
+\olsection{फिल्ट्रेशनों के उदाहरण: सबसे महीन और सबसे मोटा}
+
+अब तक हमने यह नहीं दिखाया है कि फिल्ट्रेशन होते भी हैं। लेकिन असल में तो किसी भी मॉडल $\mModel{M}$ के लिए $\Gamma$ के ज़रिए
+$\mModel{M}$ के बहुत-से फिल्ट्रेशन होते हैं। उनमें से दो को हम खास तौर पर देखेंगे: सबसे महीन और सबसे मोटा फिल्ट्रेशन। एक ही
+मॉडल के फिल्ट्रेशनों में फर्क उनके पहुँच के रिलेशन का होता है (क्योंकि $W^*$ और~$V^*$ क्या हों, यह तो \olref[fil]{defn:filtration}
+सीधे-सीधे तय कर देती है)। सबसे महीन फिल्ट्रेशन में आपस में जुड़ी दुनियाएँ जितनी कम हो सकें उतनी कम होंगी, और सबसे मोटे में जितनी ज़्यादा हो सकें उतनी ज़्यादा।
+
+\begin{defn}
+  मान लीजिए $\Gamma$ सब-फॉर्मूलों के तहत बंद है। मॉडल $\mModel{M}$ का \emph{सबसे महीन} (finest) फिल्ट्रेशन $\mModel{M^*}$ वह
+  है जिसमें $R^*$ इस तरह तय हो:
+  \[
+  R^*[u][v] \quad \text{तभी और सिर्फ तभी जब} \quad \exists u'\in [u] \;
+  \exists v' \in [v] : Ru'v'.
+  \]
+\end{defn}
+
+\begin{prop}\ollabel{prop:finest}
+  सबसे महीन फिल्ट्रेशन $\mModel{M^*}$ सचमुच फिल्ट्रेशन है।
+\end{prop}
+
+\begin{proof}
+  हमें जाँचना है कि इस तरह तय किया गया $R^*$
+  \olref[fil]{defn:filtration}\olref[fil]{defn:filtration-R} को पूरा करता है। तीनों शर्तें हम बारी-बारी से देखते हैं।
+
+  अगर $Ruv$, तो $R^*[u][v]$ भी है, क्योंकि $u \in [u]$ और $v \in [v]$। इसलिए \olref[fil]{defn:filtration-R1} पूरी होती है।
+
+  \iftag{prvBox}{\iftag{probBox}{\olref[fil]{defn:filtration-R2} की जाँच हम आप पर छोड़ते हैं।}{\olref[fil]{defn:filtration-R2} के
+        लिए मान लीजिए कि $\Box!A \in \Gamma$,
+        $R^*[u][v]$, और $\mSat{M}{\Box!A}[u]$। $R^*$ की परिभाषा
+        से, ऐसे $u' \equiv u$ और $v' \equiv v$ हैं कि
+        $Ru'v'$। $u$ और $u'$ सेट $\Gamma$ पर एकमत हैं, इसलिए
+        $\mSat{M}{\Box!A}[u']$ भी है, और इससे $\mSat{M}{!A}[v']$ मिलता है। $\Gamma$
+        सब-!![obl]{formula}s के तहत बंद है, इसलिए $v$ और $v'$ फॉर्मूले
+        $!A$ पर एकमत हैं। तो $\mSat{M}{!A}[v]$, और यही हमें चाहिए था।}}{}
+
+  \iftag{prvDiamond}{\iftag{probDiamond}{\olref[fil]{defn:filtration-R3} की जाँच भी
+      आप खुद कीजिए।}{\olref[fil]{defn:filtration-R3} को
+        जाँचने के लिए मान लीजिए कि $\Diamond!A \in
+        \Gamma$, $R^*[u][v]$, और $\mSat{M}{!A}[v]$। $R^*$ की परिभाषा
+        से, ऐसे $u' \equiv u$ और $v' \equiv v$ हैं कि
+        $Ru'v'$। $v$ और $v'$ सेट~$\Gamma$ पर एकमत हैं, और $\Gamma$
+        सब-!![obl]{formula}s के तहत बंद है, इसलिए $\mSat{M}{!A}[v']$ भी है, और
+        इससे $\mSat{M}{\Diamond !A}[u']$ मिलता है। $u$ और $u'$ भी
+        सेट $\Gamma$ पर एकमत हैं, इसलिए $\mSat{M}{\Diamond !A}[u]$।}}{}
+\end{proof}
+
+\begin{probtag}{probBox,probDiamond}
+  \olref[nml][fil][exf]{prop:finest} का सबूत पूरा कीजिए।
+\end{probtag}
+
+\begin{defn}
+  मान लीजिए $\Gamma$ सब-फॉर्मूलों के तहत बंद है। मॉडल~$\mModel{M}$ का \emph{सबसे मोटा} (coarsest)
+  फिल्ट्रेशन~$\mModel{M^*}$ वह है जिसमें $R^*[u][v]$ तभी और सिर्फ तभी हो जब
+  \iftag{notprvBox,notprvDiamond}{यह शर्त पूरी हो:}{ये \emph{दोनों} शर्तें पूरी हों:}
+  \begin{tagenumerate}{prvBox,prvDiamond}
+  \tagitem{prvBox}{\ollabel{defn:coarsest-Box}अगर $\Box!A \in \Gamma$
+    और $\mSat{M}{\Box!A}[u]$, तो
+    $\mSat{M}{!A}[v]$\iftag{prvDiamond}{;}{।}}{}
+  \tagitem{prvDiamond}{\ollabel{defn:coarsest-Diamond}अगर $\Diamond!A
+    \in \Gamma$ और $\mSat{M}{!A}[v]$, तो
+    $\mSat{M}{\Diamond!A}[u]$।}{}
+  \end{tagenumerate}
+\end{defn}
+
+\begin{prop}
+  सबसे मोटा फिल्ट्रेशन $\mModel{M^*}$ सचमुच फिल्ट्रेशन है।
+\end{prop}
+
+\begin{proof}
+  $R^*$ की परिभाषा को देखते हुए बस एक शर्त जाँचनी बाकी है: अगर $Ruv$, तो $R^*[u][v]$। तो मान लीजिए
+  $Ruv$ है। \iftag{prvBox}{मान लीजिए $\Box!A \in \Gamma$ और
+    $\mSat{M}{\Box!A}[u]$। ज़ाहिर है, तब $\mSat{M}{!A}[v]$ है\iftag{prvDiamond}{, और
+      \olref{defn:coarsest-Box} पूरी
+      होती है। }{।}}{}\iftag{prvDiamond}{मान लीजिए $\Diamond!A \in
+    \Gamma$ और $\mSat{M}{!A}[v]$। तब $\mSat{M}{\Diamond!A}[u]$ है,
+    क्योंकि~$Ruv$\iftag{prvBox}{, और \olref{defn:coarsest-Diamond}
+      पूरी होती है}{}।}{}
+\end{proof}
+
+\begin{ex}
+  मान लीजिए $W = \PosInt$, $Rnm$ तभी और सिर्फ तभी जब $m = n + 1$, और $V(p) = \Setabs{2n}{n \in
+    \Nat}$। मॉडल $\mModel{M} = \tuple{W, R, V}$ का चित्र
+  \olref{fig:ex-filtration} में है। दुनियाएँ $1$, $2$ वगैरह हैं; हर दुनिया से ठीक एक ही दूसरी दुनिया तक पहुँच है, यानी
+  ठीक अगले नंबर तक, और $p$ सारे सम नंबरों पर सच है और सिर्फ उन्हीं पर।
+
+  \begin{figure}
+    \centering
+    \begin{tikzpicture}[modal]
+      \node[world] (1) [label=below:\mFalse{p}] {$1$};
+      \node[world] (2) [label=below:\mTrue{p}, right=of 1] {$2$};
+      \node[world] (3) [label=below:\mFalse{p}, right=of 2] {$3$};
+      \node[world] (4) [label=below:\mTrue{p}, right=of 3] {$4$};
+      \node[phantom] (5) [right=of 4] {};
+      \draw[->] (1) to (2);
+      \draw[->] (2) to (3);
+      \draw[->] (3) to (4);
+      \draw[dotted] (4) to (5);
+    \end{tikzpicture}
+
+    \begin{tikzpicture}[modal]
+      \node[world] (1) [label=below:\mFalse{p}] {$[1]$};
+      \node[world] (2) [label=below:\mTrue{p}, right=of 1] {$[2]$};
+      \draw[->,bend left] (1) to (2);
+      \draw[->,bend left] (2) to (1);
+      
+      \node[world] (3) [label=below:\mFalse{p},right=of 2] {$[1]$};
+      \node[world] (4) [label=below:\mTrue{p}, right=of 3] {$[2]$};
+      \draw[->,bend left] (3) to (4);
+      \draw[->,bend left] (4) to (3);
+      \draw[->,reflexive above] (4) to (4);
+    \end{tikzpicture}
+    \caption{एक अनंत मॉडल और उसके फिल्ट्रेशन।}
+    \ollabel{fig:ex-filtration}
+  \end{figure}
+
+  अब मान लीजिए $\Gamma$ फॉर्मूले~$\Box p \lif p$ के सब-!![obl]{formula}s का सेट है,
+  यानी $\{p, \Box p, \Box p \lif p\}$। $p$ सारे सम नंबरों पर सच है और सिर्फ उन्हीं पर, और $\Box p$ सारे विषम नंबरों पर
+  और सिर्फ उन्हीं पर। इसलिए $\Box p \lif p$ सारे सम नंबरों पर सच है और सिर्फ उन्हीं पर। दूसरे शब्दों में, हर विषम नंबर पर
+  $\Box p$ सच है, लेकिन $p$ और~$\Box
+  p \lif p$ झूठ; और हर सम नंबर पर $p$ और $\Box p \lif p$
+  सच हैं, लेकिन $\Box p$ झूठ। तो $W^* = \{ [1], [2] \}$, जहाँ $[1] =
+  \{1, 3, 5, \dots\}$ और $[2] = \{2, 4, 6, \dots\}$। $2 \in
+  V(p)$ है, इसलिए $[2] \in V^*(p)$; $1 \notin V(p)$ है, इसलिए $[1] \notin
+  V^*(p)$। तो $V^*(p) = \{[2]\}$।
+
+  $W^*$ पर बने हर फिल्ट्रेशन के पहुँच के रिलेशन में $\tuple{[1], [2]}, \tuple{[2],[1]}$ तो होने ही चाहिए: $R12$ है, इसलिए
+  \olref[fil]{defn:filtration}\olref[fil]{defn:filtration-R1} से $R^*[1][2]$ होना ही है, और
+  $R23$ है, इसलिए $R^*[2][3]$ होना ही है, और $[3]=[1]$। जोड़ा $\tuple{[1],[1]}$ उसमें नहीं हो सकता: अगर होता, तो
+  $R^*[1][1]$ होता और $\mSat{M}{\Box p}[1]$ भी, लेकिन $\mSat/{M}{p}[1]$, और यह
+  \olref[fil]{defn:filtration-R2} से टकराता है। $R^*[2][2]$ हो, इसकी कोई मजबूरी नहीं है, और न हो, इसकी भी नहीं। तो
+  $\mModel{M}$ के दो फिल्ट्रेशन हो सकते हैं, पहुँच के इन दो रिलेशनों के हिसाब से:
+  \[
+  \{\tuple{[1],[2]}, \tuple{[2],[1]}\} \text{ और }
+  \{\tuple{[1],[2]}, \tuple{[2],[1]}, \tuple{[2],[2]}\}.
+  \]
+  दोनों ही हालतों में, दुनिया~$[1]$ में $p$ और $\Box p \lif p$ झूठ हैं और $\Box p$ सच; और दुनिया~$[2]$ में $p$ और
+  $\Box p \lif p$ सच हैं और $\Box p$ झूठ।
+\end{ex}
+
+
+\begin{prob}
+  यह मॉडल $\mModel{M} = \tuple{W, R, V}$ लीजिए: $W
+  = \Setabs{0\sigma}{\sigma \in \Bin^*}$, यानी $0$ और~$1$ के उन सीक्वेंसों का सेट जो~$0$ से शुरू होते हैं; $R\sigma\sigma'$
+  तभी और सिर्फ तभी जब $\sigma' =
+  \sigma 0$ या $\sigma' = \sigma 1$; और $V(p) = \Setabs{\sigma
+    0}{\sigma \in \Bin^*}$ और $V(q) = \Setabs{\sigma 1}{\sigma \in
+    \Bin^* \setminus \{1\}}$। चित्र में वह ऐसा दिखता है:
+  \begin{center}
+    \begin{tikzpicture}[modal,
+        node distance=2cm
+      ]
+
+      \node[world] (0) [label={below:\mTrue{p}\\\mFalse{q}},font=\tiny] {$0$};
+      \node[world] (00) [label={below:\mTrue{p}\\\mFalse{q}},
+        above right=of 0,font=\tiny] {$00$};
+      \node[world] (000) [label={below:\mTrue{p}\\\mFalse{q}},
+        right=of 00, yshift=.8cm, font=\tiny] {$000$};
+      \node[phantom] (0000) [right=of 000, yshift=.5cm] {};
+      \node[phantom] (0001) [right=of 000, yshift=-.5cm] {};
+      \node[world] (001) [label={below:\mFalse{p}\\\mTrue{q}},
+        right=of 00, yshift=-.8cm, font=\tiny] {$001$};
+      \node[phantom](0010) [right=of 001, yshift=.5cm] {};
+      \node[phantom](0011) [right=of 001, yshift=-.5cm] {};
+      \node[world] (01) [label={below:\mFalse{p}\\\mTrue{q}},
+        below right=of 0,font=\tiny] {$01$};
+      \node[world] (010) [label={below:\mTrue{p}\\\mFalse{q}},
+        right=of 01, yshift=.8cm,font=\tiny] {$010$};
+      \node[phantom] (0100) [right=of 010, yshift=.5cm] {};
+      \node[phantom] (0101) [right=of 010, yshift=-.5cm] {};
+      \node[world] (011) [label={below:\mFalse{p}\\\mTrue{q}},
+        right=of 01, yshift=-.8cm,font=\tiny] {$011$};
+      \node[phantom] (0110) [right=of 011, yshift=.5cm] {};
+      \node[phantom] (0111) [right=of 011, yshift=-.5cm] {};
+
+      \draw[->] (0) to (00);
+      \draw[->] (0) to (01);
+      \draw[->] (00) to (000);
+      \draw[dotted] (000) to (0000);
+      \draw[dotted] (000) to (0001);
+      \draw[->] (00) to (001);
+      \draw[dotted] (001) to (0010);
+      \draw[dotted] (001) to (0011);
+      \draw[->] (01) to (010);
+      \draw[dotted] (010) to (0100);
+      \draw[dotted] (010) to (0101);
+      \draw[->] (01) to (011);
+      \draw[dotted] (011) to (0110);
+      \draw[dotted] (011) to (0111);
+    \end{tikzpicture}
+  \end{center}
+  हर~$w$ के लिए $\mSat/{M}{\Box(p \lor q) \lif (\Box p \lor \Box q)}[w]$ है।
+
+  मान लीजिए $\Gamma$ फॉर्मूले~$\Box(p \lor q) \lif
+  (\Box p \lor \Box q)$ के सब-!![obl]{formula}s का सेट है। $W^*$ और~$V^*$ क्या हैं? $\mModel{M}$ के सबसे महीन फिल्ट्रेशन
+  का पहुँच का रिलेशन क्या है? और सबसे मोटे का?
+\end{prob}
+
+\end{document}

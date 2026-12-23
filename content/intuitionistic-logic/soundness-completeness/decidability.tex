@@ -1,0 +1,41 @@
+% part: intuitionistic-logic
+% chapter: soundness-completeness
+% section: decidability
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[hi-bolchal]{int}{sc}{dec}
+
+\olsection{इंट्यूशनिस्टिक लॉजिक डिसाइडेबल है}
+गौर कीजिए कि कंप्लीटनेस थ्योरम का सबूत हमें हर $\Gamma \Proves/ !A$ के लिए अनंत दुनियाओं वाला एक मॉडल देता है, और वह मॉडल इस बात
+का गवाह है कि $\Gamma \Entails/ !A$। नीचे की थ्योरम दिखाती है कि $\Entails !A$ साबित करने के लिए इतना काफी है: सारे फाइनाइट
+मॉडलों के लिए (यानी उन मॉडलों के लिए जिनमें दुनियाओं का सेट फाइनाइट है) $\mSat{M}{!A}$ साबित कर दिया जाए।
+
+\begin{thm}\ollabel{thm:decidability}
+  अगर $\Entails/ !A$, तो ऐसा कोई फाइनाइट मॉडल है जिसमें $\mSat/{M'}{!A}$।
+\end{thm}
+
+\begin{proof}
+  मान लीजिए $\mModel{M}=\tuple{W, R, V}$ ऐसा मॉडल है कि $\mSat/{M}{!A}$, और $P$ उन !![obl]{propositional variable}s का सेट है
+  जो~$!A$ में आते हैं। अब $\mModel{M'}=\tuple{W', R', V'}$ को ऐसे तय कीजिए: $W' = \Setabs{[w]}{w \in W}$, जहाँ
+  $[w] = \Setabs{p \in P}{w \in V(p)}$; $R'$ सबसेट वाला रिलेशन है; और $V'(p)=\Setabs{[w]}{p \in [w]}$। इतना तो साफ ही है कि $W'$ एक फाइनाइट सेट है और $\mModel{M'}$ एक !!{relational model}।
+
+  $!A$ पर इंडक्शन से दिखाया जा सकता है कि हर ऐसे !![obl]{formula} $!A$ के लिए जिसमें सिर्फ~$P$ के !!{propositional variable}s
+  हों,
+  \[
+    \mSat{M}{!A}[w] \text{ तभी और सिर्फ तभी जब } \mSat{M'}{!A}[{[w]}]
+  \]
+  इसका सबूत हम पढ़ने वाले पर छोड़ते हैं।
+\end{proof}
+
+\begin{prob}
+\olref[int][sc][dec]{thm:decidability} का सबूत पूरा कीजिए। इसके लिए दिखाइए कि हर ऐसे !![obl]{formula}~$!A$ के लिए जिसमें सिर्फ~$P$
+के प्रपोज़िशनल वेरिएबल हों, $\mSat{M,w}{!A}$ तभी और सिर्फ तभी जब $\mSat{M',[w]}{!A}$।
+\end{prob}
+
+\olref{thm:decidability} से यह मिलता है कि ऐसा एल्गोरिदम है जो तय कर दे कि~$\Entails !A$ है या नहीं।
+
+
+\end{document}

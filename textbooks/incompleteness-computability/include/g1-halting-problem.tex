@@ -1,0 +1,102 @@
+% Part: incompleteness
+% Chapter: computability-incompleteness
+% Section: g1-halting-problem
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[hi-bolchal]{inc}{cpi}{hal}
+\olsection{रुकने के सवाल से इनकंप्लीटनेस तक}
+
+\begin{thm}\ollabel{thm:undecidable}
+अगर $\Th{T}$ ऐसी $\omega$-टकराव-मुक्त थ्योरी है जो सारे प्रिमिटिव रिकर्सिव रिलेशनों को दर्शाती है, तो $\Th{T}$~अनडिसाइडेबल है।
+\end{thm}
+
+\begin{proof}
+  $\Th{T}$ सारे प्रिमिटिव रिकर्सिव फंक्शनों को दर्शाती है, इसलिए खास तौर पर क्लेनी के प्रेडिकेट $T$ को भी दर्शाती है। यानी ऐसा एक
+  !!{formula}~$!T(e, x, s)$ है कि:
+  \begin{enumerate}
+    \item\ollabel{case:def} अगर $\cfind{e}(n) \fdefined$, तो ऐसा कोई~$k \in \Nat$ है कि $\Th{T} \Proves !T(\num{e}, \num{n},
+    \num{k})$, और
+    \item\ollabel{case:undef} अगर $\cfind{e}(n) \fundefined$, तो हर $k \in \Nat$ के लिए $\Th{T} \Proves \lnot !T(\num{e},
+    \num{n}, \num{k})$।
+  \end{enumerate}
+  हम दिखाएँगे कि अगर थ्योरी $\Th{T}$ में $\omega$-टकराव न हो और वह सारे प्रिमिटिव रिकर्सिव रिलेशनों को दर्शाए, तो (उसके डिसाइडेबल होने पर) हम सेट $K =
+  \Setabs{e}{\cfind{e}(e) \fdefined}$ का फैसला कर पाते, यानी ``खुद पर रुकने के सवाल'' का।
+
+  $\Th{T}$ थ्योरी है, इसलिए उसका हर लॉजिकल नतीजा उसी में है। खास तौर पर, अगर $\Th{T} \Proves !T(\num{e}, \num{e}, \num{k})$, तो
+  $\Th{T} \Proves \lexists[z][!T(\num{e}, \num{e}, z)]$ भी। इसे~\olref{case:def} के साथ रखें, तो मतलब यह है कि अगर $\cfind{e}(e)
+  \fdefined$, तो $\Th{T} \Proves \lexists[z][!T(\num{e}, \num{e}, z)]$। दूसरी तरफ, $\Th{T}$ में $\omega$-टकराव नहीं है, इसलिए ये दोनों
+  बातें एक साथ नहीं हो सकतीं: हर $k \in \Nat$ के लिए $\Th{T} \Proves \lnot !T(\num{e}, \num{e}, \num{k})$, और साथ में $\Th{T}
+  \Proves \lexists[z][!T(\num{e}, \num{e}, z)]$। तो \olref{case:undef} से, अगर $\cfind{e}(e) \fundefined$, तो $\Th{T} \Proves/
+  \lexists[z][!T(\num{e}, \num{n}, z)]$। दोनों को मिलाकर: $\cfind{e}(e) \fdefined$ तभी और सिर्फ तभी जब $\Th{T} \Proves
+  \lexists[z][!T(\num{e}, \num{n}, z)]$।
+
+  अगर $\Th{T}$ डिसाइडेबल होती, तो $\cfind{e}(e)$ की वैल्यू है या नहीं, यानी $e \in K$ है या नहीं, इसका जवाब हम यह फैसला करके दे देते कि
+  $\Th{T} \Proves \lexists[z][!T(\num{e}, \num{e}, z)]$ है या नहीं। लेकिन $K$ अनडिसाइडेबल है (\olref[cmp][thy][ncp]{thm:K})।
+\end{proof}
+
+\begin{thm}
+  \ollabel{thm:complete-decidable}
+  अगर\/ $\Th{T}$ ऐसी !!{c.e.} थ्योरी है जो !!{complete} और टकराव-मुक्त भी है, तो $\Th{T}$ डिसाइडेबल है।
+\end{thm}
+
+\begin{proof}
+  पहले सीधी-सादी बोली में। !!{c.e.} थ्योरी की सारी थ्योरमों की लिस्ट हम हिसाब लगाकर बना सकते हैं। कोई $!A$ दिया हो, तो $\Th{T} \Proves !A$ है या
+  नहीं, इसका फैसला करने के लिए सारी थ्योरमों की इस लिस्ट में खोजते जाइए, जब तक या तो $!A$ न मिल जाए या~$\lnot !A$। $\Th{T}$ !!{complete} है,
+  इसलिए कभी न कभी ऐसा होगा ही। लिस्ट में $!A$ दिख जाए, तो हम जान गए कि $\Th{T} \Proves !A$। थ्योरी टकराव-मुक्त है, इसलिए $!A$ और $\lnot !A$ में
+  से कोई एक ही थ्योरम है। तो लिस्ट में $\lnot !A$ दिख जाए, तो हम जान गए कि $\Th{T} \Proves/ !A$।
+
+  अब ज़्यादा फॉर्मल ढंग से। $\Th{T}$ कंप्लीट है, टकराव-मुक्त है, और एक कंप्यूटेबल फंक्शन~$f$ उसकी लिस्ट बनाता है। इसलिए $\Th{T}$ की थ्योरमों के ग्योडेल
+  नंबरों के सेट का कॉम्प्लिमेंट यह है:
+  \[\Complement{\Gn{\Th{T}}} = \Setabs{n}{\lexists[k][(\lnot
+  \fn{Sent}(n) \lor (\Gn{\lnot} \concat f(k)) = n)]},\] ($\Gn{!A} \in \Nat \setminus \Gn{\Th{T}}$ तभी और सिर्फ तभी जब $!A$ या तो वाक्य ही न हो, या उसका नेगेशन~$\Th{T}$ की थ्योरम हो।)
+  \olref[cmp][thy][eqc]{thm:exists-char} से $\Complement{\Gn{\Th{T}}}$ !!{c.e.} है, और इसलिए \olref[cmp][thy][cmp]{thm:ce-comp}
+  से $\Th{T}$ डिसाइडेबल है।
+\end{proof}
+
+\begin{cor}
+  अगर\/ $\Th{T}$ ऐसी थ्योरी है जो $\omega$-टकराव-मुक्त और !!{c.e.} है, और सारे प्रिमिटिव रिकर्सिव रिलेशनों को दर्शाती है, तो वह इनकंप्लीट है।
+\end{cor}
+
+\begin{proof}
+  मान लीजिए $\Th{T}$ कंप्लीट है। $\omega$-टकराव-मुक्त थ्योरियाँ टकराव-मुक्त होती हैं, इसलिए $\Th{T}$ टकराव-मुक्त है, और
+  \olref{thm:complete-decidable} से डिसाइडेबल है। यह \olref{thm:undecidable} से टकराता है।
+\end{proof}
+
+ग्योडेल की पहली इनकंप्लीटनेस थ्योरम का यह सबूत ऐसे किसी वाक्य का उदाहरण नहीं देता जिसका फैसला न हो सके। फिक्स्ड-पॉइंट लेमा वाला सबूत
+देता है (देखिए \olref[inc][inp][1in]{sec})।
+
+\begin{thm}\ollabel{thm:g1} मान लीजिए $\Th{T}$ ऐसी $\omega$-टकराव-मुक्त !!{c.e.} थ्योरी है जो सारे प्रिमिटिव रिकर्सिव रिलेशनों को दर्शाती है।
+  तब ऐसा एक !!{sentence}~$G$ है कि $\Th{T} \Proves/ G$ और $\Th{T} \Proves/ \lnot G$। और\/~$\Th{T}$ की कंप्यूटेबल लिस्ट से
+  $G$~को साफ-साफ बताया भी जा सकता है।
+\end{thm}
+
+\begin{proof}
+  मान लीजिए $f$ थ्योरी~$\Th{T}$ की कंप्यूटेबल लिस्ट है। वह फंक्शन~$g(e)$ देखिए जो~$f$ के सहारे $\lnot\lexists[z][!T(\num{e}, \num{e}, z)]$ के
+  डेरिवेशन की खोज करता है: खोज कामयाब हो तो $0$ लौटाता है, और न हो तो उसकी कोई वैल्यू नहीं होती। मान लीजिए $k$ फंक्शन~$g$ का इंडेक्स है, यानी
+  $g = \cfind{k}$। तब $g$ की परिभाषा से $g(e) \fdefined$ तभी और सिर्फ तभी जब $\Th{T} \Proves \lnot\lexists[z][!T(\num{e}, \num{e},
+  z)]$। इसलिए $T(k, e, m)$ वाला कोई $m$ तभी और सिर्फ तभी होता है जब $\Th{T} \Proves \lnot\lexists[z][!T(\num{e}, \num{e}, z)]$। अब $e
+  = k$ लें, तो हमें मिलता है: $T(k, k, m)$ वाला कोई $m$ तभी और सिर्फ तभी होता है जब $\Th{T} \Proves \lnot\lexists[z][!T(\num{k}, \num{k},
+  z)]$।
+
+  मान लीजिए $g(k) \fdefined$, यानी $\cfind{k}(k) \fdefined$, यानी किसी $m$ के लिए $T(k, k, m)$ सही है। तब ऊपर की बात से $\Th{T} \Proves
+  \lnot\lexists[z][!T(\num{k}, \num{k}, z)]$। दूसरी तरफ, $\Th{T}$ प्रेडिकेट~$T$ को दर्शाती है, इसलिए $\Th{T} \Proves !T(\num{k},
+  \num{k}, \num{m})$, और इसलिए $\Th{T} \Proves \lexists[z][!T(\num{k}, \num{k}, z)]$ भी। यह इससे टकराता है कि~$\Th{T}$ टकराव-मुक्त है। तो
+  नतीजा यह कि $g(k) \fundefined$, यानी $\Th{T} \Proves/ \lnot\lexists[z][!T(\num{k}, \num{k}, z)]$।
+
+  $g(k) \fundefined$ है, इसलिए $T(k, k, m)$ किसी भी~$m$ के लिए सही नहीं है। $\Th{T}$ प्रेडिकेट~$T$ को दर्शाती है, इसलिए हर~$m$ के लिए $\Th{T}
+  \Proves \lnot !T(\num{k}, \num{k}, \num{m})$। $\Th{T}$ में $\omega$-टकराव नहीं है, इसलिए $\Th{T} \Proves/
+  \lexists[z][!T(\num{k}, \num{k}, z)]$।
+
+  हमने दिखा दिया कि वाक्य $G$ हम $\lnot\lexists[z][!T(\num{k}, \num{k}, z)]$ को मान सकते हैं। अगर हमारे पास~$g$ का साफ-साफ ब्योरा है, तो~$g$ का
+  इंडेक्स~$k$ हम पता कर सकते हैं। साथ में~$T$ का साफ-साफ ब्योरा हो, और इस बात का ऐसा सबूत भी जो तरीका बता दे कि~$\Th{T}$ में~$T$ को
+  !!{formula}~$!T$ से दर्शाया जा सकता है, तो~$\Th{T}$ की कंप्यूटेबल लिस्ट से $G$ को तय तरीके से ढूँढा जा सकता है।
+\end{proof}
+
+याद कीजिए कि $\lexists[z][!T(\num{e}, \num{k}, z)]$ ``कहता है'' कि $\cfind{e}(k)\fdefined$। इसलिए $\lexists[z][!T(\num{k},
+\num{k}, z)]$ ``कहता है'' कि $g(k) = \cfind{k}(k)\fdefined$, यानी $g$ खुद पर रुकता है। तो दूसरे शब्दों में, $g$ थ्योरी~$\Th{T}$ में उस
+फॉर्मूले के डेरिवेशन की खोज करता है जो कहता है ``$g$ खुद पर नहीं रुकता''; ऐसा डेरिवेशन हो तो वह रुक जाता है, और न हो तो नहीं रुकता। 
+
+\end{document}

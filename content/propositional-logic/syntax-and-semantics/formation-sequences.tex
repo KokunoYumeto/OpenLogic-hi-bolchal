@@ -1,0 +1,122 @@
+% Part: propositional-logic
+% Chapter: syntax-and-semantics
+% Section: formation-sequences
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[hi-bolchal]{pl}{syn}{fseq}
+
+\olsection{फॉर्मूले के बनने का सीक्वेंस}
+
+!![obl]{formula}s को इंडक्शन वाली परिभाषा से तय करना, और उसी से मेल खाता यह तरीका कि !![obl]{formula}s के गुण भी
+इंडक्शन से साबित किए जाएँ: यह सुंदर भी है और इसमें मेहनत भी कम लगती है। लेकिन कभी-कभी !![obl]{formula}s का बनना नीचे
+से ऊपर की ओर, कदम-दर-कदम देखना भी काम आता है। यहाँ हम यही करेंगे, और इसके लिए \emph{बनने का सीक्वेंस} (formation
+sequence) लेंगे।
+
+\begin{defn}[फॉर्मूलों के बनने का सीक्वेंस]
+\ollabel{defn:fseq-frm}
+भाषा~$\Lang L_0$ के सिंबलों से बनी स्ट्रिंगों का एक फाइनाइट सीक्वेंस $\tuple{!A_0,\dotsc,!A_n}$ लीजिए। यह $!A$ के
+\emph{बनने का सीक्वेंस} है, अगर $!A \ident !A_n$ हो, और हर $i \leq n$ के लिए या तो $!A_i$ एटॉमिक फॉर्मूला हो, या
+ऐसे $j,k < i$ हों जिनके लिए इनमें से कोई एक बात सही हो:
+\begin{enumerate}
+    \tagitem{prvNot}{$!A_i \ident \lnot !A_j$।}{}
+    \tagitem{prvAnd}{$!A_i \ident (!A_j \land !A_k)$।}{}
+    \tagitem{prvOr}{$!A_i \ident (!A_j \lor !A_k)$।}{}
+    \tagitem{prvIf}{$!A_i \ident (!A_j \lif !A_k)$।}{}
+    \tagitem{prvIff}{$!A_i \ident (!A_j \liff !A_k)$।}{}
+\end{enumerate}
+\end{defn}
+
+\begin{ex}
+यह सीक्वेंस
+\[
+\tuple{
+    \Obj p_0,
+    \Obj p_1,
+    (\Obj p_1 \land \Obj p_0),
+    \lnot (\Obj p_1 \land \Obj p_0)
+}
+\]
+फॉर्मूले $\lnot (\Obj p_1 \land \Obj p_0)$ के बनने का सीक्वेंस है, और यह भी:
+\[
+\tuple{
+    \Obj p_0,
+    \Obj p_1,
+    \Obj p_0,
+    (\Obj p_1 \land \Obj p_0),
+    (\Obj p_0 \lif \Obj p_1),
+    \lnot (\Obj p_1 \land \Obj p_0)
+}.
+\]
+दूसरे उदाहरण से दिखता है कि बनने के सीक्वेंस में `कचरा' भी हो सकता है: ऐसे फॉर्मूले जो फालतू हैं या जिनकी बनाने में कोई ज़रूरत नहीं पड़ती।
+\end{ex}
+
+\begin{prop}
+\ollabel{prop:formed}
+$\Frm[L_0]$ के हर !![obl]{formula}~$!A$ के बनने का कोई सीक्वेंस होता है।
+\end{prop}
+
+\begin{proof}
+मान लीजिए $!A$ एटॉमिक है। तब सीक्वेंस~$\tuple{!A}$ ही~$!A$ के बनने का सीक्वेंस है।
+अब मान लीजिए कि $!B$ के बनने का सीक्वेंस $\tuple{!B_0,\dotsc,!B_n}$ है, और~$!C$ के बनने का सीक्वेंस
+$\tuple{!C_0,\dotsc,!C_m}$।
+\begin{enumerate}
+  \tagitem{prvNot}{अगर $!A \ident \lnot !B$,
+      तो~$!A$ के बनने का सीक्वेंस यह है: $\tuple{!B_0,\dotsc,!B_n,\lnot !B_n}$।}{}
+  \tagitem{prvAnd}{अगर $!A \ident (!B \land !C)$,
+      तो~$!A$ के बनने का सीक्वेंस यह है: $\tuple{!B_0,\dotsc,!B_n,!C_0,\dotsc,!C_m,(!B_n \land !C_m)}$।}{}
+  \tagitem{prvOr}{अगर $!A \ident (!B \lor !C)$,
+      तो~$!A$ के बनने का सीक्वेंस यह है: $\tuple{!B_0,\dotsc,!B_n,!C_0,\dotsc,!C_m,(!B_n \lor !C_m)}$।}{}
+  \tagitem{prvIf}{अगर $!A \ident (!B \lif !C)$,
+      तो~$!A$ के बनने का सीक्वेंस यह है: $\tuple{!B_0,\dotsc,!B_n,!C_0,\dotsc,!C_m,(!B_n \lif !C_m)}$।}{}
+  \tagitem{prvIff}{अगर $!A \ident (!B \liff !C)$,
+      तो~$!A$ के बनने का सीक्वेंस यह है: $\tuple{!B_0,\dotsc,!B_n,!C_0,\dotsc,!C_m,(!B_n \liff !C_m)}$।}{}
+\end{enumerate}
+इसलिए !![obl]{formula}s पर इंडक्शन के नियम से हर !![obl]{formula} के बनने का कोई सीक्वेंस होता है।
+\end{proof}
+
+यही बात हम उल्टी दिशा में भी साबित कर सकते हैं। यह ज़रूरी है, क्योंकि इससे पता चलता है कि फॉर्मूलों को तय करने के हमारे दोनों
+तरीके बराबर के हैं: दोनों से बिल्कुल एक ही फॉर्मूले मिलते हैं। इसका यह मतलब भी है कि फॉर्मूलों के बारे में थ्योरम हम बनने के
+सीक्वेंस की लंबाई पर सीधे-सादे इंडक्शन से साबित कर सकते हैं।
+
+\begin{lem}
+\ollabel{lem:fseq-init}
+मान लीजिए कि $\tuple{!A_0,\dotsc,!A_n}$ फॉर्मूले~$!A_n$ के बनने का सीक्वेंस है, और $k \leq n$। तब
+$\tuple{!A_0,\dotsc,!A_k}$ फॉर्मूले~$!A_k$ के बनने का सीक्वेंस है।
+\end{lem}
+
+\begin{proof}
+यह सवाल आपके लिए है।
+\end{proof}
+
+\begin{thm}
+\ollabel{thm:fseq-frm-equiv}
+$\Frm[L_0]$ उन सारी स्ट्रिंगों का सेट है जो भाषा~$\Lang L_0$ के सिंबलों से बनी हों और जिनके बनने का कोई सीक्वेंस हो।
+\end{thm}
+
+\begin{proof}
+मान लीजिए $F$ उन सारी स्ट्रिंगों का सेट है जो भाषा~$\Lang L_0$ के सिंबलों से बनी हों और जिनके बनने का कोई सीक्वेंस
+हो। \olref[pl][syn][fseq]{prop:formed} में हम देख चुके हैं कि $\Frm[L_0] \subseteq F$। तो अब दूसरी दिशा साबित करते हैं।
+
+मान लीजिए $!A$ के बनने का सीक्वेंस $\tuple{!A_0,\dotsc,!A_n}$ है। हम~$n$ पर स्ट्रॉन्ग इंडक्शन (strong induction) से
+साबित करेंगे कि $!A \in \Frm[L_0]$। हमारा इंडक्शन का असंपशन यह है: सिंबलों की जिस स्ट्रिंग के बनने का कोई
+सीक्वेंस हो और उसकी लंबाई $m < n$ हो, वह स्ट्रिंग~$\Frm[L_0]$ में है। बनने के सीक्वेंस की परिभाषा से, या तो $!A_n$
+एटॉमिक है, या ऐसे $j,k < n$ होने ही चाहिए जिनके लिए इनमें से कोई एक बात सही हो:
+\begin{enumerate}
+    \tagitem{prvNot}{$!A_n \ident \lnot !A_j$।}{}
+    \tagitem{prvAnd}{$!A_n \ident (!A_j \land !A_k)$।}{}
+    \tagitem{prvOr}{$!A_n \ident (!A_j \lor !A_k)$।}{}
+    \tagitem{prvIf}{$!A_n \ident (!A_j \lif !A_k)$।}{}
+    \tagitem{prvIff}{$!A_n \ident (!A_j \liff !A_k)$।}{}
+\end{enumerate}
+अब एक-एक केस देखते हैं। अगर $!A_n$ एटॉमिक है, तो $!A_n \in \Frm[L_0]$। अब इसकी जगह मान लीजिए कि $!A \equiv
+(!A_j \land !A_k)$। \olref[pl][syn][fseq]{lem:fseq-init} से, $!A_j$ के बनने का सीक्वेंस
+$\tuple{!A_0,\dotsc,!A_j}$ है और~$!A_k$ के बनने का सीक्वेंस $\tuple{!A_0,\dotsc,!A_k}$। ये दोनों~$!A$ के बनने के
+सीक्वेंस के शुरू के प्रॉपर हिस्से हैं, इसलिए दोनों की लंबाई~$n$ से छोटी है। इसलिए इंडक्शन के असंपशन से $!A_j$
+और~$!A_k$ दोनों~$\Frm[L_0]$ में हैं, और तब !![obl]{formula} की परिभाषा से $(!A_j \land !A_k)$ भी उसमें है। बाकी
+केसों में भी यही दलील चलती है।
+\end{proof}
+
+\end{document}

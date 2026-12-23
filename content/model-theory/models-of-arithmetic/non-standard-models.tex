@@ -1,0 +1,91 @@
+% Part: model-theory
+% Chapter: models-of-arithmetic
+% Section: non-standard-models
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[hi-bolchal]{mod}{mar}{nst}
+\section{नॉन-स्टैंडर्ड मॉडल}
+
+\begin{explain}
+$\Lang{L_A}$ के किसी !![obl]{structure} को हम स्टैंडर्ड कहते हैं, अगर वह~$\Struct{N}$ के साथ आइसोमॉर्फिक हो। अगर कोई
+!!{structure}~$\Struct{N}$ के साथ आइसोमॉर्फिक नहीं है, तो उसे नॉन-स्टैंडर्ड कहते हैं।
+\end{explain}
+
+\begin{defn}
+$\Lang{L_A}$ का कोई !!{structure}~$\Struct{M}$ \emph{नॉन-स्टैंडर्ड} है, अगर वह~$\Struct{N}$ के साथ आइसोमॉर्फिक न हो। जो
+!!{element}s $x \in \Domain{M}$ किसी $n \in \Nat$ के लिए $\Value{\num{n}}{M}$ के बराबर हों, उन्हें ($\Struct{M}$ के)
+\emph{स्टैंडर्ड नंबर} (standard number) कहते हैं, और बाकी सबको \emph{नॉन-स्टैंडर्ड नंबर}।
+\end{defn}
+
+\begin{explain}
+\olref[stm]{prop:standard-domain} से,~$\Lang{L_A}$ के हर स्टैंडर्ड !![obl]{structure} में सिर्फ स्टैंडर्ड !!{element}s होते
+हैं। इसलिए नॉन-स्टैंडर्ड !![obl]{structure} में कम से कम एक नॉन-स्टैंडर्ड सदस्य होना ही चाहिए। असल में एक नॉन-स्टैंडर्ड
+!![obl]{element} का होना ही इसकी गारंटी है कि !!{structure} नॉन-स्टैंडर्ड है।
+\end{explain}
+
+\begin{prop}
+अगर $\Lang{L_A}$ के !![obl]{structure}~$\Struct{M}$ में कोई नॉन-स्टैंडर्ड नंबर है, तो $\Struct{M}$ नॉन-स्टैंडर्ड है।
+\end{prop}
+
+\begin{proof}
+उल्टा मानकर चलते हैं: मान लीजिए $\Struct{M}$ स्टैंडर्ड है, लेकिन उसमें एक नॉन-स्टैंडर्ड नंबर~$x$ है। मान लीजिए $g\colon \Nat \to
+\Domain{M}$ एक आइसोमॉर्फिज़्म है। ($n$ पर इंडक्शन से) आसानी से देखा जा सकता है कि $g(\Value{\num{n}}{N}) =
+\Value{\num{n}}{M}$। दूसरे शब्दों में, $g$ स्ट्रक्चर~$\Struct{N}$ के स्टैंडर्ड नंबरों को~$\Struct{M}$ के स्टैंडर्ड नंबरों पर ले जाता
+है। अब अगर $\Struct{M}$ में कोई नॉन-स्टैंडर्ड नंबर है, तो $g$ !!{surjective} नहीं हो सकता, जबकि हमने माना था कि वह है।
+\end{proof}
+
+\begin{prob}
+याद कीजिए कि $\Th{Q}$ में ये एक्सियम हैं:
+\begin{align*}
+& \lforall[x][\lforall[y][(\eq[x'][y'] \lif \eq[x][y])]] \tag{$!Q_1$}\\
+& \lforall[x][\eq/[\Obj 0][x']] \tag{$!Q_2$}\\
+& \lforall[x][(\eq[x][\Obj 0] \lor \lexists[y][\eq[x][y']])] \tag{$!Q_3$}
+\end{align*}
+ऐसे !!{structure}s~$\Struct{M_1}$, $\Struct{M_2}$, $\Struct{M_3}$ दीजिए कि
+\begin{enumerate}
+\item $\Sat{M_1}{!Q_1}$, $\Sat{M_1}{!Q_2}$, $\Sat/{M_1}{!Q_3}$;
+\item $\Sat{M_2}{!Q_1}$, $\Sat/{M_2}{!Q_2}$, $\Sat{M_2}{!Q_3}$; और
+\item $\Sat/{M_3}{!Q_1}$, $\Sat{M_3}{!Q_2}$, $\Sat{M_3}{!Q_3}$;
+\end{enumerate}
+ज़ाहिर है, आपको हर एक के लिए बस~$\Assign{\Obj{0}}{M_i}$ और $\Assign{\prime}{M_i}$ बताने हैं।
+\end{prob}
+
+\begin{explain}
+$\Lang{L_A}$ के नॉन-स्टैंडर्ड !!{structure}s बताना कुछ मुश्किल नहीं। जैसे, वह स्ट्रक्चर लीजिए जिसका !!{domain}~$\Int$ है और
+जिसमें लॉजिक से बाहर के सारे सिंबलों के मतलब वही हैं जो आम तौर पर होते हैं। नेगेटिव नंबर किसी भी~$n$ के लिए $\num{n}$ की वैल्यू नहीं
+हैं, इसलिए यह स्ट्रक्चर नॉन-स्टैंडर्ड है। ज़ाहिर है, यह इस मायने में अंकगणित का \emph{मॉडल} नहीं होगा कि इसमें वही वाक्य सच हों
+जो~$\Struct{N}$ में सच हैं। जैसे, $\lforall[x][\eq/[x'][\Obj{0}]]$ झूठ है। लेकिन अंकगणित के नॉन-स्टैंडर्ड मॉडल होते हैं, यह साबित
+करना भी मुश्किल नहीं: कॉम्पैक्टनेस थ्योरम से काम हो जाता है।
+\end{explain}
+
+\begin{prop}
+मान लीजिए $\Th{TA} = \Setabs{!A}{\Sat{N}{!A}}$ स्ट्रक्चर~$\Struct{N}$ की थ्योरी है। तब $\Th{TA}$ का एक !!{enumerable}
+नॉन-स्टैंडर्ड मॉडल है।
+\end{prop}
+
+\begin{proof}
+$\Lang{L_A}$ में एक नया !!{constant}~$c$ जोड़ लीजिए, और !![obl]{sentence}s का यह सेट देखिए:
+\[
+\Gamma = \Th{TA} \cup \{\eq/[c][\num{0}], \eq/[c][\num{1}],
+\eq/[c][\num{2}], \dots\}
+\]
+$\Gamma$ का मॉडल~$\Struct{M^c}$ चाहे जो हो, उसमें एक !!{element}~$x = \Assign{c}{M}$ होगा जो नॉन-स्टैंडर्ड है, क्योंकि हर $n
+\in \Nat$ के लिए $x \neq \Value{\num{n}}{M}$ है। और ज़ाहिर है, $\Sat{M^c}{\Th{TA}}$ भी है, क्योंकि $\Th{TA} \subseteq
+\Gamma$। अब बस~$c$ को भूल जाएँ, तो $\Struct{M^c}$ भाषा $\Lang{L_A}$ का एक !!{structure}~$\Struct{M}$ बन जाता है। उसके डोमेन
+में नॉन-स्टैंडर्ड~$x$ अब भी है, और~$\Sat{M}{\Th{TA}}$ भी। इस दूसरी बात की गारंटी इससे है कि थ्योरी~$\Th{TA}$ में $c$ नहीं आता। तो
+इतना दिखाना काफी है कि $\Gamma$ का कोई मॉडल है।
+
+$\Gamma$ का मॉडल है, यह हम कॉम्पैक्टनेस थ्योरम से दिखाते हैं। अगर~$\Gamma$ का हर फाइनाइट सबसेट खरा उतर सकता है, तो~$\Gamma$ भी
+उतर सकता है। कोई भी फाइनाइट सबसेट $\Gamma_0 \subseteq \Gamma$ लीजिए। $\Gamma_0$ में~$\Th{TA}$ के कुछ !!{sentence}s हो सकते
+हैं, और कुछ~$\eq/[c][\num{n}]$ की शक्ल के, लेकिन कुल मिलाकर उनकी गिनती फाइनाइट ही है। मान लीजिए $k$ वह सबसे बड़ा नंबर है जिसके लिए
+$\eq/[c][\num{k}] \in \Gamma_0$ है। $\Struct{N_k}$ वह स्ट्रक्चर है जो~$\Struct{N}$ में $c$ का
+मतलब~$\Assign{c}{N_k} = k+1$ जोड़ने से बनता है। तब $\Sat{N_k}{\Gamma_0}$। देखिए क्यों: अगर $!A \in \Th{TA}$ है, तो
+$\Sat{N_k}{!A}$, क्योंकि~$c$ को छोड़कर $\Struct{N_k}$ हर बात में~$\Struct{N}$ जैसा ही है, और वाक्य~$!A$ में $c$ नहीं आता। और
+$\Sat{N_k}{\eq/[c][\num{n}]}$ भी, क्योंकि $n \le k$ है और $\Value{c}{N_k} = k+1$। इस तरह~$\Gamma$ का हर फाइनाइट सबसेट
+खरा उतर सकता है।
+\end{proof}
+
+\end{document}

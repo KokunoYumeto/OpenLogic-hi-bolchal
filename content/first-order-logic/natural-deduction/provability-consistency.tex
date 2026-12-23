@@ -1,0 +1,120 @@
+% Part: first-order-logic
+% Chapter: natural-deduction
+% Section: provability-consistency
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\iftag{FOL}
+      {\olfileid[hi-bolchal]{fol}{ntd}{prv}}
+      {\olfileid[hi-bolchal]{pl}{ntd}{prv}}
+      
+\olsection{निकाला जा सकना और टकराव-मुक्त होना}
+
+``किससे क्या निकाला जा सकता है'' वाले रिलेशन के कुछ गुण अब हम साबित करेंगे। वे अपने आप में भी दिलचस्प हैं, लेकिन कंप्लीटनेस थ्योरम के
+सबूत में इनमें से हर एक का अपना काम होगा।
+
+\begin{prop}\ollabel{prop:provability-contr}
+  अगर $\Gamma \Proves !A$ और $\Gamma \cup \{!A\}$ टकराव वाला है, तो
+  $\Gamma$ टकराव वाला है।
+\end{prop}
+
+\begin{proof}
+मान लीजिए~$\Gamma$ से~$!A$ का !!{derivation}~$\delta_1$ है और $\Gamma \cup \{!A\}$ से~$\lfalse$ का !!{derivation}~$\delta_2$।
+तब हम यह निकाल सकते हैं:
+\begin{prooftree}
+\AxiomC{$\Gamma, \Discharge{!A}{1}$}
+\RightLabel{$\delta_2$}
+\DeduceC{$\lfalse$}
+\DischargeRule{\Intro{\lnot}}{1}
+\UnaryInfC{$\lnot !A$}
+\AxiomC{$\Gamma$}
+\RightLabel{$\delta_1$}
+\DeduceC{$!A$}
+\RightLabel{\Elim{\lnot}}
+\BinaryInfC{$\lfalse$}
+\end{prooftree}
+नए !![obl]{derivation} में असंपशन~$!A$ निपट चुका है, इसलिए यह~$\Gamma$ से निकला !!{derivation} है।
+\end{proof}
+
+\begin{prop}
+\ollabel{prop:prov-incons}
+$\Gamma \Proves !A$ तभी और सिर्फ तभी जब $\Gamma \cup \{\lnot !A\}$ टकराव वाला हो।
+\end{prop}
+
+\begin{proof}
+पहले मान लीजिए $\Gamma \Proves !A$, यानी !!{undischarged} असंपशनों~$\Gamma$ से~$!A$ का एक !!{derivation}~$\delta_0$ है। तब
+$\Gamma \cup \{\lnot !A\}$ से $\lfalse$ का !!{derivation} हमें इस तरह मिलता है:
+\begin{prooftree}
+  \AxiomC{$\lnot !A$}
+  \AxiomC{$\Gamma$}
+  \RightLabel{$\delta_0$}
+  \DeduceC{$!A$}
+  \RightLabel{\Elim{\lnot}}
+  \BinaryInfC{$\lfalse$}
+\end{prooftree}
+
+अब मान लीजिए $\Gamma \cup \{\lnot !A\}$ टकराव वाला है, और यह दिखाने वाला~$\lfalse$ का !!{derivation}~$\delta_1$ है, जिसके
+!!{undischarged} असंपशन~$\Gamma \cup \{\lnot !A\}$ में हैं। तब~$\FalseCl$ लगाकर हमें अकेले~$\Gamma$ से~$!A$ का
+!!{derivation} मिल जाता है:
+\begin{prooftree}
+  \AxiomC{$\Gamma, \Discharge{\lnot !A}{1}$}
+  \RightLabel{$\delta_1$}
+  \DeduceC{$\lfalse$}
+  \RightLabel{\FalseCl}
+  \DischargeRule{\FalseCl}{1}
+  \UnaryInfC{$!A$}
+\end{prooftree}
+\end{proof}
+
+\begin{prob}
+साबित कीजिए कि $\Gamma \Proves \lnot !A$ तभी और सिर्फ तभी जब $\Gamma \cup \{!A\}$ टकराव वाला हो।
+\end{prob}
+
+\begin{prop}\ollabel{prop:explicit-inc}
+  अगर $\Gamma \Proves !A$ और $\lnot !A \in \Gamma$, तो $\Gamma$ टकराव वाला है।
+\end{prop}
+
+\begin{proof}
+  मान लीजिए $\Gamma \Proves !A$ और $\lnot !A \in \Gamma$। तब~$\Gamma$ से~$!A$ का एक
+    !!{derivation}~$\delta$ है। देखिए, यहाँ $\Elim{\lnot}$ नियम सीधे-सीधे लग जाता है:
+  \begin{prooftree}
+    \AxiomC{$\lnot !A$}
+    \AxiomC{$\Gamma$}
+    \RightLabel{$\delta$}
+    \DeduceC{$!A$}
+    \RightLabel{\Elim{\lnot}}
+    \BinaryInfC{$\lfalse$}
+  \end{prooftree}
+  $\lnot !A \in \Gamma$ है, इसलिए सारे !!{undischarged} असंपशन~$\Gamma$ में हैं,
+  और यह दिखाता है कि $\Gamma \Proves \lfalse$।
+\end{proof}
+
+\begin{prop}\ollabel{prop:provability-exhaustive}
+  अगर $\Gamma \cup \{!A\}$ और $\Gamma \cup \{\lnot !A\}$ दोनों
+  टकराव वाले हैं, तो $\Gamma$ टकराव वाला है।
+\end{prop}
+
+\begin{proof}
+तब $\Gamma \cup \{ !A \}$ से~$\lfalse$ का एक !!{derivation} $\delta_1$ है, और $\Gamma \cup \{ \lnot !A \}$ से $\lfalse$ का एक
+!!{derivation} $\delta_2$। अब हम यह निकाल सकते हैं:
+\begin{prooftree}
+\AxiomC{$\Gamma, \Discharge{\lnot !A}{2}$}
+\RightLabel{$\delta_2$}
+\DeduceC{$\lfalse$}
+\DischargeRule{\Intro{\lnot}}{2}
+\UnaryInfC{$\lnot \lnot !A$}
+\AxiomC{$\Gamma, \Discharge{!A}{1}$}
+\RightLabel{$\delta_1$}
+\DeduceC{$\lfalse$}
+\DischargeRule{\Intro{\lnot}}{1}
+\UnaryInfC{$\lnot !A$}
+\RightLabel{\Elim{\lnot}}
+\BinaryInfC{$\lfalse$}
+\end{prooftree}
+असंपशन $!A$ और $\lnot !A$ निपट चुके हैं, इसलिए यह अकेले~$\Gamma$ से~$\lfalse$ का !!{derivation} है। इसलिए $\Gamma$ टकराव वाला
+है।
+\end{proof}
+
+\end{document}

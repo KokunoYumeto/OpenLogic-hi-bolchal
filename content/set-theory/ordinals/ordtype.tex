@@ -1,0 +1,66 @@
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[hi-bolchal]{sth}{ordinals}{ordtype}
+\olsection{ऑर्डिनल ही ऑर्डर-टाइप हैं}
+
+बदलने का साँचा अब हाथ में है, यानी अब हम $\ZFminus$ में काम कर रहे हैं। तो आखिरकार हम वह नतीजा साबित कर सकते हैं जिस पर हमारी नज़र
+थी:
+
+\begin{thm}\ollabel{thmOrdinalRepresentation}
+हर वेल-ऑर्डरिंग ठीक एक ऑर्डिनल से आइसोमॉर्फिक है।
+\end{thm}
+
+\begin{proof}
+मान लीजिए $\tuple{A, <}$ एक वेल-ऑर्डरिंग है। \olref[basic]{ordisoidentity} से वह ज़्यादा से ज़्यादा एक ऑर्डिनल से आइसोमॉर्फिक
+है। तो उल्टा मानकर चलते हैं: मान लीजिए $\tuple{A, <}$ \emph{किसी भी} ऑर्डिनल से आइसोमॉर्फिक नहीं है। पहले हम ``$\tuple{A, <}$
+को जितना हो सके, उतना छोटा करेंगे''। तफसील से: अगर शुरू का कोई प्रॉपर हिस्सा $\tuple{A_a, <_a}$ ऐसा है जो किसी भी ऑर्डिनल से
+आइसोमॉर्फिक नहीं है, तो इस गुण वाला सबसे छोटा $a \in A$ होता है; तब मान लीजिए $B = A_a$ और $\mathord{\lessdot} =
+\mathord{<_a}$। नहीं तो, मान लीजिए $B = A$ और $\mathord{\lessdot} = \mathord{<}$।
+
+परिभाषा से, $B$ के शुरू का हर प्रॉपर हिस्सा किसी न किसी ऑर्डिनल से आइसोमॉर्फिक है, और ऊपर की तरह वह ऑर्डिनल एक ही है। इसलिए बदलने के
+साँचे से यह सेट होता है, और यह एक फंक्शन है:
+\[
+	f = \Setabs{\tuple{\beta, b}}{b \in B\text{ और }\ordeq{\beta}{\tuple{B_b, \lessdot_b}}}
+\]
+टकराव तक पहुँचने के लिए हम दिखाएँगे कि किसी ऑर्डिनल $\alpha$ के लिए $f$ एक आइसोमॉर्फिज़्म $\alpha \to B$ है।
+
+साफ है कि $\ran{f} = B$। और \olref[iso]{lemordsegments} से $f$ क्रम को बनाए रखता है, यानी $\gamma \in \beta$ तभी
+और सिर्फ तभी जब $f(\gamma) \lessdot f(\beta)$। $\dom{f}$ एक ऑर्डिनल है, यह दिखाने के लिए
+\olref[basic]{corordtransitiveord} के हिसाब से इतना दिखाना काफी है कि $\dom{f}$ ट्रांज़िटिव है। तो कोई भी $\beta \in
+\dom{f}$ लीजिए, यानी किसी $b$ के लिए $\ordeq{\beta}{\tuple{B_b, \lessdot_b}}$ है। अगर $\gamma \in \beta$, तो
+\olref[iso]{wellordinitialsegment} से $\gamma \in \dom{f}$; यह बात ऐसे हर सदस्य के लिए सच है, इसलिए $\beta \subseteq
+\dom{f}$।
+\end{proof}
+
+इस नतीजे से हमें वह परिभाषा देने का हक मिल जाता है जिसे हम \olref[vn]{sec} से ही देना चाह रहे थे:
+
+\begin{defn}
+अगर $\tuple{A, <}$ एक वेल-ऑर्डरिंग है, तो उसका ऑर्डर-टाइप $\ordtype{A, <}$ वह इकलौता ऑर्डिनल $\alpha$ है जिसके लिए
+$\ordeq{\tuple{A, < }}{\alpha}$ हो।
+\end{defn}
+
+इतना ही नहीं, इस परिभाषा से दो सुंदर नियमों का हक भी मिल जाता है:
+
+\begin{cor}\ollabel{ordtypesworklikeyouwant}
+जब $\tuple{A, <}$ और $\tuple{B, \lessdot}$ वेल-ऑर्डरिंग हों:
+\begin{align*}
+	\ordtype{A, <} = \ordtype{B, \lessdot}&\text{ तभी और सिर्फ तभी जब }\ordeq{\tuple{A, <}}{\tuple{B, \lessdot}}\\
+	\ordtype{A, <} \in \ordtype{B, \lessdot}&\text{ तभी और सिर्फ तभी जब किसी }b \in B\text{ के लिए }\ordeq{\tuple{A, <}}{\tuple{B_b, \lessdot_b}}
+\end{align*}
+\end{cor}
+
+\begin{proof}
+बराबरी वाली बात \olref[basic]{ordisoidentity} से सही है। दूसरा दावा साबित करने के लिए मान लीजिए $\ordtype{A, <} = \alpha$ और
+$\ordtype{B, \lessdot} = \beta$, और मान लीजिए $f \colon \beta \to \tuple {B, \lessdot}$ हमारा आइसोमॉर्फिज़्म है। तब:
+\begin{align*}
+	\alpha \in \beta&\text{ तभी और सिर्फ तभी जब }\funrestrictionto{f}{\alpha} \colon \alpha \to B_{f(\alpha)}\text{ आइसोमॉर्फिज़्म हो}\\
+	&\text{ तभी और सिर्फ तभी जब }\ordeq{\tuple{A, <}}{\tuple{B_{f(\alpha)}, \lessdot_{f(\alpha)}}}\\
+	&\text{ तभी और सिर्फ तभी जब किसी $b \in B$ के लिए }\ordeq{\tuple{A, <}}{\tuple{B_b, \lessdot_b}}
+\end{align*}
+और ये कदम \olref[iso]{ordisounique}, \olref[iso]{wellordinitialsegment} और \olref[basic]{ordissetofsmallerord}
+से मिलते हैं।
+\end{proof}
+
+\end{document}

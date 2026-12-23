@@ -1,0 +1,164 @@
+% Part: normal-modal-logic
+% Chapter: frame-definability
+% Section: properties-accessibility
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[hi-bolchal]{nml}{frd}{acc}
+
+\olsection{पहुँच के रिलेशन के गुण}
+
+पता चलता है कि बहुत-से मोडल !!{formula}s पहुँच के रिलेशन के सीधे-सादे, यहाँ तक कि जाने-पहचाने, गुणों की पहचान हैं। इसकी एक
+दिशा का मतलब यह है: जिस मॉडल में वह गुण हो, उसमें उससे मेल खाता !!{formula} (और उसके बदलने से बने सारे नमूने) सच
+होगा। हम पाँच क्लासिकल उदाहरणों से शुरू करते हैं: पहुँच के पाँच तरह के रिलेशन, और वे फॉर्मूले जिनका सच होना इन
+रिलेशनों से पक्का हो जाता है।
+
+\begin{thm}\ollabel{thm:soundschemas}
+  मान लीजिए $\mModel{M} = \tuple{W, R, V}$ एक मॉडल है। अगर $R$ में \olref{tab:five} की बाईं तरफ का कोई गुण है, तो
+  दाईं तरफ उसके सामने लिखे !![obl]{formula} का हर नमूना~$\mModel{M}$ में सच है।
+\end{thm}
+
+\begin{table}[t]
+    \begin{tabular}{| l || l |}
+      \hline
+      {\emph{अगर $R$ \dots\ हो}} & {\emph{तो~$\mModel{M}$ में \dots\ सच है:}} \\
+      \hline \hline
+      \emph{सीरियल} (serial): $\forall u \exists v Ruv$ & \hbox to.43\textwidth
+           {$\Box p \lif \Diamond p$ \hfill (\Ax{D})} \\
+      \hline
+      \emph{रिफ्लेक्सिव}: $\forall w Rww$  
+      & \hbox to.43\textwidth
+          {$\Box p \lif p$ \hfill (\Ax{T})} \\
+      \hline
+      \emph{सिमेट्रिक} (symmetric): &  \hbox to .43\textwidth
+           {$p \lif \Box\Diamond p$ \hfill (\Ax{B})} \\
+           $\forall u\forall v(Ruv \lif Rvu)$ & \\
+      \hline
+      \emph{ट्रांज़िटिव} (transitive): & \hbox to.43\textwidth
+           {$\Box p \lif \Box \Box p$ \hfill (\Ax{4})} \\
+      $\forall u \forall v \forall w ((Ruv \land Rvw) \lif Ruw)$ & \\
+      \hline 
+      \emph{यूक्लिडियन} (euclidean): & \hbox to .43\textwidth
+        {$\Diamond p \lif \Box\Diamond p$ \hfill (\Ax{5})} \\
+      $\forall w \forall u \forall v ((Rwu \land Rwv) \lif Ruv)$ &\\
+      \hline
+    \end{tabular}
+    \caption{गुण और फॉर्मूले के मेल की पाँच बातें।}
+    \ollabel{tab:five}
+  \end{table}
+
+
+\begin{proof}
+  \Ax{B} वाला केस यह रहा। साँचा किसी मॉडल में सच है, यह दिखाने के लिए हमें दिखाना है कि उसके सारे नमूने उस मॉडल की
+  सारी दुनियाओं में सच हैं। तो मान लीजिए $!A \lif \Box\Diamond !A$ साँचे \Ax{B} का कोई नमूना है, और $w \in W$ कोई
+  भी दुनिया है। मान लीजिए पहला हिस्सा $!A$ दुनिया $w$ में सच है। हमें दिखाना है कि तब $\Box \Diamond !A$ भी $w$
+  में सच है। यानी हमें दिखाना है कि~$w$ से जिन $w'$ तक पहुँच है, उन सबमें $\Diamond !A$ सच है। अब $Rww'$ वाला कोई भी
+  $w'$ लीजिए। हमने माना है कि रिलेशन सिमेट्रिक है, इसलिए $Rw'w$ भी है (\olref{fig:Bsymm} देखिए)।
+  $\mSat{M}{!A}[w]$ है, इसलिए $\mSat{M}{\Diamond !A}[w']$। और $w'$ कोई भी ऐसी दुनिया हो सकती थी जिसके लिए $Rww'$
+  हो, इसलिए $\mSat{M}{\Box\Diamond!A}[w]$।
+
+  बाकी केस हम सवाल के तौर पर आपके लिए छोड़ते हैं।
+\end{proof}
+
+\begin{prob}
+  \olref[nml][frd][acc]{thm:soundschemas} का सबूत पूरा कीजिए।
+\end{prob}
+
+\begin{figure}
+  \begin{center}
+    \begin{tikzpicture}[modal]
+      \node[world] (w1) [label={below:$\mSat{{}}{\formula{A}}$\\
+          $\mSat{{}}{\Box\Diamond \formula{A}}$}] {$w$}; 
+      \node[world] (w2) [label=below:{$\mSat{{}}{\Diamond \formula{A}}$},
+        right=of w1] {$w'$}; 
+      \draw[->, bend left] (w1) to (w2); 
+      \draw[->, bend left] (w2) to (w1); 
+    \end{tikzpicture}
+  \end{center}
+\caption{सिमेट्रिक होने से चलने वाली दलील।}
+\ollabel{fig:Bsymm}
+\end{figure}
+
+ध्यान दीजिए कि \olref{thm:soundschemas} की कोई बात उल्टी दिशा में सही नहीं है: कोई साँचा किसी मॉडल में सच हो, तो इससे यह नहीं
+मिलता कि उस मॉडल के पहुँच के रिलेशन में उस साँचे से मेल खाता गुण भी है। \Ax{T} और रिफ्लेक्सिव मॉडलों के मामले में ऐसा
+मॉडल देना आसान है जिसमें खुद \Ax{T} ही सच न हो: मान लीजिए $W = \{w\}$ और $V(p) = \emptyset$। तब $R$ रिफ्लेक्सिव नहीं
+है, लेकिन $\mSat{M}{\Box p}[w]$ है और $\mSat/{M}{p}[w]$। पर यहाँ तो \Ax{T} का बस एक नमूना है जो~$\mModel{M}$ में सच
+नहीं होता; दूसरे नमूने, जैसे $\Box \lnot p \lif \lnot p$, सच हैं। इससे मुश्किल है ऐसे उदाहरण देना जहाँ~\Ax{T}
+\emph{के बदलने से बना हर नमूना}~$\mModel{M}$ में सच हो और फिर भी $\mModel{M}$ रिफ्लेक्सिव न हो। लेकिन ऐसे मॉडल भी
+होते हैं:
+
+\begin{prop}\ollabel{prop:reflexive}
+  मान लीजिए $\mModel{M} = \tuple{W, R, V}$ ऐसा मॉडल है जिसमें $W = \{u, v \}$ है, और दुनियाएँ $u$ और $v$ रिलेशन $R$
+  से आपस में जुड़ी हैं: यानी $Ruv$ भी है और $Rvu$ भी। मान लीजिए हर $p$ के लिए $u \in V(p) \Leftrightarrow v \in
+  V(p)$। तब:
+  \begin{enumerate}
+  \item हर $!A$ के लिए: $\mSat{M}{!A}[u]$ तभी और सिर्फ तभी जब $\mSat{M}{!A}[v]$ ($!A$ पर इंडक्शन कीजिए)।
+  \item \Ax{T} का हर नमूना $\mModel{M}$ में सच है।
+  \end{enumerate}
+  $\mModel{M}$ रिफ्लेक्सिव नहीं है (बल्कि वह तो \emph{इर्रिफ्लेक्सिव} है), इसलिए \Ax{T} के मामले में \olref{thm:soundschemas} उल्टी दिशा में सही नहीं है (\olref{thm:soundschemas} में आए बाकी साँचों में से भी कुछ के
+  लिए, हालाँकि सबके लिए नहीं, ऐसी ही दलीलें दी जा सकती हैं)।
+\end{prop}
+
+\begin{prob}
+  \olref[nml][frd][acc]{prop:reflexive} के दावे साबित कीजिए।
+\end{prob}
+
+हमारा ध्यान तो पाँच क्लासिकल !![obl]{formula}s \Ax{D}, \Ax{T}, \Ax{B}, \Ax{4} और \Ax{5} पर रहेगा, लेकिन
+\olref{tab:anotherfive} में हम पहुँच के रिलेशनों के कुछ और गुण भी दर्ज कर लेते हैं। अगर हर दुनिया से ज़्यादा से ज़्यादा एक
+दुनिया तक पहुँच हो, तो पहुँच का रिलेशन~$R$ पार्शियल फंक्शन वाला (partially functional) है। अगर हर दुनिया से ठीक एक
+दुनिया तक पहुँच हो, तो उसे हम फंक्शन वाला (functional) कहते हैं। (तो फंक्शन वाले रिलेशन ठीक वही हैं जो सीरियल भी हों
+और पार्शियल फंक्शन वाले भी।) नाम में ``फंक्शन'' इसलिए है कि ऐसा रिलेशन (पार्शियल) फंक्शन की तरह ही काम करता है। रिलेशन
+कमज़ोर मायने में घना (weakly dense) है अगर ऐसा हो: जब भी $Ruv$ हो, तब $u$ और~$v$ के ``बीच'' भी कोई~$w$ हो। तो कमज़ोर मायने में
+घने रिलेशन एक तरह से ट्रांज़िटिव रिलेशनों के उलट हैं। ट्रांज़िटिव रिलेशन में, जब भी आप~$u$ से $w$ होकर, घूमकर, $v$ तक पहुँच सकें, तब
+$u$ से $v$ तक सीधे भी पहुँच सकते हैं। कमज़ोर मायने में घने रिलेशन में, जब भी आप~$u$ से $v$ तक सीधे पहुँच सकें, तब किसी न
+किसी~$w$ से होकर, घूमकर, भी पहुँच सकते हैं। रिलेशन कमज़ोर मायने में डायरेक्टेड (weakly directed) है अगर ऐसा हो: जब भी आप किसी
+दुनिया~$w$ से दुनियाओं $u$ और~$v$ तक पहुँच सकें, तब कोई एक दुनिया~$t$ हो जहाँ आप $u$ से भी पहुँच सकें और~$v$ से भी।
+इसे कभी-कभी ``हीरे वाला गुण'' (diamond property) या ``कॉनफ्लुएंस'' भी कहते हैं।
+
+\begin{table}[t]
+    \begin{tabular}{| p{.50\textwidth} || p{.43\textwidth} |}
+      \hline
+      {\emph{अगर $R$ \dots\ हो}} & {\emph{तो~$\mModel{M}$ में \dots\ सच है:}} \\
+      \hline \hline
+      \emph{पार्शियल फंक्शन वाला}: & 
+      \multirow{2}{*}{$\Diamond p \lif \Box p$} \\
+      $ \forall w \forall u \forall v ((Rwu \land Rwv) \lif u =v )$ & \\
+      \hline
+      \multirow{2}{*}{\emph{फंक्शन वाला}: $\forall w \exists v \forall u(Rwu \liff \eq[u][v]) $} 
+      & \multirow{2}{*}{$\Diamond p \liff \Box p$} \\
+      & \\
+      \hline
+      \emph{कमज़ोर मायने में घना}: &  \multirow{2}{*}{$\Box \Box p \lif
+        \Box p$} \\
+      $\forall u\forall v(Ruv \lif \exists w(Ruw \land Rwv))$ & \\
+      \hline
+      \emph{कमज़ोर मायने में कनेक्टेड}: &
+      \multirow{3}{*}{\hbox to.43\textwidth{$
+        \begin{array}{@{}l@{}}
+          \Box ((p \land \Box p) \lif q) \lor {} \\
+          \qquad \Box ((q \land \Box q) \lif p)
+        \end{array}$ \hfill (\Ax{L})}
+      } \\
+      $\forall w \forall u \forall v ((Rwu \land Rwv) \lif {}$ &\\
+      \qquad $(Ruv \lor u=v \lor Rvu))$ & \\
+      \hline 
+      \emph{कमज़ोर मायने में डायरेक्टेड}: & \multirow{3}{*}{\hbox to .43\textwidth
+        {$\Diamond\Box p \lif \Box\Diamond p$\hfill (\Ax{G})}} \\
+      $\forall w \forall u \forall v ((Rwu \land Rwv) \lif {}$ & \\
+      \qquad $\exists t (Rut \land Rvt))$ & \\
+      \hline
+    \end{tabular}
+    \caption{गुण और फॉर्मूले के मेल की पाँच और बातें।}
+    \ollabel{tab:anotherfive}
+  \end{table}
+
+\begin{prob}
+  मान लीजिए $\mModel{M} = \tuple{W, R, V}$ एक मॉडल है। दिखाइए कि अगर $R$ में \olref[nml][frd][acc]{tab:anotherfive}
+  की बाईं तरफ का कोई गुण है, तो दाईं तरफ उसके सामने लिखे फॉर्मूले का हर नमूना~$\mModel{M}$ में सच है।
+\end{prob}
+
+
+
+\end{document}

@@ -1,0 +1,123 @@
+% Part: normal-modal-logic
+% Chapter: sequent-calculus
+% Section: rules-for-K
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[hi-bolchal]{nml}{seq}{rul}
+
+\olsection{\Log{K} के नियम}
+
+प्रपोज़िशनल लॉजिक के जाने-पहचाने ऑपरेटरों के नियम वही हैं जो आम सीक्वेंट कैलकुलस~$\Log{LK}$ में हैं। एक्सियम भी वही हैं:
+$!A \Sequent !A$ की शक्ल का हर सीक्वेंट एक्सियम गिना जाता है।
+
+मोडल \iftag{prvBox}{\iftag{prvDiamond}{ऑपरेटरों~$\Box$
+और}{ऑपरेटर~$\Box$}}{ऑपरेटर}\iftag{prvDiamond}{~$\Diamond$}{} के लिए हमारे पास
+\iftag{notprvBox,notprvDiamond}{यह नियम और है}{ये नियम और हैं}:
+\[
+  \iftag{prvBox}{\iftag{prvDiamond}{
+    \Axiom$\Gamma \fCenter \Delta, !A$
+    \RightLabel{$\Box$}
+    \UnaryInf$\Box\Gamma \fCenter \Diamond\Delta, \Box!A$
+    \DisplayProof  
+    \qquad
+    \Axiom$!A, \Gamma \fCenter \Delta$
+    \RightLabel{$\Diamond$}
+    \UnaryInf$\Diamond!A, \Box\Gamma \fCenter \Diamond\Delta$
+    \DisplayProof
+}{
+\Axiom$\Gamma \fCenter !A$
+\RightLabel{$\Box$}
+\UnaryInf$\Box\Gamma \fCenter \Box!A$
+\DisplayProof
+}}{
+  \Axiom$!A \fCenter \Delta$
+  \RightLabel{$\Diamond$}
+  \UnaryInf$\Diamond!A \fCenter \Diamond\Delta$
+  \DisplayProof
+}
+\]
+यहाँ \iftag{prvBox}{$\Box\Gamma$ !![obl]{formula}s का वह सीक्वेंस है जो~$\Gamma$ के
+हर !![obl]{formula} के आगे $\Box$ लगाने से~$\Gamma$ से बनता है\iftag{prvDiamond}{, और
+}{}}{}\iftag{prvDiamond}{$\Diamond\Delta$ !![obl]{formula}s का वह
+सीक्वेंस है जो~$\Delta$ के हर !![obl]{formula} के आगे $\Diamond$ लगाने
+से~$\Delta$ से बनता है}{}। \iftag{notprvDiamond}{$\Box$ नियम के आधार की दाईं तरफ
+ज़्यादा से ज़्यादा एक !!{formula}~$!A$ हो सकता है। }{}
+\iftag{notprvBox}{$\Diamond$ नियम के आधार की बाईं तरफ
+ज़्यादा से ज़्यादा एक !!{formula}~$!A$ हो सकता है। }{}
+\iftag{prvBox}{$\Gamma$\iftag{prvDiamond}{~और~}{}}{}\iftag{prvDiamond}{$\Delta$}{}
+खाली भी हो सकते हैं; तब निष्कर्ष के सीक्वेंट का उनसे मेल खाता हिस्सा, यानी
+\iftag{prvBox}{$\Box\Gamma$\iftag{prvDiamond}{~या~}{}}{}\iftag{prvDiamond}{$\Diamond\Delta$}{},
+भी खाली होता है।
+
+\iftag{prvBox}{दाईं तरफ $\Box$\iftag{prvDiamond}{ और
+}{}}{}\iftag{prvDiamond}{बाईं तरफ $\Diamond$}{}
+सिर्फ एक अकेले !![obl]{formula}~$!A$ के आगे लगे, यह पाबंदी ज़रूरी है। अगर हमें यह छूट होती कि
+\iftag{prvBox}{दाईं तरफ कितने भी !![obl]{formula}s के आगे $\Box$ लगा
+दें\iftag{prvDiamond}{, या }{}}{}\iftag{prvDiamond}{बाईं तरफ कितने भी
+!![obl]{formula}s के आगे $\Diamond$ लगा दें}{}, तो हम यह भी निकाल सकते:
+  \[
+    \iftag{prvBox}{
+      \Axiom$!A \fCenter !A$
+      \RightLabel{\RightR{\lnot}}
+      \UnaryInf$\fCenter !A, \lnot !A$
+      \RightLabel{$\Box*$}
+      \UnaryInf$\fCenter \Box!A, \Box\lnot !A$
+      \doubleLine
+      \RightLabel{\RightR{\lor}}
+      \UnaryInf$\fCenter \Box!A \lor \Box \lnot !A$
+      \DisplayProof}{}
+    \iftag{notprvBox,notprvDiamond}{}{\qquad}
+    \iftag{prvDiamond}{
+      \Axiom$!A \fCenter !A$
+      \RightLabel{\LeftR{\lnot}}
+      \UnaryInf$\lnot !A, !A \fCenter$
+      \RightLabel{$\Diamond*$}
+      \UnaryInf$\Diamond\lnot !A,\Diamond!A \fCenter $
+      \RightLabel{\RightR{\lnot}}
+      \UnaryInf$\Diamond!A \fCenter \lnot\Diamond\lnot !A$
+      \RightLabel{\RightR{\lif}}
+      \UnaryInf$ \fCenter \Diamond!A \lif \lnot\Diamond\lnot !A$
+      \DisplayProof}{}
+  \]
+लेकिन \iftag{prvBox}{$\Box!A \lor \Box \lnot !A$\iftag{prvDiamond}{ और
+$\Diamond!A \lif \lnot\Diamond\lnot !A$}{}}{$\Diamond!A \lif
+\lnot\Diamond\lnot !A$} तो~$\Log{K}$ में वैलिड नहीं।
+
+और अगर हम आधार में~$!A$ के साथ वाले फॉर्मूलों की भी छूट दे देते, और साथ ही
+\iftag{prvBox}{$\Box$ नियम को यह छूट कि वह दाईं तरफ सिर्फ~$!A$ के आगे $\Box$
+लगाए\iftag{prvDiamond}{, या }{}}{}\iftag{prvDiamond}{$\Diamond$ नियम को यह छूट कि वह बाईं तरफ
+सिर्फ~$!A$ के आगे $\Diamond$ लगाए}{} (और साथ वाले फॉर्मूलों को वैसा ही छोड़ दे), तो हम यह निकाल सकते:
+\[
+  \iftag{prvBox}{
+    \Axiom$!A \fCenter !A$
+    \RightLabel{\RightR{\lnot}}
+    \UnaryInf$\fCenter !A, \lnot !A$
+    \RightLabel{\RightR{\Exchange}}
+    \UnaryInf$\fCenter \lnot !A, !A$
+    \RightLabel{$\Box*$}
+    \UnaryInf$\fCenter \lnot!A, \Box !A$
+    \doubleLine
+    \RightLabel{\RightR{\lor}}
+    \UnaryInf$\fCenter \lnot!A \lor \Box !A$
+    \DisplayProof}{}
+  \iftag{notprvBox,notprvDiamond}{}{\qquad}
+  \iftag{prvDiamond}{
+    \Axiom$!A \fCenter !A$
+    \RightLabel{\LeftR{\lnot}}
+    \UnaryInf$\lnot !A, !A \fCenter$
+    \RightLabel{$\Diamond*$}
+    \UnaryInf$\Diamond\lnot !A, !A \fCenter $
+    \RightLabel{\RightR{\lnot}}
+    \UnaryInf$!A \fCenter \lnot\Diamond\lnot !A$
+    \RightLabel{\RightR{\lif}}
+    \UnaryInf$ \fCenter !A \lif \lnot\Diamond\lnot !A$
+    \DisplayProof}{}
+\]
+लेकिन \iftag{prvBox}{$\lnot!A \lor \Box !A$ (जो $!A
+\lif \Box!A$ के इक्विवेलेंट है)\iftag{prvDiamond}{ और $!A \lif \lnot\Diamond\lnot !A$}{}}{$!A \lif
+\lnot\Diamond\lnot !A$} भी~$\Log{K}$ में वैलिड नहीं।
+
+\end{document}

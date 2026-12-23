@@ -1,0 +1,149 @@
+% Part: model-theory
+% Chapter: interpolation
+% Section: interpolation-proof
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[hi-bolchal]{mod}{int}{prf}
+
+\olsection{क्रेग की थ्योरम का सबूत}
+
+\begin{thm}[बीच के वाक्य पर क्रेग की थ्योरम]
+\ollabel{thm:interpol} 
+अगर $\Entails !A \lif !B$, तो ऐसा एक !!{sentence} $!C$ है कि $\Entails !A \lif !C$ है और $\Entails !C \lif !B$ भी, और
+$!C$ में जो भी !!{constant}, !!{function} या !!{predicate} ($\eq$ को छोड़कर) आता है, वह $!A$ में भी आता है और~$!B$ में भी।
+!!{sentence} $!C$ को $!A$ और~$!B$ के \emph{बीच का वाक्य} (interpolant) कहते हैं।
+\end{thm}
+
+\begin{proof}
+मान लीजिए वाक्य $!A$ की भाषा $\Lang{L}_1$ है और वाक्य $!B$ की भाषा $\Lang{L}_2$, और दोनों का साझा हिस्सा
+$\Lang{L}_0 = \Lang{L}_1 \cap \Lang{L}_2$ है। और हर $i \in \{0, 1, 2 \}$ के लिए $\Lang{L}'_i$ वह भाषा है जो $\Lang{L}_i$
+में अनंत नए !!{constant}s $\Obj c_0, \Obj c_1, \Obj c_2, \dots$ जोड़ने से बनती है।
+
+अगर $!A$ कहीं खरा नहीं उतर सकता, तो बीच का वाक्य $\lexists[x][\eq/[x][x]]$ है। अगर $\lnot !B$ कहीं खरा नहीं उतर सकता (और इसलिए
+$!B$ वैलिड है), तो बीच का वाक्य $\lexists[x][\eq[x][x]]$ है। इसलिए हम यह भी मान सकते हैं कि $!A$ और $\lnot !B$ दोनों खरे उतर
+सकते हैं।
+
+हम थ्योरम का कॉन्ट्रापॉज़िटिव साबित करेंगे। इसके लिए मान लीजिए कि $!A$ और $!B$ के बीच का कोई वाक्य है ही नहीं। दूसरे शब्दों में,
+मान लीजिए कि सेट $\{!A\}$ और $\{\lnot !B\}$ भाषा $\Lang{L}_0$ में अलग नहीं किए जा सकते।
+
+हम चाहते हैं कि जोड़ी $(\{ !A \}, \{\lnot!B\})$ को बढ़ाते-बढ़ाते ऐसी जोड़ी $(\Gamma^*, \Delta^*)$ तक पहुँचें जो अलग न की जा सके और
+मैक्सिमल भी हो (maximally inseparable), यानी जिसमें कुछ भी और जोड़ें तो वह अलग की जा सके। मान लीजिए $!A_0$, $!A_1$, $!A_2$,
+\dots\ भाषा $\Lang{L}_1$ के !![obl]{sentence}s की लिस्ट है, और $!B_0$, $!B_1$, $!B_2$, \dots\ भाषा~$\Lang{L}_2$ के
+!![obl]{sentence}s की। हम $n \ge 0$ के लिए !![obl]{sentence}s के सेटों के दो बढ़ते हुए सीक्वेंस $(\Gamma_n, \Delta_n)$ इस
+तरह बनाते हैं। शुरुआत में $\Gamma_0 = \{ !A\}$ और $\Delta_0 = \{\lnot !B \}$ रखिए। अब मान लीजिए जोड़ी $(\Gamma_n, \Delta_n)$
+बन चुकी है। तब अगले सेट $\Gamma_{n+1}$ और $\Delta_{n+1}$ ऐसे बनते हैं:
+\begin{enumerate}
+\item अगर $\Gamma_n \cup \{!A_n \}$ और $\Delta_n$ भाषा
+  $\Lang{L}'_0$ में अलग नहीं किए जा सकते, तो $!A_n$ को $\Gamma_{n+1}$ में डाल दीजिए। और अगर $!A_n$
+  ``कोई'' वाला !!{formula} $\lexists[x][!S]$ है, तो एक ऐसा नया
+  !!{constant} $c$ चुनिए जो $\Gamma_n$, $\Delta_n$, $!A_n$ या
+  $!B_n$ में न आता हो, और $\Subst{!S}{c}{x}$ को भी $\Gamma_{n+1}$ में डाल दीजिए।
+\item अगर $\Gamma_{n+1}$ और $\Delta_n \cup \{!B_n \}$ भाषा
+  $\Lang{L}'_0$ में अलग नहीं किए जा सकते, तो $!B_n$ को $\Delta_{n+1}$ में डाल दीजिए। और अगर $!B_n$
+  ``कोई'' वाला !!{formula} $\lexists[x][!S]$ है, तो एक ऐसा नया
+  !!{constant} $c$ चुनिए जो $\Gamma_{n+1}$, $\Delta_n$, $!A_n$
+  या $!B_n$ में न आता हो, और $\Subst{!S}{c}{x}$ को भी $\Delta_{n+1}$ में डाल दीजिए।
+\end{enumerate}
+आखिर में यह रखिए:
+\begin{align*}
+  \Gamma^* & = \bigcup_{n\ge 0} \Gamma_n, & 
+  \Delta^* & = \bigcup_{n\ge 0} \Delta_n.
+\end{align*}
+अब $n$ पर एक ही इंडक्शन से, साथ-साथ, हम ये दोनों बातें साबित कर सकते हैं:
+\begin{enumerate}
+\item\ollabel{part-a} $\Gamma_n$ और $\Delta_n$ भाषा
+  $\Lang{L}'_0$ में अलग नहीं किए जा सकते;
+\item\ollabel{part-b} $\Gamma_{n+1}$ और $\Delta_n$ भाषा
+    $\Lang{L}'_0$ में अलग नहीं किए जा सकते।
+\end{enumerate}
+हिस्से \olref{part-a} का पहला कदम \olref[sep]{lem:sep1} से मिल जाता है। हिस्से \olref{part-b} के लिए तीन केस अलग-अलग देखने होंगे:
+\begin{enumerate}
+\item अगर $\Gamma_0 \cup \{!A_0 \}$ और $\Delta_0$ अलग किए जा सकते हैं, तो
+  $\Gamma_1 = \Gamma_0$ है, और तब \olref{part-b} में वही बात है जो \olref{part-a} में;
+\item अगर $\Gamma_1 = \Gamma_0 \cup\{ !A_0\}$ है, तो $\Gamma_1$ और
+  $\Delta_0$ इसलिए अलग नहीं किए जा सकते कि वे बने ही ऐसे हैं।
+\item बाकी बचा वह केस जिसमें $!A_0$ ``कोई'' वाला वाक्य है, यानी
+  $\Gamma_1 = \Gamma_0 \cup \{ \lexists[x][!S], \Subst{!S}{c}{x}
+  \}$। जिस तरह सेट बने हैं, उससे $\Gamma_0 \cup \{ \lexists[x][!S]\}$ और
+  $\Delta_0$ अलग नहीं किए जा सकते। तो \olref[sep]{lem:sep2} से
+  $\Gamma_0 \cup \{ \lexists[x][!S], \Subst{!S}{c}{x} \}$ और
+  $\Delta_0$ भी अलग नहीं किए जा सकते।
+\end{enumerate}
+इसके साथ ऊपर की दोनों बातों, \olref{part-a} और \olref{part-b}, के लिए इंडक्शन का पहला कदम पूरा हुआ। अब अगला कदम, और उसमें पहले हिस्सा
+\olref{part-a}। अगर $\Delta_{n+1} = \Delta_n \cup \{ !B_n \}$ है, तो $\Gamma_{n+1}$ और $\Delta_{n+1}$ बने ही ऐसे हैं कि
+अलग नहीं किए जा सकते (और $!B_n$ ``कोई'' वाला हो, तब भी, \olref[sep]{lem:sep2} से)। अगर $\Delta_{n+1} = \Delta_n$ है (क्योंकि
+$\Gamma_{n+1}$ और $\Delta_n \cup \{!B_n\}$ अलग किए जा सकते हैं), तो हम इंडक्शन के असंपशन से काम लेते हैं, यानी
+\olref{part-b} से। अब हिस्से \olref{part-b} का अगला कदम। अगर $\Gamma_{n+2} = \Gamma_{n+1} \cup \{!A_{n+1} \}$ है, तो $\Gamma_{n+2}$ और
+$\Delta_{n+1}$ बने ही ऐसे हैं कि अलग नहीं किए जा सकते (और $!A_{n+1}$ ``कोई'' वाला हो, तब भी, \olref[sep]{lem:sep2} से)। और
+अगर $\Gamma_{n+2} = \Gamma_{n+1}$ है, तो हिस्से \olref{part-a} का जो अगला कदम हमने अभी साबित किया, वही काम आ जाता है। इस तरह
+\olref{part-a} और \olref{part-b}, दोनों का इंडक्शन पूरा हुआ।
+
+इससे यह मिलता है कि $\Gamma^*$ और $\Delta^*$ अलग नहीं किए जा सकते। अगर किए जा सकते, तो कॉम्पैक्टनेस से ऐसा $n \ge 0$ होता जिस पर
+$\Gamma_n$ और $\Delta_n$ अलग हो जाते, और यह \olref{part-a} से टकराता है। खास तौर पर, $\Gamma^*$ और $\Delta^*$ टकराव-मुक्त हैं:
+अगर पहले में टकराव हो, तो वाक्य $\lexists[x][\eq/[x][x]]$ उन्हें अलग कर देता है, और अगर दूसरे में हो, तो वाक्य
+$\lforall[x][\eq[x][x]]$।
+
+अब हम दिखाते हैं कि $\Gamma^*$ भाषा $\Lang{L}'_1$ का मैक्सिमल टकराव-मुक्त सेट है (maximally consistent), यानी उसमें कोई और
+वाक्य जोड़ते ही टकराव आ जाता है, और इसी तरह $\Delta^*$ भाषा $\Lang{L}'_2$ का। पहले वाले के लिए मान लीजिए कि किसी $n \ge 0$ के लिए
+$!A_n \notin \Gamma^*$ और $\lnot !A_n \notin \Gamma^*$ हैं। अगर $!A_n \notin \Gamma^*$ है, तो $\Gamma_n \cup \{!A_n
+\}$ को $\Delta_n$ से अलग किया जा सकता है। इसलिए ऐसा एक वाक्य $!C \in \Lang{L}'_0$ है जिसके लिए ये दोनों बातें सही हैं:
+\begin{align*}
+  \Gamma^* & \Entails !A_n \lif !C, & 
+  \Delta^* & \Entails \lnot !C.
+\end{align*}
+इसी तरह, अगर $\lnot !A_n \notin \Gamma^*$ है, तो ऐसा एक वाक्य $!C' \in \Lang{L}'_0$ है जिसके लिए ये दोनों बातें सही हैं:
+\begin{align*}
+  \Gamma^* & \Entails \lnot !A_n \lif !C', & 
+  \Delta^* & \Entails \lnot !C'.
+\end{align*}
+प्रपोज़िशनल लॉजिक से $\Gamma^* \Entails !C \lor !C'$ और $\Delta^* \Entails \lnot (!C \lor !C')$ मिलते हैं। तो वाक्य $!C
+\lor !C'$ सेट $\Gamma^*$ और $\Delta^*$ को अलग कर देता है। ऐसी ही दलील से यह भी पक्का हो जाता है कि $\Delta^*$ मैक्सिमल है।
+
+आखिर में हम दिखाते हैं कि $\Gamma^* \cap \Delta^*$ भाषा $\Lang{L}'_0$ का मैक्सिमल टकराव-मुक्त सेट है। ज़ाहिर है, वह
+टकराव-मुक्त है, क्योंकि वह टकराव-मुक्त सेटों का इंटरसेक्शन है। वह मैक्सिमल भी है, यह दिखाने के लिए कोई वाक्य $!S \in \Lang{L}'_0$
+लीजिए। अब, सेट $\Gamma^*$ भाषा $\Lang{L'_1} \supseteq \Lang{L'_0}$ में मैक्सिमल है, और इसी तरह $\Delta^*$ भाषा $\Lang{L'_2}
+\supseteq \Lang{L'_0}$ में। इससे यह मिलता है कि या तो $!S \in \Gamma^*$ है या $\lnot !S \in \Gamma^*$, और या तो $!S \in
+\Delta^*$ है या $\lnot !S \in \Delta^*$। अगर $!S \in \Gamma^*$ और $\lnot !S \in \Delta^*$ होते, तो वाक्य $!S$ सेट $\Gamma^*$
+और $\Delta^*$ को अलग कर देता। और अगर $\lnot !S \in \Gamma^*$ और $!S \in \Delta^*$ होते, तो वाक्य $\lnot !S$ सेट $\Gamma^*$
+और $\Delta^*$ को अलग कर देता। इसलिए या तो $!S \in \Gamma^* \cap \Delta^*$ है या $\lnot !S \in \Gamma^* \cap \Delta^*$, और
+$\Gamma^* \cap \Delta^*$ मैक्सिमल है।
+
+$\Gamma^*$ मैक्सिमल टकराव-मुक्त सेट है, इसलिए उसका ऐसा मॉडल $\Struct{M}'_1$ है जिसके !![obl]{domain} $\Domain{M'_1}$ में वे
+सारे सदस्य $\Assign{c}{M'_1}$ हैं जो !![obl]{constant}s के मतलब हैं, और उनके सिवा कोई नहीं, ठीक वैसे ही जैसे कंप्लीटनेस थ्योरम
+के सबूत में (\olref[fol][com][cth]{thm:completeness})। इसी तरह $\Delta^*$ का एक मॉडल $\Struct{M}'_2$ है जिसका !!{domain}
+$\Domain{M'_2}$ !![obl]{constant}s के मतलबों $\Assign{c}{M'_2}$ से बना है।
+
+मान लीजिए $\Struct{M'_1}$ में से $\Lang{L'_1} \setminus \Lang{L'_0}$ के !![obl]{constant}s, !![obl]{function}s और
+!![obl]{predicate}s के मतलब हटा देने पर $\Struct{M_1}$ मिलता है, और $\Struct{M_2}$ भी इसी तरह। तब वह फंक्शन $h \colon M_1
+\to M_2$, जिसमें $h(\Assign{c}{M'_1}) = \Assign{c}{M'_2}$ है, $\Lang{L}'_0$ में एक आइसोमॉर्फिज़्म है, क्योंकि जैसा हमने
+दिखाया, $\Gamma^* \cap \Delta^*$ भाषा $\Lang{L}'_0$ का मैक्सिमल टकराव-मुक्त सेट है। वजह यह है कि $\Lang{L}'_0$ का हर
+!!{sentence} या तो $\Gamma^*$ और $\Delta^*$ दोनों में है, या दोनों में से किसी में नहीं। इसलिए ये चारों बातें या तो एक साथ सही हैं
+या एक साथ गलत: $\Assign{c}{M'_1} \in \Assign{P}{M'_1}$, $\Atom{P}{c} \in \Gamma^*$, $\Atom{P}{c} \in \Delta^*$,
+और $\Assign{c}{M'_2} \in \Assign{P}{M'_2}$। आइसोमॉर्फिज़्म की बाकी शर्तें भी इसी तरह दिखाई जा सकती हैं।
+
+अब हम !![obl]{language} $\Lang{L_1} \cup \Lang{L_2}$ के लिए एक मॉडल $\Struct{M}$ इस तरह तय करते हैं:
+\begin{enumerate}
+\item !!^{domain} $\Domain{M}$ बस $\Domain{M_2}$ ही है, यानी
+  सारे सदस्यों $\Assign{c}{M'_2}$ का सेट; 
+\item अगर कोई !!{predicate}~$P$ भाषा $\Lang{L_2} \setminus
+  \Lang{L_1}$ में है, तो $\Assign{P}{M} = \Assign{P}{M'_2}$;
+\item अगर कोई प्रेडिकेट $P$ भाषा $\Lang{L}_1\setminus \Lang{L}_2$ में है, तो
+  $\Assign{P}{M} = h(\Assign{P}{M'_2})$, यानी
+  $\tuple{\Assign{c_1}{M'_2}, \dots, \Assign{c_n}{M'_2}} \in
+  \Assign{P}{M}$ तभी और सिर्फ तभी जब $\tuple{\Assign{c_1}{M'_1}, \dots,
+  \Assign{c_n}{M'_1}} \in \Assign{P}{M'_1}$।
+\item अगर कोई !!{predicate} $P$ भाषा $\Lang{L}_0$ में है, तो $\Assign{P}{M} =
+  \Assign{P}{M'_2} = h(\Assign{P}{M'_1})$। 
+\item $\Lang{L}_1 \cup \Lang{L}_2$ के !![obl]{function}s के लिए, और
+  !![obl]{constant}s के लिए भी, इसी तरह किया जाता है।
+\end{enumerate}
+
+आखिर में !![obl]{formula}s पर इंडक्शन से दिखाया जाता है कि $\Lang{L'_1}$ के सारे !![obl]{formula}s पर $\Struct{M}$ और
+$\Struct{M'_1}$ एकमत हैं, और $\Lang{L'_2}$ के सारे !![obl]{formula}s पर $\Struct{M}$ और $\Struct{M'_2}$। खास तौर पर,
+$\Struct{M} \Entails \Gamma^* \cup \Delta^*$ है। इसलिए $\Struct{M} \Entails !A$ है और $\Struct{M} \Entails \lnot!B$ भी, और इस तरह $\not\Entails !A \lif !B$। इसके साथ क्रेग की थ्योरम का सबूत पूरा हुआ।
+\end{proof}
+
+\end{document}

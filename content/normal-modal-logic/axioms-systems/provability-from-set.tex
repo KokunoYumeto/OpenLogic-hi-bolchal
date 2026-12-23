@@ -1,0 +1,24 @@
+% Part: normal-modal-logic
+% Chapter: axioms-systems
+% Section: provability-from-set
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[hi-bolchal]{nml}{prf}{prg}
+
+\olsection{फॉर्मूलों के किसी सेट से निकाला जा सकना}
+
+\olref[prf][prf]{sec} में हमने तय किया था कि !!{formula} किसी सिस्टम~$\Sigma$ में कब निकाला जा सकता है। अब हम इसी बात
+को आगे बढ़ाते हैं, और यह भी तय करते हैं कि वह $\Sigma$ में किसी सेट~$\Gamma$ के !![obl]{formula}s से कब निकाला जा
+सकता है।
+
+\begin{defn}\ollabel{defn:Gammaproves}
+  !!{formula}~$!A$ सिस्टम~$\Sigma$ में !![obl]{formula}s के सेट $\Gamma$ से !!{derivable} है, जिसे हम
+  $\Gamma \Proves[\Sigma] !A$ लिखते हैं, तभी और सिर्फ तभी जब ऐसे $!B_1$, \dots, $!B_n \in \Gamma$ हों कि
+  $\Sigma \Proves !B_1 \lif (!B_2 \lif \cdots (!B_n \lif !A)
+  \cdots)$।
+\end{defn}
+
+\end{document}

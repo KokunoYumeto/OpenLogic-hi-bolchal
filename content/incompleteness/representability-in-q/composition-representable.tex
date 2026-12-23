@@ -1,0 +1,86 @@
+% Part: incompleteness
+% Chapter: representability-in-q
+% Section: composition-representable
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[hi-bolchal]{inc}{req}{cmp}
+\olsection{कंपोज़िशन $\Th{Q}$ में दर्शाया जा सकता है}
+
+मान लीजिए $h$ की परिभाषा यह है:
+\[
+h(x_0,\dots,x_{l-1}) = f(g_0(x_0,\dots,x_{l-1}), \dots,
+g_{k-1}(x_0,\dots,x_{l-1})).
+\]
+और हम !!{formula}s $!A_f, !A_{g_0}, \dots, !A_{g_{k-1}}$ पहले ही ढूँढ चुके हैं, जो इसी क्रम में फंक्शनों $f$ और $g_0$, \dots,~$g_{k-1}$ को दर्शाते हैं। हमें ऐसा !!a{formula}~$!A_h$ ढूँढना है जो $h$ को दर्शाए।
+
+एक सीधे-सादे केस से शुरू करते हैं, जिसमें सारे फंक्शन $1$ जगह वाले हों, यानी $h(x) = f(g(x))$ को देखते हैं। अगर $!A_f(y, z)$ फंक्शन~$f$ को दर्शाता है, और $!A_g(x, y)$ फंक्शन~$g$ को, तो हमें एक ऐसा !!{formula}~$!A_h(x, z)$ चाहिए जो~$h$ को दर्शाए। ध्यान दीजिए कि $h(x) = z$ तभी और सिर्फ तभी होता है जब ऐसा कोई~$y$ हो कि $z = f(y)$ और $y = g(x)$, दोनों
+सही हों। (अगर $h(x) = z$, तो $g(x)$ ऐसा ही एक~$y$ है; और अगर ऐसा कोई $y$ है, तो $y = g(x)$ और $z = f(y)$ से $z = f(g(x))$ निकलता है।) इससे सूझता है कि~$!A_h(x, z)$ के लिए $\lexists[y][(!A_g(x, y) \land !A_f(y,
+  z))]$ ठीक रहेगा। अब बस पक्का करना है कि इससे जुड़े !!{formula}s $\Th{Q}$ से निकलते हैं।
+
+\begin{prop}
+\ollabel{prop:rep1}
+अगर $h(n) = m$, तो $\Th{Q} \Proves !A_h(\num{n}, \num{m})$।
+\end{prop}
+
+\begin{proof}
+मान लीजिए $h(n) = m$, यानी $f(g(n)) = m$। मान लीजिए $k = g(n)$। तब
+\begin{align*}
+  \Th{Q} & \Proves !A_g(\num{n}, \num{k})
+  \intertext{क्योंकि $!A_g$ फंक्शन~$g$ को दर्शाता है, और}
+  \Th{Q} & \Proves !A_f(\num{k}, \num{m})
+  \intertext{क्योंकि $!A_f$ फंक्शन~$f$ को दर्शाता है। इस तरह}
+  \Th{Q} & \Proves !A_g(\num{n}, \num{k}) \land !A_f(\num{k}, \num{m})
+  \intertext{और इसलिए यह भी:}
+  \Th{Q} & \Proves \lexists[y][(!A_g(\num{n}, y) \land !A_f(y, \num{m}))],
+\end{align*}
+यानी $\Th{Q} \Proves !A_h(\num{n}, \num{m})$।
+\end{proof}
+
+\begin{prop}
+\ollabel{prop:rep2}
+अगर $h(n) = m$, तो $\Th{Q} \Proves \lforall[z][(!A_h(\num{n}, z) \lif
+  z = \num{m})]$।
+\end{prop}
+
+\begin{proof}
+मान लीजिए $h(n) = m$, यानी $f(g(n)) = m$। मान लीजिए $k = g(n)$। तब
+\begin{align*}
+  \Th{Q} & \Proves \lforall[y][(!A_g(\num{n}, y) \lif \eq[y][\num{k}])]
+  \intertext{क्योंकि $!A_g$ फंक्शन~$g$ को दर्शाता है, और}
+  \Th{Q} & \Proves \lforall[z][(!A_f(\num{k}, z) \lif \eq[z][\num{m}])]
+  \intertext{क्योंकि $!A_f$ फंक्शन~$f$ को दर्शाता है। अब थोड़ा-सा लॉजिक लगाकर हम यह भी दिखा सकते हैं:}
+  \Th{Q} & \Proves \lforall[z][(\lexists[y][(!A_g(\num{n}, y) \land
+      !A_f(y, z))] \lif \eq[z][\num{m}])].
+\end{align*}
+यानी $\Th{Q} \Proves \lforall[y][(!A_h(\num n, y) \lif \eq[y][\num m])]$।
+\end{proof}
+
+यही सोच उस ज़्यादा पेचीदा केस में भी चलती है जिसमें $f$ और~$g_i$ की जगहों की गिनती~$1$ से ज़्यादा हो।
+
+\begin{prop}
+\ollabel{prop:rep-composition}
+अगर $!A_f(y_0, \dots, y_{k-1}, z)$ थ्योरी~$\Th{Q}$ में फंक्शन $f(y_0, \dots, y_{k-1})$ को दर्शाता है, और $!A_{g_i}(x_0, \dots, x_{l-1}, y)$ थ्योरी~$\Th{Q}$ में फंक्शन $g_i(x_0, \dots, x_{l-1})$ को, तो फॉर्मूला
+\begin{multline*}
+  \lexists[y_0\dots][\lexists[y_{k-1}][(!A_{g_0}(x_0,\dots,x_{l-1},y_0) \land
+      \dots \land {}]]\\
+  !A_{g_{k-1}}(x_0,\dots,x_{l-1},y_{k-1}) \land !A_f(y_0,\dots,y_{k-1},z))
+\end{multline*}
+इस फंक्शन को दर्शाता है:
+\[
+h(x_0, \dots, x_{l-1}) = f(g_0(x_0, \dots, x_{l-1}), \dots, g_{k-1}(x_0,
+\dots, x_{l-1})).
+\]
+\end{prop}
+
+\begin{proof}
+इसका सबूत आप खुद दीजिए।
+\end{proof}
+
+\begin{prob}
+\olref[inc][req][cmp]{prop:rep1} और \olref[inc][req][cmp]{prop:rep2} के सबूतों को नमूना मानकर \olref[inc][req][cmp]{prop:rep-composition} का पूरा सबूत विस्तार से दीजिए।
+\end{prob}
+
+\end{document}

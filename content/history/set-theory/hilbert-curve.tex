@@ -1,0 +1,120 @@
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[hi-bolchal]{his}{set}{hilbertcurve}
+
+\olsection{अलग से: हिल्बर्ट के जगह भरने वाले कर्व}
+
+अध्याय \olref[pathology]{sec} में हमने बताया था कि कांटोर ने जब साबित किया कि लाइन और चौकोर में बिंदु बिल्कुल बराबर हैं (\olref[his][set][cantorplane]{thm:cantorplane}), तो इससे पेआनो के मन में सवाल
+उठा: क्या जगह भरने वाला कोई \emph{कर्व} हो सकता है? 1890 में उन्हें जवाब मिल गया: हाँ। इस सेक्शन में हम (मोटे तौर पर, इशारों-इशारों में) समझाते हैं कि हिल्बर्ट का जगह भरने वाला कर्व कैसे बनाया जाए (एक
+ज़रा-से फेरबदल के साथ)।\footnote{ज़्यादा पुख्ता ढंग से समझना हो, तो \cite{Rose2010} देखिए। फेरबदल बस इतना है कि नीचे के कर्वों में लाल हिस्से जोड़ दिए गए हैं। इससे यह जाँचना थोड़ा आसान हो जाता है कि
+कर्व कंटीन्यूअस है।}
+
+हमें एक फंक्शन $h$ की परिभाषा देनी है, जो फंक्शनों के सीक्वेंस $h_1$, $h_2$, $h_3$, \dots\@ की लिमिट हो। पहले हम बताते हैं कि यह बनता कैसे है। फिर दिखाते हैं कि यह जगह भर देता है। फिर दिखाते हैं कि यह
+कर्व है।
+
+$h$ की रेंज हम इकाई चौकोर $\unitsquare$ लेंगे। $h$ का हमारा पहला अंदाज़ा, यानी $h_1$, यह है:
+\begin{center}
+	\begin{tikzpicture}
+	\draw[gray] (0pt, 0pt) rectangle (80pt, 80pt);
+	\draw[step = 40pt, gray, very thin] (0pt, 0pt) grid (80pt, 80pt);
+	\draw[oldiagcolorC, thick] (20pt, 0)--(20pt, 20pt);
+	\draw[oldiagcolorC, thick] (60pt, 0)--(60pt, 20pt);		
+	\begin{scope}[xshift=20pt, yshift=20pt]
+	\draw [black, thick, l-system={Hilbert curve, step=40pt, angle=90, axiom=L, order=1}]  lindenmayer system;
+	\end{scope}
+	\end{tikzpicture}
+\end{center}
+हिसाब रखने के लिए हमने चौकोर पर $2 \times 2$ की एक जाली डाल दी है। सोच सकते हैं कि कर्व नीचे बाईं तरफ वाले खाने से चलता है, ऊपर बाईं तरफ वाले में जाता है, फिर ऊपर दाईं तरफ वाले में, और आखिर में नीचे
+दाईं तरफ वाले में। अगला चरण, यानी $h_2$, यह है:
+\begin{center}
+	\begin{tikzpicture}
+	\draw[gray] (0pt, 0pt) rectangle (80pt, 80pt);
+	\draw[step = 20pt, gray, very thin] (0pt, 0pt) grid (80pt, 80pt);
+	\draw[oldiagcolorC, thick] (0pt, 10pt)--(10pt, 10pt);
+	\draw[oldiagcolorC, thick] (70pt, 10pt)--(80pt, 10pt);
+	\draw[thick, oldiagcolorE] (10pt, 30pt)--(10pt, 50pt); 
+	\draw[thick, oldiagcolorE] (30pt, 50pt)--(50pt, 50pt); 
+	\draw[thick, oldiagcolorE] (70pt, 50pt)--(70pt, 30pt); \begin{scope}[xshift=10pt, yshift=30pt]
+	\draw [thick, rotate=270,black, l-system={Hilbert curve, step=20pt, angle=90, axiom=L, order=1}]  lindenmayer system;
+	\end{scope}
+	\begin{scope}[xshift=10pt, yshift=50pt]
+	\draw [thick, black, l-system={Hilbert curve, step=20pt, angle=90, axiom=L, order=1}]  lindenmayer system;
+	\end{scope}
+	\begin{scope}[xshift=50pt, yshift=50pt]
+	\draw [thick, black, l-system={Hilbert curve, step=20pt, angle=90, axiom=L, order=1}]  lindenmayer system;
+	\end{scope}
+	\begin{scope}[xshift=70pt, yshift=10pt]
+	\draw [thick, rotate=90,black, l-system={Hilbert curve, step=20pt, angle=90, axiom=L, order=1}]  lindenmayer system;
+	\end{scope}
+	\end{tikzpicture}
+\end{center}
+अलग-अलग रंगों से यह समझने में मदद मिलेगी कि $h_2$ कैसे बना। पहले हम $h_1$ के उस हिस्से की, जो !!{colorC} नहीं है, छोटी की हुई कॉपियाँ अपने चौकोर में चार जगह रखते हैं: नीचे बाईं तरफ, ऊपर बाईं तरफ, ऊपर
+दाईं तरफ और नीचे दाईं तरफ (ये काले रंग में बनी हैं)। फिर हम इन चारों टुकड़ों को आपस में जोड़ते हैं (!![f]{colorE} लाइनों से)। आखिर में हम अपनी आकृति को चौकोर की किनारी से जोड़ देते हैं (!![f]{colorC}
+लाइनों से)।
+
+अब $h_3$। $h_2$ इस तरह बना था: $h_1$ के उस हिस्से की, जो लाल नहीं है, चार छोटी की हुई कॉपियाँ लीं और उन्हें आपस में जोड़ा। उसी तरह $h_3$ बनता है $h_2$ के उस हिस्से की, जो लाल नहीं है, चार छोटी की हुई
+कॉपियों से (जो काले रंग में हैं); फिर उन्हें आपस में जोड़ा जाता है (!![f]{colorE} लाइनों से), और आखिर में चौकोर की किनारी से (!![f]{colorC} लाइनों से)।
+\begin{center}
+	\begin{tikzpicture}
+	\draw[gray] (0pt, 0pt) rectangle (80pt, 80pt);
+	\draw[step = 10pt, gray, very thin] (0pt, 0pt) grid (80pt, 80pt);
+	\draw[thick, oldiagcolorC](5pt, 0pt)--(5pt, 5pt); 
+	\draw[thick, oldiagcolorC] (75pt, 0pt)--(75pt, 5pt); 
+	\draw[thick, oldiagcolorE] (75pt, 45pt)--(75pt, 35pt);
+	\draw[thick, oldiagcolorE] (5pt, 35pt)--(5pt, 45pt); 
+	\draw[thick, oldiagcolorE] (35pt, 45pt)--(45pt, 45pt); 
+	\draw[thick, oldiagcolorE] (75pt, 45pt)--(75pt, 35pt); \begin{scope}[xshift=5pt, yshift=35pt]
+	\draw [rotate=270, thick, black, l-system={Hilbert curve, step=10pt, angle=90, axiom=L, order=2}]  lindenmayer system;
+	\end{scope}
+	\begin{scope}[xshift=5pt, yshift=45pt]
+	\draw [thick, black, l-system={Hilbert curve, step=10pt, angle=90, axiom=L, order=2}]  lindenmayer system;
+	\end{scope}
+	\begin{scope}[xshift=45pt, yshift=45pt]
+	\draw [thick, black, l-system={Hilbert curve, step=10pt, angle=90, axiom=L, order=2}]  lindenmayer system;
+	\end{scope}
+	\begin{scope}[xshift=75pt, yshift=5pt]
+	\draw [thick, rotate=90,black, l-system={Hilbert curve, step=10pt, angle=90, axiom=L, order=2}]  lindenmayer system;
+	\end{scope}
+	\end{tikzpicture}
+\end{center}
+अब हमें वह तरीका दिख जाता है जिससे हर बार $h_n$ से $h_{n+1}$ बनता है। आखिर में \emph{खुद} कर्व $h$ की परिभाषा हम एक के बाद एक आने वाले इन फंक्शनों $h_1$, $h_2$, \dots\@ की बिंदु-दर-बिंदु लिमिट लेकर
+देते हैं। यानी हर $x \in \unitsquare$ के लिए:
+\begin{align*}
+	h(x) &= \lim_{n \rightarrow \infty} h_n(x)
+\end{align*}
+अब हम दिखाते हैं कि यह कर्व जगह भर देता है। कर्व $h_n$ बनाते समय हम $\unitsquare$ पर $2^n \times 2^n$ की जाली डालते हैं। पाइथागोरस की थ्योरम से, हर खाने में कोने से कोने तक जाने वाली तिरछी लाइन इतनी लंबी
+है:
+\[
+\sqrt{\left(\nicefrac{1}{2^{n}}\right)^2+\left(\nicefrac{1}{2^{n}}\right)^2} = 2^{(\frac{1}{2}-n)}
+\]
+और साफ है कि $h_n$ हर खाने से होकर जाता है। तो $\unitsquare$ का हर बिंदु $h_n$ के किसी न किसी बिंदु से \emph{ज़्यादा से ज़्यादा} $2^{(\frac{1}{2}-n)}$ दूर है। अब, $h$ की परिभाषा यह है कि वह फंक्शनों
+$h_1$, $h_2$, $h_3$, \dots\@ की लिमिट है। तो कोई भी बिंदु $h$ से ज़्यादा से ज़्यादा इतना दूर हो सकता है:
+\[
+\lim_{n \rightarrow \infty} 2^{(\frac{1}{2}-n)} = 0.
+\]
+यानी $\unitsquare$ का हर बिंदु~$h$ से $0$ दूरी पर है। दूसरे शब्दों में, $\unitsquare$ का हर बिंदु कर्व \emph{पर} ही है। तो $h$ जगह भर देता है!{}
+
+अब यह दिखाना बाकी है कि $h$ सचमुच एक \emph{कर्व} है। इसके लिए हमें बताना होगा कि कर्व कहते किसे हैं। आज की परिभाषा उस परिभाषा पर बनी है जो जॉर्डन ने 1887 में दी थी (यानी जगह भरने वाला पहला कर्व आने
+से बस कुछ ही साल पहले):
+
+\begin{defn}
+कर्व वह कंटीन्यूअस फंक्शन है जो $\unitline$ से $\Real^2$ में जाता है।
+\end{defn}
+
+यह बात आसानी से मन में बैठ जाती है: कर्व को आप यूँ समझ सकते हैं कि वह एक तय लाइन को ``बिना कहीं तोड़े'' तल $\Real^2$ पर बिछा देता है। हमारा फंक्शन $h$ सचमुच $\unitline$ से $\Real^2$ में जाता है। तो हमें
+बस यह दिखाना है कि $h$ कंटीन्यूअस है। कंटीन्यूअस होने की परिभाषा हमने \olref[limits]{sec} में $\epsilon$/$\delta$ वाली लिखावट से दी थी। बोलचाल की भाषा में, हमें यह साबित करना है: \emph{अगर आप
+$\unitsquare$ में कोई बिंदु $p$ बताएँ, और साथ में $\epsilon$ भी, यानी जितनी बारीकी आप चाहते हैं, तो हम $\unitline$ का ऐसा एक खुला टुकड़ा ढूँढ सकते हैं कि उस खुले टुकड़े में से चाहे कोई भी $x$ लें,
+$h(x)$ बिंदु $p$ से $\epsilon$ के अंदर-अंदर रहे।}
+
+तो मान लीजिए कि आपने $p$ और $\epsilon$ बता दिए। असल में यह $\unitsquare$ पर एक गोल घेरा खींचना है, जिसका केंद्र $p$ और त्रिज्या $\epsilon$ है। (हो सकता है घेरा $\unitsquare$ के किनारे से बाहर छलक जाए,
+लेकिन इससे फर्क नहीं पड़ता।) अब याद कीजिए कि फंक्शन $h_n$ के बारे में बताते समय हमने $\unitsquare$ पर $2^n \times 2^n$ की जाली खींची थी। ज़ाहिर है कि $\epsilon$ चाहे कितना भी छोटा हो, ऐसा कोई $n$ है कि
+$\unitsquare$ पर $2^n \times 2^n$ वाली जाली का कोई एक खाना पूरा का पूरा उस घेरे के अंदर आ जाए जिसका केंद्र $p$ और त्रिज्या $\epsilon$ है।
+
+तो वही $n$ लीजिए, और मान लीजिए $I$ इकाई लाइन $\unitline$ का वह सबसे बड़ा खुला हिस्सा है जिसे $h_n$ पूरा का पूरा उस खाने में ले जाता है। (साफ है कि ऐसा हिस्सा $(a,b)$ है, क्योंकि हम पहले ही देख चुके हैं कि $h_n$
+$2^n\times 2^n$ वाली जाली के हर खाने से होकर जाता है।) अब इतना दिखाना काफी है कि जब भी $x \in I$ हो, तो बिंदु $h(x)$ उसी खाने में पड़ता है। और \emph{यह} दिखाने के लिए इतना दिखाना काफी है कि $m > n$ कोई
+भी हो, $h_m(x)$ उसी खाने में पड़ता है। लेकिन यह तो ज़ाहिर है। देखिए कि $m > n$ के लिए $h_m$ के साथ क्या होता है: इकाई लाइन का ठीक ``वही हिस्सा'' उसी खाने में जाता है; बस उस जगह में वह और ज़्यादा खिंचता,
+और ज़्यादा बल खाता हुआ बिछता जाता है। 
+
+\end{document}

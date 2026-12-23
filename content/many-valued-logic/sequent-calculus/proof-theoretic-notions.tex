@@ -1,0 +1,137 @@
+% Part: many-valued-logics
+% Chapter: sequent-calculus
+% Section: proof-theoretic-notions
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[hi-bolchal]{mvl}{seq}{prf}
+
+\olsection{थ्योरम, निकाला जा सकना, और टकराव-मुक्त होना}
+
+\begin{explain}
+सिमेंटिक्स की कई अहम बातों की परिभाषा हम दे चुके हैं (वैलिड होना, लॉजिकल नतीजा, खरा उतर सकना)। अब हम उनसे मेल खाने वाली ऐसी बातों पर आते हैं जो \emph{डेरिवेशनों से तय होती हैं} (proof-theoretic notions)। इनकी परिभाषा में यह नहीं देखा जाता कि
+!!{sentence}s !![obl]{structure}s में खरे उतरते हैं या नहीं। देखा यह जाता है कि कुछ खास सीक्वेंट निकाले जा सकते हैं या नहीं।
+यह एक अहम खोज थी कि दोनों तरफ की ये बातें एक ही जगह पहुँचती हैं। \emph{साउंडनेस थ्योरम} और \emph{कंप्लीटनेस थ्योरम} यही कहती
+हैं।
+\end{explain}
+
+\begin{defn}[थ्योरम]
+!!{sentence}~$!A$ \emph{थ्योरम} है, अगर~$\Log{LK}$ में सीक्वेंट $\quad \Sequent !A$ का कोई !!{derivation} हो। अगर $!A$ थ्योरम
+है, तो हम $\Proves !A$ लिखते हैं, और अगर नहीं है, तो $\Proves/ !A$।
+\end{defn}
+
+\begin{defn}[निकाला जा सकना]
+!!{sentence}~$!A$ !![obl]{sentence}s के सेट~$\Gamma$ \emph{से !!{derivable} है}, $\Gamma \Proves !A$, तभी और सिर्फ तभी जब ऐसा
+कोई फाइनाइट सबसेट~$\Gamma_0 \subseteq \Gamma$ हो, और~$\Gamma_0$ के !![obl]{sentence}s का ऐसा कोई सीक्वेंस $\Gamma_0'$ हो,
+कि $\Log{LK}$ में $\Gamma_0' \Sequent !A$ निकाला जा सके। अगर $!A$ सेट $\Gamma$ से नहीं निकाला जा सकता, तो हम $\Gamma
+\Proves/ !A$ लिखते हैं।
+\end{defn}
+
+कॉन्ट्रैक्शन, वीकनिंग और एक्सचेंज के नियम हमारे पास हैं, इसलिए इससे कोई फर्क नहीं पड़ता कि~$\Gamma_0'$ में !!{sentence}s किस क्रम
+में हैं और कितनी बार आते हैं। अगर सीक्वेंट $\Gamma_0' \Sequent !A$ निकाला जा सकता है, तो हर उस $\Gamma_0''$ के लिए, जिसमें वही
+!!{sentence}s हों जो~$\Gamma_0'$ में हैं, $\Gamma_0'' \Sequent !A$ भी निकाला जा सकता है। जैसे, अगर $\Gamma_0 = \{!B, !C\}$
+है, तो $\Gamma_0' = \tuple{!B, !B, !C}$ और $\Gamma_0'' = \tuple{!C, !C, !B}$ दोनों ऐसे सीक्वेंस हैं जिनमें सिर्फ~$\Gamma_0$
+के !!{sentence}s हैं। अगर इनमें से एक से बना सीक्वेंट निकाला जा सकता है, तो दूसरे से बना भी। जैसे:
+\begin{prooftree}
+  \AxiomC{}
+  \Deduce$!B, !B, !C \fCenter !A$
+  \RightLabel{\LeftR{\Contraction}}
+  \UnaryInf$!B, !C \fCenter !A$
+  \RightLabel{\LeftR{\Exchange}}
+  \UnaryInf$!C, !B \fCenter !A$
+  \RightLabel{\LeftR{\Weakening}}
+  \UnaryInf$!C, !C, !B \fCenter !A$
+\end{prooftree}
+अब से जब $\Gamma_0$ !![obl]{sentence}s का फाइनाइट सेट हो, तब $\Gamma_0 \Sequent !A$ का मतलब होगा ऐसा कोई भी सीक्वेंट जिसका
+बायाँ हिस्सा~$\Gamma_0$ के !![obl]{sentence}s का सीक्वेंस हो। और ज़रूरत पड़ने पर कॉन्ट्रैक्शन, एक्सचेंज और वीकनिंग हम बिना कहे
+शामिल मान लेंगे।
+
+\begin{defn}[टकराव-मुक्त होना]
+वाक्यों का सेट~$\Gamma$ तभी और सिर्फ तभी \emph{टकराव वाला} है जब ऐसा कोई फाइनाइट सबसेट~$\Gamma_0 \subseteq \Gamma$ हो कि
+$\Log{LK}$ में $\Gamma_0 \Sequent \quad$ निकाला जा सके। अगर $\Gamma$ टकराव वाला नहीं है, यानी अगर हर फाइनाइट $\Gamma_0
+\subseteq \Gamma$ के लिए $\Log{LK}$ में $\Gamma_0 \Sequent \quad$ नहीं निकाला जा सकता, तो हम उसे \emph{टकराव-मुक्त} कहते
+हैं।
+\end{defn}
+
+\begin{prop}[रिफ्लेक्सिव होना]
+\ollabel{prop:reflexivity}
+अगर $!A \in \Gamma$, तो $\Gamma \Proves !A$।
+\end{prop}
+
+\begin{proof}
+शुरुआती सीक्वेंट $!A \Sequent !A$ निकाला जा सकता है, और $\{!A\} \subseteq \Gamma$ है।
+\end{proof}
+  
+\begin{prop}[मोनोटोनिसिटी]
+\ollabel{prop:monotonicity}
+अगर $\Gamma \subseteq \Delta$ और $\Gamma \Proves !A$, तो $\Delta \Proves !A$।
+\end{prop}
+
+\begin{proof}
+मान लीजिए $\Gamma \Proves !A$, यानी ऐसा कोई फाइनाइट $\Gamma_0 \subseteq \Gamma$ है कि $\Gamma_0 \Sequent !A$ निकाला जा सकता
+है। $\Gamma \subseteq \Delta$ है, इसलिए $\Gamma_0$ सेट~$\Delta$ का भी फाइनाइट सबसेट है। इस तरह $\Gamma_0 \Sequent !A$ का वही
+!!{derivation} यह भी दिखाता है कि $\Delta \Proves !A$।
+\end{proof}
+
+\begin{prop}[ट्रांज़िटिव होना]
+\ollabel{prop:transitivity}
+अगर $\Gamma \Proves !A$ और $\{!A\} \cup \Delta \Proves !B$, तो $\Gamma \cup \Delta \Proves !B$।
+\end{prop}
+
+\begin{proof}
+अगर $\Gamma \Proves !A$ है, तो ऐसा कोई फाइनाइट $\Gamma_0 \subseteq \Gamma$ है कि $\Gamma_0 \Sequent !A$ का एक
+!!{derivation}~$\pi_0$ हो। अगर $\{!A\} \cup \Delta \Proves !B$ है, तो किसी फाइनाइट सबसेट $\Delta_0 \subseteq \Delta$ के लिए
+$!A, \Delta_0 \Sequent !B$ का एक !!{derivation}~$\pi_1$ है। अब यह !!{derivation} देखिए:
+\begin{prooftree}
+  \AxiomC{}
+  \RightLabel{$\pi_0$}
+  \Deduce$\Gamma_0 \fCenter !A$
+  \AxiomC{}
+  \RightLabel{$\pi_1$}
+  \Deduce$!A, \Delta_0 \fCenter !B$
+  \RightLabel{\Cut}
+  \BinaryInf$\Gamma_0, \Delta_0 \fCenter !B$
+\end{prooftree}
+$\Gamma_0 \cup \Delta_0 \subseteq \Gamma \cup \Delta$ है, इसलिए यह दिखाता है कि $\Gamma \cup \Delta \Proves !B$।
+\end{proof}
+
+ध्यान दीजिए, इससे खास तौर पर यह निकलता है: अगर $\Gamma \Proves !A$ और $!A \Proves !B$, तो $\Gamma \Proves !B$। इससे यह भी निकलता है कि अगर $!A_1, \dots, !A_n \Proves !B$ है, और हर~$i$ के लिए $\Gamma \Proves !A_i$ है, तो $\Gamma \Proves !B$ है।
+
+\begin{prop}
+\ollabel{prop:incons}
+$\Gamma$ तभी और सिर्फ तभी टकराव वाला है जब हर वाक्य~$!A$ के लिए $\Gamma \Proves {!A}$ हो।
+\end{prop}
+
+\begin{proof}
+यह सवाल आपके लिए है।
+\end{proof}
+
+\begin{prob}
+\olref{prop:incons} साबित कीजिए।
+\end{prob}
+
+\begin{prop}[कॉम्पैक्टनेस]
+  \ollabel{prop:proves-compact}
+  \begin{enumerate}
+  \item अगर $\Gamma \Proves !A$, तो ऐसा कोई फाइनाइट सबसेट $\Gamma_0
+    \subseteq \Gamma$ है कि $\Gamma_0 \Proves !A$।
+  \item अगर~$\Gamma$ का हर फाइनाइट सबसेट टकराव-मुक्त है, तो $\Gamma$ टकराव-मुक्त है।
+  \end{enumerate}
+\end{prop}
+
+\begin{proof}
+  \begin{enumerate}
+    \item अगर $\Gamma \Proves !A$ है, तो ऐसा कोई फाइनाइट सबसेट
+      $\Gamma_0 \subseteq \Gamma$ है कि सीक्वेंट $\Gamma_0
+      \Sequent !A$ का एक !!{derivation} है। इसलिए $\Gamma_0
+      \Proves !A$।
+    \item अगर $\Gamma$ टकराव वाला है, तो ऐसा कोई फाइनाइट
+      सबसेट~$\Gamma_0 \subseteq \Gamma$ है कि $\Log{LK}$ में
+      $\Gamma_0 \Sequent \quad$ निकाला जा सकता है। लेकिन तब $\Gamma_0$
+      सेट~$\Gamma$ का ऐसा फाइनाइट सबसेट है जो टकराव वाला है।
+  \end{enumerate}
+\end{proof}
+
+\end{document}

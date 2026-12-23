@@ -1,0 +1,73 @@
+% Part: methods
+% Chapter: proofs
+% Section: example-2
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[hi-bolchal]{mth}{prf}{ex2}
+
+\olsection{एक और उदाहरण}
+
+\begin{prop}
+अगर $A \subseteq C$, तो $A \cup (C \setminus A) = C$।
+\end{prop}
+
+\begin{proof}
+  मान लीजिए कि $A \subseteq C$। हमें दिखाना है कि $A \cup (C \setminus A) = C$।
+  \begin{quote}
+    सबसे पहले यह देखिए कि यह ``अगर--तो'' वाली बात है। इसमें एक ``हर'' भी है, जो कहा नहीं गया: प्रपोज़िशन सारे सेटों $A$ और
+    $C$ के लिए है। यानी $A$ और $C$ वेरिएबल हैं, जिनकी जगह कोई भी सेट आ सकता है। ऐसी बात साबित करने के लिए हम ``अगर'' वाला
+    हिस्सा मान लेते हैं और ``तो'' वाला हिस्सा साबित करते हैं।
+
+    अब हम इस असंपशन से काम लेते हैं कि $A \subseteq C$। $\subseteq$ की परिभाषा खोलते हैं: असंपशन का मतलब है कि सेट~$A$
+    के सारे !!{element}s सेट~$C$ के भी !!{element}s हैं। इसे लिख लेते हैं। यह ज़रूरी बात है, और पूरे सबूत में काम आएगी।
+  \end{quote}
+  $A \subseteq C$ है, इसलिए $\subseteq$ की परिभाषा से, हर $z$ के लिए, अगर $z \in A$, तो $z \in C$।
+  \begin{quote}
+    असंपशन में जितनी परिभाषाएँ हमें मिली थीं, सब खोल लीं। अब हम निष्कर्ष की तरफ बढ़ सकते हैं। हमें दिखाना है कि $A \cup (C
+    \setminus A) = C$, तो सबूत का ढाँचा हम पिछले उदाहरण जैसा ही खड़ा करते हैं: हम दिखाते हैं कि सेट $A \cup (C \setminus
+    A)$ का हर !!{element} सेट~$C$ का भी !!{element} है, और उधर से, सेट $C$ का हर !!{element} सेट $A \cup (C \setminus A)$ का
+    !!{element} है। इसे छोटे में यूँ लिख सकते हैं: $A \cup (C \setminus A) \subseteq C$ और $C \subseteq A \cup (C \setminus
+    A)$। (यहाँ हम परिभाषा खोल नहीं रहे, उसका उल्टा कर रहे हैं, लेकिन इससे सबूत पढ़ना थोड़ा आसान हो जाता है।) यह ``और'' वाली
+    बात है, इसलिए हमें दोनों हिस्से साबित करने हैं। पहला हिस्सा यह है कि सेट $A \cup (C \setminus A)$ का हर !!{element}
+    सेट~$C$ का भी !!{element} है। उसे दिखाने के लिए हम कोई भी~$z$ लेते हैं, मान लेते हैं कि $z \in A \cup (C \setminus
+    A)$, और दिखाते हैं कि $z \in C$। $\cup$ की परिभाषा से, $z \in A \cup (C \setminus A)$ से हम इस निष्कर्ष पर पहुँच सकते
+    हैं कि $z \in A$ या $z \in C \setminus A$। अब तक इस काम में आपका हाथ बैठने लगा होगा।
+    \end{quote}
+  $A \cup (C \setminus A) = C$ तभी और सिर्फ तभी जब $A \cup (C \setminus A) \subseteq C$ और $C \subseteq (A \cup (C \setminus
+  A))$। पहले हम साबित करते हैं कि $A \cup (C \setminus A) \subseteq C$। मान लीजिए $z \in A \cup (C \setminus A)$। तो या तो
+  $z \in A$ या $z \in (C \setminus A)$।
+  \begin{quote}
+    हम एक ``या'' वाली बात पर पहुँचे हैं, और इससे हमें साबित करना है कि $z \in C$। यह हम केस बाँटकर करते हैं।
+  \end{quote}
+  केस 1: $z \in A$। हर $z$ के लिए, अगर $z \in A$, तो $z \in C$; इसलिए $z \in C$।
+  \begin{quote}
+    यहाँ हमने उसी बात से काम लिया है जो पहले लिख रखी थी, और जो प्रपोज़िशन के इस असंपशन से निकली थी कि $A \subseteq C$। पहला
+    केस पूरा हुआ, अब दूसरे केस पर आते हैं, $z \in (C \setminus A)$। याद कीजिए कि $C \setminus A$ दोनों सेटों का \emph{अंतर}
+    (difference) है, यानी सेट~$C$ के उन सारे !![obl]{element}s का सेट जो सेट~$A$ के !!{element}s नहीं हैं। लेकिन $C$ का जो
+    !!{element} $A$ में नहीं है, वह~$C$ का !!{element} तो है ही।
+  \end{quote}
+  केस 2: $z \in (C \setminus A)$। इसका मतलब है कि $z \in C$ और $z \notin A$। तो खास तौर पर, $z \in C$।
+  \begin{quote}
+    बढ़िया, पहली दिशा साबित हो गई। अब दूसरी दिशा। यहाँ हम साबित करते हैं कि $C \subseteq A \cup (C \setminus A)$। तो हम
+    मान लेते हैं कि $z \in C$, और साबित करते हैं कि $z \in A \cup (C \setminus A)$।
+  \end{quote}
+  अब मान लीजिए $z \in C$। हमें दिखाना है कि $z \in A$ या $z \in C \setminus A$।
+  \begin{quote}
+    सेट $A$ के सारे !!{element}s सेट $C$ के भी !!{element}s हैं, और $C \setminus A$ उन सारी चीज़ों का सेट है जो $C$ में हैं
+    लेकिन $A$ में नहीं। इससे पता चलता है कि $z$ या तो $A$ में है या $C \setminus A$ में। अगर आप पहले से नहीं जानते कि यह
+    नतीजा सच क्यों है, तो यह बात शायद कुछ धुंधली लगे। बेहतर होगा कि इसे कदम-दर-कदम साबित करें। इसमें एक सीधी-सी बात काम
+    आएगी, जिसे हम बिना सबूत के कह सकते हैं: $z \in A$ या $z \notin A$। इसे ``तीसरा रास्ता नहीं'' वाला नियम (principle of
+    excluded middle) कहते हैं: बात~$p$ कोई भी हो, या तो $p$ सच है या उसका नेगेशन सच है। (यहाँ $p$ यह बात है कि $z \in A$।)
+    यह ``या'' वाली बात है, इसलिए हम फिर से केस बाँटकर सबूत दे सकते हैं।
+  \end{quote}
+  या तो $z \in A$ या $z \notin A$। पहले केस में, $z \in A \cup (C \setminus A)$। दूसरे केस में, $z \in C$ और $z \notin A$,
+  इसलिए $z \in C \setminus A$। लेकिन तब $z \in A \cup (C \setminus A)$।
+  \begin{quote}
+    हमारा सबूत पूरा हुआ: हमने दिखा दिया कि $A \cup (C \setminus A) = C$।
+  \end{quote}
+\end{proof}
+
+\end{document}

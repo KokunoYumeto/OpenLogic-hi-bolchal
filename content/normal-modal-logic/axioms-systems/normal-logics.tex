@@ -1,0 +1,107 @@
+% Part: normal-modal-logic
+% Chapter: axioms-systems
+% Section: normal-logics
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[hi-bolchal]{nml}{prf}{nor}
+
+\olsection{नॉर्मल मोडल लॉजिक}
+
+मोडल !![obl]{formula}s के हर सेट की पहचान आसानी से यह कहकर नहीं दी जा सकती कि ये वे !!{formula}s हैं जो एक्सियमों के
+किसी सेट से निकाले जा सकते हैं। हम चाहते हैं कि मोडल लॉजिक सलीके से पेश आएँ। सबसे पहले तो यह: क्लासिकल प्रपोज़िशनल लॉजिक में
+हम जो कुछ निकाल सकते हैं, वह सब यहाँ भी निकल आना चाहिए। हाँ, यह ध्यान रखना होगा कि अब !![obl]{formula}s में
+\iftag{prvBox}{$\Box$\iftag{prvDiamond}{
+    और~}{}}{}\iftag{prvDiamond}{$\Diamond$}{} भी आ सकते हैं। इसके लिए हम यह माँग रखते हैं कि मोडल लॉजिक में टॉटोलॉजी के
+सारे नमूने हों, और वह मोडस पोनेंस के तहत बंद हो।
+
+\begin{defn}
+  \emph{मोडल लॉजिक} मोडल !![obl]{formula}s का ऐसा सेट~$\Sigma$ है जो ये शर्तें पूरी करे:
+  \begin{enumerate}
+  \item उसमें सारी टॉटोलॉजियाँ हों, और
+  \item उसके हर !![obl]{formula} के बदलने से बने सारे नमूने भी उसी में हों (closed under substitution), यानी अगर $!A \in \Sigma$ है और $!D_1$, \dots, $!D_n$
+    !!{formula}s हैं, तो
+    \[
+    \SSubst{!A}{\subst{!D_1}{p_1}, \dots, \subst{!D_n}{p_n}} \in \Sigma,
+    \]
+    \item वह \emph{मोडस पोनेंस} के तहत बंद हो, यानी अगर $!A$ और $!A \lif !B \in \Sigma$, तो $!B \in \Sigma$।
+  \end{enumerate}
+\end{defn}
+
+मोडल लॉजिकों के लिए रिलेशनल सिमेंटिक्स से काम लेना हो, तो हमें यह माँग भी रखनी होगी कि जो !!{formula}s सारे मोडल मॉडलों में
+वैलिड हैं, वे सब इसमें आ जाएँ। पता चलता है कि यह माँग पूरी होने के लिए इतना काफी है: \Ax{K}\iftag{prvDiamond}{
+और~\Dual{}}{} के सारे नमूने !!{derivable}s हों, और जब भी कोई !!{formula}~$!A$ !!{derivable} हो, तब~$\Box !A$ भी
+!!{derivable} हो। जो मोडल लॉजिक ये शर्तें पूरी करे, उसे \emph{नॉर्मल} (normal) कहते हैं। (बेशक ऐसे मोडल लॉजिक भी होते हैं
+जो नॉर्मल नहीं हैं, लेकिन आम रिलेशनल मॉडल उनके लिए काफी नहीं पड़ते।)
+
+\begin{defn}
+  मोडल लॉजिक $\Sigma$ \emph{नॉर्मल} है अगर उसमें यह सब हो:
+  \begin{align*}
+    \tag{\Ax{K}} & \Box(p \lif q) \lif (\Box p \lif \Box q),
+    \iftag{prvDiamond}{\\
+      \tag{\Dual} & \Diamond p \liff \lnot\Box\lnot p}{}
+  \end{align*}
+  और वह \emph{लाज़मी बनाने के नियम} के तहत बंद हो, यानी अगर $!A \in \Sigma$, तो $\Box !A \in \Sigma$।
+\end{defn}
+
+गौर कीजिए कि टॉटोलॉजिकल नतीजे (tautological implication) इतने ``बारीक'' हैं कि आधार किसी एक दुनिया में सच हों, तो
+निष्कर्ष भी \emph{उसी दुनिया में सच} होता है। नियम \Nec{} इतना बारीक नहीं है। वह बस इतना पक्का करता है कि आधार \emph{पूरे
+मॉडल में सच} हो, तो निष्कर्ष भी पूरे मॉडल में सच हो (और इसलिए यही बात किसी फ्रेम में, या फ्रेमों की किसी क्लास में,
+वैलिड होने के लिए भी सही है)।
+
+\begin{prop}\ollabel{prop:rk}
+  हर नॉर्मल मोडल लॉजिक इस नियम \RK{} के तहत बंद है:
+  \begin{prooftree}
+    \AxiomC{$!A_1 \lif (!A_2 \lif \cdots (!A_{n-1} \lif !A_n)\cdots)$}
+    \RightLabel{\RK}
+    \UnaryInfC{$\Box!A_1 \lif (\Box!A_2 \lif \cdots (\Box!A_{n-1}
+      \lif \Box!A_n)\cdots).$}
+  \end{prooftree}
+\end{prop}
+
+\begin{proof}
+  $n$ पर इंडक्शन से। अगर $n = 1$ है, तो यह नियम \Nec{} ही है, और हर नॉर्मल मोडल लॉजिक \Nec{} के तहत बंद है।
+
+  अब मान लीजिए यह नतीजा $n-1$ के लिए सही है; हम दिखाते हैं कि वह~$n$ के लिए भी सही है।
+
+  मान लीजिए
+  \begin{align*}
+  & !A_1 \lif (!A_2 \lif \cdots (!A_{n-1} \lif !A_n)\cdots) \in \Sigma
+  \intertext{इंडक्शन के असंपशन से हमें यह मिलता है:}
+  & \Box!A_1 \lif (\Box!A_2 \lif \cdots \Box(!A_{n-1} \lif !A_n)\cdots)
+  \in \Sigma
+  \intertext{$\Sigma$ नॉर्मल मोडल लॉजिक है, इसलिए उसमें~$\Ax{K}$ के सारे नमूने हैं, और खास तौर पर यह:}
+  & \Box(!A_{n-1} \lif !A_n) \lif (\Box!A_{n-1} \lif \Box!A_n) \in \Sigma
+  \intertext{मोडस पोनेंस और टॉटोलॉजी के मुनासिब नमूनों से हमें यह मिलता है:}
+  & \Box!A_1 \lif (\Box!A_2 \lif \cdots (\Box!A_{n-1}
+  \lif \Box!A_n)\cdots) \in \Sigma. 
+  \end{align*}
+\end{proof}
+
+\begin{prop}\ollabel{prop:notDiamondBot}
+  हर नॉर्मल मोडल लॉजिक $\Sigma$ में~$\lnot\Diamond\lfalse$ है।
+\end{prop}
+
+\begin{prob}
+  \olref[nml][prf][nor]{prop:notDiamondBot} साबित कीजिए।
+\end{prob}
+
+\begin{prop}
+  मान लीजिए $!A_1$, \dots, $!A_n$ !!{formula}s हैं। तब $!A_1$, \dots, $!A_n$ के सारे नमूनों वाला एक सबसे छोटा
+  मोडल लॉजिक $\Sigma$ होता है।
+\end{prop}
+
+\begin{proof}
+  $!A_1$, \dots, $!A_n$ दिए हों, तो $\Sigma$ को उन सारे नॉर्मल मोडल लॉजिकों का इंटरसेक्शन मानिए जिनमें $!A_1$, \dots,
+  $!A_n$ के सारे नमूने हैं। यह इंटरसेक्शन खाली नहीं है, क्योंकि सारे !![obl]{formula}s का सेट $\Frm[L]$ खुद
+  ऐसा एक मोडल लॉजिक है।
+\end{proof}
+
+\begin{defn}
+$!A_1$, \dots, $!A_n$ वाला सबसे छोटा नॉर्मल मोडल लॉजिक \emph{मोडल सिस्टम} (modal system) कहलाता है, और उसे
+$\Log{K} !A_1 \dots !A_n$ लिखते हैं। सबसे छोटे नॉर्मल मोडल लॉजिक को~\Log{K} लिखते हैं।
+\end{defn}
+
+\end{document}

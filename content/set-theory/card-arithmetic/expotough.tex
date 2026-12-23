@@ -1,0 +1,88 @@
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[hi-bolchal]{sth}{card-arithmetic}{expotough}
+
+\olsection[कुछ आसानियाँ]{कार्डिनलों की पावर में कुछ आसानियाँ}
+
+$\canonord$ की परिभाषा थोड़ी पेचीदा भले थी, लेकिन उससे कार्डिनलों के जोड़ और गुणा के बारे में एक काम का नतीजा मिला,
+\olref[simp]{cardplustimesmax}। मगर अनंत के पार पावर को इतने सीधे ढंग से आसान नहीं बनाया जा सकता। क्यों, यह समझाने के लिए हम एक
+ऐसे नतीजे से शुरू करते हैं जो फाइनाइट मामले की एक जानी-पहचानी बात को आगे ले जाता है (हालाँकि उसका सबूत ठोस चीज़ों से काफी ऊपर उठकर
+चलता है):
+
+\begin{prop}\ollabel{simplecardexpo}
+कार्डिनल $\cardfont{a}, \cardfont{b}, \cardfont{c}$ कोई भी हों, $\cardexpo{\cardfont{a}}{\cardfont{b}
+\cardplus \cardfont{c}} = \cardexpo{\cardfont{a}}{\cardfont{b}} \cardtimes
+\cardexpo{\cardfont{a}}{\cardfont{c}}$ और
+$\cardexpo{(\cardexpo{\cardfont{a}}{\cardfont{b}})}{\cardfont{c}} = \cardexpo{\cardfont{a}}{\cardfont{b}
+\cardtimes \cardfont{c}}$।
+\end{prop}
+
+\begin{proof}
+पहले दावे के लिए एक फंक्शन $f \colon (\cardfont{b}\disjointsum\cardfont{c}) \to \cardfont{a}$ देखिए। अब इसके ``दो
+टुकड़े कर दीजिए'': हर एक $\beta \in \cardfont{b}$ के लिए $f_\cardfont{b}(\beta) = f(\beta, 0)$ रखिए, और हर एक
+$\gamma \in \cardfont{c}$ के लिए $f_\cardfont{c}(\gamma) = f(\gamma, 1)$। मैपिंग $f \mapsto (f_{\cardfont{b}}
+\times f_\cardfont{c})$ एक !!{bijection} $\funfromto{\cardfont{b} \disjointsum
+\cardfont{c}}{\cardfont{a}} \to (\funfromto{\cardfont{b}}{\cardfont{a}} \times
+\funfromto{\cardfont{c}}{\cardfont{a}})$ है।
+
+दूसरे दावे के लिए एक फंक्शन $f \colon \cardfont{c} \to (\funfromto{\cardfont{b}}{\cardfont{a}})$ देखिए; यानी हर एक
+$\gamma \in \cardfont{c}$ के लिए एक फंक्शन $f(\gamma) \colon \cardfont{b} \to \cardfont{a}$ है। अब हर एक
+$\tuple{\beta, \gamma} \in \cardfont{b} \times \cardfont{c}$ के लिए $f^*(\beta, \gamma) =
+(f(\gamma))(\beta)$ रखिए। मैपिंग $f \mapsto f^*$ एक !!{bijection}
+$\funfromto{\cardfont{c}}{(\funfromto{\cardfont{b}}{\cardfont{a}})} \to \funfromto{\cardfont{b}
+\cardtimes \cardfont{c}}{\cardfont{a}}$ है।
+\end{proof}
+
+अब, हम \emph{चाहते} यह हैं कि कार्डिनल अनंत हों, तब भी $\cardexpo{\cardfont{a}}{\cardfont{b}}$ का हिसाब लगाने का कोई आसान
+तरीका हो। इस तरफ एक अच्छा कदम यह है:
+
+\begin{prop}\ollabel{cardexpo2reduct}
+अगर $2 \leq \cardfont{a} \leq \cardfont{b}$ और $\cardfont{b}$ अनंत है, तो
+$\cardexpo{\cardfont{a}}{\cardfont{b}} = \cardexpo{2}{\cardfont{b}}$
+\end{prop}
+
+\begin{proof}
+\begin{align*}
+	\cardexpo{2}{\cardfont{b}} &\leq 
+	\cardexpo{\cardfont{a}}{\cardfont{b}}\text{, क्योंकि $2 \leq \cardfont{a}$}\\
+	&\leq \cardexpo{(2^\cardfont{a})}{\cardfont{b}}
+	\text{, \olref[opps]{lem:SizePowerset2Exp} से}\\
+	&= \cardexpo{2}{\cardfont{a} \cardtimes \cardfont{b}}
+	\text{, \olref{simplecardexpo} से} \\
+	&= \cardexpo{2}{\cardfont{b}}
+	\text{, \olref[simp]{cardplustimesmax} से}
+\end{align*}
+\end{proof}
+
+इसे और आसान बना पाने की उम्मीद हमें सचमुच नहीं करनी चाहिए, क्योंकि \olref[card-arithmetic][opps]{cantorcor} से $\cardfont{b} <
+\cardexpo{2}{\cardfont{b}}$ है। लेकिन इससे यह पता नहीं चलता कि जब $\cardfont{b} < \cardfont{a}$ हो, तब
+$\cardexpo{\cardfont{a}}{\cardfont{b}}$ के बारे में क्या कहें। ज़ाहिर है, अगर $\cardfont{b}$ \emph{फाइनाइट} हो, तो हमें
+पता है कि क्या करना है।
+
+\begin{prop}
+अगर $\cardfont{a}$ अनंत है और $n \in \omega$, तो $\cardexpo{\cardfont{a}}{n} = \cardfont{a}$
+\end{prop}
+
+\begin{proof}
+\olref[simp]{cardplustimesmax} से $\cardexpo{\cardfont{a}}{n} = \cardfont{a} \cardtimes \cardfont{a}
+\cardtimes \ldots \cardtimes \cardfont{a} = \cardfont{a}$।
+\end{proof}
+\noindent
+इसके अलावा, कुछ और मामलों में भी हम $\cardexpo{\cardfont{a}}{\cardfont{b}}$ के साइज़ को काबू में रख सकते हैं:
+
+\begin{prop}
+अगर $2 \leq \cardfont{b} < \cardfont{a} \leq \cardexpo{2}{\cardfont{b}}$ और $\cardfont{b}$ अनंत है, तो
+$\cardexpo{\cardfont{a}}{\cardfont{b}} = \cardexpo{2}{\cardfont{b}}$
+\end{prop}
+
+\begin{proof}
+\olref{cardexpo2reduct} वाली दलील से, $\cardexpo{2}{\cardfont{b}}\leq
+\cardexpo{\cardfont{a}}{\cardfont{b}} \leq \cardexpo{(\cardexpo{2}{\cardfont{b}})}{\cardfont{b}} =
+\cardexpo{2}{\cardfont{b}\cardtimes\cardfont{b}} = \cardexpo{2}{\cardfont{b}}$।
+\end{proof}
+\noindent
+लेकिन यहाँ से आगे मामला काफी बारीक हो जाता है।
+
+\end{document}

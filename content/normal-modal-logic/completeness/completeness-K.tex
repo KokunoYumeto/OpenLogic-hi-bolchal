@@ -1,0 +1,53 @@
+% Part: normal-modal-logic
+% Chapter: completeness
+% Section: completeness-K
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[hi-bolchal]{nml}{com}{cmk}
+
+\olsection{\Log{K} की कंप्लीटनेस}
+
+अब कैनोनिकल मॉडल से कंप्लीटनेस साबित करने की तैयारी पूरी है। कंप्लीटनेस इस बात से मिलती है कि~$\Sigma$ के कैनोनिकल मॉडल
+में ठीक वही !!{formula}s सच हैं जो $\Sigma$ से !!{derivable}s हैं। जिन मॉडलों में यह गुण हो, उनके बारे में कहते हैं कि
+वे~$\Sigma$ को \emph{तय करते हैं} (determine)।
+
+\begin{defn}
+  मॉडल $\mModel{M}$ किसी नॉर्मल मोडल लॉजिक~$\Sigma$ को ठीक तभी \emph{तय करता है} जब हर !![obl]{formula}~$!A$ के लिए
+  यह सही हो: $\mSat{M}{!A}$ तभी और सिर्फ तभी जब $\Sigma \Proves !A$।
+\end{defn}
+
+\begin{thm}[कैनोनिकल मॉडल लॉजिक को तय करता है]\ollabel{thm:determination}
+   $\mSat{M^\Sigma}{!A}$ तभी और सिर्फ तभी जब $\Sigma \Proves !A$।
+\end{thm}
+
+\begin{proof}
+  अगर $\mSat{M^\Sigma}{!A}$, तो हर कंप्लीट $\Sigma$-टकराव-मुक्त $\Delta$ के लिए $\mSat{M^\Sigma}{!A}[\Delta]$।
+  इसलिए सच के लेमा से, हर कंप्लीट $\Sigma$-टकराव-मुक्त $\Delta$ के लिए $!A \in \Delta$। और तब
+  \olref[lin]{cor:provability-characterization} से (जब $\Gamma = \emptyset$ हो) $\Sigma \Proves !A$।
+
+  अब दूसरी दिशा: अगर $\Sigma \Proves !A$, तो \olref[ccs]{prop:ccs-properties}\olref[ccs]{prop:ccs-closed} से~$!A$ हर
+  कंप्लीट $\Sigma$-टकराव-मुक्त $\Delta$ में है। इसलिए सच के लेमा से हर~$\Delta \in W^\Sigma$ के लिए
+  $\mSat{M^\Sigma}{!A}[\Delta]$, यानी $\mSat{M^\Sigma}{!A}$।
+\end{proof}
+
+\Log{K} का कैनोनिकल मॉडल~\Log{K} को तय करता है, इसलिए~\Log{K} की कंप्लीटनेस इससे सीधे-सीधे मिल जाती है:
+
+\begin{cor}\ollabel{cor:Kcomplete}
+  बुनियादी मोडल लॉजिक \Log{K} सारे मॉडलों की क्लास के हिसाब से कोई नतीजा नहीं छोड़ता, यानी अगर $\Entails !A$, तो
+  $\Log{K} \Proves !A$।
+\end{cor}
+
+\begin{proof}
+  हम कॉन्ट्रापॉज़िटिव से चलते हैं: अगर $\Log{K} \Proves/ !A$, तो $\mSat/{M^{\Log{K}}}{!A}$, क्योंकि कैनोनिकल मॉडल
+  लॉजिक को तय करता है। इसलिए $!A$ वैलिड नहीं है।
+\end{proof}
+
+अब यह बात व्यापक रूप में लीजिए: एक सिस्टम $\Sigma$ मॉडलों की किसी क्लास के हिसाब से कोई नतीजा नहीं छोड़ता, जैसे \Log{KTB4}
+रिफ्लेक्सिव, सिमेट्रिक और ट्रांज़िटिव मॉडलों की क्लास के हिसाब से। इसके लिए सिर्फ इतना काफी नहीं कि कैनोनिकल मॉडल लॉजिक को
+तय करता है। हमें यह भी दिखाना होगा कि सिस्टम $\Sigma$ का कैनोनिकल मॉडल उस क्लास में है। और कैनोनिकल मॉडल जिस तरह बनाया
+जाता है, उससे यह अपने आप नहीं दिखता। और यह हमेशा सच होता भी नहीं!
+
+\end{document}

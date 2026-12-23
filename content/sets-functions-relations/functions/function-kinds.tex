@@ -1,0 +1,102 @@
+% Part: sets-functions-relations
+% Chapter: functions
+% Section: kinds
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[hi-bolchal]{sfr}{fun}{kin}
+\olsection{फंक्शन की किस्में: वन-वन और ऑनटू}
+
+\begin{explain}
+कुछ किस्मों के फंक्शन हमें सबसे ज़्यादा मिलते हैं। उन्हें छाँटकर नाम दे देना काम आएगा।
+
+शुरू में हम उन फंक्शनों को ले सकते हैं जिनमें यह गुण है कि कोडोमेन का हर सदस्य फंक्शन की वैल्यू है। ऐसे फंक्शन
+को !!{surjective} (आच्छादक, onto, surjective) कहते हैं, और \olref{fig:surjective} में इसकी तस्वीर है।
+
+\begin{figure}
+  \olasset{assets/diagrams/surjective.tikz}
+  \caption{!!{surjective} फंक्शन में कोडोमेन का हर !!{element} किसी न किसी इनपुट की वैल्यू होता है।}
+  \ollabel{fig:surjective}
+\end{figure}
+\end{explain}
+
+\begin{defn}[!!{surjective} फंक्शन]
+फंक्शन $f \colon A \rightarrow B$ तभी और सिर्फ तभी \emph{!!{surjective}} है जब $B$ ही~$f$ की रेंज भी हो।
+यानी हर $y \in B$ के लिए कम से कम एक ऐसा $x \in A$ हो कि~$f(x) = y$, या सिंबलों में:
+\[
+  (\forall y \in B)(\exists x \in A)f(x) = y.
+\]
+ऐसे फंक्शन को हम $A$ से $B$ पर !!{surjection} कहते हैं।
+\end{defn}
+
+\begin{explain}
+अगर आप दिखाना चाहते हैं कि $f$ एक !!{surjection} है, तो आपको यह दिखाना होगा कि $f$ के कोडोमेन की हर चीज़ किसी न
+किसी इनपुट $x$ के लिए $f(x)$ की वैल्यू है।
+
+ध्यान दीजिए कि हर फंक्शन से एक !!{surjection} अपने-आप \emph{बन जाता} है। आखिर फंक्शन $f \colon A \to B$ दिया
+हो, तो हम $f' \colon A \to \ran{f}$ की परिभाषा यूँ दे सकते हैं: $f'(x) = f(x)$। $\ran{f}$ की तो
+\emph{परिभाषा} ही $\Setabs{f(x) \in B}{x \in A}$ है, इसलिए यह फंक्शन $f'$ पक्का !!{surjection} है।
+\end{explain}
+
+\begin{explain}
+अब, हर फंक्शन एक इनपुट पर एक ही आउटपुट देता है। लेकिन ऐसे फंक्शन भी होते हैं जो अलग-अलग इनपुटों पर कभी एक ही
+आउटपुट नहीं देते। ऐसे फंक्शन को !!{injective} (एकैकी, one-to-one, injective) कहते हैं, और
+\olref{fig:injective} में इसकी तस्वीर है।
+\begin{figure}
+  \olasset{assets/diagrams/injective.tikz}
+  \caption{!!{injective} फंक्शन दो अलग-अलग इनपुटों को कभी एक ही वैल्यू पर नहीं ले जाता।}
+  \ollabel{fig:injective}
+\end{figure}
+\end{explain}
+
+\begin{defn}[!!{injective} फंक्शन]
+फंक्शन $f \colon A \rightarrow B$ तभी और सिर्फ तभी \emph{!!{injective}} है जब हर एक $y \in B$ के लिए ज़्यादा
+से ज़्यादा एक ऐसा $x \in A$ हो कि~$f(x) = y$। ऐसे फंक्शन को हम $A$ से~$B$ में !!{injection} कहते हैं।
+\end{defn}
+
+\begin{explain}
+अगर आप दिखाना चाहते हैं कि $f$ एक !!{injection} है, तो आपको यह दिखाना होगा कि $f$ के डोमेन के कोई भी
+!!{element}s $x$ और $y$ लें, अगर $f(x)=f(y)$ हो, तो $x=y$ होता है।
+\end{explain}
+
+\begin{ex}
+कॉन्स्टेंट फंक्शन (constant) $f\colon \Nat \to \Nat$ हर इनपुट पर वही एक वैल्यू देता है: $f(x) =
+1$। यह न !!{injective} है, न !!{surjective}।
+
+जो मिले, वही लौटा देने वाला फंक्शन (identity function) $f\colon \Nat \to \Nat$ यह है: $f(x) = x$। यह
+!!{injective} भी है और !!{surjective} भी।
+
+``अगला'' फंक्शन $f \colon \Nat \to \Nat$ यह है: $f(x) = x+1$। यह !!{injective} है,
+लेकिन !!{surjective} नहीं।
+
+अब फंक्शन $f \colon \Nat \to \Nat$ लीजिए, जिसकी परिभाषा यह है:
+\[
+  f(x) =
+  \begin{cases}
+    \frac{x}{2} & \text{अगर $x$ सम है} \\
+    \frac{x+1}{2} & \text{अगर $x$ विषम है।}
+  \end{cases}
+\]
+यह !!{surjective} है, लेकिन !!{injective} नहीं।
+\end{ex}
+
+\begin{explain}
+अक्सर हमें ऐसे फंक्शन चाहिए होते हैं जो !!{injective} भी हों और !!{surjective} भी। ऐसे फंक्शन को हम
+!!{bijection} (bijection) कहते हैं। वह \olref{fig:bijective} वाले फंक्शन जैसा दिखता है। !![obl]{bijection}s को
+कभी-कभी \emph{एक-से-एक जोड़ी} (one-to-one correspondence) भी कहते हैं, क्योंकि वे कोडोमेन के हर सदस्य की
+जोड़ी डोमेन के एक ही सदस्य से बनाते हैं।
+\begin{figure}
+  \olasset{assets/diagrams/bijective.tikz}
+  \caption{!!{bijective} फंक्शन कोडोमेन के हर सदस्य की जोड़ी डोमेन के एक ही सदस्य से बनाता है।}
+  \ollabel{fig:bijective}
+\end{figure}
+\end{explain}
+
+\begin{defn}[!!{bijection}]
+फंक्शन $f \colon A \to B$ को $A$ से~$B$ पर (या $A$ और~$B$ के बीच) \emph{!!{bijection}} तभी और सिर्फ तभी कहते
+हैं जब वह !!{surjective} भी हो और !!{injective} भी।
+\end{defn}
+
+\end{document}

@@ -1,0 +1,29 @@
+% Part: incompleteness
+% Chapter: theories-computability
+% Section: complete-decidable
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[hi-bolchal]{inc}{tcp}{cdc}
+
+\olsection{जो थ्योरी \printtoken{S}{axiomatizable} और कंप्लीट है, वह डिसाइडेबल है}
+
+हम कहते हैं कि थ्योरी {\em कंप्लीट} है, अगर हर वाक्य $!A$ के लिए या तो $!A$ निकाला जा सकता हो या $\lnot !A$।
+
+\begin{lem}
+मान लीजिए थ्योरी $\Th{T}$ कंप्लीट और !!{axiomatizable} है। तब $\Th{T}$ डिसाइडेबल है।
+\end{lem}
+
+\begin{proof}
+मान लीजिए $\Th{T}$ कंप्लीट है, और~$A$ उसके एक्सियमों का एक कंप्यूटेबल सेट है। अगर $\Th{T}$ में टकराव है, तो ज़ाहिर है, वह कंप्यूटेबल है। (एल्गोरिदम: ``बस हाँ कह दीजिए।'') तो हम मान सकते हैं कि $\Th{T}$ टकराव-मुक्त भी है।
+
+वाक्य $!A$ थ्योरी~$\Th{T}$ में है या नहीं, यह तय करने के लिए एक साथ दो चीज़ें खोजिए:~$\Th{T}$ से~$!A$ का !!a{derivation}, और~$\lnot !A$ का !!a{derivation}। $\Th{T}$ कंप्लीट है, इसलिए दोनों में से एक आपको मिलेगा ही; और $\Th{T}$ टकराव-मुक्त है, इसलिए अगर~$\lnot !A$ का !!a{derivation} मिल जाए, तो~$!A$ का कोई !!{derivation} है ही नहीं।
+
+इसी को दूसरे ढंग से कहें: हमें पहले से पता है कि $\Th{T}$ !!{c.e.} है; तो पहले साबित की हुई एक थ्योरम से इतना दिखाना काफी है कि~$\Th{T}$ का कॉम्प्लिमेंट भी !!{c.e.} है। लेकिन !!{formula}~$!A$ सेट~$\Th{\bar
+T}$ में तभी और सिर्फ तभी है जब $\lnot !A$ थ्योरी~$\Th{T}$ में है; इसलिए $\Th{\bar T} \leq_m
+\Th{T}$।
+\end{proof}
+
+\end{document}

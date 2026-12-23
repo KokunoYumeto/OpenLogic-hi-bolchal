@@ -1,0 +1,63 @@
+% Part: sets-functions-relations
+% Chapter: functions
+% Section: partial-functions
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+
+\begin{document}
+
+\olfileid[hi-bolchal]{sfr}{fun}{par}
+
+\olsection{पार्शियल फंक्शन}
+
+\begin{explain}
+कभी-कभी फंक्शन की परिभाषा में थोड़ी ढील देना काम आता है, ताकि यह ज़रूरी न रहे कि जो भी इनपुट हो सकता है, उस पर
+फंक्शन का कोई आउटपुट भी हो। ऐसी मैपिंग को \emph{पार्शियल फंक्शन} (partial function) कहते हैं।
+\end{explain}
+
+\begin{defn}
+\emph{पार्शियल फंक्शन} $f \colon A \pto B$ ऐसी मैपिंग है जो~$A$ के हर !![obl]{element} के साथ~$B$ का ज़्यादा से
+ज़्यादा एक !!{element} जोड़ती है। अगर $f$ किसी $x \in A$ के साथ~$B$ का कोई सदस्य जोड़ता है, तो हम कहते हैं कि
+$f(x)$ की \emph{वैल्यू है} (defined), और नहीं तो यह कि उसकी \emph{वैल्यू नहीं है}। अगर $f(x)$ की वैल्यू है, तो
+हम $f(x) \fdefined$ लिखते हैं, नहीं तो $f(x) \fundefined$। पार्शियल फंक्शन~$f$ का \emph{डोमेन}~$A$ का वह सबसेट
+है जिस पर उसकी वैल्यू है, यानी $\dom{f} = \Setabs{x \in A}{f(x) \fdefined}$।
+\end{defn}
+
+\begin{ex}
+हर फंक्शन $f\colon A \to B$ पार्शियल फंक्शन भी है। जिन पार्शियल फंक्शनों की वैल्यू~$A$ पर हर जगह हो, यानी जिन्हें हम
+अब तक बस फंक्शन कहते आए हैं, उन्हें \emph{टोटल} फंक्शन (total function) भी कहते हैं।
+\end{ex}
+
+\begin{ex}
+पार्शियल फंक्शन $f \colon \Real \pto \Real$ को $f(x) = 1/x$ से तय कीजिए। $x = 0$ पर इसकी कोई वैल्यू नहीं है, और
+बाकी हर जगह है।
+\end{ex}
+
+\begin{prob}
+$f\colon A \pto B$ दिया है। पार्शियल फंक्शन $g\colon B \pto A$ की परिभाषा ऐसे दीजिए: कोई भी $y \in B$ लें, अगर ऐसा
+$x \in A$ है, और एक ही है, कि $f(x) = y$, तो $g(y) = x$; नहीं तो $g(y) \fundefined$। दिखाइए कि अगर $f$ वन-वन
+है, तो हर $x \in \dom{f}$ के लिए $g(f(x)) = x$ है, और हर $y \in \ran{f}$ के लिए $f(g(y)) = y$ है।
+\end{prob}
+
+\begin{defn}[पार्शियल फंक्शन का ग्राफ]
+मान लीजिए $f\colon A \pto B$ एक पार्शियल फंक्शन है।~$f$ का \emph{ग्राफ} वह रिलेशन $R_f \subseteq A \times B$
+है जिसकी परिभाषा यह है:
+\[
+R_f = \Setabs{\tuple{x,y}}{f(x) = y}.
+\]
+\end{defn}
+
+\begin{prop}
+मान लीजिए $R \subseteq A \times B$ में यह गुण है कि $Rxy$ और $Rxy'$ होने पर हमेशा $y = y'$ होता है। तब $R$ उस
+पार्शियल फंक्शन $f\colon A \pto B$ का ग्राफ है जिसकी परिभाषा यह है: अगर ऐसा कोई $y$ है कि $Rxy$, तो $f(x) = y$,
+नहीं तो $f(x) \fundefined$। अगर $R$ \emph{सीरियल} (serial) भी हो, यानी हर एक $x \in A$ के लिए कोई ऐसा $y \in
+B$ हो कि $Rxy$, तो $f$ टोटल है।
+\end{prop}
+
+\begin{proof}
+मान लीजिए ऐसा कोई $y$ है कि $Rxy$। अगर कोई दूसरा $y' \neq y$ भी होता जिसके लिए $Rxy'$ हो, तो $R$ वाली शर्त टूट
+जाती। इसलिए अगर ऐसा $y$ है कि $Rxy$, तो वह $y$ एक ही है, और इसलिए $f$ साफ-साफ तय है। ज़ाहिर है, $R_f = R$, और अगर~$R$ सीरियल हो, तो $f$ टोटल है।
+\end{proof}
+
+\end{document}

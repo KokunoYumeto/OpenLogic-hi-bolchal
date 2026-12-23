@@ -1,0 +1,114 @@
+% Part:sets-functions-relations
+% Chapter: size-of-sets
+% Section: comparing-sizes
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[hi-bolchal]{sfr}{siz}{car}
+
+\olsection{अलग-अलग साइज़ के सेट, और कांटोर की थ्योरम}
+
+\begin{explain}
+दो सेट एक ही साइज़ के हैं, यह बात हम ठीक-ठीक कह चुके। एक सेट दूसरे से छोटा है, यह बात भी ठीक-ठीक कही जा सकती है।
+``से छोटा (या बराबर बड़ा)'' की हमारी परिभाषा में दोनों सेटों के बीच !!{bijection} की जगह पहले सेट से दूसरे में एक
+!!{injection} चाहिए होगा। अगर ऐसा फंक्शन हो, तो पहले सेट का साइज़ दूसरे के साइज़ से छोटा या उसके बराबर है। मोटे तौर पर बात यह है: एक सेट से दूसरे में !!{injection} हो, तो यह पक्का है कि फंक्शन की रेंज में कम से कम उतने !!{element}s हैं
+जितने डोमेन में, क्योंकि डोमेन के कोई दो !!{element}s रेंज के एक ही !![obl]{element} पर नहीं जाते।
+\end{explain}
+
+\begin{defn}
+$A$ सेट~$B$ \emph{से बड़ा नहीं} (no larger than) है, यह तभी और सिर्फ तभी कहते हैं जब कोई !!{injection} $f \colon
+A \to B$ हो। इसे हम $\cardle{A}{B}$ लिखते हैं।
+\end{defn}
+
+साफ है कि यह रिलेशन रिफ्लेक्सिव और ट्रांज़िटिव है, लेकिन सिमेट्रिक नहीं (इसका सबूत आपके लिए छोड़ते हैं)। हम एक और
+निशान भी तय कर सकते हैं, जो कहे कि एक सेट दूसरे से सचमुच छोटा है, बराबर नहीं।
+
+\begin{defn}
+$A$ सेट~$B$ \emph{से छोटा} (smaller than) है, यह तभी और सिर्फ तभी कहते हैं जब कोई !!{injection}~$f\colon A \to B$
+हो, लेकिन कोई !!{bijection}~$g\colon A \to B$ न हो, यानी $\cardle{A}{B}$ और $\cardneq{A}{B}$। इसे हम
+$\cardless{A}{B}$ लिखते हैं।
+\end{defn}
+
+साफ है कि यह रिलेशन इर्रिफ्लेक्सिव और ट्रांज़िटिव है। (यह भी आप खुद जाँच लीजिए।) इस तरह लिखें, तो हम कह सकते हैं कि
+सेट $A$ तभी और सिर्फ तभी !!{enumerable} है जब $\cardle{A}{\Nat}$, और $A$ तभी और सिर्फ तभी !!{nonenumerable} है जब
+$\cardless{\Nat}{A}$। तब
+\oliflabeldef{sfr:siz:nen-alt:thm:nonenum-pownat}{
+\olref[sfr][siz][nen-alt]{thm:nonenum-pownat} यही कहती है कि $\cardless{\Nat}{\Pow{\Nat}}$}{
+\olref[sfr][siz][nen]{thm:nonenum-pownat} यही कहती है कि $\cardless{\PosInt}{\Pow{\PosInt}}$}। असल में
+\citet{Cantor1892} ने साबित किया कि यह आखिरी बात \emph{हर सेट पर} लागू होती है:
+
+\begin{thm}[कांटोर]\ollabel{thm:cantor}
+$A$ कोई भी सेट हो, $\cardless{A}{\Pow{A}}$।
+\end{thm}
+
+\begin{proof}
+मैपिंग $f(x) = \{x\}$ एक !!{injection} $f \colon A \to \Pow{A}$ है, क्योंकि अगर $x \neq y$, तो सदस्यों से पहचान
+के नियम से $\{x\} \neq \{y\}$ भी, और इसलिए $f(x) \neq f(y)$। तो हमें $\cardle{A}{\Pow{A}}$ मिल गया।
+
+\begin{editorial}
+अगर \olref[nen]{sec} शामिल हो, तो यहाँ धीरे चलने वाला सबूत दिया जाता है, और नहीं तो \olref[nen-alt]{sec} से मेल
+खाता तेज़ सबूत।
+\end{editorial}
+
+\oliflabeldef{sfr:siz:nen:sec}{
+  अब हम दिखाएँगे कि कोई !!{surjective} फंक्शन~$g\colon A \to \Pow{A}$ हो ही नहीं सकता, !!{bijective} होना तो दूर
+  की बात है, और इसलिए $\cardneq{A}{\Pow{A}}$। मान लीजिए $g\colon A \to \Pow{A}$। $g$ टोटल है, इसलिए हर $x \in
+  A$ किसी सबसेट $g(x) \subseteq A$ पर जाता है। हम दिखा सकते हैं कि $g$ ऑनटू नहीं हो सकता। इसके लिए हम एक
+  सबसेट~$\overline{A} \subseteq A$ की परिभाषा देते हैं, और परिभाषा ही ऐसी है कि वह~$g$ की रेंज में हो नहीं सकता।
+  मान लीजिए
+  \[
+  \overline{A} = \Setabs{x \in A}{x \notin g(x)}.
+  \]
+  $g(x)$ की वैल्यू हर $x \in A$ के लिए है, इसलिए $\overline{A}$ साफ-साफ तय है और~$A$ का सबसेट है। लेकिन वह~$g$ की
+  रेंज में नहीं हो सकता। कोई भी $x \in A$ लीजिए; हम दिखाएँगे कि $\overline{A} \neq g(x)$। अगर $x \in g(x)$, तो
+  वह $x \notin g(x)$ वाली शर्त पूरी नहीं करता, और इसलिए~$\overline{A}$ की परिभाषा से $x \notin \overline{A}$।
+  अगर $x \in \overline{A}$, तो उसमें वह गुण होना चाहिए जिससे~$\overline{A}$ तय हुआ है, यानी $x \in A$ और $x
+  \notin g(x)$। $x$ कोई भी हो सकता था, इसलिए इससे पता चलता है कि हर एक $x \in \overline{A}$ के लिए $x \in g(x)$
+  तभी और सिर्फ तभी जब $x \notin \overline{A}$, और इसलिए $g(x) \neq \overline{A}$। दूसरे शब्दों में,
+  $\overline{A}$ फंक्शन~$g$ की रेंज में नहीं हो सकता, और यह इस बात से टकराता है कि हमने~$g$ को ऑनटू माना था।}{अब
+  यह दिखाना बचा है कि $\cardneq{A}{\Pow{A}}$। उल्टा मानकर चलते हैं: मान लीजिए $\cardeq{A}{\Pow{A}}$, यानी कोई
+  !!{bijection} $g \colon A \to \Pow{A}$ है। अब इसे देखिए:
+  \[
+    D = \Setabs{x \in A}{x \notin g(x)}
+  \]
+  ध्यान दीजिए कि $D \subseteq A$, और इसलिए $D \in \Pow{A}$। $g$ एक !!{bijection} है, इसलिए ऐसा कोई $y \in A$
+  है कि $g(y) = D$। लेकिन तब यह मिलता है:
+  \[
+    y \in g(y) \text{ तभी और सिर्फ तभी जब } y \in D \text{ तभी और सिर्फ तभी जब } y \notin g(y).
+  \]
+  यह टकराव है; इसलिए $\cardneq{A}{\Pow{A}}$।}{}
+\end{proof}
+
+\begin{explain}
+\oliflabeldef{sfr:siz:nen:thm:nonenum-pownat}{\olref{thm:cantor} के सबूत को \olref[nen]{thm:nonenum-pownat} के
+  सबूत के साथ रखकर देखना काम की बात है। वहाँ हमने दिखाया था कि~$\PosInt$ के सबसेटों की कोई भी लिस्ट $Z_1$, $Z_2$,
+  \dots\ हो, नंबरों का एक ऐसा सेट~$\overline{Z}$ बनाया जा सकता है जो उस लिस्ट में पक्का नहीं है। वह लिस्ट में पक्का
+  नहीं था, क्योंकि हर $n \in \PosInt$ के लिए $n \in Z_n$ तभी और सिर्फ तभी जब $n \notin \overline{Z}$। इस तरह
+  हमेशा कोई न कोई नंबर ऐसा होता है जो $Z_n$ और $\overline{Z}$ में से एक का !!{element} है और दूसरे का नहीं। यहाँ भी
+  हम वही रास्ता लेते हैं, बस इंडेक्स~$n$ अब~$\PosInt$ के नहीं, $A$ के !!{element}s हैं। सेट $\overline{A}$ की
+  परिभाषा ऐसी है कि वह हर एक $x \in A$ के लिए~$g(x)$ से अलग है, क्योंकि $x \in g(x)$ तभी और सिर्फ तभी जब $x \notin
+  \overline{A}$। यहाँ भी हमेशा~$A$ का कोई न कोई !!{element} ऐसा है जो $g(x)$ और $\overline{A}$ में से एक का
+  !!{element} है और दूसरे का नहीं। और जैसे इसी वजह से $\overline{Z}$ लिस्ट $Z_1$, $Z_2$, \dots\ में नहीं हो सकता,
+  वैसे ही $\overline{A}$ फंक्शन~$g$ की रेंज में नहीं हो सकता।}{}
+
+\oliflabeldef{sfr:siz:nen-alt:thm:nonenum-pownat}{\olref{thm:cantor} के सबूत को
+  \olref[nen-alt]{thm:nonenum-pownat} के सबूत के साथ रखकर देखना काम की बात है। वहाँ हमने दिखाया था कि~$\Nat$ के
+  सबसेटों की कोई भी लिस्ट $N_0$, $N_1$, $N_2$, \dots\ हो, नंबरों का एक ऐसा सेट~$D$ बनाया जा सकता है जो उस लिस्ट में
+  पक्का नहीं है। वह लिस्ट में पक्का नहीं था, क्योंकि हर $n \in \Nat$ के लिए $n \in N_n$ तभी और सिर्फ तभी जब $n
+  \notin D$। यहाँ भी हम वही रास्ता लेते हैं, बस इंडेक्स~$n$ अब~$\Nat$ के नहीं, $A$ के !!{element}s हैं। सेट $D$ की
+  परिभाषा ऐसी है कि वह हर एक $x \in A$ के लिए~$g(x)$ से अलग है, क्योंकि $x \in g(x)$ तभी और सिर्फ तभी जब $x \notin
+  D$।}{}
+
+इस सबूत को रसेल के पैराडॉक्स, यानी \olref[sfr][set][rus]{thm:russells-paradox} के सबूत के साथ रखकर भी देखना चाहिए।
+असल में रसेल को अपना पैराडॉक्स सूझा ही कांटोर की थ्योरम से था।
+\end{explain}
+
+\begin{prob}
+  दिखाइए कि~$A$ कोई भी सेट हो, कोई !!{injection} $g\colon \Pow{A} \to A$ नहीं हो सकता। इशारा: मान लीजिए
+  $g\colon \Pow{A} \to A$ !!{injective} है। $D = \Setabs{g(B)}{B \subseteq A \text{ और } g(B) \notin B}$ को
+  देखिए। मान लीजिए $x = g(D)$। $g$ !!{injective} है, इस बात का इस्तेमाल करके टकराव तक पहुँचिए।
+\end{prob}
+
+\end{document}

@@ -1,0 +1,67 @@
+% Part: first-order-logic
+% Chapter: introduction
+% Section: formulas
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[hi-bolchal]{fol}{int}{fml}
+
+\section{फॉर्मूले}
+
+फर्स्ट-ऑर्डर लॉजिक के !![obl]{sentence}s को पुख्ता ढंग से तय करने का, और !![obl]{variable}s की वजह से उठने वाली उलझनों
+से निपटने का, हमारा तरीका यह है। पहले हम एक \emph{दूसरी} तरह के एक्सप्रेशन तय करते हैं: !!{formula}s। यह हो जाए, तो
+हम देख सकते हैं कि उनमें !!{variable}s (चर, variable) क्या काम करते हैं। फिर कुछ और बातों के सहारे, यानी ``खुले'' और
+``बँधे'' !![obl]{variable}s के सहारे, हम बता सकते हैं कि !!{sentence} क्या होता है (ऐसा !!{formula} जिसमें कोई खुला
+!!{variable} न हो)। यह रास्ता हम सिर्फ इसलिए नहीं लेते कि इससे ``!!{sentence}'' की परिभाषा सँभालना आसान हो जाता है।
+इसकी बड़ी वजह यह भी है कि फॉर्मूले का खरा उतरना हम जिस तरह तय करेंगे, उसमें इसके बिना काम ही नहीं चलेगा।
+
+चलिए, एक सीधी-सादी फर्स्ट-ऑर्डर भाषा के लिए तय करते हैं कि ``!!{formula}'' क्या है। इस भाषा में सिर्फ एक
+!!{predicate}~$\Obj P$ है, सिर्फ एक !!{constant}~$\Obj a$, और लॉजिक के सिंबलों में सिर्फ $\lnot$, $\land$ और~$\lexists$।
+हमारी पूरी परिभाषाएँ इससे कहीं ज़्यादा कुछ समेटेंगी: उनमें हम अनंत !![obl]{predicate}s और अनंत !![obl]{constant}s की छूट देंगे।
+इतना ही नहीं, हम !!{function}s (function symbol) भी लेंगे, जिन्हें !![obl]{constant}s और !![obl]{variable}s से मिलाकर ``टर्म''
+बनाए जा सकते हैं। फिलहाल $\Obj a$ और वेरिएबल ही हमारे सारे टर्म हैं। हाँ, !!{variable}s हमें अनंत चाहिए। कायदे से हम
+वेरिएबलों के लिए सिंबल $\Obj v_0$, $\Obj v_1$, \dots\ लेंगे।
+
+\begin{defn}
+\emph{!![obl]{formula}s} का सेट~$\Frm$ इस तरह तय होता है:
+\begin{enumerate}
+\item\ollabel{fmls-atom} $\Atom{\Obj P}{\Obj a}$ और $\Atom{\Obj
+  P}{\Obj v_i}$ !!{formula}s हैं ($i \in \Nat$)।
+
+\tagitem{prvNot}{\ollabel{fmls-not}अगर $!A$ !!{formula} है, तो $\lnot !A$ भी
+  !!{formula} है।}{}
+
+\tagitem{prvAnd}{अगर $!A$ और $!B$ !!{formula}s हैं, तो $(!A \land
+  !B)$ भी !!{formula} है।}{}
+
+\tagitem{prvEx}{\ollabel{fmls-ex}अगर $!A$ !!{formula} है और $x$ कोई !!{variable},
+  तो $\lexists[x][!A]$ भी !!{formula} है।}{}
+
+\tagitem{limitClause}{\ollabel{fmls-limit}इनके सिवा कुछ भी !!{formula} नहीं है।}{}
+\end{enumerate}
+\end{defn}
+
+\olref{fmls-atom} से पता चलता है कि हर $i \in \Nat$ के लिए $\Atom{\Obj P}{\Obj a}$ और $\Atom{\Obj P}{\Obj v_i}$
+!!{formula}s हैं। इन्हें \emph{एटॉमिक} !!{formula}s कहते हैं। इनसे हमें शुरुआत करने को कुछ मिल जाता है। बाकी केस बताते
+हैं कि जो !!{formula}s बन चुके हैं, उनसे नए कैसे बनाएँ। जैसे, \olref{fmls-not} से पता चलता है कि $\lnot \Atom{\Obj
+P}{\Obj v_2}$ एक !!{formula} है, क्योंकि \olref{fmls-atom} से $\Atom{\Obj P}{\Obj v_2}$ पहले ही !!{formula} है। फिर
+\olref{fmls-ex} से $\lexists[\Obj v_2][\lnot \Atom{\Obj P}{\Obj v_2}]$ एक और !!{formula} है, और इसी तरह आगे।
+\olref{fmls-limit} कहता है कि !![obl]{formula}s में \emph{सिर्फ} वही स्ट्रिंगें गिनी जाएँगी जो इस तरह बन सकती हैं। खास
+तौर पर, $\lexists[\Obj v_0][\Atom{\Obj P}{\Obj a}]$ और $\lexists[\Obj v_0][\lexists[\Obj v_0][\Atom{\Obj P}{\Obj
+a}]]$ \emph{ज़रूर} !!{formula}s हैं, और $(\lnot \Atom{\Obj P}{\Obj a})$ नहीं है, क्योंकि उसमें बाहर के ब्रैकेट
+फालतू हैं।
+
+इस तरह !!{formula}s तय करने को \emph{इंडक्शन वाली परिभाषा} कहते हैं। इसकी बदौलत हम !![obl]{formula}s के बारे में बातें
+इंडक्शन के एक खास रूप से साबित कर सकते हैं, जिसका नाम है \emph{बनावट पर इंडक्शन} (structural induction)। इन दोनों की
+चर्चा, किसी एक भाषा से बँधे बिना, \olref[mth][ind][idf]{sec} और \olref[mth][ind][sti]{sec} में है। आगे के सबूतों में
+उतरने से पहले उन्हें देख लीजिए। मोटी बात यह है: अगर आपको साबित करना है कि कोई बात सारे !![obl]{formula}s के लिए सच है,
+तो पहले दिखाइए कि वह एटॉमिक !![obl]{formula}s के लिए सच है, और फिर यह कि \emph{अगर} वह किसी भी !![obl]{formula}~$!A$
+(और~$!B$) के लिए सच हो, तो वह $\lnot !A$, $(!A \land !B)$ और $\lexists[x][!A]$ के लिए \emph{भी} सच है। जैसे, इससे
+साबित हो जाता है कि वह बात $\lexists[\Obj v_2][\lnot \Atom{\Obj P}{\Obj v_2}]$ के लिए सच है: पहले हिस्से से आपको पता है
+कि वह एटॉमिक !![obl]{formula}~$\Atom{\Obj P}{\Obj v_2}$ के लिए सच है। फिर दूसरे हिस्से से वह $\lnot \Atom{\Obj P}{\Obj
+v_2}$ के लिए सच है, और फिर उसी से खुद $\lexists[\Obj v_2][\lnot \Atom{\Obj P}{\Obj v_2}]$ के लिए भी। सारे
+!!{formula}s एटॉमिक !![obl]{formula}s से इंडक्शन से ही बनते हैं, इसलिए यह तरीका उनमें से हर एक पर चलता है।
+
+\end{document}

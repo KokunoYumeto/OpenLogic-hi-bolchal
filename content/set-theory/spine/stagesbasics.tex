@@ -1,0 +1,83 @@
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[hi-bolchal]{sth}{spine}{Valphabasic}
+\olsection{चरणों के बुनियादी गुण}
+
+इन सारे $V_\alpha$ की परिभाषा नींव के पत्थर जैसी है। यह सामने लाने के लिए हम उनके बारे में कुछ बुनियादी नतीजे रखेंगे। शुरुआत एक
+परिभाषा से करते हैं:\footnote{``दमदार'' के लिए सबका माना हुआ कोई शब्द नहीं है; अंग्रेज़ी का ``potent'' वह नाम है जो
+\citet{ButtonLT1} में मिलता है।}
+\begin{defn}
+	सेट $A$ तभी और सिर्फ तभी \emph{दमदार} (potent) है जब $\forall x((\exists y \in A)x \subseteq y \lif x \in A)$।
+\end{defn}
+\begin{lem}\ollabel{Valphabasicprops}
+हर ऑर्डिनल $\alpha$ के लिए:
+\begin{enumerate}
+	\item\ollabel{Valphatrans} हर $V_\alpha$ ट्रांज़िटिव है।
+	\item\ollabel{Valphapotent} हर $V_\alpha$ दमदार है।
+	\item\ollabel{Valphacum} अगर $\gamma \in \alpha$, तो $V_\gamma \in V_\alpha$ (और इसलिए \olref{Valphatrans} से
+	$V_\gamma \subseteq V_\alpha$ भी)।
+\end{enumerate}
+\end{lem}
+
+\begin{proof}
+यह हम अनंत के पार इंडक्शन से साबित करते हैं (तीनों बातें एक साथ)। इंडक्शन के लिए मान लीजिए कि
+\olref{Valphatrans}--\olref{Valphacum} हर ऑर्डिनल $\beta < \alpha$ के लिए सही हैं।
+
+$\alpha = \emptyset$ वाले केस में बात साफ ही है।
+
+मान लीजिए $\alpha = \ordsucc{\beta}$। \olref{Valphacum} के लिए: अगर $\gamma \in \alpha$, तो इंडक्शन के असंपशन से
+$V_\gamma \subseteq V_\beta$, इसलिए $V_\gamma \in \Pow{V_\beta} = V_\alpha$। \olref{Valphapotent} के लिए: मान
+लीजिए $A \subseteq B \in V_\alpha$, यानी $A \subseteq B \subseteq V_\beta$; तब $A \subseteq V_\beta$, इसलिए $A
+\in V_\alpha$। \olref{Valphatrans} के लिए ध्यान दीजिए: अगर $x \in A \in V_\alpha$, तो $A \subseteq V_\beta$,
+इसलिए $x \in V_\beta$। इंडक्शन के असंपशन से $V_\beta$ ट्रांज़िटिव है, इसलिए $x \subseteq V_\beta$, और इस तरह $x \in
+V_\alpha$।
+
+मान लीजिए $\alpha$ लिमिट ऑर्डिनल है। \olref{Valphacum} के लिए: अगर $\gamma \in \alpha$, तो $\gamma \in
+\ordsucc{\gamma} \in \alpha$, और इसलिए, जैसा हमने माना है, $V_\gamma \in V_{\ordsucc{\gamma}}$; तो $V_\gamma
+\in \bigcup_{\beta \in \alpha} V_\beta = V_\alpha$। \olref{Valphatrans} और \olref{Valphapotent} के लिए बस इतना
+देख लीजिए कि ट्रांज़िटिव सेटों का यूनियन ट्रांज़िटिव होता है, और दमदार सेटों का यूनियन दमदार।
+\end{proof}
+
+\begin{lem}\ollabel{Valphanotref}
+हर ऑर्डिनल $\alpha$ के लिए $V_\alpha \notin V_\alpha$।
+\end{lem}
+
+\begin{proof}
+अनंत के पार इंडक्शन से। ज़ाहिर है कि $V_\emptyset \notin V_\emptyset$।
+
+अगर $V_{\ordsucc{\alpha}} \in V_{\ordsucc{\alpha}} = \Pow{V_\alpha}$, तो $V_{\ordsucc{\alpha}} \subseteq
+V_\alpha$; और \olref{Valphabasicprops} से $V_\alpha \in V_{\ordsucc{\alpha}}$ है, इसलिए $V_\alpha \in
+V_\alpha$। उल्टी तरफ से देखें: अगर $V_\alpha \notin V_\alpha$, तो $V_{\ordsucc{\alpha}} \notin
+V_{\ordsucc{\alpha}}$।
+
+अगर $\alpha$ लिमिट ऑर्डिनल है और $V_\alpha \in V_\alpha = \bigcup_{\beta \in \alpha}V_\beta$, तो किसी $\beta
+\in \alpha$ के लिए $V_\alpha \in V_\beta$; लेकिन तब $V_\beta \in V_\alpha$ भी है, और इसलिए
+\olref{Valphabasicprops} से (दो बार लगाकर) $V_\beta \in V_\beta$। उल्टी तरफ से देखें: अगर हर $\beta \in \alpha$ के लिए
+$V_\beta \notin V_\beta$, तो $V_\alpha \notin V_\alpha$।
+\end{proof}
+
+\begin{cor}
+ऑर्डिनल $\alpha, \beta$ कोई भी हों: $\alpha \in \beta$ तभी और सिर्फ तभी जब $V_\alpha \in V_\beta$।
+\end{cor}
+
+\begin{proof}
+\Olref{Valphabasicprops} से एक तरफ मिल जाती है। अब उल्टी दिशा: मान लीजिए $V_\alpha \in V_\beta$। तब \olref{Valphanotref} से
+$\alpha \neq \beta$; और $\beta \notin \alpha$, क्योंकि नहीं तो $V_\beta \in V_\alpha$ होता, और इसलिए
+\olref{Valphabasicprops} से (दो बार लगाकर) $V_\beta \in V_\beta$ होता, जो \olref{Valphanotref} से टकराता है। इसलिए
+ट्राइकोटॉमी से $\alpha \in \beta$।
+\end{proof}
+\noindent
+इस सबके बाद हम हर $V_\alpha$ को सीढ़ी का $\alpha$वाँ चरण समझ सकते हैं। वजह यह है।
+
+इतना तो पक्का है कि हम इन $V_\alpha$ को एक \emph{चरण-दर-चरण} (iterative) सिलसिले में बनता हुआ सोच सकते हैं, क्योंकि ऑर्डिनलों से
+हम ठीक यही बताते हैं कि कोई काम एक के बाद एक दोहराया जा रहा है। इतना ही नहीं, अगर एक चरण दूसरे से पहले बनता है, यानी $V_\beta \in
+V_\alpha$, यानी $\beta \in \alpha$, तो हमारे सिलसिले में सब कुछ \emph{जमा होता जाता} है (cumulative), क्योंकि $V_\beta
+\subseteq V_\alpha$। और आखिर में, पहले के किसी भी चरण पर जो सेट हाथ में थे, उनसे हम वाकई \emph{हर} मुमकिन संग्रह बना रहे हैं,
+क्योंकि कोई भी सक्सेसर चरण $V_{\ordsucc{\alpha}}$ अपने ठीक पिछले चरण $V_\alpha$ का पावर सेट है।
+
+कुल मिलाकर: सेट चरण-दर-चरण जमा होते हुए एक सीढ़ी बनाते हैं, इस नज़रिए को पूरा-पूरा कह देने का काम $\ZFminus$ के साथ \emph{लगभग}
+पूरा हो गया। (वैसे, ज़ाहिर है, बदलने के साँचे को सही ठहराना अभी बाकी है।)
+
+\end{document}

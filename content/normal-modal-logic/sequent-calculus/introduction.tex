@@ -1,0 +1,47 @@
+% Part: normal-modal-logic
+% Chapter: sequent-calculus
+% Section: introduction
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[hi-bolchal]{nml}{seq}{int}
+
+\olsection{सीक्वेंट कैलकुलस में मोडल ऑपरेटर}
+
+प्रपोज़िशनल लॉजिक के सीक्वेंट कैलकुलस को कुछ और नियम जोड़कर बढ़ाया जा सकता है, ऐसे नियम जो
+\iftag{prvBox}{$\Box$\iftag{prvDiamond}{ और~}{}}{}
+\iftag{prvDiamond}{$\Diamond$}{} को सँभालें। जैसे,~$\Log{K}$ के लिए हमारे पास
+\Log{LK} है, और साथ में:
+\[
+  \iftag{prvBox}{\iftag{prvDiamond}{
+    \Axiom$\Gamma \fCenter \Delta, !A$
+    \RightLabel{$\Box$}
+    \UnaryInf$\Box\Gamma \fCenter \Diamond\Delta, \Box!A$
+    \DisplayProof  
+    \qquad
+    \Axiom$!A, \Gamma \fCenter \Delta$
+    \RightLabel{$\Diamond$}
+    \UnaryInf$\Diamond!A, \Box\Gamma \fCenter \Diamond\Delta$
+    \DisplayProof
+}{
+\Axiom$\Gamma \fCenter !A$
+\RightLabel{$\Box$}
+\UnaryInf$\Box\Gamma \fCenter \Box!A$
+\DisplayProof
+}}{
+  \Axiom$!A \fCenter \Delta$
+  \RightLabel{$\Diamond$}
+  \UnaryInf$\Diamond!A \fCenter \Diamond\Delta$
+  \DisplayProof
+}
+\]
+$\Log{K}$ से बड़े लॉजिकों के लिए और भी नियम जोड़ने पड़ते हैं।
+
+ऐसा नहीं कि हर मोडल लॉजिक का ऐसा सीक्वेंट कैलकुलस हो। $\Log{S5}$ को ही लीजिए। सिमेंटिक्स के हिसाब से वह सीधा-सादा है (उसे तो
+पहुँच के रिलेशनों के बिना भी तय किया जा सकता है)। फिर भी~$\Log{LK}$ से बना उसका ऐसा कोई सीक्वेंट कैलकुलस मालूम नहीं है जो
+\Cut{} नियम के बिना भी कोई नतीजा न छोड़े। लेकिन उसका एक \emph{हाइपरसीक्वेंट} (hypersequent) कैलकुलस है, जो कट के बिना ही कोई
+नतीजा नहीं छोड़ता।
+
+\end{document}

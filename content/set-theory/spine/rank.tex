@@ -1,0 +1,101 @@
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[hi-bolchal]{sth}{spine}{rank}
+\olsection{रैंक}
+
+अब हमने चरणों की परिभाषा इन सारे $V_\alpha$ से दे दी है, और हमें पता है कि हर सेट किसी न किसी चरण का सबसेट है। तो अब हम सेट की
+\emph{रैंक} (rank) की परिभाषा दे सकते हैं। मोटे तौर पर, $A$ की रैंक वह पहला पल है जब $A$ बनता है। ज़्यादा ठीक-ठीक कहें, तो:
+
+\begin{defn}\ollabel{defnsetrank}
+हर सेट $A$ के लिए, $\setrank{A}$ वह सबसे छोटा ऑर्डिनल $\alpha$ है जिसके लिए $A \subseteq V_\alpha$ हो।
+\end{defn}
+\begin{prop}\ollabel{ranksexist}
+	$A$ कोई भी हो, $\setrank{A}$ होती है।
+\end{prop}
+\begin{proof}
+	इसका सबूत आप खुद दीजिए।
+\end{proof}
+\begin{prob}
+	\olref[sth][spine][rank]{ranksexist} साबित कीजिए।
+\end{prob}
+\noindent
+रैंकें वेल-ऑर्डर्ड हैं, और इससे हम कुछ अहम नतीजे साबित कर सकते हैं:
+\begin{prop}\ollabel{valphalowerrank}
+हर ऑर्डिनल $\alpha$ के लिए $V_\alpha = \Setabs{x}{\setrank{x} \in \alpha}$।
+\end{prop}
+
+\begin{proof}
+अगर $\setrank{x} \in \alpha$, तो $x \subseteq V_{\setrank{x}} \in V_\alpha$, इसलिए $x \in V_\alpha$, क्योंकि
+$V_\alpha$ दमदार है (यहाँ \olref[Valphabasic]{Valphabasicprops} कई बार लगता है)। अब उल्टी दिशा: अगर $x \in V_\alpha$,
+तो $x \subseteq V_\alpha$, इसलिए $\setrank{x} \leq \alpha$; अब अनंत के पार सीधे इंडक्शन से पता चलता है कि $x \notin
+V_\alpha$।
+\end{proof}
+\begin{prob}
+	\olref[sth][spine][rank]{valphalowerrank} में अनंत के पार जिस सीधे इंडक्शन का ज़िक्र है, उसे पूरा कीजिए।
+\end{prob}
+
+\begin{prop}\ollabel{rankmemberslower}
+अगर $B \in A$, तो $\setrank{B} \in \setrank{A}$।
+\end{prop}
+
+\begin{proof}
+\olref{valphalowerrank} से $A \subseteq V_{\setrank{A}} = \Setabs{x}{\setrank{x} \in \setrank{A}}$।
+\end{proof}
+\noindent
+इस बात से हम एक ऐसा नतीजा साबित कर सकते हैं जिसके सहारे एक तरह के इंडक्शन से \emph{सारे सेटों} के बारे में बातें साबित की जा सकती
+हैं:
+
+\begin{thm}[$\in$-इंडक्शन का साँचा]
+फॉर्मूला $\phi$ कोई भी हो:
+\[
+	\forall A((\forall x \in A)\phi(x) \lif \phi(A)) \lif \forall A \phi(A).
+\]
+\end{thm}
+
+\begin{proof}
+हम कॉन्ट्रापॉज़िटिव साबित करेंगे। तो मान लीजिए $\lnot \forall A \phi(A)$। अनंत के पार इंडक्शन
+(\olref[ordinals][basic]{ordinductionschema}) से, जिन सेटों पर $\phi$ झूठ है, उनमें कोई ऐसा है जिसकी रैंक सबसे छोटी हो; यानी
+कोई ऐसा $A$ कि $\lnot \phi(A)$ और $\forall x(\setrank{x} \in \setrank{A} \lif \phi(x))$। अब अगर $x \in A$, तो
+\olref{rankmemberslower} से $\setrank{x} \in \setrank{A}$, और इसलिए $\phi(x)$; यानी $(\forall x \in A)\phi(x)
+\land \lnot \phi(A)$।
+\end{proof}\noindent इस दमदार नतीजे को मोटे तौर पर यूँ समझा जा सकता है। $\phi$ को तभी और सिर्फ तभी \emph{खानदानी}
+(hereditary) कहिए जब यह बात सच हो: जब भी किसी सेट के हर !![obl]{element} पर $\phi$ सच हो, तब खुद उस सेट पर भी $\phi$ सच
+हो। तब $\in$-इंडक्शन आपको यह बताता है: अगर $\phi$ खानदानी है, तो हर सेट पर $\phi$ सच है।
+
+रैंक की बात (फिलहाल) समेटने के लिए हम कुछ ऐसे दावे साबित करेंगे जिनकी झलक पहले कई बार मिल चुकी है।
+
+\begin{prop}\ollabel{ranksupstrict}
+$\setrank{A} = \supstrict_{x \in A}\setrank{x}$।
+\end{prop}
+
+\begin{proof}
+मान लीजिए $\alpha = \supstrict_{x \in A}\setrank{x}$। \olref{rankmemberslower} से $\alpha \leq \setrank{A}$।
+लेकिन अगर $x \in A$, तो $\setrank{x} \in \alpha$, और इस तरह \olref{valphalowerrank} से $x \in V_\alpha$, और इसलिए
+$A \subseteq V_\alpha$, यानी $\setrank{A} \leq \alpha$। इसलिए $\setrank{A} = \alpha$।
+\end{proof}
+
+\begin{cor}\ollabel{ordsetrankalpha}
+हर ऑर्डिनल $\alpha$ के लिए $\setrank{\alpha} = \alpha$।
+\end{cor}
+
+\begin{proof}
+अनंत के पार इंडक्शन के लिए मान लीजिए कि हर $\beta \in \alpha$ के लिए $\setrank{\beta} = \beta$ है। अब
+\olref{ranksupstrict} से $\setrank{\alpha} = \supstrict_{\beta \in \alpha}\setrank{\beta} =
+\supstrict_{\beta \in \alpha}\beta = \alpha$।
+\end{proof}
+
+आखिर में, उस नतीजे का एक छोटा-सा सबूत जिसका वादा \olref[foundation]{sec} के अंत में किया था, यानी यह कि $\ZFminus$ में कंडीशनल
+$\emph{कायदा} \Rightarrow \emph{नींव}$ साबित होता है। (ध्यान दीजिए कि ``रैंक'' की बात और \olref{rankmemberslower} इस सबूत में हमारे काम आ सकते हैं। वजह, जैसा इस हिस्से की शुरुआत में कहा था, यह है कि इन्हें $\ZFminus + \text{कायदा}$ से ही रखा जा
+सकता है।)
+
+\begin{prop}[$\ZFminus + \text{कायदा}$ में काम करते हुए]\ollabel{zfminusregularityfoundation} नींव का एक्सियम सच है।
+\end{prop}
+
+\begin{proof}
+कोई भी $A \neq \emptyset$ लीजिए, और ऐसा कोई $B \in A$ जिसकी रैंक सबसे छोटी हो। अगर $c \in B$, तो
+\olref{rankmemberslower} से $\setrank{c} \in \setrank{B}$, और इसलिए $c \notin A$, क्योंकि $B$ को हमने चुना ही ऐसे है।
+\end{proof}
+
+\end{document}

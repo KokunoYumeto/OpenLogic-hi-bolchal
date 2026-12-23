@@ -1,0 +1,67 @@
+अगर $!A \ident (!B \lif !C)$ है, तो $\pi$ इस तरह खत्म होता है:
+\[
+\AxiomC{}
+\RightLabel{$\pi_1'$}
+\Deduce$!B, \Gamma \fCenter \Delta, !C$
+\RightLabel{\RightR{\lif}}
+\UnaryInf$\Gamma \fCenter \Delta, !B \lif !C$
+\LeftSubproofLabel{$\pi_1$}
+\AxiomC{}
+\RightLabel{$\pi_2'$}
+\Deduce$!B \lif !C, \Pi \fCenter \Lambda, !B$
+\AxiomC{}
+\RightLabel{$\pi_2''$}
+\Deduce$!C, \Pi \fCenter \Lambda$
+\RightLabel{\LeftR{\lif}}
+\BinaryInf$!B \lif !C, \Pi \fCenter \Lambda$
+\RightSubproofLabel{$\pi_2$}
+\RightLabel{\Cut}
+\BinaryInf$\Gamma, \Pi \fCenter \Delta, \Lambda$
+\DisplayProof
+\]
+\Cut{} पर खत्म होने वाले इस !![obl]{proof} की
+\[
+\AxiomC{}
+\RightLabel{$\pi_1'$}
+\Deduce$!B, \Gamma \fCenter \Delta, !C$
+\RightLabel{\RightR{\lif}}
+\UnaryInf$\Gamma \fCenter \Delta, !B \lif !C$
+\LeftSubproofLabel{$\pi_1$}
+\AxiomC{}
+\RightLabel{$\pi_2'$}
+\Deduce$!B \lif !C, \Pi \fCenter \Lambda, !B$
+\RightLabel{\Cut}
+\BinaryInf$\Gamma, \Pi \fCenter \Delta, \Lambda, !B$
+\DisplayProof
+\]
+कट-!!{height} $\pi$ की कट-!!{height} से कम है। इंडक्शन के असंपशन से $\Gamma, \Pi \fCenter \Delta, \Lambda, !B$ का !!a{proof}~$\pi_1''$
+मिलता है। अब \Cut{} पर खत्म होने वाला यह !!{proof} देखिए:
+\[
+\AxiomC{}
+\RightLabel{$\pi_1'$}
+\Deduce$!B, \Gamma \fCenter \Delta, !C$
+\AxiomC{}
+\RightLabel{$\pi_2''$}
+\Deduce$!C, \Pi \fCenter \Lambda$
+\RightLabel{\Cut}
+\BinaryInf$!B, \Gamma, \Pi \fCenter \Delta, \Lambda$
+\DisplayProof
+\]
+इसकी कट-रैंक और कट-!!{height}, दोनों~$\pi$ की कट-रैंक और !![obl]{height} से कम हैं। इसलिए इंडक्शन के असंपशन से $!B, \Gamma,
+\Pi, \Pi \fCenter \Delta, \Lambda, \Lambda$ का एक \Log{G3c}-!!{proof}~$\pi_2'''$ मिल जाता है। अब इंडक्शन का असंपशन \Cut{}
+पर खत्म होने वाले इस !![obl]{proof} पर लगाइए
+\[
+\AxiomC{}
+\RightLabel{$\pi_1''$}
+\Deduce$\Gamma, \Pi \fCenter \Delta, \Lambda, !B$
+\AxiomC{}
+\RightLabel{$\pi_2'''$}
+\Deduce$!B, \Gamma, \Pi, \Pi \fCenter \Delta, \Lambda,
+\Lambda$
+\RightLabel{\Cut}
+\BinaryInf$!B, \Gamma, \Pi \fCenter \Delta, \Lambda$
+\DisplayProof
+\]
+(इसकी कट-रैंक $< \cutr{\pi}$ है)। इससे $\Gamma, \Gamma, \Pi, \Pi, \Pi \fCenter \Delta, \Lambda, \Lambda, \Lambda$ का
+!!a{proof} मिलता है। इस पर \olref[seq][inv]{prop:G3c-cont-adm} लगाने से हमें $\Gamma, \Pi \fCenter \Delta, \Lambda$ का
+!!{proof} $\pi'$ मिल जाता है।

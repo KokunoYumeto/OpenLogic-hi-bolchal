@@ -1,0 +1,242 @@
+% Part: proof-theory
+% Chapter: normalization
+% Section: permutations
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[hi-bolchal]{pt}{nor}{per}
+
+\olsection{अदला-बदली वाले कन्वर्ज़न}
+
+\Log{N1i} में कट वे सिलसिले हैं जो किसी !![obl]{elimination}s नियम के मुख्य आधार पर खत्म होते हैं। नॉर्मल फॉर्म तक लाने के
+सबूत में एक केस यह है कि सबसे बड़े कटों की लंबाई घटाई जाए, और उसके साथ !![obl]{proof} की कट-लंबाई भी। $>1$ लंबाई वाला कट
+कई तरह से खत्म हो सकता है। एक तो यह देखना पड़ता है कि कट में~$!A$ की आखिरी जगह किसका निष्कर्ष है (\Elim{\lor} का या
+\Elim{\lexists} का), और दूसरे यह कि वह किस !![obl]{elimination}s कदम का मुख्य आधार है।
+
+जैसे, मान लीजिए ये कदम \Elim{\lor} और \Elim{\land} हैं, $!A \ident !B \lor !C$ है, और एक सब-!!{proof}~$\delta_1$ है जो
+इस तरह खत्म होता है:
+\[
+\AxiomC{}
+\RightLabel{$\delta_2$}
+\DeduceC{$!D \lor !E$}
+\AxiomC{$\Discharge{!D}{x}$}
+\RightLabel{$\delta_3$}
+\DeduceC{$!B \land !C$}
+\AxiomC{$\Discharge{!E}{y}$}
+\RightLabel{$\delta_4$}
+\DeduceC{$!B \land !C$}
+\DischargeRule{\Elim{\lor}}{x\,y}
+\TrinaryInfC{$!B \land !C$}
+\RightLabel{\Elim{\land}[1]}
+\UnaryInfC{$!B$}
+\DisplayProof
+\]
+कट में !![obl]{formula} की आखिरी जगह~$!A_n$ यहाँ~\Elim{\lor} का निष्कर्ष है, यानी नीचे वाला $!B \land !C$। उससे ठीक पहले
+वाली जगह~$!A_{n-1}$ इसी~\Elim{\lor} के सहायक आधारों में से एक है।
+
+इस कट की लंबाई घटाने के लिए हम \Elim{\lor} और \Elim{\land} के कदमों की आपस में ``अदला-बदली'' (permute) कर सकते हैं, यानी
+उनका क्रम बदल सकते हैं। मतलब यह कि~$\delta$ में सब-!!{proof}~$\delta_1$ की जगह हम यह रख देते हैं:
+\[
+\AxiomC{}
+\RightLabel{$\delta_2$}
+\DeduceC{$!D \lor !E$}
+\AxiomC{$\Discharge{!D}{x}$}
+\RightLabel{$\delta_3$}
+\DeduceC{$!B \land !C$}
+\RightLabel{\Elim{\land}[1]}
+\UnaryInfC{$!B$}
+\AxiomC{$\Discharge{!E}{y}$}
+\RightLabel{$\delta_4$}
+\DeduceC{$!B \land !C$}
+\RightLabel{\Elim{\land}[1]}
+\UnaryInfC{$!B$}
+\DischargeRule{\Elim{\lor}}{x\,y}
+\TrinaryInfC{$!B$}
+\DisplayProof
+\]
+जो कट पहले \Elim{\lor} के नीचे वाले \Elim{\land} के आधार पर खत्म होते थे, वे अब \Elim{\lor} के सहायक आधारों के ऊपर वाले
+किसी एक \Elim{\land} के आधार पर खत्म होते हैं। यानी उनमें से हर एक की लंबाई~$1$ घट गई है।
+
+इसके अलावा, जो कट पूरा का पूरा $\delta_2$, $\delta_3$ या $\delta_4$ के अंदर है, या~$\delta$ में पूरा का पूरा~$\delta_1$
+के बाहर है, वह वैसा ही रहता है जैसा था: उसमें अब भी वही !!{formula}s हैं, वह उन्हीं कदमों से गुज़रता है, और इसलिए खास तौर
+पर उसकी रैंक और लंबाई भी वही हैं जो~$\delta$ में इसी कट की थीं। तो नए !![obl]{proof} की कट-रैंक बढ़ी नहीं है, और उसकी
+कट-लंबाई पुराने !![obl]{proof} की कट-लंबाई से कम है।
+
+\begin{prob}
+अदला-बदली वाले एक कन्वर्ज़न के बाद कम से कम एक कट की लंबाई~$1$ घट जाती है। अगर हम \Elim{\land} को \Elim{\lor} के पार ले
+जाएँ, तो असल में कट वाले दो सिलसिलों की लंबाई घटती है, इसलिए इस केस में !![obl]{proof} की कट-लंबाई कम से कम~$2$ घटती है।
+क्या ऐसी एक ही अदला-बदली से किसी !![obl]{proof} की कट-लंबाई~$2$ से ज़्यादा भी घट सकती है? और क्या उसकी कट-\emph{रैंक} घट
+सकती है?
+\end{prob}
+
+किसी !![obl]{elimination}s नियम को \Elim{\lor} या \Elim{\lexists} के ऊपर ले जाना \emph{अदला-बदली वाला कन्वर्ज़न}
+(permutation conversion) कहलाता है। नियमों की कुछ जोड़ियों के लिए इसका साँचा \olref{tab:permutation-conversions} में दिया
+है। (बाकी हम आप पर छोड़ते हैं।)
+
+
+{\small
+\begin{longtable}{@{}l@{}}
+\AxiomC{$!D \lor !E$}
+\AxiomC{$\Discharge{!D}{x}$}
+\shortDeduce
+\DeduceC{$!B \land !C$}
+\AxiomC{$\Discharge{!E}{y}$}
+\shortDeduce
+\DeduceC{$!B \land !C$}
+\DischargeRule{\Elim{\lor}}{x\,y}
+\TrinaryInfC{$!B \land !C$}
+\RightLabel{\Elim{\land}[1]}
+\UnaryInfC{$!B$}
+\DisplayProof
+$\longrightarrow$\\[6ex]
+\quad\AxiomC{$!D \lor !E$}
+\AxiomC{$\Discharge{!D}{x}$}
+\shortDeduce
+\DeduceC{$!B \land !C$}
+\RightLabel{\Elim{\land}[1]}
+\UnaryInfC{$!B$}
+\AxiomC{$\Discharge{!E}{y}$}
+\shortDeduce
+\DeduceC{$!B \land !C$}
+\RightLabel{\Elim{\land}[1]}
+\UnaryInfC{$!B$}
+\DischargeRule{\Elim{\lor}}{x\,y}
+\TrinaryInfC{$!B$}
+\DisplayProof
+\\[10ex]
+\AxiomC{$!D \lor !E$}
+\AxiomC{$\Discharge{!D}{x}$}
+\shortDeduce
+\DeduceC{$!B \lif !C$}
+\AxiomC{$\Discharge{!E}{y}$}
+\shortDeduce
+\DeduceC{$!B \lif !C$}
+\DischargeRule{\Elim{\lor}}{x\,y}
+\TrinaryInfC{$!B \lif !C$}
+\AxiomC{$!B$}
+\RightLabel{\Elim{\lif}}
+\BinaryInfC{$!C$}
+\DisplayProof
+$\longrightarrow$\\[6ex]
+\AxiomC{$!D \lor !E$}
+\AxiomC{$\Discharge{!D}{x}$}
+\shortDeduce
+\DeduceC{$!B \lif !C$}
+\AxiomC{$!B$}
+\RightLabel{\Elim{\lif}}
+\BinaryInfC{$!C$}
+\AxiomC{$\Discharge{!E}{y}$}
+\shortDeduce
+\DeduceC{$!B \lif !C$}
+\AxiomC{$!B$}
+\RightLabel{\Elim{\lif}}
+\BinaryInfC{$!C$}
+\DischargeRule{\Elim{\lor}}{x\,y}
+\TrinaryInfC{$!C$}
+\DisplayProof
+\\[10ex]
+\AxiomC{$!D \lor !E$}
+\AxiomC{$\Discharge{!D}{x}$}
+\shortDeduce
+\DeduceC{$\lforall[x][!B(x)]$}
+\AxiomC{$\Discharge{!E}{y}$}
+\shortDeduce
+\DeduceC{$\lforall[x][!B(x)]$}
+\DischargeRule{\Elim{\lor}}{x\,y}
+\TrinaryInfC{$\lforall[x][!B(x)]$}
+\RightLabel{\Elim{\lforall}}
+\UnaryInfC{$!B(t)$}
+\DisplayProof
+\quad$\longrightarrow$\\[8ex]
+\quad\AxiomC{$!D \lor !E$}
+\AxiomC{$\Discharge{!D}{x}$}
+\shortDeduce
+\DeduceC{$\lforall[x][!B(x)]$}
+\RightLabel{\Elim{\lforall}}
+\UnaryInfC{$!B(t)$}
+\AxiomC{$\Discharge{!E}{y}$}
+\shortDeduce
+\DeduceC{$\lforall[x][!B(x)]$}
+\RightLabel{\Elim{\lforall}}
+\UnaryInfC{$!B(t)$}
+\DischargeRule{\Elim{\lor}}{x\,y}
+\TrinaryInfC{$!B(t)$}
+\DisplayProof
+\\
+\caption{\Log{N1i} के लिए अदला-बदली वाले कुछ कन्वर्ज़न।
+  \ollabel{tab:permutation-conversions}}
+\end{longtable}
+}
+
+\begin{prob}
+\Elim{\lor} के बाद \Elim{\lor} या \Elim{\lnot} आए, तो अदला-बदली वाले कन्वर्ज़न क्या होंगे, लिखिए।
+\end{prob}
+
+\begin{prob}
+\Elim{\lexists} के बाद \Elim{\exists} आए, तो अदला-बदली वाले कन्वर्ज़न क्या होंगे, लिखिए। समझाइए कि इसमें आइगनवेरिएबल
+(eigenvariable) की कोई शर्त क्यों नहीं टूटती।
+\end{prob}
+
+यह तसल्ली कर लेनी चाहिए कि अदला-बदली वाला कन्वर्ज़न लगाते समय हम कहीं आइगनवेरिएबल की कोई शर्त तो नहीं तोड़
+बैठते। इसे देखिए:
+\[
+\AxiomC{}
+\RightLabel{$\delta_2$}
+\DeduceC{$!D \lor !E$}
+\AxiomC{$\Discharge{!D}{x}$}
+\RightLabel{$\delta_3$}
+\DeduceC{$\lexists[x][!B(x)]$}
+\AxiomC{$\Discharge{!E}{y}$}
+\RightLabel{$\delta_4$}
+\DeduceC{$\lexists[x][!B(x)]$}
+\DischargeRule{\Elim{\lor}}{x\,y}
+\TrinaryInfC{$\lexists[x][!B(x)]$}
+\AxiomC{$\Discharge{!B(c)}{z}$}
+\RightLabel{$\delta_5$}
+\DeduceC{$!C$}
+\DischargeRule{\Elim{\lexists}}{z}
+\BinaryInfC{$!C$}
+\DisplayProof
+\]
+अगर इसकी जगह हम यह रख दें
+\[
+\AxiomC{}
+\RightLabel{$\delta_2$}
+\DeduceC{$!D \lor !E$}
+\AxiomC{$\Discharge{!D}{x}$}
+\RightLabel{$\delta_3$}
+\DeduceC{$\lexists[x][!B(x)]$}
+\AxiomC{$\Discharge{!B(c)}{z}$}
+\RightLabel{$\delta_5$}
+\DeduceC{$!C$}
+\DischargeRule{\Elim{\lexists}}{z}
+\BinaryInfC{$!C$}
+\AxiomC{$\Discharge{!E}{y}$}
+\RightLabel{$\delta_4$}
+\DeduceC{$\lexists[x][!B(x)]$}
+\AxiomC{$\Discharge{!B(c)}{z}$}
+\RightLabel{$\delta_5$}
+\DeduceC{$!C$}
+\DischargeRule{\Elim{\lexists}}{z}
+\BinaryInfC{$!C$}
+\DischargeRule{\Elim{\lor}}{x\,y}
+\TrinaryInfC{$!C$}
+\DisplayProof
+\]
+तो यह फिक्र हो सकती है कि आइगनवेरिएबल~$c$ कहीं, मसलन,~$!D$ में न आता हो। आखिर पुराने !![obl]{proof} में असंपशन $!D$
+पहले वाले~$\Elim{\lexists}$ के ऊपर ही निपट जाता है। इसलिए वहाँ $c$ ऐसे किसी असंपशन में नहीं आता जो~\Elim{\exists} वाले
+कदम के मुख्य आधार के ऊपर चालू हो, और आइगनवेरिएबल की शर्त पूरी हो जाती है। लेकिन नए !![obl]{proof} में $!D$~तब जाकर
+निपटता है जब~\Elim{\lexists} वाले कदम हो चुके होते हैं, और तब आइगनवेरिएबल की शर्त टूट जाएगी। पर याद कीजिए, हम मानकर चल रहे
+हैं कि हमारे !!{proof}s रेगुलर हैं: हर आइगनवेरिएबल एक ही कदम का आइगनवेरिएबल होता है, और !![obl]{proof} में वह
+\Elim{\lexists} के सहायक आधार के ऊपर ही आता है, और कहीं नहीं। खास तौर पर, $c$~न $\delta_3$ में आ सकता है, न~$\delta_4$
+में।
+
+इस उदाहरण से एक बात और दिखती है। ध्यान दीजिए, नए !![obl]{proof} में~$\delta_5$ दो बार आ गया है। इसका मतलब है कि अगर
+$\delta_5$ में कोई सबसे बड़ा कट हो, तो हमने कट-लंबाई घटाई ही \emph{नहीं}!{} इसलिए हमें ध्यान रखना होगा कि अदला-बदली वाला
+कन्वर्ज़न हम तभी लगाएँ जब पता हो कि $\delta_5$ में कोई सबसे बड़ा कट नहीं है। इसका पक्का इंतज़ाम हम यह करेंगे कि सबसे बड़े
+कटों में से हमेशा \emph{सबसे ऊपर वाला} (topmost) कट चुनें। यानी सबसे बड़े कटों में से वह, जिसके सब-!!{proof} में (यहाँ~$\delta_1$ में) ऐसा कोई और सबसे बड़ा कट न हो जो उस सब-!!{proof} के आखिरी कदम से ऊपर खत्म होता हो। तब यह हो ही नहीं सकता कि~$\delta_5$ में (या
+फिर $\delta_2$, $\delta_3$ या~$\delta_4$ में ही) सबसे बड़ा कोई और कट हो।
+
+\end{document}

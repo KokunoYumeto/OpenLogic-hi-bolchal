@@ -1,0 +1,196 @@
+% Part: model-theory
+% Chapter: basics
+% Section: partial-iso
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[hi-bolchal]{mod}{bas}{pis}
+\section{पार्शियल आइसोमॉर्फिज़्म}
+
+\begin{defn}
+  मान लीजिए $\Struct{M}$ और $\Struct{N}$ दो !!{structure}s हैं। $\Struct{M}$ से $\Struct{N}$ का
+  \emph{पार्शियल आइसोमॉर्फिज़्म} (partial isomorphism) एक फाइनाइट पार्शियल फंक्शन $p$ है, जो इनपुट
+  $\Domain M$ से लेता है और वैल्यू $\Domain N$ में देता है, और जो अपने डोमेन पर
+  \olref[iso]{defn:isomorphism} की आइसोमॉर्फिज़्म वाली शर्तें पूरी करता है:
+  \begin{enumerate}
+  \item $p$ !!{injective} है;
+  \item हर !![obl]{constant}~$c$ के लिए: अगर $p(\Assign{c}{M})$ की वैल्यू है,
+    तो $p(\Assign{c}{M}) = \Assign{c}{N}$;
+  \item हर $n$ जगहों वाले !![obl]{predicate} $P$ के लिए: अगर $a_1$, \dots, $a_n$
+    सब $p$ के डोमेन में हैं, तो $\langle a_1, \dots, a_n\rangle \in
+    \Assign P M$ तभी और सिर्फ तभी जब $\langle p(a_1), \dots, p(a_n) \rangle
+    \in \Assign P N$;
+  \item हर $n$ जगहों वाले !![obl]{function} $f$ के लिए: अगर $a_1$, \dots, $a_n$
+    सब $p$ के डोमेन में हैं, तो $p(\Assign f M (a_1, \dots,a_n))
+    = \Assign f N (p(a_1), \dots, p(a_n))$।
+  \end{enumerate}
+  $p$ के फाइनाइट होने का मतलब यह है कि $\dom{p}$ फाइनाइट है।
+\end{defn}
+
+गौर कीजिए कि खाली फंक्शन~$\emptyset$ हमेशा, किन्हीं भी दो !![obl]{structure}s के बीच, एक पार्शियल आइसोमॉर्फिज़्म है।
+
+\begin{defn}\ollabel{defn:partialisom}
+  दो !!{structure}s $\Struct{M}$ और $\Struct{N}$ तभी और सिर्फ तभी
+  \emph{पार्शियली आइसोमॉर्फिक} (partially isomorphic) हैं, यानी $\Struct{M} \iso[p]
+  \Struct{N}$, जब $\Struct{M}$ और $\Struct{N}$ के बीच के पार्शियल आइसोमॉर्फिज़्मों का ऐसा कोई सेट
+  $I$ हो जो खाली न हो और जिसमें यह \emph{आने-जाने वाला} (back-and-forth) गुण हो:
+  \begin{enumerate}
+  \item (\emph{जाना}) हर $p \in I$ और हर $a \in \Domain M$ के लिए ऐसा कोई
+    $q \in I$ है कि $p \subseteq q$ है और फंक्शन $q$ के डोमेन में $a$ है;
+  \item (\emph{आना}) हर $p \in I$ और हर $b \in \Domain N$ के लिए ऐसा कोई
+    $q \in I$ है कि $p \subseteq q$ है और फंक्शन $q$ की रेंज में $b$ है।
+  \end{enumerate}
+\end{defn}
+
+\begin{thm}\ollabel{thm:p-isom1}
+  अगर $\Struct{M} \iso[p] \Struct{N}$ है, और $\Struct{M}$ और
+  $\Struct{N}$ दोनों !!{enumerable} हैं, तो $\Struct{M} \iso
+  \Struct{N}$।
+\end{thm}
+
+\begin{proof}
+  $\Struct{M}$ और $\Struct{N}$ !!{enumerable} हैं, इसलिए मान लीजिए $\Domain{M} =
+  \{a_0, a_1, \ldots \}$ और $\Domain{N} = \{b_0, b_1, \ldots \}$। कोई भी एक $p_0 \in I$
+  लेकर शुरू कीजिए। फिर हम पार्शियल आइसोमॉर्फिज़्मों का एक बढ़ता हुआ सीक्वेंस $p_0 \subseteq p_1 \subseteq
+  p_2 \subseteq \cdots$ इस तरह बनाते हैं:
+  \begin{enumerate}
+  \item अगर $n+1$ विषम है, यानी $n = 2r$ की शक्ल है, तो ``जाना'' वाली शर्त से ऐसा
+    $p_{n+1} \in I$ ढूँढिए कि $p_n \subseteq p_{n+1}$ हो
+    और फंक्शन $p_{n+1}$ के डोमेन में $a_r$ हो;
+  \item अगर $n+1$ सम है, यानी $n+1 =2r$ की शक्ल है, तो ``आना'' वाली शर्त से ऐसा
+    $p_{n+1} \in I$ ढूँढिए कि $p_n \subseteq p_{n+1}$ हो
+    और फंक्शन $p_{n+1}$ की रेंज में $b_r$ हो।
+  \end{enumerate}
+अब अगर हम रखें:
+\[
+p = \bigcup_{n\ge 0} p_n,
+\]
+तो $p$ स्ट्रक्चर $\Struct{M}$ और $\Struct{N}$ के बीच एक आइसोमॉर्फिज़्म है।
+\end{proof}
+
+\begin{prob}
+  पूरे ब्योरे के साथ दिखाइए कि \olref[mod][bas][pis]{thm:p-isom1} में बना $p$ सचमुच एक
+  आइसोमॉर्फिज़्म है।
+\end{prob}
+
+\begin{thm}\ollabel{thm:p-isom2}
+  मान लीजिए $\Struct{M}$ और $\Struct{N}$ ऐसी !![obl]{language} के !!{structure}s हैं जिसमें सिर्फ
+  रिलेशन हैं (purely relational), यानी जिस !![obl]{language} में बस !!{predicate}s हैं, और न कोई
+  !!{function} है, न कोई कॉन्स्टेंट। तब अगर $\Struct{M} \iso[p] \Struct{N}$ है, तो $\Struct{M}
+  \elemequiv \Struct{N}$ भी है।
+\end{thm}
+
+\begin{proof}
+  !![obl]{formula}s पर इंडक्शन से यह दिखाया जाता है: अगर $a_1$, \dots, $a_n$ और
+  $b_1$, \dots, $b_n$ ऐसे हैं कि कोई पार्शियल आइसोमॉर्फिज़्म $p$ हर $a_i$ को $b_i$ पर ले जाता
+  है, और ($i =1$, \dots,~$n$ के लिए) $s_1(x_i) =a_i$ और $s_2(x_i) =b_i$ हैं, तो
+  $\Sat{M}{!A}[s_1]$ तभी और सिर्फ तभी जब $\Sat{N}{!A}[s_2]$। केस $n=0$ से
+  $\Struct{M} \elemequiv \Struct{N}$ मिल जाता है।
+\end{proof}
+
+\begin{rem}
+अगर !!{function}s भी हों, तो भी पिछला नतीजा सच है। लेकिन तब उस आइसोमॉर्फिज़्म को देखना पड़ता है जो $p$ से इन दो सब-स्ट्रक्चरों के बीच
+बनता है: $\Struct{M}$ का वह सब-स्ट्रक्चर जो $a_1$, \dots, $a_n$ से पैदा होता है, और $\Struct{N}$ का वह सब-स्ट्रक्चर जो $b_1$,
+\dots, $b_n$ से।
+\end{rem}
+
+पिछले नतीजे को ``टुकड़ों में'' तोड़कर भी देखा जा सकता है। इसके लिए हम दो गिनतियों को जोड़ते हैं: !![obl]{formula} में कितने क्वांटिफायर
+एक के अंदर एक हैं, और काम के पार्शियल आइसोमॉर्फिज़्मों को कितनी बार आगे बढ़ाया जा सकता है।
+
+\begin{defn}
+  !!{formula}~$!A$ कोई भी हो, $!A$ की \emph{क्वांटिफायर रैंक} (quantifier rank), जिसे
+  $\QuantRank{!A} \in \Nat$ लिखते हैं, रिकर्सिव ढंग से इस तरह तय होती है: वह $!A$ में एक के अंदर एक आने
+  वाले क्वांटिफायरों की सबसे बड़ी गिनती है। दो !!{structure}s $\Struct{M}$ और $\Struct{N}$
+  \emph{$n$-इक्विवेलेंट} ($n$-equivalent) हैं, यानी $\Struct{M} \elemequiv[n] \Struct{N}$, अगर वे उन
+  सारे वाक्यों पर एकमत हों जिनकी क्वांटिफायर रैंक $n$ या उससे कम है।
+\end{defn}
+
+\begin{prop}\ollabel{prop:qr-finite}
+  मान लीजिए $\Lang{L}$ सिर्फ रिलेशनों वाली एक फाइनाइट !!{language} है, यानी ऐसी !!{language} जिसमें
+  !!{predicate}s और !!{constant}s गिनती में फाइनाइट हैं, और !!{function} कोई नहीं। तब हर $n \in \Nat$ के
+  लिए, !![obl]{language} $\Lang{L}$ में जिन फर्स्ट-ऑर्डर !![obl]{sentence}s की क्वांटिफायर रैंक $n$ से ज़्यादा
+  नहीं है, उनकी गिनती फाइनाइट ही है, बशर्ते लॉजिक में इक्विवेलेंट वाक्यों को एक ही गिना जाए।
+\end{prop}
+
+\begin{proof}
+  $n$ पर इंडक्शन से।
+\end{proof}
+
+\begin{defn}
+  कोई !!{structure}~$\Struct{M}$ दिया हो, तो $\Domain M^{<\omega}$ का मतलब है $\Domain{M}$ के सदस्यों के
+  सारे फाइनाइट सीक्वेंसों का सेट। सदस्यों के फाइनाइट सीक्वेंसों को हम $\mathbf{a},
+  \mathbf{b}, \mathbf{c}, \ldots$ लिखेंगे। अगर $\mathbf{a} \in \Domain{M}^{<\omega}$ और $a \in
+  \Domain{M}$ है, तो $\mathbf{a}a$ वह सीक्वेंस है जो $\mathbf{a}$ के आगे $a$ को \emph{सिरे से सिरा
+  जोड़ने} (concatenation) से बनता है।
+\end{defn}
+
+\begin{defn}
+  मान लीजिए $\Struct{M}$ और $\Struct{N}$ दो !!{structure}s हैं। बराबर लंबाई वाले सीक्वेंसों के बीच हम रिलेशन $I_n
+  \subseteq \Domain M^{<\omega} \times \Domain N^{<\omega}$ तय करते हैं, $n$ पर रिकर्शन से, इस तरह:
+   \begin{enumerate}
+   \item $I_0(\mathbf{a},\mathbf{b})$ तभी और सिर्फ तभी जब $\mathbf{a}$ और
+     $\mathbf{b}$ पर $\Struct{M}$ और $\Struct{N}$ में हूबहू वही एटॉमिक !!{formula}s खरे उतरें।
+     यानी अगर $s_1(x_i) = a_i$ और $s_2(x_i) =
+     b_i$ हैं, और $!A$ ऐसा एटॉमिक फॉर्मूला है जिसके सारे !!{variable}s
+     $x_1$, \dots,~$x_n$ में से हैं, तो $\Sat{M}{!A}[s_1]$ तभी और
+     सिर्फ तभी जब~$\Sat{N}{!A}[s_2]$।
+   \item $I_{n+1} (\mathbf{a},\mathbf{b})$ तभी और सिर्फ तभी जब ये दोनों बातें हों: हर
+     $a\in \Domain M$ के लिए ऐसा $b\in \Domain N$ हो कि $I_n
+     (\mathbf{a}a,\mathbf{b}b)$, और हर $b\in \Domain N$ के लिए ऐसा $a\in \Domain M$ हो कि
+     $I_n (\mathbf{a}a,\mathbf{b}b)$।
+   \end{enumerate}
+\end{defn}
+
+
+\begin{defn}
+  हम $\Struct{M} \approx_n \Struct{N}$ लिखते हैं, अगर $\Struct{M}$ और $\Struct{N}$ के लिए
+  $I_n(\emptyseq,\emptyseq)$ सही हो (यहाँ $\emptyseq$ खाली सीक्वेंस है)।
+\end{defn}
+
+\begin{thm}\ollabel{thm:b-n-f}
+  मान लीजिए $\Lang{L}$ सिर्फ रिलेशनों वाली !!{language} है। तब अगर $I_n
+  (\mathbf{a},\mathbf{b})$ है, तो $\QuantRank{!A} \le n$ वाले हर $!A$ के लिए
+  $\Sat{M}{!A}[\mathbf{a}]$ तभी और सिर्फ तभी होता है जब $\Sat{N}{!A}[\mathbf{b}]$ हो (यहाँ भी
+  $\mathbf{a}$ पर $!A$ के खरे उतरने का मतलब यह है कि जिस भी $s$ में $s(x_i) = a_i$ हो, उस पर $!A$ खरा
+  उतरे)।
+  इतना ही नहीं, अगर $\Lang{L}$ फाइनाइट है, तो यह बात उल्टी दिशा में भी सही है।
+\end{thm}
+
+\begin{proof}
+  अगर $I_n(\mathbf{a},\mathbf{b})$ है, तो $\mathbf{a}$ और $\mathbf{b}$ पर हूबहू वही !!{formula}s खरे
+  उतरते हैं, बशर्ते उनकी क्वांटिफायर रैंक $n$ से ज़्यादा न हो: यह $!A$ पर एक आसान इंडक्शन से साबित हो जाता है।
+  उल्टी दिशा के लिए हम $n$ पर इंडक्शन करते हैं। उसमें \olref{prop:qr-finite} काम आती है। वह गारंटी देती है कि
+  हर $n$ के लिए, उतनी क्वांटिफायर रैंक के जो !!{formula}s आपस में इक्विवेलेंट न हों, उनकी गिनती ज़्यादा से
+  ज़्यादा फाइनाइट ही है।
+
+  $n=0$ के लिए असंपशन यह है कि $\mathbf{a}$ और $\mathbf{b}$ पर बिना क्वांटिफायर वाले हूबहू वही !!{formula}s
+  खरे उतरते हैं। तो उन पर एटॉमिक फॉर्मूले भी हूबहू वही खरे उतरते हैं, और इस तरह
+  $I_0(\mathbf{a},\mathbf{b})$ है।
+
+  अब $n+1$ वाला केस। मान लीजिए कि $\mathbf{a}$ और $\mathbf{b}$ पर $n+1$ तक की क्वांटिफायर रैंक वाले हूबहू
+  वही !!{formula}s खरे उतरते हैं। $I_{n+1}(\mathbf{a},\mathbf{b})$ दिखाने के लिए इतना दिखाना काफी है कि हर
+  $a \in \Domain M$ के लिए ऐसा $b \in \Domain N$ है कि $I_n(\mathbf{a}a,\mathbf{b}b)$। और इंडक्शन के असंपशन
+  से, इसके लिए फिर इतना दिखाना काफी है कि हर $a \in \Domain M$ के लिए ऐसा $b \in \Domain N$ है कि
+  $\mathbf{a}a$ और $\mathbf{b}b$ पर $n$ तक की क्वांटिफायर रैंक वाले हूबहू वही !!{formula}s खरे उतरते हैं।
+
+  कोई $a \in \Domain M$ दिया हो, तो मान लीजिए $!T^a_n$ उन !![obl]{formula}s $!B(x,\mathbf{y})$ का सेट है
+  जिनकी रैंक $n$ से ज़्यादा नहीं और जो $\Struct{M}$ में $\mathbf{a}a$ पर खरे उतरते हैं। $!T^a_n$ फाइनाइट है,
+  इसलिए हम मान सकते हैं कि वह एक अकेला फर्स्ट-ऑर्डर !!{formula} है। इससे पता चलता है कि $\mathbf{a}$ पर
+  $\lexists[x][!T^a_n(x,\mathbf{y})]$ खरा उतरता है, और इसकी क्वांटिफायर रैंक $n+1$ से ज़्यादा नहीं है। जैसा
+  हमने माना है, $\Struct{N}$ में $\mathbf{b}$ पर भी यही !!{formula} खरा उतरता है। इसलिए ऐसा $b \in \Domain
+  N$ है कि $\mathbf{b}b$ पर $!T^a_n$ खरा उतरता है। खास तौर पर, $n$ तक की क्वांटिफायर रैंक वाले जो !!{formula}s
+  $\mathbf{a}a$ पर खरे उतरते हैं, हूबहू वही $\mathbf{b}b$ पर भी। इसी तरह यह भी दिखाया जाता है कि हर $b \in
+  \Domain N$ के लिए ऐसा $a\in \Domain M$ है कि $\mathbf{a}a$ और $\mathbf{b}b$ पर $n$ तक की क्वांटिफायर रैंक
+  वाले हूबहू वही !!{formula}s खरे उतरते हैं, और इससे सबूत पूरा हो जाता है।
+\end{proof}
+
+\begin{cor}\ollabel{cor:b-n-f}
+  अगर $\Struct{M}$ और $\Struct{N}$ किसी फाइनाइट !![obl]{language} के सिर्फ रिलेशनों वाले !!{structure}s
+  हैं, तो $\Struct{M} \approx_n\Struct{N}$ तभी और सिर्फ तभी जब $\Struct{M} \elemequiv[n]
+  \Struct{N}$। खास तौर पर, $\Struct{M} \elemequiv \Struct{N}$ तभी और सिर्फ तभी जब हर $n$ के लिए
+  $\Struct{M} \approx_n \Struct{N}$ हो।
+\end{cor}
+
+\end{document}

@@ -1,0 +1,94 @@
+% Part: second-order-logic
+% Chapter: metatheory
+% Section: second-order-arithmetic
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[hi-bolchal]{sol}{met}{spa}
+
+\olsection{सेकंड-ऑर्डर अंकगणित}
+
+याद कीजिए कि पेआनो अंकगणित की थ्योरी $\Th{PA}$ में~$\Th{Q}$ के आठ एक्सियम हैं,
+\begin{align*}
+& \lforall[x][\eq/[x'][\Obj 0]]\\
+& \lforall[x][\lforall[y][(\eq[x'][y'] \lif \eq[x][y])]]\\
+& \lforall[x][(\eq[x][\Obj 0] \lor \lexists[y][\eq[x][y']])]\\ 
+& \lforall[x][\eq[(x + \Obj 0)][x]]\\
+& \lforall[x][\lforall[y][\eq[(x + y')][(x + y)']]]\\
+& \lforall[x][\eq[(x \times \Obj 0)][\Obj 0]]\\
+& \lforall[x][\lforall[y][\eq[(x \times y')][((x \times y) + x)]]]\\
+& \lforall[x][\lforall[y][(x < y \liff \lexists[z][\eq[(z' + x)][y]])]]\\
+\intertext{और साथ में इस शक्ल के सारे वाक्य:}
+& (!A(\Obj 0) \land \lforall[x][(!A(x) \lif !A(x'))]) \lif \lforall[x][!A(x)].
+\end{align*}
+आखिरी वाला एक ``साँचा'' है, यानी ऐसी शक्ल जिससे अंकगणित की भाषा के अनंत !!{sentence}s बनते हैं, हर !![obl]{formula}~$!A(x)$ के लिए एक। इस साँचे को हम (फर्स्ट-ऑर्डर) \emph{इंडक्शन का साँचा} कहते हैं। \emph{सेकंड-ऑर्डर} पेआनो अंकगणित~$\Th{PA^2}$ में इंडक्शन एक ही वाक्य में कहा जा सकता है। $\Th{PA^2}$ में ऊपर के पहले आठ एक्सियम हैं, और साथ में (सेकंड-ऑर्डर) \emph{इंडक्शन का एक्सियम}:
+\[
+\lforall[X][((X(\Obj 0) \land \lforall[x][(X(x) \lif X(x'))]) \lif \lforall[x][X(x)])].
+\]
+यह कहता है: अगर !![obl]{domain} के किसी सबसेट~$X$ में~$\Assign{\Obj{0}}{M}$ हो, और जब भी कोई~$x \in \Domain{M}$ उसमें हो, तब~$\Assign{\prime}{M}(x)$ भी उसमें हो (यानी वह ``अगले नंबर के तहत बंद'' हो), तो !![obl]{domain} का सब कुछ उसमें है (यानी $X =
+\Domain{M}$)।
+
+इंडक्शन का एक्सियम यह पक्का कर देता है कि जिस भी !![obl]{structure} में वह सच हो, उसमें~$\Domain{M}$ के सिर्फ वही !!{element}s हों जिनका होना एक्सियमों के हिसाब से ज़रूरी है, यानी $n \in \Nat$ के लिए~$\num{n}$ की वैल्यू। $\Th{PA^2}$ के मॉडल में नॉन-स्टैंडर्ड नंबर नहीं होते।
+
+\begin{thm}
+\ollabel{thm:sol-pa-standard}
+अगर $\Sat{M}{\Th{PA^2}}$, तो $\Domain{M} =
+\Setabs{\Value{\num{n}}{M}}{n \in \Nat}$।
+\end{thm}
+
+\begin{proof}
+मान लीजिए $N = \Setabs{\Value{\num{n}}{M}}{n \in \Nat}$, और मान लीजिए $\Sat{M}{\Th{PA^2}}$। ज़ाहिर है, हर $n \in \Nat$ के लिए $\Value{\num{n}}{M} \in \Domain{M}$ है, इसलिए $N \subseteq \Domain{M}$।
+
+अब दूसरी तरफ से। एक ऐसा वेरिएबल असाइनमेंट $s$ लीजिए जिसमें $s(X) = N$ हो। जैसा हमने माना है,
+\begin{align*}
+\Sat{M}{\lforall[X][((X(\Obj 0) \land \lforall[x][(X(x)
+      \lif X(x'))]) \lif \lforall[x][X(x)])]}, & \text{ इसलिए}\\
+\Sat{M}{(X(\Obj 0) \land \lforall[x][(X(x) \lif X(x'))]) \lif
+  \lforall[x][X(x)]}[s]. & 
+\end{align*}
+इस कंडीशनल का पहला हिस्सा देखिए। $\Value{\Obj{0}}{M} \in
+N$ है, इसलिए $\Sat{M}{X(\Obj{0})}[s]$। ``और'' से जुड़ा दूसरा हिस्सा, $\lforall[x][(X(x) \lif X(x'))]$, भी खरा उतरता है। देखिए: मान लीजिए $x \in
+N$।~$N$ की परिभाषा से किसी~$n$ के लिए $x = \Value{\num{n}}{M}$ है। इससे $\Assign{\prime}{M}(x) = \Value{\num{n+1}}{M} \in N$ निकलता है। तो $\Assign{\prime}{M}(x) \in N$।
+
+इस तरह हमें $\Sat{M}{X(\Obj 0) \land \lforall[x][(X(x) \lif X(x'))]}[s]$ मिल गया। इसलिए $\Sat{M}{\lforall[x][X(x)]}[s]$। लेकिन इसका मतलब है कि हर $x \in \Domain{M}$ के लिए $x \in s(X) = N$ है। तो $\Domain{M}
+\subseteq N$।
+\end{proof}
+
+\begin{cor}
+\ollabel{cor:sol-pa-categorical}
+$\Th{PA^2}$ के कोई भी दो मॉडल आइसोमॉर्फिक होते हैं।
+\end{cor}
+
+\begin{proof}
+\olref{thm:sol-pa-standard} से, $\Th{PA^2}$ का मॉडल कोई भी हो, उसके डोमेन में $\Value{\num{n}}{M}$ के सिवा कुछ नहीं है। ऐसा हर मॉडल~$\Th{Q}$ का भी मॉडल है। \olref[mod][mar][stm]{prop:thq-standard} से ऐसा हर मॉडल स्टैंडर्ड है, यानी~$\Struct{N}$ से आइसोमॉर्फिक है।
+\end{proof}
+
+ऊपर हमने $\Th{PA^2}$ को वह थ्योरी कहा जिसमें अंकगणित के पहले आठ एक्सियम और सेकंड-ऑर्डर इंडक्शन का एक्सियम हैं। असल में सेकंड-ऑर्डर लॉजिक में इतना कुछ कहा जा सकता है कि सेकंड-ऑर्डर पेआनो अंकगणित के लिए अंकगणित के सिर्फ \emph{पहले दो} एक्सियम और इंडक्शन ही काफी हैं।
+
+\begin{prop}\ollabel{prop:sol-pa-definable}
+मान लीजिए $\Th{PA^{2\dagger}}$ वह सेकंड-ऑर्डर थ्योरी है जिसमें अंकगणित के पहले दो एक्सियम (अगले नंबर वाले एक्सियम) और सेकंड-ऑर्डर इंडक्शन का एक्सियम हैं। तब $\le$, $+$ और $\times$ को $\Th{PA^{2\dagger}}$ में फॉर्मूलों से बताया जा सकता है।
+\end{prop}
+
+\begin{proof}
+$\le$ फॉर्मूले से बताया जा सकता है, यह दिखाने के लिए हमें ऐसा एक फॉर्मूला~$!A_\le(x, y)$ ढूँढना है कि $\Sat{N}{!A_\le(\num n, \num m)}$ तभी और सिर्फ तभी हो जब $n \le m$। यह फॉर्मूला देखिए:
+\[
+!B(x, Y) \ident Y(x) \land \lforall[y][(Y(y) \lif Y(y'))]
+\]
+ज़ाहिर है, सेट $Y \subseteq \Nat$ पर $!B(\num n, Y)$ तभी और सिर्फ तभी खरा उतरता है जब $\Setabs{m}{n \le m} \subseteq Y$ हो। इसलिए $!A_\le(x, y)$ को हम यह मान सकते हैं: $!A_\le(x, y) \ident
+\lforall[Y][(!B(x, Y) \lif Y(y))]$।
+
+जोड़ भी फॉर्मूले से बताया जा सकता है। यह देखने के लिए ध्यान दीजिए कि $k+l=m$ तभी और सिर्फ तभी होता है जब ऐसा एक फंक्शन $u$ हो कि $u(0)=k$ हो, हर $n$ के लिए $u(n')=u(n)'$ हो, और $m = u(l)$ हो। इसी के सहारे हम जोड़ को $\Th{PA^{2\dagger}}$ में इस फॉर्मूले से बता सकते हैं:
+\[
+!A_+(x,y,z) \ident \lexists[u][(u(\Obj 0)=x \land \lforall[w][u(x')=u
+ (x)'] \land u(y)=z)]
+\] 
+अब इतना तो साफ ही है कि $\Sat{N}{!A_+(\num k, \num l, \num m)}$ तभी और सिर्फ तभी जब $k+l=m$।
+\end{proof}
+
+\begin{prob}
+\olref[sol][met][spa]{prop:sol-pa-definable} का सबूत पूरा कीजिए।
+\end{prob}
+
+\end{document}

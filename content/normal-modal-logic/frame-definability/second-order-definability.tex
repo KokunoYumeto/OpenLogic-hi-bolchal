@@ -1,0 +1,133 @@
+% Part: normal-modal-logic
+% Chapter: frame-definability
+% Section: second-order-definability
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[hi-bolchal]{nml}{frd}{st}
+
+\olsection{फ्रेमों की सेकंड-ऑर्डर परिभाषा}
+
+फ्रेमों के किसी गुण की परिभाषा मोडल फॉर्मूलों से दी जा सके, तो ज़रूरी नहीं कि उसकी फर्स्ट-ऑर्डर परिभाषा भी दी जा सके।
+लेकिन अगर हम एक जगह वाले प्रेडिकेटों पर भी ``हर'' और ``कोई'' लगाने दें (इन्हें मोनैडिक सेकंड-ऑर्डर क्वांटिफायर कहते
+हैं), तो फ्रेमों के उन सारे गुणों की परिभाषा मिल जाती है जिनकी परिभाषा मोडल फॉर्मूले दे सकते हैं। तरकीब यह है: मोडल
+!!{formula} किसी दुनिया में किन शर्तों पर सच है, इसका फर्स्ट-ऑर्डर !![obl]{formula}s से एक पक्का नाता है, और हम उसी
+नाते से काम लेते हैं। इसे मोडल फॉर्मूलों का फर्स्ट-ऑर्डर फॉर्मूलों में स्टैंडर्ड अनुवाद (standard translation) कहते हैं।
+जिस भाषा में यह अनुवाद होता है, उसमें पहुँच के रिलेशन के लिए दो जगहों वाला एक !!{predicate}~$Q$ तो है ही, साथ में~$!A$ में
+आने वाले हर !![obl]{propositional variable}~$\Obj p_i$ के लिए एक जगह वाला !!{predicate}~$P_i$ भी है।
+
+\begin{defn}
+  \emph{स्टैंडर्ड अनुवाद}~$\ST_x(!A)$ इंडक्शन से इस तरह तय होता है:
+  \begin{enumerate}
+  \tagitem{prvFalse}{\indcase{!A}{\lfalse}{$\ST_x(\indfrm) = \lfalse$।}}{}
+  \tagitem{prvTrue}{\indcase{!A}{\lfalse}{$\ST_x(\indfrm) = \ltrue$।}}{}
+  \item \indcase{!A}{\Obj p_i}{$\ST_x(\indfrm) = \Atom{P_i}{x}$।}
+  \tagitem{prvNot}{\indcase{!A}{\lnot !B}{$\ST_x(\indfrm) = \lnot \ST_x(!B)$।}}{}
+  \tagitem{prvAnd}{\indcase{!A}{(!B \land !C)}{$\ST_x(\indfrm) = (\ST_x(!B)
+      \land \ST_x(!C))$।}}{}
+  \tagitem{prvOr}{\indcase{!A}{(!B \lor !C)}{$\ST_x(\indfrm) = (\ST_x(!B)
+      \lor \ST_x(!C))$।}}{}
+  \tagitem{prvIf}{\indcase{!A}{(!B \lif !C)}{$\ST_x(\indfrm) = (\ST_x(!B)
+      \lif \ST_x(!C))$।}}{}
+  \tagitem{prvIff}{\indcase{!A}{(!B \liff !C)}{$\ST_x(\indfrm) = (\ST_x(!B)
+      \liff \ST_x(!C))$।}}{}
+  \tagitem{prvBox}{\indcase{!A}{\Box !B}{$\ST_x(\indfrm) =
+      \lforall[y][(\Atom{Q}{x,y} \lif \ST_y(!B))]$।}}{}
+  \tagitem{prvDiamond}{\indcase{!A}{\Diamond !B}{$\ST_x(\indfrm) =
+      \lexists[y][(\Atom{Q}{x,y} \land \ST_y(!B))]$।}}{}
+  \end{enumerate}
+\end{defn}
+
+जैसे, $\ST_x(\Box p \lif p)$ यह फॉर्मूला है: $\lforall[y][(\Atom{Q}{x,y}
+  \lif \Atom{P}{y})] \lif \Atom{P}{x}$। $\ST_x(!A)$ की भाषा के किसी भी !![obl]{structure} में ये चीज़ें होनी चाहिए:
+एक डोमेन, $Q$ को दिया गया दो जगहों वाला एक रिलेशन, और एक जगह वाले !![obl]{predicate}s~$P_i$ को दिए गए डोमेन के
+सबसेट। दूसरे शब्दों में, ऐसा !!{structure} ठीक उन्हीं हिस्सों से बनता है जिनसे~$!A$ का मॉडल: डोमेन दुनियाओं का सेट है,
+$Q$ को दिया गया दो जगहों वाला रिलेशन पहुँच का रिलेशन है, और $P_i$ को दिए गए सबसेट वही~$V(\Obj p_i)$ हैं। तो आपको
+हैरानी नहीं होगी कि $!A$ का किसी मोडल मॉडल में खरा उतरना, और $\ST_x(!A)$ का उससे मेल खाते !![obl]{structure} में
+खरा उतरना, दोनों एक ही बात ठहरते हैं:
+
+\begin{prop}\ollabel{prop:st}
+  मान लीजिए $\mModel{M} = \tuple{W, R, V}$, और $\Struct{M'}$ वह फर्स्ट-ऑर्डर !!{structure} है जिसमें
+  $\Domain{M'} = W$, $\Assign{Q}{M'} = R$ और $\Assign{P_i}{M'} = V(\Obj p_i)$ है, और $s(x) = w$। तब
+  \[
+  \mSat{M}{!A}[w] \text{ तभी और सिर्फ तभी जब } \Sat{M'}{\ST_x(!A)}[s]
+  \]
+\end{prop}
+
+\begin{proof}
+  $!A$ पर इंडक्शन से।
+\end{proof}
+
+\begin{prop}
+  मान लीजिए $!A$ एक मोडल !!{formula} है और $\mModel{F} = \tuple{W, R}$ एक फ्रेम। मान लीजिए $\Struct{F'}$ वह
+  फर्स्ट-ऑर्डर !!{structure} है जिसमें $\Domain{F'} = W$ और $\Assign{Q}{F'} = R$ है, और $!A'$ यह सेकंड-ऑर्डर
+  फॉर्मूला है:
+  \[
+  \lforall[X_1][\dots\lforall[X_n][\lforall[x][
+        \SSubst{\ST_x(!A)}{\subst{X_1}{P_1}, \dots,
+          \subst{X_n}{P_n}}]]],
+  \]
+  यहाँ $P_1$, \dots, $P_n$ वे सारे एक जगह वाले !!{predicate}s हैं जो~$\ST_x(!A)$ में आते हैं। तब
+  \[
+  \mModel{F} \Entails !A \text{ तभी और सिर्फ तभी जब } \Sat{F'}{!A'}
+  \]
+\end{prop}
+
+\begin{proof}
+  $\Sat{F'}{!A'}$ तभी और सिर्फ तभी जब यह सही हो: हर उस !![obl]{structure}~$\mModel{M'}$ के लिए, जिसमें $i = 1$,
+  \dots,~$n$ के लिए $\Assign{P_i}{M'} \subseteq W$ है, और हर उस $s$ के लिए, जिसमें $s(x) \in W$ है,
+  $\Sat{M'}{\ST_x(!A)}[s]$। \olref{prop:st} से, ऐसा तभी और सिर्फ तभी होता है जब~$\mModel{F}$ पर बने हर
+  मॉडल~$\mModel{M}$ और हर दुनिया~$w \in W$ के लिए $\mSat{M}{!A}[w]$ हो, यानी जब $\mModel{F} \Entails !A$ हो।
+\end{proof}
+
+\begin{defn}
+  मान लीजिए सेकंड-ऑर्डर भाषा में दो जगहों वाला एक ही !!{predicate}~$P$ है। फ्रेमों की क्लास~$\mClass{F}$ की
+  \emph{सेकंड-ऑर्डर परिभाषा दी जा सकती है} (second-order definable) अगर इस भाषा में ऐसा कोई !!{sentence}~$!A$ हो,
+  जिसके क्वांटिफायर सिर्फ मोनैडिक सेट वेरिएबलों पर चलते हों, और जिसके लिए यह सही हो:
+  $\mModel{F} = \tuple{W, R} \in \mClass{F}$ तभी और सिर्फ तभी जब उस !![obl]{structure}~$\Struct{M}$ में
+  $\Sat{M}{!A}$ हो जिसका $\Domain{M} = W$ और $\Assign{P}{M} = R$ है।
+\end{defn}
+
+\begin{cor}
+  अगर फ्रेमों की किसी क्लास की परिभाषा कोई !!{formula}~$!A$ देता है, तो उन फ्रेमों के पहुँच के रिलेशनों की क्लास की
+  परिभाषा कोई मोनैडिक सेकंड-ऑर्डर वाक्य दे देता है।
+\end{cor}
+
+\begin{proof}
+  पिछले सबूत के मोनैडिक सेकंड-ऑर्डर वाक्य~$!A'$ में यह गुण है।
+\end{proof}
+
+उदाहरण के लिए, !![obl]{formula}~$\Box p \lif p$ को फिर से देखिए। वह रिफ्लेक्सिव होने की परिभाषा देता है। ज़ाहिर है, रिफ्लेक्सिव
+होने की फर्स्ट-ऑर्डर परिभाषा तो !!{sentence}~$\lforall[x][\Atom{Q}{x,x}]$ दे ही देता है। लेकिन उसकी परिभाषा यह
+मोनैडिक सेकंड-ऑर्डर !!{sentence} भी देता है:
+\[
+\lforall[X][\lforall[x][(\lforall[y][(\Atom{Q}{x,y} \lif \Atom{X}{y})]
+    \lif \Atom{X}{x})]].
+\]
+ज़ाहिर है, इसका मतलब यही हुआ कि ये दोनों वाक्य इक्विवेलेंट (equivalent) हैं। इस बात का यकीन आप सीधे भी कर सकते हैं। पहले
+मान लीजिए कि सेकंड-ऑर्डर वाक्य किसी !![obl]{structure}~$\Struct{M}$ में सच है। $x$ और $X$ दोनों पर ``हर'' लगा है,
+इसलिए बाकी हिस्सा हर $x \in W$ और हर सेट~$X \subseteq W$ के लिए सही होना चाहिए, और इसलिए सेट $\Setabs{z}{Rxz}$ के लिए
+भी, जहाँ $R = \Assign{Q}{M}$ है। तो जिस भी~$s$ के लिए $s(x) \in W$ और $s(X) = \Setabs{z}{Rxz}$ हो, उसके लिए हमें
+$\Sat{M}{\lforall[y][(\Atom{Q}{x,y} \lif
+    \Atom{X}{y})] \lif \Atom{X}{x}}$ मिलता है। लेकिन $s(X)$ को हमने जिस तरह चुना है, उससे इसका मतलब हुआ
+$\Sat{M}{\lforall[y][(\Atom{Q}{x,y} \lif
+    \Atom{Q}{x,y})] \lif \Atom{Q}{x,x}}[s]$, और यह $\Atom{Q}{x,x}$ के इक्विवेलेंट है, क्योंकि कंडीशनल का पहला हिस्सा
+वैलिड है। और $s(x)$ कुछ भी हो सकता है, इसलिए $\Sat{M}{\lforall[x][\Atom{Q}{x,x}]}$।
+
+अब मान लीजिए कि $\Sat{M}{\lforall[x][\Atom{Q}{x,x}]}$, और दिखाते हैं कि
+$\Sat{M}{\lforall[X][\lforall[x][(\lforall[y][(\Atom{Q}{x,y} \lif
+        \Atom{X}{y})] \lif \Atom{X}{x})]]}$। कोई भी असाइनमेंट~$s$ लीजिए, और मान लीजिए
+$\Sat{M}{\lforall[y][(\Atom{Q}{x,y} \lif
+    \Atom{X}{y})]}[s]$। मान लीजिए $s'$ वह असाइनमेंट है जो~$s$ से अगर कहीं अलग
+है, तो सिर्फ $y$ पर, और जिसमें $s'(y) = s(x)$ है। तब
+$\Sat{M}{\Atom{Q}{x,y} \lif \Atom{X}{y}}[s']$, यानी $\Sat{M}{\Atom{Q}{x,x} \lif \Atom{X}{x}}[s]$। और
+$\Sat{M}{\lforall[x][\Atom{Q}{x,x}]}$ है, इसलिए पहला हिस्सा सच है, और हमें $\Sat{M}{\Atom{X}{x}}[s]$ मिलता है। यही तो
+हमें दिखाना था।
+
+फ्रेमों की कुछ क्लासें ऐसी हैं जिनकी परिभाषा मोडल फॉर्मूले दे देते हैं, पर जिनकी फर्स्ट-ऑर्डर परिभाषा नहीं दी जा सकती।
+इसलिए~$!A'$ की शक्ल का मोनैडिक सेकंड-ऑर्डर !!{sentence} हमेशा किसी फर्स्ट-ऑर्डर !![obl]{sentence} के इक्विवेलेंट नहीं
+होता। और ऐसा कोई तय तरीका (effective method) नहीं है जो फैसला कर दे कि इनमें से कौन-से इक्विवेलेंट होते हैं।
+
+\end{document}

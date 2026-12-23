@@ -1,0 +1,54 @@
+% Part: first-order-logic
+% Chapter: axiomatic-deduction
+% Section: identity
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[hi-bolchal]{fol}{axd}{ide}
+
+\olsection{बराबरी वाले डेरिवेशन}
+
+!![obl]{derivation}s में $\eq$ को जगह देने के लिए हम बस एक्सियम के कुछ नए साँचे जोड़ देते हैं। !![obl]{derivation} की और $\Proves$
+की परिभाषा वही रहती है, बस अब नए एक्सियमों की भी छूट है।
+
+\begin{defn}[!![obl]{identity} के एक्सियम]
+\begin{align}
+\ollabel{ax:id1} & \eq[t][t], \\
+\ollabel{ax:id2} & \eq[t_1][t_2] \lif (!B(t_1) \lif
+  !B(t_2)),
+\end{align}
+यहाँ $t$, $t_1$, $t_2$ कोई भी बंद टर्म हैं।
+\end{defn}
+
+\begin{prop}\ollabel{prop:sound}
+  एक्सियम \olref{ax:id1} और \olref{ax:id2} वैलिड हैं।
+\end{prop}
+
+\begin{proof}
+  इसका सबूत आप खुद दीजिए।
+\end{proof}
+
+\begin{prob}
+\olref[fol][axd][ide]{prop:sound} साबित कीजिए।
+\end{prob}
+
+\begin{prop}\ollabel{prop:iden1}
+ हर टर्म $t$ और हर सेट~$\Gamma$ के लिए $\Gamma \Proves \eq[t][t]$।
+\end{prop}
+
+\begin{prop}\ollabel{prop:iden2}
+  अगर $\Gamma \Proves !A(t_1)$ और $\Gamma \Proves
+  \eq[t_1][t_2]$, तो $\Gamma \Proves !A(t_2)$।
+\end{prop}
+
+\begin{proof}
+!!{formula}
+\[
+(\eq[t_1][t_2] \lif (!A(t_1) \lif !A(t_2)))
+\]
+एक्सियम~\olref{ax:id2} का नमूना है। अब दो बार~\MP{} लगाने से हमारा निष्कर्ष मिल जाता है।
+\end{proof}
+
+\end{document}

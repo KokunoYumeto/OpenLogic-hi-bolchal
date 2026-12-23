@@ -1,0 +1,118 @@
+% Part: many-valued-logic
+% Chapter: infinite-valued-logics
+% Section: goedel
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[hi-bolchal]{mvl}{inf}{god}
+
+\olsection{ग्योडेल लॉजिक}
+
+\begin{editorial}
+  अनंत वैल्युओं वाले ग्योडेल लॉजिक पर यह सेक्शन भी अभी अधूरा है, बस शुरुआत भर हुई है।
+\end{editorial}
+
+\begin{defn}\ollabel{def:goedel} अनंत वैल्युओं वाला ग्योडेल लॉजिक~$\LogGod[\infty]$ इस मैट्रिक्स से बनता है:
+\begin{enumerate}
+  \item प्रपोज़िशनल लॉजिक की आम भाषा $\Lang L_0$, जिसमें
+  $\lfalse$, $\lnot$, $\land$, $\lor$, $\lif$ हैं।
+  \item सच-झूठ की वैल्युओं का सेट $V_\infty$।
+  \item सच गिनी जाने वाली वैल्यू सिर्फ $1$ है, यानी $V^+ = \{1\}$।
+  \item सच-झूठ के फंक्शन ये हैं:
+  \begin{align*}
+    \tf{\lfalse} & = 0\\
+    \tf{\lnot}[\LogGod](x) & = \begin{cases}
+      1 & \text{अगर } x =0\\
+      0 & \text{बाकी हर केस में}
+    \end{cases}\\
+    \tf{\land}[\LogGod](x,y) & = \min(x,y)\\
+    \tf{\lor}[\LogGod](x,y) & = \max(x,y)\\
+    \tf{\lif}[\LogGod](x,y) & = \begin{cases}
+      1 & \text{अगर } x \le y\\
+      y & \text{बाकी हर केस में।}
+    \end{cases}
+    \end{align*}
+\end{enumerate}
+$m$ वैल्युओं वाला ग्योडेल लॉजिक भी ऐसे ही बनता है, बस उसमें $V = V_m$।
+\end{defn}
+
+\begin{prop}
+  \olref[thr][god]{defn:goedel} वाला $\LogGod[3]$ और \olref{def:goedel} वाला $\LogGod[3]$ एक ही लॉजिक हैं।
+\end{prop}
+
+\begin{proof}
+  \olref[thr][god]{defn:goedel} में ऑपरेटरों की जो टेबलें दी हैं, उनकी तुलना उन टेबलों से कीजिए जो
+  \olref{def:goedel} के समीकरणों से बनती हैं:
+  \begin{center}
+    \begin{tabular}{c|c} 
+      $\tf{\lnot}[\LogGod[3]]$ & \\ 
+      \hline  
+      $1$ & $0$ \\ 
+      $1/2$ & $0$ \\
+      $0$ & $1$ 
+    \end{tabular}
+    \quad
+    \begin{tabular}{c|ccc} 
+      $\tf{\land}[\LogGod]$ & $1$ & $1/2$ & $0$ \\ 
+      \hline 
+      $1$ & $1$ & $1/2$ & $0$ \\ 
+      $1/2$ & $1/2$ & $1/2$ & $0$\\ 
+      $0$ & $0$ & $0$ & $0$ 
+    \end{tabular}
+    \\[2ex]
+    \begin{tabular}{c|ccc} 
+      $\tf{\lor}[\LogGod]$ & $1$ & $1/2$ & $0$ \\ 
+      \hline 
+      $1$ & $1$ & $1$ & $1$ \\ 
+      $1/2$ & $1$ & $1/2$ & $1/2$ \\
+      $0$ & $1$ & $1/2$ & $0$ 
+    \end{tabular}
+    \quad
+    \begin{tabular}{c|ccc} 
+      $\tf{\lif}[\LogGod]$ & $1$ & $1/2$ & $0$ \\ 
+      \hline 
+      $1$ & $1$ & $1/2$ & $0$ \\ 
+      $1/2$ & $1$ & $1$ & $0$  \\ 
+      $0$ & $1$ & $1$ & $1$ 
+    \end{tabular}
+  \end{center}
+\end{proof}
+
+\begin{prop}\ollabel{prop:god-infty-m}
+  अगर $\Gamma \Entails[\LogGod[\infty]] !B$, तो हर~$m \ge 2$ के लिए $\Gamma
+  \Entails[\LogGod[m]] !B$।
+\end{prop}
+
+\begin{proof}
+  इसका सबूत आप खुद दीजिए।
+\end{proof}
+
+\begin{prob}
+  \olref[mvl][inf][god]{prop:god-infty-m} साबित कीजिए।
+\end{prob}
+
+यहाँ भी यह बात उल्टी दिशा में सही है।
+
+$\LogGod[3]$ की तरह $\LogGod[\infty]$ में भी वे सारे !!{formula}s टॉटोलॉजी हैं जो इंट्यूशनिस्टिक लॉजिक में वैलिड हैं,
+और जो उदाहरण वहाँ टॉटोलॉजी नहीं थे, वे~$\LogGod[\infty]$ में भी टॉटोलॉजी नहीं हैं:
+\begin{align*}
+  & p \lor \lnot p && (p \lif q) \lif (\lnot p \lor q) \\
+  & \lnot\lnot p \lif p && \lnot(\lnot p \land \lnot q) \lif (p \lor q) \\
+  & ((p \lif q) \lif p) \lif p && \lnot(p \lif q) \lif (p \land \lnot q)
+\end{align*}
+एक उदाहरण ऐसे !![obl]{formula} का था जो इंट्यूशनिस्टिक लॉजिक में वैलिड नहीं है, फिर भी~$\LogGod[3]$ की टॉटोलॉजी है: $(p
+\lif q) \lor (q \lif p)$। वह~$\LogGod[\infty]$ में भी टॉटोलॉजी है। असल में $\LogGod[\infty]$ ठीक वही लॉजिक है जो इंट्यूशनिस्टिक लॉजिक में $(!A \lif !B) \lor (!B \lif !A)$ का साँचा जोड़ देने से बनता है। यह माइकल डमेट ने दिखाया था, और इसीलिए
+$\LogGod[\infty]$ को अक्सर ग्योडेल--डमेट लॉजिक~$\Log{LC}$ कहा जाता है।
+
+\begin{prob}
+  दिखाइए कि $(p \lif q) \lor (q \lif p)$ लॉजिक~$\LogGod[\infty]$ की टॉटोलॉजी है।
+\end{prob}
+
+\begin{prob}
+  $(p \lif q) \lor (q \lif r) \lor (r \lif s)$, जो $\LogGod[3]$ की टॉटोलॉजी है,~$\LogGod[\infty]$ की टॉटोलॉजी नहीं
+  है। यह दिखाइए।
+\end{prob}
+
+\end{document}

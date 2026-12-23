@@ -1,0 +1,118 @@
+% Part: first-order-logic
+% Chapter: syntax-and-semantics
+% Section: extensionality
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[hi-bolchal]{fol}{syn}{ext}
+
+\olsection{फॉर्मूला सिर्फ अपने सिंबलों पर टिका है}
+
+\begin{explain}
+फॉर्मूले का सिर्फ अपने सिंबलों पर टिका होना (extensionality) कभी-कभी रेलेवेंस भी कहलाता है। मोटे तौर पर बात यह है:
+!!{formula}~$!A$ !!{structure}~$\Struct M$ में !!{variable} असाइनमेंट~$s$ पर खरा उतरता है या नहीं, इस पर असर सिर्फ
+इन बातों का पड़ता है: !![obl]{domain} का साइज़ कितना है, और भाषा की जो चीज़ें~$!A$ में सचमुच आती हैं, उन्हें~$\Struct
+M$ और~$s$ क्या देते हैं।
+
+इससे सीधे एक बात निकलती है: अगर दो !!{structure}s~$\Struct M$ और~$\Struct M'$ का डोमेन एक ही हो, और वे भाषा की उन सारी
+चीज़ों पर एकमत हों जो वाक्य~$!A$ में आती हैं, तो~$\Struct M$ और~$\Struct M'$ को इस पर भी एकमत होना पड़ेगा कि खुद $!A$
+सच है या नहीं।
+\end{explain}
+
+\begin{prop}[फॉर्मूला सिर्फ अपने सिंबलों पर टिका है]
+  \ollabel{prop:extensionality}
+  मान लीजिए $!A$ एक !!{formula} है, $\Struct M_1$ और $\Struct M_2$ ऐसे !!{structure}s हैं कि $\Domain{M_1} =
+  \Domain{M_2}$, और $s$ इसी डोमेन $\Domain{M_1} = \Domain{M_2}$ पर एक वेरिएबल असाइनमेंट है। अगर~$!A$ में आने वाले
+  हर !![obl]{constant}~$c$, हर रिलेशन सिंबल~$R$ और हर !!{function} $f$ के लिए $\Assign{c}{M_1} =
+  \Assign{c}{M_2}$, $\Assign{R}{M_1}=\Assign{R}{M_2}$ और $\Assign{f}{M_1} = \Assign{f}{M_2}$ हो, तो
+  $\Sat{M_1}{!A}[s]$ तभी और सिर्फ तभी जब $\Sat{M_2}{!A}[s]$।
+\end{prop}
+
+\begin{proof}
+  पहले ($t$ पर इंडक्शन से) साबित कीजिए कि हर टर्म के लिए $\Value{t}{M_1}[s] = \Value{t}{M_2}[s]$। फिर~$!A$ पर
+  इंडक्शन से पूरी बात साबित कीजिए। उसके पहले कदम में (जहाँ $!A$ एटॉमिक है) उसी बात से काम लीजिए जो अभी साबित हुई।
+\end{proof}
+
+\begin{prob}
+\olref[fol][syn][ext]{prop:extensionality} का सबूत पूरे ब्योरे के साथ लिखिए।
+\end{prob}
+
+\begin{cor}[वाक्य सिर्फ अपने सिंबलों पर टिका है]
+  \ollabel{cor:extensionality-sent}
+  मान लीजिए $!A$ एक !!{sentence} है, और $\Struct{M_1}$, $\Struct{M_2}$ वैसे ही हैं जैसे \olref{prop:extensionality}
+  में। तब $\Sat{M_1}{!A}$ तभी और सिर्फ तभी जब $\Sat{M_2}{!A}$।
+\end{cor}
+
+\begin{proof}
+यह \olref{prop:extensionality} से निकलता है, \olref[ass]{cor:sat-sentence} की मदद लेकर।
+\end{proof}
+
+इतना ही नहीं, टर्म की वैल्यू क्या है, और !!{formula} किसी !![obl]{structure} में खरा उतरता है या नहीं, यह सिर्फ उसके
+सब-टर्मों (subterm) की वैल्युओं से तय होता है।
+
+\begin{prop}\ollabel{prop:ext-terms}
+मान लीजिए $\Struct M$ एक !!{structure} है, $t$ और $t'$ टर्म हैं, और $s$ एक वेरिएबल असाइनमेंट। तब
+$\Value{\Subst{t}{t'}{x}}{M}[s] = \Value{t}{M}[\Subst{s}{\Value{t'}{M}[s]}{x}]$।
+\end{prop}
+
+\begin{proof}
+$t$ पर इंडक्शन से।
+\begin{enumerate}
+\item अगर $t$ कोई कॉन्स्टेंट है, जैसे $t\ident c$, तो $\Subst{t}{t'}{x} =
+  c$, और $\Value{c}{M}[s] = \Assign{c}{M} =
+  \Value{c}{M}[\Subst{s}{\Value{t'}{M}[s]}{x}]$।
+
+\item अगर $t$ कोई ऐसा वेरिएबल है जो~$x$ नहीं है, जैसे $t \ident y$, तो
+  $\Subst{t}{t'}{x} = y$, और $\Value{y}{M}[s] =
+  \Value{y}{M}[\Subst{s}{\Value{t'}{M}[s]}{x}]$, क्योंकि
+  $\varAssign{s}{\Subst{s}{\Value{t'}{M}[s]}{x}}{x}$।
+
+\item अगर $t \ident x$, तो $\Subst{t}{t'}{x} = t'$। लेकिन $\Value{x}{M}[\Subst{s}{\Value{t'}{M}[s]}{x}] = \Value{t'}{M}[s]$, और यह $\Subst{s}{\Value{t'}{M}[s]}{x}$ की परिभाषा से ही निकलता है।
+
+\item अगर $t \ident \Atom{f}{t_1,\dots,t_n}$, तो:
+\begin{multline*}
+  \Value{\Subst{t}{t'}{x}}{M}[s]  = \\
+  \begin{aligned}[b]
+& = \Value{\Atom{f}{\Subst{t_1}{t'}{x}, \dots, \Subst{t_n}{t'}{x}}}{M}[s]\\
+& \qquad    \text{ $\Subst{t}{t'}{x}$ की परिभाषा से}\\
+& = \Assign{f}{M}(\Value{\Subst{t_1}{t'}{x}}{M}[s], \dots,
+    \Value{\Subst{t_n}{t'}{x}}{M}[s])\\
+    & \qquad  \text{ $\Value{\Atom{f}{\dots}}{M}[s]$ की परिभाषा से}\\
+& = \Assign{f}{M}(\Value{t_1}{M}[\Subst{s}{\Value{t'}{M}[s]}{x}], \dots,
+   \Value{t_n}{M}[\Subst{s}{\Value{t'}{M}[s]}{x}])\\
+& \qquad    \text{ इंडक्शन के असंपशन से}\\
+& = \Value{t}{M}[\Subst{s}{\Value{t'}{M}[s]}{x}]
+    \text{ $\Value{\Atom{f}{\dots}}{M}[\Subst{s}{\Value{t'}{M}[s]}{x}]$ की परिभाषा से}
+  \end{aligned}
+\end{multline*}
+\end{enumerate}
+\end{proof}
+
+\begin{prop}\ollabel{prop:ext-formulas} मान लीजिए $\Struct M$ एक !!{structure} है, $!A$ एक !!{formula} है, $t'$~एक
+टर्म है, और $s$~एक वेरिएबल असाइनमेंट। तब $\Sat{M}{\Subst{!A}{t'}{x}}[s]$ तभी और सिर्फ तभी जब
+$\Sat{M}{!A}[\Subst{s}{\Value{t'}{M}[s]}{x}]$।
+\end{prop}
+
+\begin{proof}
+इसका सबूत भी आप पर छोड़ते हैं।
+\end{proof}
+
+\begin{prob}
+\olref[fol][syn][ext]{prop:ext-formulas} साबित कीजिए।
+\end{prob}
+
+\begin{explain}
+  \zcref{fol:syn:ext:prop:ext-terms,fol:syn:ext:prop:ext-formulas} की असली बात यह है। मान लीजिए हमारे पास कोई टर्म
+  $t$ या कोई !!{formula}~$!A$ है, और साथ में कोई टर्म~$t'$। हम जानना चाहते हैं कि !!{structure}~$\Struct M$ में
+  !!{variable} असाइनमेंट~$s$ पर $\Subst{t}{t'}{x}$ की वैल्यू क्या है, या $\Subst{!A}{t'}{x}$ खरा उतरता है या नहीं।
+  तब हमारे सामने दो रास्ते हैं। एक यह कि पहले~$x$ की जगह~$t'$ रख दें, और फिर $\Struct{M}$ और~$s$ के हिसाब से वैल्यू या खरा
+  उतरना देखें। दूसरा यह कि पहले $\Struct{M}$ में~$s$ के हिसाब से $t'$ की वैल्यू~$m = \Value{t'}{M}[s]$ पता करें,
+  !!{variable} असाइनमेंट को बदलकर~$\Subst{s}{m}{x}$ कर दें, और फिर $\Struct{M}$ और~$\Subst{s}{m}{x}$ के हिसाब
+  से~$t$ की वैल्यू देखें, या यह कि $\Sat{M}{!A}[\Subst{s}{m}{x}]$ है या नहीं।
+  \zcref[S]{fol:syn:ext:prop:ext-terms,fol:syn:ext:prop:ext-formulas} से पक्का हो जाता है कि किसी भी रास्ते चलें,
+  जवाब एक ही मिलेगा।
+\end{explain}
+
+\end{document}

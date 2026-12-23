@@ -1,0 +1,106 @@
+% Part: incompleteness
+% Chapter: incompleteness-provability
+% Section: lob-thm
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[hi-bolchal]{inc}{inp}{lob}
+
+\olsection{लोब की थ्योरम}
+
+थ्योरी~$\Th{T}$ का ग्योडेल वाक्य $\lnot
+\OProv[\Th{T}](y)$ का फिक्स्ड पॉइंट है, यानी ऐसा !!a{sentence}~$!G$ कि
+\[
+\Th{T} \Proves \lnot \OProv[\Th{T}](\gn{!G}) \liff !G.
+\]
+उसे नहीं !!{derivable}। वजह यह है: अगर $\Th{T} \Proves !G$, तो (a) !![obl]{derivability} की शर्त~P1 से $\Th{T} \Proves \OProv[\Th{T}](\gn{!G})$, और (b) $\Th{T}
+\Proves !G$ और $\Th{T} \Proves \lnot \OProv[\Th{T}](\gn{!G})
+\liff !G$, दोनों को मिलाकर $\Th{T} \Proves \lnot \OProv[\Th{T}](\gn{!G})$ निकलता है, और तब $\Th{T}$ में टकराव होता। अब यह सवाल अपने-आप उठता है कि $\OProv[\Th{T}](y)$ के फिक्स्ड पॉइंट का क्या हाल है, यानी ऐसे !![obl]{sentence}~$!H$ का कि
+\[
+\Th{T} \Proves \OProv[\Th{T}](\gn{!H}) \liff !H.
+\]
+अगर वह !!{derivable}, तो शर्त~P1 से $\Th{T} \Proves \OProv[\Th{T}](\gn{!H})$ होता; लेकिन ऊपर वाली बात पर मोडस पोनेंस लगाएँ, तब भी यही निकलता है। इसलिए यहाँ यह नहीं निकलता कि $\Th{T}$ में टकराव है, कम से कम उस दलील से नहीं जो ग्योडेल वाक्य के लिए चली थी। ज़ाहिर है, इससे यह भी पता नहीं चलता कि $\Th{T}$ से~$!H$ \emph{निकलता है}।
+
+इस सवाल को थोड़ा फैला दें, तो हम आगे बढ़ सकते हैं। फिक्स्ड पॉइंट वाली बात की बाईं से दाईं दिशा, यानी $\OProv[\Th{T}](\gn{!H}) \lif !H$, एक ज़्यादा व्यापक साँचे का नमूना है, और वह साँचा यह है: $\OProv[\Th{T}](\gn{!A}) \lif !A$। इसे \emph{अपने बारे में सोचने का नियम} (reflection principle) कहते हैं। यह नाम इसलिए कि एक मायने में यह कहता है कि $\Th{T}$ इस बारे में ``सोच'' सकती है कि उससे क्या-क्या निकाला जा सकता है; असल में यह हर~$!A$ के लिए
+कहता है: ``अगर $\Th{T}$ से~$!A$ निकाला जा सकता है, तो~$!A$ सच है।'' ज़ाहिर है, यह सिर्फ भरोसेमंद थ्योरियों के लिए सच है, और इससे लगता है कि ज़रूरी नहीं कि थ्योरियों से इसका हर नमूना निकले। तो फिर (काफी ताकतवर, और !![obl]{derivability} की शर्तें पूरी करने वाली) थ्योरी से इसके कौन-से नमूने निकलते हैं? वे सब तो ज़रूर जिनमें $!A$ खुद !!{derivable} है। और बस इतने ही, जैसा अगला नतीजा दिखाता है।
+
+\begin{thm}\ollabel{thm:lob}
+मान लीजिए $\Th{T}$ एक !!{axiomatizable} थ्योरी है जो $\Th{Q}$ का एक्सटेंशन है, और मान लीजिए $\OProv[\Th{T}](y)$ ऐसा फॉर्मूला है जो \olref[prc]{sec} की शर्तें P1--P3 पूरी करता है। अगर $\Th{T}$ से $\OProv[\Th{T}](\gn{!A}) \lif !A$ निकलता है, तो असल में $\Th{T}$ से $!A$ ही निकलता है।
+\end{thm}
+
+दूसरे ढंग से कहें, तो अगर $\Th{T} \Proves/ !A$, तो $\Th{T} \Proves/
+\OProv[\Th{T}](\gn{!A}) \lif !A$। इस नतीजे को लोब की थ्योरम कहते हैं।
+
+\begin{explain}
+लोब की थ्योरम का सबूत एक चालाक दलील से सूझा है, और वह दलील साबित करती है कि सांता क्लॉज़ सचमुच होते हैं। (यह निष्कर्ष पसंद न हो, तो इसकी जगह जो चाहें रख लीजिए, पूरी छूट है।) दलील यह रही:
+\begin{enumerate}
+\item मान लीजिए $X$ यह वाक्य है: ``अगर $X$ सच है, तो सांता क्लॉज़ हैं।''
+\item मान लीजिए $X$ सच है।
+\item तब वह जो कहता है, वह सही है; यानी यह बात सही है: अगर $X$ सच है, तो सांता क्लॉज़ हैं।
+\item हम मान रहे हैं कि $X$ सच है, इसलिए (2) और~(3) से मोडस पोनेंस लगाकर हम इस निष्कर्ष पर पहुँचते हैं कि सांता क्लॉज़ हैं।
+\item हम असंपशन~(2), ``$X$ सच है'', से (4), ``सांता क्लॉज़ हैं'', निकालने में कामयाब रहे। मानकर आगे बढ़ने वाले सबूत से हमने दिखा दिया: ``अगर $X$ सच है, तो सांता क्लॉज़ हैं।''
+\item लेकिन यह तो वाक्य~$X$ ही है। तो हमने दिखा दिया कि $X$ सच है।
+\item और तब, ऊपर की दलील (2)--(4) से, सांता क्लॉज़ हैं।
+\end{enumerate}
+इसी सोच को फॉर्मल शक्ल दें, और ``सच है'' की जगह ``!!{derivable} है'' रखें, और ``सांता क्लॉज़ हैं'' की जगह~$!A$, तो लोब की थ्योरम का सबूत मिल जाता है। तरकीब यह है कि फिक्स्ड-पॉइंट लेमा को !![obl]{formula}~$\OProv[\Th{T}](y) \lif !A$ पर लगाया जाए। उसका फिक्स्ड पॉइंट ही ऊपर के खाके का वाक्य~$X$ है।
+\end{explain}
+
+\begin{proof}[\olref{thm:lob} का सबूत]
+मान लीजिए $!A$ ऐसा !!a{sentence} है कि $\Th{T}$ से $\OProv[\Th{T}](\gn{!A}) \lif !A$ निकलता है। मान लीजिए $!B(y)$ !!{formula}~$\OProv[\Th{T}](y)
+\lif !A$ है, और फिक्स्ड-पॉइंट लेमा से ऐसा !!a{sentence}~$!D$ ढूँढिए कि $\Th{T}$ से $!D \liff !B(\gn{!D})$ निकले। तब इनमें से हर एक $\Th{T}$ में !!{derivable} है:
+\begin{align}
+  & !D \liff (\OProv[\Th{T}](\gn{!D}) \lif !A) \ollabel{L-1}\\
+  & \qquad \text{$!D$ फॉर्मूले~$!B(y)$ का फिक्स्ड पॉइंट है}\notag \\
+  & !D \lif (\OProv[\Th{T}](\gn{!D}) \lif !A) \ollabel{L-2}\\
+  & \qquad\text{\olref{L-1} से}\notag\\
+  & \OProv[\Th{T}](\gn{!D \lif (\OProv[\Th{T}](\gn{!D}) \lif !A)}) \ollabel{L-3}\\
+  & \qquad \text{\olref{L-2} से, शर्त P1 के सहारे}\notag \\
+  & \OProv[\Th{T}](\gn{!D}) \lif \OProv[\Th{T}](\gn{\OProv[\Th{T}](\gn{!D}) \lif !A})
+  \ollabel{L-4}\\
+  &\qquad \text{\olref{L-3} से, शर्त P2 के सहारे}\notag \\
+  & \OProv[\Th{T}](\gn{!D}) \lif (\OProv[\Th{T}](\gn{\OProv[\Th{T}](\gn{!D})}) \lif \OProv[\Th{T}](\gn{!A})) \ollabel{L-5}\\
+  &\qquad \text{\olref{L-4} से, फिर P2 के सहारे} \notag\\
+& \OProv[\Th{T}](\gn{!D}) \lif \OProv[\Th{T}](\gn{\OProv[\Th{T}](\gn{!D})}) \ollabel{L-6}\\
+  & \qquad\text{!![obl]{derivability} की शर्त P3 से} \notag\\
+  & \OProv[\Th{T}](\gn{!D}) \lif \OProv[\Th{T}](\gn{!A}) \ollabel{L-7} \\
+  &\qquad\text{\olref{L-5} और \olref{L-6} से}\notag\\
+  & \OProv[\Th{T}](\gn{!A}) \lif !A \ollabel{L-8}\\
+  &\qquad\text{यही थ्योरम में माना गया है} \notag\\
+  & \OProv[\Th{T}](\gn{!D}) \lif !A \ollabel{L-9}\\
+  &\qquad\text{\olref{L-7} और \olref{L-8} से}\notag\\
+  & (\OProv[\Th{T}](\gn{!D}) \lif !A) \lif !D \ollabel{L-10}\\
+  & \qquad \text{\olref{L-1} से}\notag \\
+  & !D \ollabel{L-11}\\
+  & \qquad\text{\olref{L-9} और \olref{L-10} से}\notag \\
+  & \OProv[\Th{T}](\gn{!D}) \ollabel{L-12}\\
+  & \qquad\text{\olref{L-11} से, शर्त~P1 के सहारे}\notag \\
+  & !A \qquad\qquad\text{\olref{L-9} और \olref{L-12} से}\notag
+\end{align}
+\end{proof}
+
+लोब की थ्योरम हाथ में हो, तो दूसरी इनकंप्लीटनेस थ्योरम का सबूत छोटा-सा रह जाता है (उन थ्योरियों के लिए जिनमें !![obl]{derivability} का ऐसा प्रेडिकेट है जो शर्तें P1--P3 पूरी करता है): अगर $\Th{T} \Proves
+\OProv[\Th{T}](\gn{\lfalse}) \lif \lfalse$, तो $\Th{T} \Proves \lfalse$। अगर $\Th{T}$ टकराव-मुक्त है, तो $\Th{T} \Proves/ \lfalse$। तो $\Th{T}
+\Proves/ \OProv[\Th{T}](\gn{\lfalse}) \lif \lfalse$, यानी $\Th{T} \Proves/
+\OCon[\Th{T}]$। इसी से हम यह भी दिखा सकते हैं कि~$!H$, यानी $\OProv[\Th{T}](x)$ का फिक्स्ड पॉइंट, !!{derivable} है। क्योंकि
+\begin{align*}
+  \Th{T} & \Proves \OProv[\Th{T}](\gn{!H}) \liff !H\\
+  \intertext{है, इसलिए खास तौर पर}
+    \Th{T} & \Proves \OProv[\Th{T}](\gn{!H}) \lif !H
+\end{align*}
+और इसलिए लोब की थ्योरम से $\Th{T} \Proves !H$।
+
+
+\begin{prob}
+मान लीजिए $\Th{T}$ ऐसी थ्योरी है जिसके एक्सियमों का सेट कंप्यूटेबल है, और मान लीजिए $\OProv[\Th{T}]$ थ्योरी $\Th{T}$ के लिए !![obl]{derivability} का प्रेडिकेट है। इन चार बातों को देखिए:
+\begin{enumerate}
+\item अगर $T \Proves !A$, तो $T \Proves \OProv[\Th{T}](\gn{!A})$।
+\item $T \Proves !A \lif \OProv[\Th{T}](\gn{!A})$।
+\item अगर $T \Proves \OProv[\Th{T}](\gn{!A})$, तो $T \Proves !A$।
+\item $T \Proves \OProv[\Th{T}](\gn{!A}) \lif !A$
+\end{enumerate}
+इनमें से हर एक बात किन शर्तों पर सच है?
+\end{prob}
+
+\end{document}

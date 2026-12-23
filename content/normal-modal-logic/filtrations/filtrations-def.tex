@@ -1,0 +1,162 @@
+% Part: normal-modal-logic
+% Chapter: filtrations
+% Section: filtrations-def
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[hi-bolchal]{nml}{fil}{fil}
+
+\olsection{फिल्ट्रेशन किसे कहते हैं}
+
+हम $\Gamma$ के ज़रिए $\mModel{M}$ के किसी ``एकमात्र'' फिल्ट्रेशन की परिभाषा नहीं देंगे। हम यह तय करेंगे कि कोई
+मॉडल~$\mModel{M^*}$ मॉडल~$\mModel{M}$ का फिल्ट्रेशन कब गिना जाए। सारे फिल्ट्रेशनों में दुनियाओं का सेट~$W^*$ एक ही होता है,
+और वैल्यूएशन~$V^*$ भी एक ही। लेकिन अलग-अलग फिल्ट्रेशनों के पहुँच के रिलेशन~$R^*$ अलग-अलग हो सकते हैं। फिर भी, फिल्ट्रेशन गिने
+जाने के लिए $R^*$ को कुछ शर्तें पूरी करनी होती हैं। ये ठीक वही शर्तें हैं जो हमें मुख्य नतीजा साबित करने के लिए चाहिए होंगी,
+यानी यह कि $\mSat{M}{!A}[w]$ तभी और सिर्फ तभी जब $\mSat{M^*}{!A}[{[w]}]$, बशर्ते $!A \in \Gamma$ हो।
+
+\begin{defn}\ollabel{defn:filtration}
+  मान लीजिए $\Gamma$ सब-फॉर्मूलों के तहत बंद है और $\mModel{M} = \tuple{W, R, V}$। \emph{$\Gamma$ के ज़रिए $\mModel{M}$
+  का फिल्ट्रेशन} हर वह मॉडल $\mModel{M^*} = \tuple{W^*,R^*,V^*}$ है जिसमें:
+  \begin{enumerate}
+  \item $W^* = \Setabs{[w]}{w \in W}$;
+  \item \ollabel{defn:filtration-R}
+    हर $u,v \in W$ के लिए:
+    \begin{enumerate}
+    \item \ollabel{defn:filtration-R1}
+      अगर $Ruv$, तो $R^*[u][v]$;
+    \tagitem{prvBox}{\ollabel{defn:filtration-R2}
+      अगर $R^*[u][v]$, तो हर $\Box !A \in \Gamma$ के लिए: अगर
+      $\mSat{M}{\Box!A}[u]$, तो $\mSat{M}{!A}[v]$}{};
+    \tagitem{prvDiamond}{\ollabel{defn:filtration-R3}
+      अगर $R^*[u][v]$, तो हर $\Diamond !A \in \Gamma$ के लिए: अगर
+      $\mSat{M}{!A}[v]$, तो $\mSat{M}{\Diamond!A}[u]$।}{}
+    \end{enumerate}
+  \item $V^*(p) = \Setabs{[u]}{u \in V(p)}$।
+  \end{enumerate}
+\end{defn}
+
+ज़रा ठहरकर सोचना चाहिए कि $V^*(p)$ है क्या: यह उन सारी दुनियाओं~$w$ की इक्विवेलेंस क्लासों~$[w]$ का सेट है
+जहाँ~$\mModel{M}$ में $p$ सच है। एक तरफ, अगर $w \in V(p)$, तो इस परिभाषा से $[w] \in V^*(p)$। लेकिन ज़रूरी नहीं कि अगर
+$[w] \in V^*(p)$ हो, तो $w \in V(p)$ भी हो। अगर $[w] \in V^*(p)$ हो, तो पक्का बस इतना है कि \emph{किसी}~$u \in V(p)$ के
+लिए $[w] = [u]$ है। और ज़ाहिर है, $[w] = [u]$ का मतलब यही है कि $w \equiv u$। तो जब $[w] \in V^*(p)$ हो, तब हम (बस) इतना कह
+सकते हैं कि किसी $u \in V(p)$ के लिए $w \equiv u$ है।
+
+\begin{thm}\ollabel{thm:filtrations}
+  अगर $\mModel{M^*}$ सेट $\Gamma$ के ज़रिए $\mModel{M}$ का फिल्ट्रेशन है, तो हर $!A \in \Gamma$ और हर $w \in W$ के लिए
+  $\mSat{M}{!A}[w]$ तभी और सिर्फ तभी जब $\mSat{M^*}{!A}[{[w]}]$।
+\end{thm}
+
+\begin{proof}
+  $!A$ पर इंडक्शन से, और इस बात के सहारे कि $\Gamma$ सब-फॉर्मूलों के तहत बंद है। $!A \in \Gamma$ है और $\Gamma$
+  सब-!![obl]{formula}s के तहत बंद है, इसलिए~$!A$ के सारे सब-!!{formula}s भी~$\Gamma$ में हैं। इस तरह इंडक्शन के हर कदम में
+  इंडक्शन का असंपशन~$!A$ के सब-!![obl]{formula}s पर लागू होता है।
+  \begin{enumerate}
+    \tagitem{prvFalse}{\indcase{!A}{\lfalse}{न
+        $\mSat{M}{\indfrm}[w]$ है, न $\mSat{M^*}{\indfrm}[{[w]}]$।}}{}
+    \tagitem{prvTrue}{\indcase{!A}{\ltrue}{$\mSat{M}{\indfrm}[w]$ भी है और $\mSat{M^*}{\indfrm}[{[w]}]$ भी।}}{}
+    \item \indcase{!A}{p}{बाएँ से दाएँ वाली दिशा तुरंत मिल जाती है: अगर
+      $\mSat{M}{\indfrm}[w]$, तो $w \in V(p)$, और इससे $[w]
+      \in V^*(p)$ मिलता है, यानी $\mSat{M^*}{\indfrm}[{[w]}]$। अब दूसरी दिशा:
+      मान लीजिए $\mSat{M^*}{\indfrm}[{[w]}]$, यानी $[w] \in
+      V^*(p)$। तब किसी $v \in V(p)$ के लिए $w \equiv v$। और ज़ाहिर है, तब $\mSat{M}{p}[v]$ भी है। क्योंकि $w \equiv v$, इसलिए $w$ और $v$ में~$\Gamma$ के बिल्कुल एक ही !!{formula}s सच हैं। हमने माना है कि $p
+      \in \Gamma$, और $\mSat{M}{p}[v]$ है, इसलिए $\mSat{M}{\indfrm}[w]$।}
+
+    \tagitem{prvNot}{\indcase{!A}{\lnot !B}
+         {\iftag{probNot}{यह सवाल आपके लिए है।}
+         {$\mSat{M}{\indfrm}[w]$ तभी और सिर्फ तभी जब $\mSat/{M}{!B}[w]$।
+          इंडक्शन के असंपशन से, $\mSat/{M}{!B}[w]$ तभी और सिर्फ तभी जब
+          $\mSat/{M^*}{!B}[{[w]}]$। और आखिर में, $\mSat/{M^*}{!B}[{[w]}]$
+          तभी और सिर्फ तभी जब $\mSat{M^*}{\indfrm}[{[w]}]$।}}}{}
+
+    \tagitem{prvAnd}{\indcase{!A}{(!B \land !C)}
+          {\iftag{probAnd}{यह सवाल आपके लिए है।}
+          {$\mSat{M}{\indfrm}[w]$ तभी और सिर्फ तभी जब $\mSat{M}{!B}[w]$ और
+          $\mSat{M}{!C}[w]$, दोनों हों। इंडक्शन के असंपशन से, $\mSat{M}{!B}[w]$
+          तभी और सिर्फ तभी जब $\mSat{M^*}{!B}[{[w]}]$, और $\mSat{M}{!C}[w]$ तभी और सिर्फ तभी जब
+          $\mSat{M^*}{!C}[{[w]}]$। और $\mSat{M^*}{\indfrm}[{[w]}]$
+          तभी और सिर्फ तभी जब $\mSat{M^*}{!B}[{[w]}]$ और
+          $\mSat{M^*}{!C}[{[w]}]$, दोनों हों।}}}{}
+
+    \tagitem{prvOr}{\indcase{!A}{(!B \lor !C)}
+          {\iftag{probOr}{यह सवाल आपके लिए है।}
+          {$\mSat{M}{\indfrm}[w]$ तभी और सिर्फ तभी जब $\mSat{M}{!B}[w]$ या
+          $\mSat{M}{!C}[w]$ हो। इंडक्शन के असंपशन से, $\mSat{M}{!B}[w]$
+          तभी और सिर्फ तभी जब $\mSat{M^*}{!B}[{[w]}]$, और $\mSat{M}{!C}[w]$ तभी और सिर्फ तभी जब
+          $\mSat{M^*}{!C}[{[w]}]$। और $\mSat{M^*}{\indfrm}[{[w]}]$
+          तभी और सिर्फ तभी जब $\mSat{M^*}{!B}[{[w]}]$ या
+          $\mSat{M^*}{!C}[{[w]}]$ हो।}}}{}
+
+    \tagitem{prvIf}{\indcase{!A}{(!B \lif !C)}
+          {\iftag{probIf}{यह सवाल आपके लिए है।}
+          {$\mSat{M}{\indfrm}[w]$ तभी और सिर्फ तभी जब $\mSat/{M}{!B}[w]$ या
+          $\mSat{M}{!C}[w]$ हो। इंडक्शन के असंपशन से, $\mSat{M}{!B}[w]$
+          तभी और सिर्फ तभी जब $\mSat{M^*}{!B}[{[w]}]$, और $\mSat{M}{!C}[w]$ तभी और सिर्फ तभी जब
+          $\mSat{M^*}{!C}[{[w]}]$। और $\mSat{M^*}{\indfrm}[{[w]}]$
+          तभी और सिर्फ तभी जब $\mSat/{M^*}{!B}[{[w]}]$ या
+          $\mSat{M^*}{!C}[{[w]}]$ हो।}}}{}
+
+    \tagitem{prvIff}{\indcase{!A}{(!B \liff !C)}
+          {\iftag{probIff}{यह सवाल आपके लिए है।}
+          {$\mSat{M}{\indfrm}[w]$ तभी और सिर्फ तभी जब या तो $\mSat{M}{!B}[w]$ और
+          $\mSat{M}{!C}[w]$, दोनों हों, या $\mSat/{M}{!B}[w]$ और
+          $\mSat/{M}{!C}[w]$, दोनों हों। इंडक्शन के असंपशन से, $\mSat{M}{!B}[w]$
+          तभी और सिर्फ तभी जब $\mSat{M^*}{!B}[{[w]}]$, और $\mSat{M}{!C}[w]$ तभी और सिर्फ तभी जब
+          $\mSat{M^*}{!C}[{[w]}]$। और $\mSat{M^*}{\indfrm}[{[w]}]$
+          तभी और सिर्फ तभी जब या तो $\mSat{M^*}{!B}[{[w]}]$ और
+          $\mSat{M^*}{!C}[{[w]}]$, दोनों हों, या $\mSat/{M^*}{!B}[{[w]}]$ और
+          $\mSat/{M^*}{!C}[{[w]}]$, दोनों हों।}}}{}
+
+    \tagitem{prvBox}{\indcase{!A}{\Box !B}
+          {\iftag{probBox}{यह सवाल आपके लिए है।}
+          {मान लीजिए $\mSat{M}{\indfrm}[w]$। हमें दिखाना है कि
+          $\mSat{M^*}{\indfrm}[{[w]}]$, तो कोई भी ऐसी दुनिया $v$ लीजिए जिसके लिए
+          $R^*[w][v]$ हो।
+          \olref{defn:filtration}\olref{defn:filtration-R2} से हमें
+          $\mSat{M}{!B}[v]$ मिलता है, और इंडक्शन के असंपशन से
+          $\mSat{M^*}{!B}[{[v]}]$। $v$ कोई भी दुनिया हो सकती थी, इसलिए
+          $\mSat{M^*}{\indfrm}[{[w]}]$।
+
+          अब दूसरी दिशा: मान लीजिए $\mSat{M^*}{\indfrm}[{[w]}]$, और कोई भी ऐसी दुनिया $v$ लीजिए जिसके लिए $Rwv$ हो।
+          \olref{defn:filtration}\olref{defn:filtration-R1} से
+          $R^*[w][v]$ है, इसलिए $\mSat{M^*}{!B}[{[v]}]$; इंडक्शन के
+          असंपशन से $\mSat{M}{!B}[v]$, और $v$ कोई भी दुनिया हो सकती थी, इसलिए
+          $\mSat{M}{\indfrm}[w]$।}}}{}
+
+    \tagitem{prvDiamond}{\indcase{!A}{\Diamond !B}
+          {\iftag{probDiamond}{यह सवाल आपके लिए है।}
+          {मान लीजिए $\mSat{M}{\indfrm}[w]$। तब किसी $v \in W$ के लिए
+          $Rwv$ और $\mSat{M}{!B}[v]$, दोनों हैं। इंडक्शन के असंपशन से
+          $\mSat{M^*}{!B}[{[v]}]$, और
+          \olref{defn:filtration}\olref{defn:filtration-R1} से
+          $R^*[w][v]$। इस तरह $\mSat{M^*}{\indfrm}[{[w]}]$।
+
+          अब मान लीजिए $\mSat{M^*}{\indfrm}[{[w]}]$। तब किसी ऐसी $[v] \in W^*$ के लिए, जिसके लिए $R^*[w][v]$ है, $\mSat{M^*}{!B}[{[v]}]$ है।
+          इंडक्शन के असंपशन से $\mSat{M}{!B}[v]$। और
+          \olref{defn:filtration}\olref{defn:filtration-R3} से हमें
+          $\mSat{M}{\indfrm}[w]$ मिलता है।}}}{}
+  \end{enumerate}
+\end{proof}
+
+\begin{prob}
+  \olref[nml][fil][fil]{thm:filtrations} का सबूत पूरा कीजिए।
+\end{prob}
+
+जो बात मॉडल की दुनियाओं में सच होने पर लागू है, वही पूरे मॉडल में सच होने पर भी लागू है, और मॉडलों की किसी क्लास में वैलिड
+होने पर भी।
+
+\begin{cor}
+  मान लीजिए $\Gamma$ सब-फॉर्मूलों के तहत बंद है। तब:
+  \begin{enumerate}
+  \item अगर $\mModel{M^*}$ सेट $\Gamma$ के ज़रिए $\mModel{M}$ का फिल्ट्रेशन है, तो हर $!A \in \Gamma$ के लिए:
+    $\mSat{M}{!A}$ तभी और सिर्फ तभी जब $\mSat{M^*}{!A}$।
+  \item अगर $\mClass{C}$ मॉडलों की एक क्लास है और $\Gamma(\mClass{C})$ उन सारे फिल्ट्रेशनों की क्लास जो $\Gamma$ के ज़रिए
+    $\mClass{C}$ के मॉडलों से बनते हैं, तो कोई भी !!{formula}~$!A \in \Gamma$ क्लास $\mClass{C}$ में तभी और सिर्फ तभी वैलिड
+    है जब वह $\Gamma(\mClass{C})$ में वैलिड हो।
+  \end{enumerate}
+\end{cor}
+
+
+
+\end{document}

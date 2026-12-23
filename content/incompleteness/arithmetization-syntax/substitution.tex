@@ -1,0 +1,47 @@
+% Part: incompleteness
+% Chapter: arithmetization-syntax
+% Section: substitution
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[hi-bolchal]{inc}{art}{sub}
+\olsection{वेरिएबल की जगह टर्म रखना}
+
+याद कीजिए: !![obl]{formula}~$!A$ में !!{variable}~$u$ की सारी खुली जगहों पर टर्म~$t$ रख दें (substitution), तो जो मिलता है उसे $\Subst{!A}{t}{u}$ लिखते हैं। यही ऑपरेशन जब !![obl]{variable}s, !![obl]{formula}s और टर्मों के ग्योडेल नंबरों पर किया जाए, तो वह प्रिमिटिव रिकर्सिव है।
+
+\begin{prop}\ollabel{prop:subst-primrec}
+एक प्रिमिटिव रिकर्सिव फंक्शन $\fn{Subst}(x, y, z)$ है जिसमें यह गुण है:
+\[
+\fn{Subst}(\Gn{!A}, \Gn{t}, \Gn{u}) = \Gn{\Subst{!A}{t}{u}}.
+\]
+\end{prop}
+
+\begin{proof}
+पहले हम एक मददगार फंक्शन $\fn{hSubst}$ की परिभाषा प्रिमिटिव रिकर्शन से इस तरह देते हैं:
+\begin{multline*}
+\begin{aligned}
+\fn{hSubst}(x, y, z, 0) & = \emptyseq \\
+\fn{hSubst}(x, y, z, i+1) & =
+\end{aligned}\\
+\begin{cases}
+\fn{hSubst}(x, y, z, i) \concat y & \text{अगर $\fn{FreeOcc}(x, z, i)$} \\
+\fn{append}(\fn{hSubst}(x, y, z, i), (x)_{i}) & \text{नहीं तो।}
+\end{cases}
+\end{multline*}
+अब $\fn{Subst}(x, y, z)$ को हम $\fn{hSubst}(x, y, z, \len{x})$ कह सकते हैं।
+\end{proof}
+
+\begin{prop}
+\ollabel{prop:free-for}
+रिलेशन $\fn{FreeFor}(x, y, z)$ प्रिमिटिव रिकर्सिव है। वह तभी और सिर्फ तभी सही है जब ग्योडेल नंबर~$y$ वाला टर्म ग्योडेल नंबर~$x$ वाले फॉर्मूले में ग्योडेल नंबर~$z$ वाले वेरिएबल के लिए !!{free for} हो।
+\end{prop}
+
+\begin{proof} इसका सबूत आप खुद दीजिए। \end{proof}
+
+\begin{prob}
+\olref[inc][art][sub]{prop:free-for} साबित कीजिए।
+\end{prob}
+
+\end{document}

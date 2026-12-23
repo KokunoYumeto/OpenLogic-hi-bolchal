@@ -1,0 +1,105 @@
+% Part: counterfactuals
+% Chapter: minimal-change-semantics
+% Section: true-false
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[hi-bolchal]{con}{min}{tf}
+
+\olsection{काउंटरफैक्चुअल कब सच है और कब झूठ}
+
+काउंटरफैक्चुअल $!A \cif !B$ सच है (और यह सच खोखला भी नहीं) अगर सबसे नज़दीक की सारी $!A$-दुनियाएँ $!B$-दुनियाएँ भी हों, जैसा
+\olref{fig:true} में दिखाया गया है।
+\begin{figure}
+\begin{center}
+\begin{tikzpicture}[scale=.7]\small
+  \spheresystem{5}
+  \draw (0,0) node {$w$};
+  \propositionintersect{0}{4}{40}{3.5}
+  {\tikzset{proposition/.append={smooth,tension=1.4}}
+  \proposition[shift={(1.6,-1)}]{90}{1}{30}{4}}
+  \path (1.5,3) node[below] {$\formula{B}$};
+  \path (3,0) node {$\formula{A}$};
+\end{tikzpicture}
+\caption{सच्चा काउंटरफैक्चुअल, जो खोखला सच नहीं है}
+\ollabel{fig:true}
+\end{center}
+\end{figure}
+काउंटरफैक्चुअल दुनिया $w$ में तब भी सच है जब~$w$ के चारों ओर के गोलों में एक भी गोला $!A$ वाला न हो। तब वह \emph{खोखला} सच (vacuously true) है (\olref{fig:vacuous} देखिए)।
+\begin{figure}
+\begin{center}
+\begin{tikzpicture}[scale=.7]\small
+  \spheresystem{5}
+  \draw (0,0) node {$w$};
+  \proposition{0}{6.5}{40}{3.5}
+  {\tikzset{proposition/.append={smooth,tension=1.4}}
+  \proposition[shift={(1.2,-1)}]{90}{1}{30}{4}}
+  \path (1.5,3) node[below] {$\formula{B}$};
+  \spherepos{0}{7}{node {$\formula{A}$}}
+\end{tikzpicture}
+\caption{काउंटरफैक्चुअल जो खोखला सच है}
+\ollabel{fig:vacuous}
+\end{center}
+\end{figure}
+
+वह झूठ दो तरह से हो सकता है। एक तो तब, जब सबसे नज़दीक की $!A$-दुनियाओं में से सब की सब $!B$-दुनियाएँ न हों, पर कुछ हों।
+तब $!A \cif \lnot !B$ भी झूठ है (\olref{fig:false} देखिए)।
+\begin{figure}
+\begin{center}
+\begin{tikzpicture}[scale=.7]\small
+  \spheresystem{5}
+  \draw (0,0) node {$w$};
+  \propositionintersect{0}{4}{40}{3.5}
+  {\tikzset{proposition/.append={smooth,tension=1.4}}
+  \proposition[shift={(1.6,0)}]{90}{1}{30}{3}}
+  \path (1.5,3) node[below] {$\formula{B}$};
+  \path (3,0) node {$\formula{A}$};
+\end{tikzpicture}
+\caption{झूठा काउंटरफैक्चुअल, और ``तो न होता'' वाला भी झूठ}
+\ollabel{fig:false}
+\end{center}
+\end{figure}
+और अगर सबसे नज़दीक की $!A$-दुनियाओं में एक भी $!B$-दुनिया न हो, तो भी $!A \cif !B$ झूठ है। लेकिन तब सबसे नज़दीक की सारी
+$!A$-दुनियाएँ $\lnot !B$-दुनियाएँ हैं, और इसलिए $!A \cif \lnot !B$ सच है (\olref{fig:false-opposite} देखिए)।
+\begin{figure}
+\begin{center}
+\begin{tikzpicture}[scale=.7]\small
+  \spheresystem{5}
+  \draw (0,0) node {$w$};
+  \propositionintersect{0}{4}{40}{3.5}
+  {\tikzset{proposition/.append={smooth,tension=1.4}}
+  \proposition[shift={(-1,0)}]{90}{1}{30}{3}}
+  \path (-1,3) node[below] {$\formula{B}$};
+  \path (3,0) node {$\formula{A}$};
+\end{tikzpicture}
+\caption{झूठा काउंटरफैक्चुअल, लेकिन ``तो न होता'' वाला सच}
+\ollabel{fig:false-opposite}
+\end{center}
+\end{figure}
+
+स्ट्रिक्ट कंडीशनल से उलट, काउंटरफैक्चुअल कहीं सच और कहीं झूठ हो सकता है। \olref{fig:contingent} में गोलों वाले मॉडल को
+देखिए।~$u$ के सबसे नज़दीक की सारी $!A$-दुनियाएँ $!B$-दुनियाएँ हैं, इसलिए $\mSat{M}{!A \cif !B}[u]$। लेकिन~$v$ के सबसे
+नज़दीक ऐसी $!A$-दुनियाएँ भी हैं जो $!B$-दुनियाएँ नहीं हैं, इसलिए $\mSat/{M}{!A \cif !B}[v]$।
+\begin{figure}
+\begin{center}
+\begin{tikzpicture}[scale=.6]\small
+  \spheresystem{7}
+  \spheresystem[shift={(0:3.1)},dashed]{4}
+  \propositionintersect{45}{4}{40}{4.5}
+  \begin{scope}
+    \clip \propositionplot{45}{4}{40}{4.5} ;
+    \spherelayer[shift={(0:3.1)}]{3}
+  \end{scope}
+  \proposition[shift={(1.4,-.5)}]{90}{1}{35}{5}
+  \path (0,0) node {$u$};
+  \path (0:3.1) node {$v$};
+  \spherepos{35}{9}{node {$\formula{A}$}}
+  \spherepos{80}{9}{node {$\formula{B}$}}
+\end{tikzpicture}
+\end{center}
+\caption{काउंटरफैक्चुअल जो कहीं सच है, कहीं झूठ}
+\ollabel{fig:contingent}
+\end{figure}
+\end{document}

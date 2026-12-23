@@ -1,0 +1,103 @@
+% Part: first-order-logic
+% Chapter: completeness
+% Section: completeness-theorem
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\iftag{FOL}
+      {\olfileid[hi-bolchal]{fol}{com}{cth}}
+      {\olfileid[hi-bolchal]{pl}{com}{cth}}
+
+\olsection{कंप्लीटनेस थ्योरम का सबूत}
+
+\begin{explain}
+चलिए, अब अपने नतीजों को जोड़ते हैं: हम कंप्लीटनेस थ्योरम पर पहुँच गए।
+\end{explain}
+
+\begin{thm}[कंप्लीटनेस थ्योरम]
+\ollabel{thm:completeness}
+मान लीजिए $\Gamma$ !![obl]{sentence}s का एक सेट है। अगर $\Gamma$ टकराव-मुक्त है, तो वह खरा उतर सकता है।
+\end{thm}
+
+\begin{proof}
+मान लीजिए $\Gamma$ टकराव-मुक्त है।\iftag{FOL}{ \olref[hen]{lem:henkin} से एक ऐसा सेट $\Gamma' \supseteq \Gamma$ है जो
+  गवाहों वाला भी है और टकराव-मुक्त भी।}{} \olref[lin]{lem:lindenbaum} से एक ऐसा $\Gamma^* \supseteq
+\iftag{FOL}{\Gamma'}{\Gamma}$ है जो टकराव-मुक्त और !!{complete} है।
+\iftag{FOL}{
+  $\Gamma' \subseteq \Gamma^*$ है, इसलिए हर !![obl]{formula}~$!A(x)$ के लिए $\Gamma^*$ में इस शक्ल का एक
+  !!{sentence} है:
+  \iftag{prvEx}
+        {$\lexists[x][!A(x)] \lif !A(c)$}
+        {$\lnot\lforall[x][!A(x)] \lif \lnot !A(c)$}।
+  तो $\Gamma^*$ गवाहों वाला है। अगर $\Gamma$ में~$\eq$ नहीं है, तो}{अब}
+\olref[mod]{lem:truth} से $\iftag{FOL}{\Sat{M(\Gamma^*)}}{\pSat{v(\Gamma^*)}}{!A}$ तभी और सिर्फ तभी जब $!A \in
+\Gamma^*$। इससे खास तौर पर यह मिलता है कि हर $!A \in \Gamma$ के लिए
+$\iftag{FOL}{\Sat{M(\Gamma^*)}}{\pSat{v(\Gamma^*)}}{!A}$ है, यानी $\Gamma$ खरा उतर सकता है।\iftag{FOL}{
+  और अगर $\Gamma$ में~$\eq$ है, तो \olref[ide]{lem:truth} से हर !![obl]{sentence}~$!A$ के लिए
+  $\Sat{\equivclass{M}{\approx}}{!A}$ तभी और सिर्फ तभी जब $!A \in \Gamma^*$। खास तौर पर, हर $!A \in
+  \Gamma$ के लिए $\Sat{\equivclass{M}{\approx}}{!A}$ है, यानी $\Gamma$ खरा उतर सकता है।}{}
+\end{proof}
+
+\begin{cor}[कंप्लीटनेस थ्योरम, दूसरा रूप]
+\ollabel{cor:completeness}
+हर $\Gamma$ और हर !![obl]{sentence}~$!A$ के लिए: अगर $\Gamma \Entails !A$, तो $\Gamma \Proves !A$।
+\end{cor}
+
+\begin{proof}
+ध्यान दीजिए कि \olref{cor:completeness} भी हर सेट~$\Gamma$ के बारे में है और \olref{thm:completeness} भी। कहीं हम खुद ही
+उलझ न जाएँ, इसलिए \olref{thm:completeness} को एक दूसरे वेरिएबल के साथ फिर से कह लेते हैं: !![obl]{sentence}s के हर
+सेट~$\Delta$ के लिए, अगर $\Delta$ टकराव-मुक्त है, तो वह खरा उतर सकता है। इसका कॉन्ट्रापॉज़िटिव यह है: अगर $\Delta$ खरा नहीं उतर
+सकता, तो $\Delta$ टकराव वाला है। दूसरा रूप हम इसी से साबित करेंगे।
+
+मान लीजिए $\Gamma \Entails !A$। तब \olref[syn][sem]{prop:entails-unsat} से $\Gamma \cup \{\lnot !A\}$ कहीं खरा नहीं उतर
+सकता। $\Gamma \cup \{\lnot !A\}$ को अपना $\Delta$ मान लें, तो \olref{thm:completeness} के पहले वाले रूप से हमें मिलता है कि
+$\Gamma \cup \{\lnot !A\}$ टकराव वाला है। और
+\iftag{FOL}{
+  \tagrefs{prfAX/{fol:axd:prv:prop:prov-incons},
+    prfSC/{fol:seq:prv:prop:prov-incons},
+    prfND/{fol:ntd:prv:prop:prov-incons},
+    prfTab/{fol:tab:prv:prop:prov-incons}}}{
+  \tagrefs{prfAX/{pl:axd:prv:prop:prov-incons},
+    prfSC/{pl:seq:prv:prop:prov-incons},
+    prfND/{pl:ntd:prv:prop:prov-incons},
+    prfTab/{pl:tab:prv:prop:prov-incons}}}
+से $\Gamma \Proves !A$।
+\end{proof}
+
+\tagprob{FOL}
+\begin{prob}
+\olref[fol][com][cth]{cor:completeness} की मदद से \olref[fol][com][cth]{thm:completeness} साबित कीजिए, और इस तरह दिखाइए कि
+कंप्लीटनेस थ्योरम के दोनों रूप इक्विवेलेंट हैं।
+\end{prob}
+\tagendprob
+
+\tagprob{notFOL}
+\begin{prob}
+\olref[pl][com][cth]{cor:completeness} की मदद से \olref[pl][com][cth]{thm:completeness} साबित कीजिए, और इस तरह दिखाइए कि
+कंप्लीटनेस थ्योरम के दोनों रूप इक्विवेलेंट हैं।
+\end{prob}
+\tagendprob
+
+\tagprob{FOL}
+\begin{prob}
+कोई !!{derivation} सिस्टम कोई नतीजा न छोड़े, इसके लिए उसके नियम इतने ताकतवर होने चाहिए कि जो भी सेट कहीं खरा नहीं उतर सकता, उसे वे
+टकराव वाला साबित कर दें। कंप्लीटनेस साबित करने के लिए !![obl]{derivation} के कौन-से नियम ज़रूरी थे? क्या इनमें से कोई नियम ऐसा है जो
+सबूत में कहीं काम नहीं आया? इन सवालों का जवाब देने के लिए एक लिस्ट या चित्र बनाइए। उसमें दिखाइए कि
+\olref[fol][com][cth]{thm:completeness} के सबूत तक ले जाने वाले नतीजों में से किसमें !![obl]{derivation} के कौन-से नियम काम आए।
+और इन सबूतों में जहाँ किसी नियम का इस्तेमाल बिना बताए हुआ है, उसे भी ज़रूर नोट कीजिए।
+\end{prob}
+\tagendprob
+
+\tagprob{notFOL}
+\begin{prob}
+कोई !!{derivation} सिस्टम कोई नतीजा न छोड़े, इसके लिए उसके नियम इतने ताकतवर होने चाहिए कि जो भी सेट कहीं खरा नहीं उतर सकता, उसे वे
+टकराव वाला साबित कर दें। कंप्लीटनेस साबित करने के लिए !![obl]{derivation} के कौन-से नियम ज़रूरी थे? क्या इनमें से कोई नियम ऐसा है जो
+सबूत में कहीं काम नहीं आया? इन सवालों का जवाब देने के लिए एक लिस्ट या चित्र बनाइए। उसमें दिखाइए कि
+\olref[pl][com][cth]{thm:completeness} के सबूत तक ले जाने वाले नतीजों में से किसमें !![obl]{derivation} के कौन-से नियम काम आए।
+और इन सबूतों में जहाँ किसी नियम का इस्तेमाल बिना बताए हुआ है, उसे भी ज़रूर नोट कीजिए।
+\end{prob}
+\tagendprob
+
+\end{document}

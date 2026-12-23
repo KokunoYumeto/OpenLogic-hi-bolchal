@@ -1,0 +1,50 @@
+% Part: first-order-logic
+% Chapter: proof-systems
+% Section: sequent-calculus
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\iftag{FOL}
+      {\olfileid[hi-bolchal]{fol}{prf}{seq}}
+      {\olfileid[hi-bolchal]{pl}{prf}{seq}}
+
+\olsection{सीक्वेंट कैलकुलस}
+
+बहुत-से !!{derivation} सिस्टम !![obl]{sentence}s को तरतीब से रखकर चलते हैं, लेकिन सीक्वेंट कैलकुलस (sequent calculus)
+\emph{सीक्वेंटों} से चलता है। सीक्वेंट (sequent) इस शक्ल का एक्सप्रेशन है:
+\[
+!A_1, \dots, !A_m \Sequent !B_1, \dots, !B_m,
+\]
+यानी !![obl]{sentence}s के दो सीक्वेंसों का जोड़ा, जिनके बीच में सीक्वेंट का सिंबल~$\Sequent$ है। दोनों में से कोई भी सीक्वेंस
+खाली हो सकता है। सीक्वेंट कैलकुलस का !!{derivation} सीक्वेंटों का एक पेड़ है। उसमें सबसे ऊपर के सीक्वेंट एक खास शक्ल के
+होते हैं (उन्हें ``शुरुआती सीक्वेंट'' या ``एक्सियम'' कहते हैं), और बाकी हर सीक्वेंट अपने ठीक ऊपर के सीक्वेंटों पर नतीजा निकालने का
+कोई एक नियम लगाने से बनता है। नतीजा निकालने के नियम दो में से एक काम करते हैं। या तो वे सीक्वेंट के !![obl]{sentence}s
+को इधर-उधर करते हैं (बाईं या दाईं तरफ कुछ जोड़ते हैं, हटाते हैं, या जगह बदलते हैं), या वे नियम के निष्कर्ष में एक पेचीदा
+!!{formula} ले आते हैं। जैसे, नियम $\LeftR{\land}$ हमें $!A, \Gamma \Sequent \Delta$ से $!A \land !B, \Gamma \Sequent
+\Delta$ निकालने देता है, और नियम $\RightR{\lif}$ हमें $!A, \Gamma \Sequent \Delta, !B$ से $\Gamma \Sequent \Delta, !A
+\lif !B$ निकालने देता है, चाहे $\Gamma$, $\Delta$, $!A$ और~$!B$ कुछ भी हों। (खास तौर पर, $\Gamma$ और~$\Delta$ खाली भी हो
+सकते हैं।)
+
+सीक्वेंट कैलकुलस से रिलेशन $\Proves$ इस तरह तय होता है: $\Gamma \Proves !A$ तभी और सिर्फ तभी जब ऐसा कोई सीक्वेंस $\Gamma_0$
+हो कि $\Gamma_0$ का हर !!{sentence} सेट~$\Gamma$ में हो, और $!A$ के लिए ऐसा कोई !!{derivation} हो जिसकी जड़ में सीक्वेंट~$\Gamma_0 \Sequent !A$ हो। $!A$ सीक्वेंट कैलकुलस की थ्योरम है, अगर सीक्वेंट~$\Sequent !A$ का कोई !!{derivation} हो। उदाहरण के लिए, यह
+!!{derivation} दिखाता है कि $\Proves (!A \land !B) \lif !A$:
+\begin{prooftree}
+  \Axiom$!A \fCenter !A$
+  \RightLabel{\LeftR{\land}}
+  \UnaryInf$!A \land !B \fCenter !A$
+  \RightLabel{\RightR{\lif}}
+  \UnaryInf$\fCenter (!A \land !B) \lif !A$
+\end{prooftree}
+
+सेट $\Gamma$ सीक्वेंट कैलकुलस में टकराव वाला है, अगर सीक्वेंट $\Gamma_0 \Sequent$ का कोई !!{derivation} हो (जहाँ हर $!A \in
+\Gamma_0$ सेट~$\Gamma$ में है और सीक्वेंट की दाईं तरफ खाली है)। नियम \RightR{\Weakening} के सहारे टकराव वाले सेट से कोई भी
+!!{sentence} निकाला जा सकता है।
+
+सीक्वेंट कैलकुलस 1930 के दशक में गेरहार्ड गेंट्सेन ने बनाया था। उसकी बनावट तरतीब वाली है और दोनों तरफ एक-सी, इसलिए
+!![obl]{derivation}s की थ्योरी खड़ी करने के लिए वह बहुत काम की चीज़ है। सीक्वेंट कैलकुलस में !!{derivation}s ढूँढना कुछ हद तक
+आसान है। लेकिन ये !!{derivation}s अक्सर पढ़ने में मुश्किल होते हैं, और सबूतों से उनका नाता कभी-कभी आसानी से नहीं दिखता। फिर
+भी !!{derivation} सिस्टम बनाने का यह तरीका बड़ा खूबसूरत साबित हुआ है, और बहुत-से लॉजिकों के अपने सीक्वेंट कैलकुलस हैं।
+
+\end{document}

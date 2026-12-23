@@ -1,0 +1,63 @@
+% Part: first-order-logic
+% Chapter: sequent-calculus
+% Section: rules-and-proofs
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\iftag{FOL}
+      {\olfileid[hi-bolchal]{fol}{seq}{rul}}
+      {\olfileid[hi-bolchal]{pl}{seq}{rul}}
+
+\olsection{सीक्वेंट, और डेरिवेशन में क्या होता है}
+
+आगे $\Gamma, \Delta, \Pi, \Lambda$ हमेशा !![obl]{sentence}s के फाइनाइट सीक्वेंस होंगे।
+
+\begin{defn}[सीक्वेंट]
+\emph{सीक्वेंट} इस शक्ल का एक्सप्रेशन है:
+\[
+\Gamma \Sequent \Delta
+\]
+यहाँ $\Gamma$ और $\Delta$ भाषा $\Lang L$ के !![obl]{sentence}s के फाइनाइट सीक्वेंस हैं (जो खाली भी हो सकते हैं)। $\Gamma$ को
+सीक्वेंट का \emph{बायाँ हिस्सा} (antecedent) कहते हैं। और $\Delta$ उसका \emph{दायाँ हिस्सा} (succedent) है।
+\end{defn}
+
+\begin{explain}
+सीक्वेंट के पीछे की सोच यह है: अगर बाएँ हिस्से के सारे !!{sentence}s सच हैं, तो दाएँ हिस्से का कम से कम एक !!{sentence} सच है।
+यानी अगर $\Gamma = \tuple{!A_1, \dots, !A_m}$ और $\Delta = \tuple{!B_1, \dots, !B_n}$ हैं, तो $\Gamma \Sequent \Delta$ तभी
+और सिर्फ तभी सही है जब यह सही हो:
+\[
+(!A_1 \land \cdots \land !A_m) \lif (!B_1 \lor \cdots \lor
+!B_n)
+\]
+दो खास केस हैं: एक, जब $\Gamma$ खाली हो, और दूसरा, जब $\Delta$~खाली हो। जब $\Gamma$ खाली हो, यानी $m = 0$, तब $\quad \Sequent
+\Delta$ तभी और सिर्फ तभी सही है जब $!B_1 \lor \dots \lor !B_n$ सही हो। जब $\Delta$ खाली हो, यानी $n = 0$, तब $\Gamma \Sequent
+\quad$ तभी और सिर्फ तभी सही है जब $\lnot(!A_1 \land \dots \land !A_m)$ सही हो। हम कहते हैं कि सीक्वेंट तभी और सिर्फ तभी वैलिड है जब उससे मेल खाने वाला यह
+!!{sentence} वैलिड हो।
+\end{explain}
+
+अगर $\Gamma$ !![obl]{sentence}s का एक सीक्वेंस है, तो~$\Gamma$ के दाएँ सिरे पर $!A$ लगाने से जो बनता है, उसे हम $\Gamma, !A$
+लिखते हैं (और~$\Gamma$ के बाएँ सिरे पर $!A$ लगाने से जो बनता है, उसे $!A, \Gamma$)। अगर $\Delta$ भी !![obl]{sentence}s का
+सीक्वेंस है, तो $\Gamma, \Delta$ वह है जो दोनों सीक्वेंसों को सिरे से सिरा जोड़कर बनता है।
+
+\begin{defn}[शुरुआती सीक्वेंट]
+\emph{शुरुआती सीक्वेंट} (initial sequent) वह सीक्वेंट है जो भाषा के किसी भी !![obl]{sentence} $!A$ को लेकर
+\iftag{prvFalse,prvTrue}{इनमें से किसी एक शक्ल का हो:
+  \begin{enumerate}
+    \item $!A \Sequent !A$
+    \tagitem{prvTrue}{$\quad \Sequent \ltrue$}{}
+    \tagitem{prvFalse}{$\lfalse \Sequent \quad$}{}
+  \end{enumerate}}
+{$!A \Sequent !A$ की शक्ल का हो।}
+\end{defn}
+
+सीक्वेंट कैलकुलस के !!{derivation}s सीक्वेंटों के खास तरह के पेड़ हैं। उनमें सबसे ऊपर के सीक्वेंट शुरुआती सीक्वेंट होते हैं, और
+अगर कोई सीक्वेंट एक या दो दूसरे सीक्वेंटों के नीचे हो, तो ज़रूरी है कि वह
+नतीजा निकालने के किसी नियम के मुताबिक उनसे सही-सही निकलता हो। $\Log{LK}$
+के नियम दो बड़ी किस्मों में बँटे हैं: \emph{लॉजिक वाले} नियम (logical rules) और \emph{स्ट्रक्चरल} नियम। लॉजिक वाले नियम का नाम
+नीचे वाले सीक्वेंट के उस !![obl]{sentence} के !![obl]{main operator} पर रखा जाता है जिसमें $!A$ या $!B$ या दोनों आते हैं। हर नियम के
+दो रूप हैं: एक से ऐसा सीक्वेंट निकलता है जिसमें इस !![obl]{operator} वाला !!{sentence} बाईं तरफ है, और दूसरे से ऐसा जिसमें वह
+!!{sentence} दाईं तरफ है।
+
+\end{document}

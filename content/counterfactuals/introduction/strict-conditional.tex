@@ -1,0 +1,95 @@
+% Part: counterfactuals
+% Chapter: introduction
+% Section: strict-conditional
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[hi-bolchal]{cnt}{int}{str}
+
+\olsection{स्ट्रिक्ट कंडीशनल}
+
+लुईस एक और कंडीशनल लाए, \emph{स्ट्रिक्ट कंडीशनल} (strict conditional)~$\strictif$, और उनकी दलील थी कि एक बात से दूसरी के निकलने (implication) का मेल इसी कंडीशनल से बैठता है, मटीरियल कंडीशनल से नहीं। लाज़मी और मुमकिन वाले मोडल लॉजिक में $!A \strictif !B$ को $\Box(!A \lif !B)$ का दूसरा नाम मान सकते हैं। यानी स्ट्रिक्ट कंडीशनल (किसी दुनिया में) तभी और सिर्फ तभी सच है जब उन्हीं दो हिस्सों वाला मटीरियल कंडीशनल लाज़मी हो।
+
+मटीरियल कंडीशनल के पैराडॉक्सों के आगे स्ट्रिक्ट कंडीशनल कैसा टिकता है? जिस स्ट्रिक्ट कंडीशनल का पहला हिस्सा झूठ हो, वह
+सच भी हो सकता है और झूठ भी; और जिसका दूसरा हिस्सा सच हो, वह भी। इसके अलावा, $(!A \strictif !B) \lor (!B \strictif !A)$
+वैलिड नहीं है। स्ट्रिक्ट कंडीशनल $!A \strictif !B$ और $\lnot !A \lor !B$ इक्विवेलेंट भी नहीं हैं, इसलिए वह सच-झूठ पर टिका
+नहीं है।
+
+कुल हिसाब यह है:
+\begin{align}
+  !A \strictif !B & \Entails \lnot !A \lor !B
+  \text{ लेकिन:}\\
+  \lnot !A \lor !B & \Entails/ !A \strictif !B\\
+  !B & \Entails/ !A \strictif !B\\
+  \lnot !A & \Entails/ !A \strictif !B\\
+  \lnot(!A \lif !B) & \Entails/ !A \land \lnot !B
+  \text{ लेकिन:}\\
+  !A \land \lnot !B & \Entails \lnot(!A \strictif !B)
+  \intertext{फिर भी, स्ट्रिक्ट कंडीशनल पर मोडस पोनेंस चलता है:}
+  !A, !A \strictif !B & \Entails !B
+  \intertext{स्ट्रिक्ट कंडीशनल में भी दूसरे हिस्सों को आपस में जोड़ा जा सकता है:}
+  !A \strictif !B,  !A \strictif !C & \Entails !A \strictif (!B \land !C)
+  \intertext{स्ट्रिक्ट कंडीशनल में पहले हिस्से को और मज़बूत किया जा सकता है:}
+  !A \strictif !B & \Entails (!A \land !C) \strictif !B
+  \intertext{स्ट्रिक्ट कंडीशनल ट्रांज़िटिव भी है:}
+  !A \strictif !B, !B \strictif !C & \Entails !A \strictif !C
+  \intertext{आखिर में, स्ट्रिक्ट कंडीशनल और उसका कॉन्ट्रापॉज़िटिव इक्विवेलेंट हैं:}
+  !A \strictif !B & \Entails \lnot !B \strictif \lnot !A\\
+  \lnot !B \strictif \lnot !A & \Entails !A \strictif !B
+\end{align}
+
+\begin{prob}
+  स्ट्रिक्ट कंडीशनल के लिए लॉजिकल नतीजे की जो बातें सही नहीं हैं, उनकी काट के लिए \Log{S5} से उदाहरण दीजिए, यानी इनके
+  लिए:
+  \begin{enumerate}
+  \item $\lnot p \Entails/ \Box(p \lif q)$
+  \item $q \Entails/ \Box(p \lif q)$
+  \item $\lnot\Box(p \lif q) \Entails/ p \land \lnot q$
+  \item $\Entails/ \Box(p \lif q) \lor \Box(q \lif p)$
+  \end{enumerate}
+\end{prob}
+
+\begin{prob}
+  दिखाइए कि लॉजिकल नतीजे की वैलिड बातें स्ट्रिक्ट कंडीशनल के लिए सही हैं। इसके लिए \Log{S5} में इनके डेरिवेशन दीजिए:
+  \begin{enumerate}
+  \item  $\Box(!A \lif !B) \Entails \lnot !A \lor !B$
+  \item $!A \land \lnot !B \Entails \lnot\Box(!A \lif !B)$
+  \item $!A, \Box(!A \lif !B) \Entails !B$
+  \item $\Box(!A \lif !B), \Box(!A \lif !C) \Entails \Box(!A \lif (!B
+    \land !C))$
+  \item $\Box(!A \lif !B) \Entails \Box((!A \land !C) \lif !B)$
+  \item $\Box(!A \lif !B), \Box(!B \lif !C) \Entails \Box(!A
+    \lif !C)$
+  \item $\Box(!A \lif !B) \Entails \Box(\lnot !B \lif \lnot !A)$
+  \item $\Box(\lnot !B \lif \lnot !A) \Entails \Box(!A \lif !B)$
+  \end{enumerate}
+  \end{prob}
+
+लेकिन स्ट्रिक्ट कंडीशनल के अपने भी ``पैराडॉक्स'' हैं। जैसे मटीरियल कंडीशनल सच होता है जब उसका पहला हिस्सा झूठ हो या
+दूसरा हिस्सा सच, वैसे ही स्ट्रिक्ट कंडीशनल सच होता है जब उसका पहला हिस्सा \emph{लाज़मी तौर पर} झूठ हो या दूसरा हिस्सा
+लाज़मी तौर पर सच। और इतना ही नहीं, हर सच्चा स्ट्रिक्ट कंडीशनल लाज़मी तौर पर सच है, और हर झूठा स्ट्रिक्ट कंडीशनल लाज़मी
+तौर पर झूठ। यानी
+\begin{align}
+  \Box \lnot !A & \Entails !A \strictif !B\\
+  \Box !B & \Entails !A \strictif !B\\
+  !A \strictif !B& \Entails \Box(!A \strictif !B)\\
+  \lnot(!A \strictif !B) & \Entails \Box\lnot(!A \strictif !B)
+\end{align}
+अगर आप $\strictif$ को ``से निकलता है'' समझें, तो इसमें कोई मुश्किल नहीं है। आखिर कौन-सी बात किसका लॉजिकल नतीजा है, यह गणित
+का सच है, और वह कहीं सच, कहीं झूठ (contingent) नहीं हो सकता। लेकिन अगर आप $\strictif$ को ऐसा ऑपरेटर बनाना चाहते हैं जो
+आम बोलचाल का ``अगर \dots\ तो \dots'' पकड़ ले, तो इनसे सवाल खड़े होते हैं, खासकर आखिरी दो से। क्योंकि ``अगर \dots\ तो
+\dots'' वाली ऐसी बातें तो ज़रूर हैं जो सच हैं पर लाज़मी नहीं, या झूठ हैं पर नामुमकिन नहीं। सच तो यह है कि आम तौर पर वे न लाज़मी होती हैं, न नामुमकिन।
+
+\begin{prob}
+  \Log{S5} में इनके डेरिवेशन दीजिए:
+  \begin{enumerate}
+    \item  $\Box \lnot !A \Entails !A \strictif !B$
+    \item $!A \strictif !B \Entails \Box(!A \strictif !B)$
+    \item $\lnot(!A \strictif !B)  \Entails \Box\lnot(!A \strictif !B)$
+  \end{enumerate}
+  इसके लिए $\strictif$ की परिभाषा से काम लीजिए।
+\end{prob}
+
+\end{document}

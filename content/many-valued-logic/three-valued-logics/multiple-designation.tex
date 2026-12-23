@@ -1,0 +1,174 @@
+% Part: many-valued-logic
+% Chapter: three-valued-logics
+% Section: multiple-designation
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[hi-bolchal]{mvl}{thr}{mul}
+
+\olsection{सिर्फ $\True$ को ही सच क्यों गिनें}
+
+अब तक हमने जितने लॉजिक देखे, उन सबमें सच गिनी जाने वाली वैल्युओं का सेट $V^+ = \{\True\}$ था। यानी कोई बात तभी और सिर्फ
+तभी सच गिनी जाती थी जब उसकी वैल्यू~$\True$ हो। लेकिन कोई यह भी कह सकता है कि बात सच गिनी जाए अगर उसकी वैल्यू बस~$\False$
+न हो। तब मैट्रिक्स में, जैसे, $V^+ = \{\True, \Undef\}$ रख दें, तो एक और लॉजिक बन जाता है।
+
+\begin{defn}
+\emph{पैराडॉक्स का लॉजिक} (logic of paradox)~$\LogLP$ इस मैट्रिक्स से बनता है:
+\begin{enumerate}
+  \item प्रपोज़िशनल लॉजिक की आम भाषा $\Lang L_0$, जिसमें
+  $\lnot$, $\land$, $\lor$, $\lif$ हैं।
+  \item सच-झूठ की वैल्युओं का सेट $V = \{\True, \Undef, \False\}$।
+  \item $\True$ और $\Undef$ दोनों सच गिनी जाती हैं, यानी $V^+ = \{\True, \Undef\}$।
+  \item सच-झूठ के फंक्शन वही हैं जो मज़बूत क्लेनी लॉजिक में हैं।
+\end{enumerate}
+\end{defn}
+
+\begin{defn}
+हॉल्डेन का \emph{बेमानी बातों का लॉजिक} (logic of nonsense)~$\LogHal$ इस मैट्रिक्स से बनता है:
+\begin{enumerate}
+  \item प्रपोज़िशनल लॉजिक की आम भाषा $\Lang L_0$, जिसमें
+  $\lnot$, $\land$, $\lor$, $\lif$ हैं, और साथ में $1$ जगह वाला एक ऑपरेटर~$+$।
+  \item सच-झूठ की वैल्युओं का सेट $V = \{\True, \Undef, \False\}$।
+  \item $\True$ और $\Undef$ दोनों सच गिनी जाती हैं, यानी $V^+ = \{\True, \Undef\}$।
+  \item सच-झूठ के फंक्शन वही हैं जो कमज़ोर क्लेनी लॉजिक में हैं, और साथ में ``बेमानी है'' वाला ऑपरेटर:
+  \begin{center}
+    \begin{tabular}{c|c} 
+    $\tf{+}$ & \\ 
+    \hline  
+    $\True$ & $\False$ \\ 
+    $\Undef$ & $\True$ \\
+    $\False$ & $\False$ 
+    \end{tabular}
+  \end{center}
+\end{enumerate}
+\end{defn}
+
+इनकी टेबलें वही हैं जो क्लेनी के लॉजिकों की हैं, लेकिन उनसे उलट, इनमें टॉटोलॉजी \emph{हैं}।
+
+\begin{prop}\ollabel{prop:LP-taut-CL} $\LogLP$ की टॉटोलॉजी वही हैं जो क्लासिकल प्रपोज़िशनल लॉजिक की हैं।
+\end{prop}
+
+\begin{proof}
+  \olref[syn][sub]{prop:mvl-cl} से, अगर $\Entails[\LogLP] !A$, तो $\Entails[\LogCL] !A$। दूसरी दिशा के लिए हम यह दिखाते हैं: अगर ऐसा कोई !!a{valuation}~$\pAssign v\colon \PVar \to \{\False, \True, \Undef\}$ है कि $\pValue
+  v(!A)[\LogKs] = \False$, तो ऐसा !!a{valuation}~$\pAssign {v'}\colon \PVar \to \{\False, \True\}$ भी है कि $\pValue
+  {v'}(!A)[\LogCL] = \False$। इससे $\LogLP$ वाला नतीजा साबित हो जाता है। वजह यह है कि $\LogKs$ और $\LogLP$ में सच-झूठ के
+  फंक्शन एक ही हैं, और $\LogLP$ में $\False$ ही अकेली वैल्यू है जो सच नहीं गिनी जाती ($\LogLP$ और~$\LogKs$ में बस यही
+  फर्क है)। इसलिए अगर $\Entails/[\LogLP] !A$, तो किसी !![obl]{valuation}~$\pAssign v$ के लिए $\pValue v(!A)[\LogLP] =
+  \pValue v[\LogKs](!A) = \False$। जो दावा हम साबित कर रहे हैं, उससे $\pValue{v'}[\LogCL](!A) = \False$, यानी
+  $\Entails/[\LogCL] !A$।
+
+  दावा साबित करने के लिए पहले हम $\pAssign {v'}$ को इस तरह तय करते हैं:
+  \[
+    \pAssign {v'}(p) = 
+    \begin{cases}
+    \True & \text{अगर } \pAssign {v}(p) \in \{\True, \Undef\}\\
+    \False & \text{बाकी हर केस में}
+  \end{cases}
+  \]
+  अब हम $!A$ पर इंडक्शन से दो बातें दिखाते हैं: (a)~अगर $\pValue v(!A)[\LogKs] = \False$, तो $\pValue
+  {v'}(!A)[\LogCL] = \False$, और (b)~अगर $\pValue v(!A)[\LogKs] = \True$, तो $\pValue {v'}(!A)[\LogCL] = \True$।
+  \begin{enumerate}
+    \item इंडक्शन का पहला कदम: $!A \ident p$। \olref[syn][val]{defn:pValue} से $\pValue v(!A)[\LogKs]
+    = \pAssign v(p) = \pValue {v'}(!A)[\LogCL]$, और इससे (a) और~(b) दोनों निकल आती हैं।
+
+    अगले कदम के लिए इन केसों को देखिए:
+    \item $!A \ident \lnot !B$।
+    \begin{enumerate}
+      \item मान लीजिए $\pValue v(\lnot!B)[\LogKs] = \False$। $\tf{\lnot}[\LogKs]$ की परिभाषा से $\pValue
+      v(!B)[\LogKs]  = \True$। इंडक्शन के असंपशन की बात~(b) से हमें $\pValue {v'}(!B)[\LogCL]  = \True$ मिलता है,
+      इसलिए $\pValue {v'}(\lnot !B)[\LogCL] = \False$।
+      \item मान लीजिए $\pValue v(\lnot!B)[\LogKs] = \True$। $\tf{\lnot}[\LogKs]$ की परिभाषा से $\pValue
+      v(!B)[\LogKs]  = \False$। इंडक्शन के असंपशन की बात~(a) से हमें $\pValue {v'}(!B)[\LogCL]  = \False$ मिलता है,
+      इसलिए $\pValue {v'}(\lnot !B)[\LogCL] = \True$।
+    \end{enumerate}
+
+    \item $!A \ident (!B \land !C)$।
+    \begin{enumerate}
+      \item मान लीजिए $\pValue v(!B \land !C)[\LogKs] = \False$। $\tf{\land}[\LogKs]$ की परिभाषा से $\pValue
+      v(!B)[\LogKs]  = \False$ या $\pValue v(!B)[\LogKs]  = \False$। इंडक्शन के असंपशन की बात~(a) से हमें $\pValue
+      {v'}(!B)[\LogCL]  = \False$ या $\pValue {v'}(!C)[\LogCL]  = \False$ मिलता है, इसलिए $\pValue {v'}(!B \land
+      !C)[\LogCL] = \False$।
+      \item मान लीजिए $\pValue v(!B \land !C)[\LogKs] = \True$। $\tf{\land}[\LogKs]$ की परिभाषा से $\pValue
+      v(!B)[\LogKs]  = \True$ और $\pValue v(!B)[\LogKs]  = \True$। इंडक्शन के असंपशन की बात~(b) से हमें $\pValue
+      {v'}(!B)[\LogCL]  = \True$ और $\pValue {v'}(!C)[\LogCL]  = \True$ मिलता है, इसलिए $\pValue {v'}(!B \land
+      !C)[\LogCL] = \True$।
+    \end{enumerate}
+  \end{enumerate}
+
+  बाकी दो केस भी ऐसे ही हैं, और आपके लिए छोड़े गए हैं। एक दूसरा रास्ता भी है। ऊपर के सबूत से दावा उन सारे !![obl]{formula}s के लिए साबित हो चुका है जिनमें सिर्फ $\lnot$ और~$\land$ हों। अब इतना याद कर लेना काफी है कि $\LogKs$ और
+  $\LogCL$ दोनों में, $\pAssign v$ कोई भी हो, $\pValue v(!B \lor !C) = \pValue v(\lnot(\lnot!B \land \lnot !C))$ और
+  $\pValue v(!B \lif !C) = \pValue v(\lnot(!B \land \lnot !C))$।
+\end{proof}
+
+\begin{prob}
+  \olref[mvl][thr][mul]{prop:LP-taut-CL} का सबूत पूरा कीजिए। यानी जिन केसों में $!A \ident (!B \lor !C)$ और $!A \ident
+  (!B \lif !C)$ हैं, उनके लिए (a) और~(b) साबित कीजिए।
+\end{prob}
+
+\begin{prob}
+साबित कीजिए कि क्लासिकल लॉजिक की हर टॉटोलॉजी~$\LogHal$ में भी टॉटोलॉजी है।
+\end{prob}
+
+इनकी टॉटोलॉजी तो वही हैं जो क्लासिकल लॉजिक की, लेकिन लॉजिकल नतीजे अलग हैं। जैसे, $\LogLP$ \emph{टकराव झेलने वाला}
+(paraconsistent) लॉजिक है: उसमें $\lnot p, p \Entails/ q$। यानी टकराव से सब कुछ निकल आने का जो नियम है, $\lnot !A,
+!A \Entails !B$, वह यहाँ हर हाल में सही नहीं है। ($!A$ और $!B$ के कुछ केसों में वह सही है, जैसे जब $!B$~टॉटोलॉजी हो।)
+
+\begin{prob}
+  इनमें से कौन-सी बातें (a)~$\LogLP$ में और (b)~$\LogHal$ में सही हैं? हर एक के लिए सच-झूठ की टेबल दीजिए।
+  \begin{enumerate}
+    \item $p, p \lif q \Entails q$
+    \item $\lnot q, p \lif q \Entails \lnot p$
+    \item $p \lor q, \lnot p \Entails q$
+    \item $\lnot p, p \Entails q$
+    \item $p \Entails p \lor q$
+    \item $p \lif q, q\lif r \Entails p \lif r$
+  \end{enumerate}
+\end{prob}
+
+और अगर $\LogLuk[3]$ में $\Undef$ को भी सच गिनने लगें, तो?
+
+\begin{defn}
+  \emph{3 वैल्युओं वाला R-मिंगल} (R-Mingle)~$\LogRM[3]$ लॉजिक इस मैट्रिक्स से बनता है:
+  \begin{enumerate}
+    \item प्रपोज़िशनल लॉजिक की आम भाषा $\Lang L_0$, जिसमें
+    $\lfalse$, $\lnot$, $\land$, $\lor$, $\lif$ हैं।
+    \item सच-झूठ की वैल्युओं का सेट $V = \{\True, \Undef, \False\}$।
+    \item $\True$ और $\Undef$ दोनों सच गिनी जाती हैं, यानी $V^+ = \{\True, \Undef\}$।
+    \item सच-झूठ के फंक्शन वही हैं जो लुकासिएविच लॉजिक~$\LogLuk[3]$ में हैं।
+  \end{enumerate}
+\end{defn}
+
+\begin{prob}
+  इनमें से कौन-सी बातें $\LogRM[3]$ में सही हैं?
+  \begin{enumerate}
+    \item $p, p \lif q \Entails q$
+    \item $p \lor q, \lnot p \Entails q$
+    \item $\lnot p, p \Entails q$
+    \item $p \Entails p \lor q$
+  \end{enumerate}
+\end{prob}
+
+कभी-कभी सच-झूठ की अलग-अलग टेबलों से भी एक ही लॉजिक (यानी लॉजिकल नतीजों का एक ही रिलेशन) बन सकता है, बस सच गिनी जाने वाली
+वैल्यू बदलनी पड़ती हैं। जैसे, यह तब होता है जब हम ग्योडेल लॉजिक में~$\{\True\}$ की जगह $V^+ = \{\True, \Undef\}$ लें।
+
+\begin{prop}\ollabel{prop:gl-udes}
+  जिस मैट्रिक्स में $V = \{\False, \Undef,\True\}$, $V^+=\{\True,
+  \Undef\}$, और सच-झूठ के फंक्शन $3$ वैल्युओं वाले ग्योडेल लॉजिक के हों, उससे क्लासिकल लॉजिक ही बनता है।
+\end{prop}
+
+\begin{proof}
+  इसका सबूत आप खुद दीजिए।
+\end{proof}
+
+\begin{prob}
+  \olref[mvl][thr][mul]{prop:gl-udes} साबित कीजिए। इसके लिए ऐसा लॉजिक~$\Log L$ लीजिए जो हूबहू ग्योडेल लॉजिक की तरह बना
+  हो, लेकिन जिसमें $V^+=\{\True,\Undef\}$ हो, और दिखाइए कि अगर $\Gamma \Entails/[\Log L] !B$, तो $\Gamma
+  \Entails/[\LogCL] !B$। \olref[mvl][thr][mul]{prop:LP-taut-CL} वाली तरकीब से काम लीजिए, बस (a) और~(b) साबित करने की
+  जगह यह दिखाइए कि $\pValue v(!A)[\LogGod] = \False$ तभी और सिर्फ तभी जब $\pValue {v'}(!A)[\LogCL] = \False$ (और
+  इसलिए $\pValue v(!A)[\LogGod] \in \{\True,\Undef\}$ तभी और सिर्फ तभी जब $\pValue {v'}(!A)[\LogCL] = \True$)। समझाइए कि
+  इससे प्रपोज़िशन क्यों साबित हो जाती है।
+\end{prob}
+
+\end{document}

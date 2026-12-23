@@ -1,0 +1,109 @@
+% Part: propositional-logic
+% Chapter: propositional-logic 
+% Section: completeness
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[hi-bolchal]{pl}{prp}{com}
+
+\olsection{प्रपोज़िशनल लॉजिक की कंप्लीटनेस}
+
+\begin{defn}
+\ollabel{def:MaxCon}
+!![obl]{formula}s का सेट $\Gamma$ \emph{मैक्सिमल टकराव-मुक्त} (maximally consistent) है, अगर वह टकराव-मुक्त हो, और जब भी
+$\Delta$ ऐसा टकराव-मुक्त सेट हो कि $\Gamma \subseteq \Delta$, तब $\Gamma = \Delta$ हो।
+\end{defn}
+
+\begin{lem}[सच का लेमा]
+  \ollabel{lem:truth}
+मान लीजिए $\Gamma$ मैक्सिमल टकराव-मुक्त है। तब:
+\begin{enumerate}
+\item \ollabel{lem:truth-1} $!A \in \Gamma$ तभी और सिर्फ तभी जब $\lnot !A
+  \notin \Gamma$;
+\item \ollabel{lem:truth-2} $\Gamma \Proves !A$ तभी और सिर्फ तभी जब $!A \in \Gamma$; 
+\item \ollabel{lem:truth-3} $!A \lif !B \in \Gamma$ तभी और सिर्फ तभी जब
+  $!A \notin \Gamma$ हो या $!B \in \Gamma$।
+\end{enumerate}
+\end{lem}
+
+\begin{proof}
+\begin{enumerate}
+\item मान लीजिए $!A \in \Gamma$। अगर $\lnot !A \in \Gamma$ भी हो, तो
+  $\Gamma$ टकराव वाला है। और अगर $\Gamma$ में न $!A$ हो, न $\lnot!A$, तो
+  \olref[pl][axd][prv]{prop:provability-exhaustive} से $\Gamma\cup\{!A\}$ और
+  $\Gamma \cup \{\lnot !A\}$ में से एक टकराव-मुक्त है, यानी $\Gamma$ मैक्सिमल
+  नहीं है। दूसरी दिशा भी इसी तरह साबित होती है।
+\item अगर $!A \in \Gamma$, तो ज़ाहिर है, $\Gamma \Proves !A$। अब दूसरी दिशा: मान लीजिए $\Gamma \Proves !A$। अगर $!A \notin \Gamma$, तो \olref{lem:truth-1} से
+  $\lnot !A \in \Gamma$। तब $\Gamma \Proves !A$ भी है और $\Gamma \Proves \lnot !A$
+  भी, और यह टकराव है।
+\item यह सवाल आपके लिए है।
+\end{enumerate}
+\end{proof}
+
+\olref{lem:truth}\olref{lem:truth-2} में बाएँ से दाएँ वाली बात दिखाती है कि $\Gamma$ \emph{डिडक्शन के तहत बंद}
+(deductively closed) है, यानी हर~$!A$ के लिए, अगर $\Gamma \Proves !A$, तो $!A \in \Gamma$।
+
+\begin{prob}
+  \olref{lem:truth} का सबूत पूरा कीजिए।
+\end{prob}
+
+\begin{thm}[कंप्लीटनेस] 
+\ollabel{thm:completeness} 
+अगर $\Gamma$ टकराव-मुक्त है, तो $\Gamma$ खरा उतर सकता है।
+\end{thm}
+
+\begin{proof}
+मान लीजिए $!A_0$, $!A_1$,~\dots{} भाषा के सारे !![obl]{formula}s की एक लिस्ट है, जिसमें कोई छूटा नहीं है। अब हम !![obl]{formula}s
+के सेटों का एक बढ़ता हुआ सीक्वेंस $\Gamma_0$, $\Gamma_1$,~\dots{} रिकर्शन से तय करते हैं, इस तरह:
+\begin{align*}
+\Gamma_0 & = \Gamma\\
+\Gamma_{n+1} &  =
+\begin{cases}
+  \Gamma_n \cup \{!A_n\} & \text{अगर $\Gamma_n \cup \{!A_n\}$ टकराव-मुक्त हो;}\\
+  \Gamma_n \cup \{\lnot !A_n\} & \text{नहीं तो}.
+\end{cases}
+\end{align*}
+फिर यह तय कीजिए:
+\[
+\Gamma^* = \bigcup_{0\le n}\Gamma_n.
+\]
+अब आगे सबूत में हम एक-एक करके ये बातें साबित करते हैं:
+\begin{enumerate}
+\item हर $n$ के लिए सेट $\Gamma_n$ टकराव-मुक्त है ($n$ पर इंडक्शन से,
+  \olref[pl][axd][prv]{prop:provability-exhaustive} के सहारे);
+\item $\Gamma^*$ टकराव-मुक्त है;
+\item $\Gamma^*$ मैक्सिमल है।
+\end{enumerate}
+फिर वैल्यूएशन $v$ यूँ तय कीजिए: $v(p_i) = \True$ तभी और सिर्फ तभी जब $p_i \in \Gamma^*$। अब $!A$ पर इंडक्शन से दिखाया जाता
+है कि ज़्यादा पेचीदा !![obl]{sentence}s के लिए भी $\Gamma^*$ में होना और $v$ के हिसाब से सच होना, दोनों एक ही बात हैं:
+$\overline{v}(!A) = \True$ तभी और सिर्फ तभी जब $!A \in \Gamma^*$। खास तौर पर, $\Gamma^*$ वैल्यूएशन $v$ पर खरा उतरता है। और
+$\Gamma \subseteq \Gamma^*$ है, इसलिए $\Gamma$ भी खरा उतर सकता है, जो हमें चाहिए था।
+\end{proof}
+
+\begin{cor}
+अगर $\Gamma \Entails !A$, तो $\Gamma \Proves !A$।
+\end{cor}
+
+\begin{proof}
+अगर $\Gamma\Proves/ !A$, तो \olref[pl][axd][prv]{prop:prov-incons} से $\Gamma \cup \{\lnot !A\}$ टकराव-मुक्त है। इसलिए
+कंप्लीटनेस थ्योरम से $\Gamma \cup \{\lnot !A\}$ खरा उतर सकता है, और $\Gamma \Entails/ !A$।
+\end{proof}
+
+\begin{prop}[कॉम्पैक्टनेस थ्योरम]
+\ollabel{prop:compactness}
+$\Gamma$ तभी और सिर्फ तभी खरा उतर सकता है जब $\Gamma$ का हर \emph{फाइनाइट} सबसेट $\Gamma_0$ खरा उतर सके।
+\end{prop}
+
+\begin{proof}
+$\Gamma$ तभी और सिर्फ तभी कहीं खरा नहीं उतर सकता जब वह टकराव वाला हो। और वह तभी और सिर्फ तभी टकराव वाला है जब $\Gamma$ का कोई
+  फाइनाइट सबसेट $\Gamma_0$ टकराव वाला हो। और यह तभी और सिर्फ तभी होता है जब $\Gamma$ का कोई फाइनाइट सबसेट $\Gamma_0$ कहीं खरा
+  न उतर सके।
+\end{proof}
+
+\begin{cor}
+$\Gamma \Entails !A$ तभी और सिर्फ तभी जब $\Gamma$ के किसी फाइनाइट सबसेट $\Gamma_0$ के लिए $\Gamma_0 \Entails !A$ हो।
+\end{cor}
+
+\end{document}

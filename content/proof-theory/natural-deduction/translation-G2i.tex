@@ -1,0 +1,164 @@
+% Part: proof-theory
+% Chapter: natural-deduction
+% Section: translation-G2i
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[hi-bolchal]{pt}{nat}{tgi}
+
+\olsection{\Log{G2i} से \Log{N2i} में अनुवाद}
+
+\Log{G2i} के सीक्वेंटों के बाएँ हिस्से !![obl]{formula}s के मल्टीसेट~$\Gamma$ होते हैं, जबकि \Log{N2i} के सीक्वेंटों के बाएँ हिस्से लेबल वाले फॉर्मूलों के सेट~$\Gamma'$ होते हैं, जिनमें हर लेबल सिर्फ एक बार आता है। हम कहेंगे कि लेबल वाले
+!![obl]{formula}s का सेट~$\Gamma'$ मल्टीसेट~$\Gamma$ से \emph{मेल खाता है} (corresponds to), अगर हर !![obl]{formula}~$!A$ के लिए यह सही हो:~$\Gamma'$ में $x : !A$ की शक्ल के जितने !!{element}s हैं, वे~$\Gamma$ में~$!A$ की गिनती (यानी~$!A$ की
+कॉपियों की गिनती) से ज़्यादा नहीं हैं।
+
+\begin{prop}\ollabel{prop:G2i-to-N2i}
+अगर $\Log{G2i} + \Cut \Proves \Gamma \Sequent \Delta$, तो $\Log{N2i}
+\Proves \Gamma' \Sequent !C$। यहाँ $\Delta$ खाली हो, तो $!C \ident \lfalse$ है, और नहीं तो $\Delta = \{!A\}$ है; और सेट~$\Gamma'$ मल्टीसेट~$\Gamma$ से मेल खाता है।
+\end{prop}
+
+\begin{proof}
+  हम दिखाते हैं कि अगर !!{proof}~$\pi$ सिस्टम \Log{G2ci} में है और $\Gamma \Sequent \Delta$ का है, तो~$\Gamma$ से मेल खाने वाला एक~$\Gamma'$ है और~\Log{N2i} में~$\Gamma' \Sequent !C$ का !!a{proof}~$\delta$ है। यह हम $n = \pheight{\pi}$
+  पर इंडक्शन से करते हैं।
+
+  अगर $n = 0$ है, तो $\pi$ एक एक्सियम है। अगर वह एक्सियम $\lfalse \Sequent
+  \quad$ है, तो $\delta$ एक्सियम $x:\lfalse \Sequent \lfalse$ है, यानी
+  $\Gamma' = \{x:\lfalse\}$ और $!C \ident \lfalse$। अगर $\pi$ इस शक्ल का एक्सियम है: $!A \Sequent !A$, तो $\delta$ यह है: $x: !A \Sequent !A$।
+
+  अगर $n>0$ है, तो $\pi$ किसी नियम~$R$ पर खत्म होता है। इंडक्शन का असंपशन पक्का करता है कि~\Log{N2c} में ऐसे सीक्वेंटों के !!{proof}s हैं जो उस नियम के आधारों से मेल खाते हैं। हम मान सकते हैं कि इन !![obl]{proof}s में निपटाने के सारे लेबल अलग-अलग हैं,
+  और अगर लेबल $x$ कहीं निपटता है, तो वह सिर्फ उसी कदम के ऊपर आता है जो उसे निपटाता है (ज़रूरत पड़े, तो लेबल बदलकर ऐसा कर सकते हैं)। फिर हम दिखाते हैं कि इन !![obl]{proof}s को कैसे जोड़ें कि किसी सही $\Gamma' \Sequent !C$ का !!{proof} मिल जाए।
+  हम~$R$ के हिसाब से केस बाँटते हैं।
+
+  \begin{enumerate}
+    \item अगर $R$ नियम \RightR{\Weakening} है, तो $\pi$ इस तरह खत्म होता है:
+    \[
+    \AxiomC{}
+    \RightLabel{$\pi_1$}
+    \Deduce$\Gamma \fCenter$
+    \RightLabel{\RightR{\Weakening}}
+    \UnaryInf$\Gamma \fCenter !A$
+    \DisplayProof
+    \]
+    $\pi_1$ पर इंडक्शन का असंपशन लगाने से~$\Gamma' \Sequent \lfalse$ का !!a{proof} मिलता है। उस पर $\FalseInt$ लगाइए, और $\Gamma' \Sequent !A$ का !!a{proof} मिल जाता है।
+    \item अगर $R$ नियम \LeftR{\Weakening} है, तो $\pi$ इस तरह खत्म होता है:
+    \[
+    \AxiomC{}
+    \RightLabel{$\pi_1$}
+    \Deduce$\Gamma \fCenter \Delta$
+    \RightLabel{\RightR{\Weakening}}
+    \UnaryInf$!A, \Gamma \fCenter \Delta$
+    \DisplayProof
+    \]
+    $\pi_1$ पर इंडक्शन का असंपशन लगाने से~$\Gamma' \Sequent !C$ का !!a{proof} मिलता है। उसी को हम $\delta$ मान लेते हैं। ध्यान दीजिए: अगर सेट~$\Gamma'$ मल्टीसेट $\Gamma$ से मेल खाता है, तो वह $!A, \Gamma$ से भी मेल खाता है। वजह यह है कि
+    $\Gamma'$ में जितने $x : !A$ हैं, वे $\Gamma$ में~$!A$ की कॉपियों से ज़्यादा नहीं हैं, और इसलिए $\Gamma \cup \{!A\}$ में $!A$ की कॉपियों से भी ज़्यादा नहीं।
+    \item अगर $R$ नियम \LeftR{\Contraction} है, तो $\pi$ इस तरह खत्म होता है:
+    \[
+    \AxiomC{}
+    \RightLabel{$\pi_1$}
+    \Deduce$!A, !A, \Gamma \fCenter \Delta$
+    \RightLabel{\LeftR{\Contraction}}
+    \UnaryInf$!A, \Gamma \fCenter \Delta$
+    \DisplayProof
+    \]
+    $\pi_1$ पर इंडक्शन का असंपशन लगाने से~$\Pi, \Gamma' \Sequent !C$ का !!a{proof} मिलता है, और यहाँ $\Pi \subseteq \{x : !A,
+    y:!A\}$ है। अगर $\Pi = \{x : !A, y:!A\}$ है, तो~$\pi_1$ में लेबल वाले हर !![obl]{formula} $y:!A$ की जगह $x:!A$ रख दीजिए। लेबल $x$ तो~$\pi_1$ के आखिरी सीक्वेंट के कॉन्टेक्स्ट में आता है। इसलिए हम मान सकते हैं कि~$\pi_1$ का कोई भी कदम~$x:!B$ की शक्ल का कोई
+    !!{formula} नहीं निपटाता, यानी~$\pi_1$ के किसी सीक्वेंट की बाईं तरफ कोई भी $x:!B$ एक्टिव नहीं है। इसलिए जो बनता है, वह तब भी~\Log{N2i} का !!a{proof} है।
+    \item अगर $R$ नियम $\RightR{\lif}$ है, तो $\pi$ इस तरह खत्म होता है:
+    \[
+    \AxiomC{}
+    \RightLabel{$\pi_1$}
+    \Deduce$!A, \Gamma \fCenter !B$
+    \RightLabel{\RightR{\lif}}
+    \UnaryInf$\Gamma \fCenter !A \lif !B$
+    \DisplayProof
+    \]
+    इंडक्शन के असंपशन से $x:
+    !A, \Gamma' \Sequent !B$ का या $\Gamma' \Sequent !B$ का !!a{proof}~$\delta_1$ है, और यहाँ सेट~$\Gamma'$ मल्टीसेट~$\Gamma$ से मेल खाता है। $\delta_1$ को हम $\delta$ मान सकते हैं, बस उसके आगे एक बार \Intro{\lif} और लगाकर।
+    \item अगर $R$ नियम \LeftR{\lif} है, तो $\pi$ इस तरह खत्म होता है:
+    \[
+    \AxiomC{}
+    \RightLabel{$\pi_1$}
+    \Deduce$\Gamma_1 \fCenter !A$
+    \AxiomC{}
+    \RightLabel{$\pi_2$}
+    \Deduce$!B, \Gamma_2 \fCenter \Delta$
+    \RightLabel{\LeftR{\lif}}
+    \BinaryInf$!A \lif !B, \Gamma_1, \Gamma_2 \fCenter \Delta$
+    \DisplayProof
+    \]
+    इंडक्शन के असंपशन से $\Gamma_1'
+    \Sequent !A$ का !!{proof} $\delta_1$ मिलता है, और $\delta_2$ मिलता है, जो या तो $x: !B, \Gamma_2' \Sequent !C$ का !!{proof} है या $\Gamma_2' \Sequent !C$ का। अगर $\delta_2$ दूसरी शक्ल का है, तो $\delta_2$ ही~$\delta$ का काम कर सकता
+    है। नहीं तो हम~$\pi_1$ के सारे फॉर्मूलों के लेबल और निपटाने के लेबल बदल सकते हैं, ताकि कोई भी लेबल $\delta_1$ और~$\delta_2$, दोनों में न आए। तब सेट $\Gamma_1' \cup
+    \Gamma_2'$ मल्टीसेट $\Gamma_1 \cup \Gamma_2$ से मेल खाता है। $x:!B$ तो~$\delta_2$ के आखिरी सीक्वेंट में आता है, इसलिए~$\delta_2$ में निपटाने के लेबल~$x$ वाले किसी भी कदम में $x:!B$ एक्टिव नहीं हो सकता।~$\delta_2$ में हर
+    एक्सियम $x:!B \Sequent !B$ की जगह यह !!{proof}~$\delta_3$ रखिए,
+    \[
+    \Axiom$x: !A \lif !B \fCenter !A \lif !B$
+    \AxiomC{}
+    \RightLabel{$\delta_1$}
+    \Deduce$\Gamma_1' \fCenter !A$
+    \RightLabel{\Elim{\lif}}
+    \BinaryInf$x: !A \lif !B \fCenter !B$
+    \DisplayProof
+    \]
+    और~$\delta_2$ में $x:!B$ जहाँ-जहाँ आता है, वहाँ $x:!A \lif !B$ रखिए। इससे जो $\Subst{\delta_2}{\delta_3}{x:!B}$ बनता है, वह
+    $x:!A \lif !B, \Gamma_1', \Gamma_2' \Sequent !C$ का !!a{proof} है।
+    \item अगर $R$ नियम \RightR{\land} है, तो $\pi$ इस तरह खत्म होता है:
+    \[
+    \AxiomC{}
+    \RightLabel{$\pi_1$}
+    \Deduce$\Gamma_1 \fCenter !A$
+    \AxiomC{}
+    \RightLabel{$\pi_2$}
+    \Deduce$\Gamma_2 \fCenter !B$
+    \RightLabel{\RightR{\land}}
+    \BinaryInf$\Gamma_1, \Gamma_2 \fCenter !A \land !B$
+    \DisplayProof
+    \]
+    इंडक्शन के असंपशन से $\Gamma_1'
+    \Sequent !A$ का !!{proof} $\delta_1$ मिलता है और $\Gamma_2' \Sequent !A$ का !!{proof} $\delta_2$।~$\pi_2$ के सारे फॉर्मूलों के लेबल और निपटाने के लेबल बदलकर हम पक्का कर सकते हैं कि कोई भी लेबल $\delta_1$ और $\delta_2$, दोनों में न आए।
+    तब सेट $\Gamma_1' \cup \Gamma_2'$ मल्टीसेट $\Gamma_1 \cup
+    \Gamma_2$ से मेल खाता है। $\delta_1$ और~$\delta_2$ के आखिरी सीक्वेंटों पर $\Intro{\land}$ लगाकर हमें !!a{proof}~$\delta$ मिल जाता है।
+    \item अगर $R$ नियम $\LeftR{\land}$ है, तो $\pi$, मसलन, इस तरह खत्म होता है:
+    \[
+    \AxiomC{}
+    \RightLabel{$\pi_1$}
+    \Deduce$!A, \Gamma \fCenter \Delta$
+    \RightLabel{\LeftR{\land}}
+    \UnaryInf$!A \land !B, \Gamma \fCenter \Delta$
+    \DisplayProof
+    \]
+    इंडक्शन के असंपशन से $x:
+    !A, \Gamma' \Sequent !C$ का या $\Gamma' \Sequent !C$ का !!a{proof}~$\delta_1$ है, और यहाँ सेट~$\Gamma'$ मल्टीसेट~$\Gamma$ से मेल खाता है। अगर वह दूसरी शक्ल का है, तो $\delta_1$ को ही हम $\delta$ मान सकते हैं। अगर पहली शक्ल का है, तो गौर कीजिए:
+    $x:!A$ आखिरी सीक्वेंट में आता है, इसलिए~$\delta_1$ में निपटाने के लेबल~$x$ वाले किसी भी कदम में $x:!A$ एक्टिव नहीं है। हर एक्सियम $x:!A
+    \Sequent !A$ की जगह यह !!{proof}~$\delta_2$ रखिए,
+    \[
+    \Axiom$x: !A \land !B \fCenter !A \land !B$
+    \RightLabel{\Elim{\land}}
+    \UnaryInf$x: !A \land !B \fCenter !A$
+    \DisplayProof
+    \]
+    और $x:!A$ जहाँ-जहाँ आता है, वहाँ $x:!A \land !B$ रखिए, यानी
+    $\Subst{\delta_1}{\delta_2}{x:!A}$ लीजिए। यह $x:!A
+    \land !B, \Gamma' \Sequent !C$ का !!a{proof} है।
+    \item अगर $R$ नियम \Cut{} है, तो $\pi$ इस तरह खत्म होता है:
+    \[
+    \AxiomC{}
+    \RightLabel{$\pi_1$}
+    \Deduce$\Gamma_1 \fCenter !A$
+    \AxiomC{}
+    \RightLabel{$\pi_2$}
+    \Deduce$!A, \Gamma_2 \fCenter \Delta$
+    \RightLabel{\Cut}
+    \BinaryInf$\Gamma_1, \Gamma_2 \fCenter \Delta$
+    \DisplayProof
+    \]
+    इंडक्शन के असंपशन से $\Gamma_1'
+    \Sequent !A$ का !!{proof} $\delta_1$ मिलता है, और $\delta_2$ मिलता है, जो या तो $x:!A, \Gamma_2' \Sequent !C$ का !!{proof} है या
+    $\Gamma_2' \Sequent !C$ का। अगर वह दूसरी शक्ल का है, तो~$\delta_2$ को ही $\delta$ मान लीजिए। नहीं तो $\delta_2$ में हर एक्सियम $x:!A \Sequent !A$ की जगह $\delta_1$ रख दीजिए। इससे~$\delta$ मिलता है, यानी $\Gamma_1',
+    \Gamma_2' \Sequent !C$ का !!{proof}~$\Subst{\delta_2}{\delta_1}{x:!A}$।
+  \end{enumerate}
+\end{proof}
+
+\end{document}

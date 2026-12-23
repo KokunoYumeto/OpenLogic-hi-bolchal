@@ -1,0 +1,64 @@
+% Part: counterfactuals
+% Chapter: minimal-change-semantics
+% Section: antecedent-strengthening
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[hi-bolchal]{cnt}{min}{agg}
+
+\olsection{पहले हिस्से को मज़बूत करना}
+
+``पहले हिस्से को मज़बूत करना'' (strengthening the antecedent) इस कदम का नाम है: $!A \lif !C \Entails (!A \land !B) \lif
+!C$। मटीरियल कंडीशनल के लिए यह वैलिड है, लेकिन काउंटरफैक्चुअल के लिए नहीं। मान लीजिए यह सच है कि अगर मैं यह तीली
+रगड़ता, तो वह जल उठती। (मतलब, तीली में या डिब्बी की रगड़ने वाली पट्टी में कोई खराबी नहीं है, तीली मुझसे टूटेगी नहीं,
+वगैरह।) लेकिन यह सच नहीं है कि अगर मैं यही तीली अंतरिक्ष में रगड़ता, तो वह जल उठती। इसलिए यह कदम वैलिड नहीं है:
+\begin{quote}
+  अगर यह तीली रगड़ी जाती, तो जल उठती।
+
+  इसलिए, अगर यह तीली अंतरिक्ष में रगड़ी जाती, तो जल उठती।
+\end{quote}
+
+लुईस और स्टालनेकर की व्याख्या इसकी वजह बता देती है: सबसे नज़दीक की वह दुनिया जिसमें मैं तीली रगड़ता हूँ और वह भी अंतरिक्ष
+में, हमारी असली दुनिया से कहीं ज़्यादा दूर है, उस सबसे नज़दीकी दुनिया के मुकाबले जिसमें मैं बस तीली रगड़ता हूँ। तो
+नज़दीक वाली में यह सच है कि तीली जल उठती है, पर दूर वाली में नहीं। और होना भी यही चाहिए।
+
+\begin{ex}
+  गोलों वाली सिमेंटिक्स में यह कदम वैलिड नहीं है, यानी $p
+  \cif r \Entails/ (p \land q) \cif r$। मॉडल $\mModel{M}
+  = \tuple{W, O, V}$ को देखिए, जिसमें $W = \{w, w_1, w_2\}$, $O_w = \{\{w\}, \{w,
+  w_1\}, \{w, w_1, w_2\}\}$, $V(p) = \{w_1, w_2\}$, $V(q) = \{w_2\}$
+  और $V(r) = \{w_1\}$। इसमें $p$ वाला एक गोला $S = \{w,
+  w_1\}$ है, और उसकी हर दुनिया में $p \lif r$ सच है, इसलिए $\mSat{M}{p
+    \cif r}[w]$। $(p \land q)$ वाला भी एक गोला $S' =
+  \{w, w_1, w_2\}$ है, लेकिन $\mSat/{M}{(p \land q) \lif r}[w_2]$, इसलिए
+  $\mSat/{M}{(p \land q) \cif r}[w]$ (\olref{fig:antecedent-strengthening} देखिए)।
+
+\begin{figure}
+\begin{center}
+\begin{tikzpicture}[layerwidth=1.5,scale=.6]\tiny
+  \spheresystem{3}
+  \propositionintersect{-10}{3}{30}{5}
+  \begin{scope}
+    \clip plot[smooth,tension=1] coordinates
+          {(0,4.5) (30:.95) (4.5,-3.5)} -- (4.5,4.5) ;
+    \spherefill{2}
+  \end{scope}
+  \draw[proposition] plot[dashed,smooth,tension=1] coordinates
+          {(0,4.5) (30:.95) (4.5,-3.5)} ;
+  \proposition{30}{2}{30}{5}
+  \path (0,0) node[world] {$w$};
+  \spherepos{30}{2}{node[world] {$w_1$}}
+  \spherepos{-10}{3}{node[world] {$w_2$}}
+  \spherepos{-10}{4}{node {$q$}}
+  \spherepos{30}{4}{node {$r$}}
+  \draw (1,4.5) node[below] {$p$};
+\end{tikzpicture}
+\caption{पहले हिस्से को मज़बूत करने वाले कदम की काट}
+\ollabel{fig:antecedent-strengthening}
+\end{center}
+\end{figure}
+\end{ex}
+
+\end{document}

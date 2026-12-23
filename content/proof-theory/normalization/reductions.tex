@@ -1,0 +1,301 @@
+% Part: proof-theory
+% Chapter: normalization
+% Section: reductions
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[hi-bolchal]{pt}{nor}{red}
+
+\olsection{रिडक्शन वाले कन्वर्ज़न}
+
+अगर \Log{N1i} के किसी !![obl]{proof} में कट की लंबाई~$1$ हो, तो वह ऐसा सिलसिला है जिसमें !!{formula} बस एक जगह आता है। वही
+!!{formula} किसी !![obl]{introduction}s कदम का निष्कर्ष भी है और किसी !![obl]{elimination}s कदम का मुख्य आधार भी। नॉर्मल
+फॉर्म तक लाने के सबूत में ऐसे कटों को ``रिड्यूस'' किया जाता है: जो सब-!!{proof} ऐसी जोड़ी पर खत्म होता है जिसमें एक
+कदम !!{introduction} और दूसरा !!{elimination} हो, उसकी जगह एक नया !!{proof} रख दिया जाता है, और उसमें से यह जोड़ी हट
+चुकी होती है। इस बदलाव से नए कट बन सकते हैं। लेकिन हम तसल्ली कर सकते हैं कि नए कटों की रैंक उस कट की रैंक से छोटी है जिसे
+हम रिड्यूस कर रहे हैं। इस तरह या तो नए !![obl]{proof} की कट-लंबाई कम हो जाती है (क्योंकि~$1$ लंबाई वाला एक सबसे बड़ा कट
+हट गया), या उसकी कट-रैंक घट जाती है (अगर सबसे बड़ा कट वही अकेला था)।
+
+जैसे, मान लीजिए ये कदम \Intro{\lif} और \Elim{\lif} हैं, $!A \ident !B \lif !C$ है, और एक सब-!!{proof}~$\delta_1$ है जो
+इस तरह खत्म होता है:
+\[
+\AxiomC{$\Discharge{!B}{x}$}
+\RightLabel{$\delta_2$}
+\DeduceC{$!C$}
+\DischargeRule{\Intro{\lif}}{x}
+\UnaryInfC{$!B \lif !C$}
+\AxiomC{}
+\RightLabel{$\delta_3$}
+\DeduceC{$!B$}
+\RightLabel{\Elim{\lif}}
+\BinaryInfC{$!C$}
+\DisplayProof
+\]
+इस कट को हटाने के लिए हम~$\delta$ में सब-!!{proof}~$\delta_1$ की जगह यह रख देते हैं:
+\[
+\AxiomC{}
+\RightLabel{$\delta_3$}
+\DeduceC{$!B$}
+\RightLabel{$\Subst{\delta_2}{\delta_3}{!B^x}$}
+\DeduceC{$!C$}
+\DisplayProof
+\]
+$\Subst{\delta_2}{\delta_3}{!B^x}$ से हमारा मतलब उस !![obl]{proof} से है जो~$\delta_2$ से इस तरह बनता है: जिस-जिस
+असंपशन~$!B$ पर लेबल~$x$ लगा है, उसकी जगह पूरा का पूरा !!{proof}~$\delta_3$ रख दीजिए। इस नए !![obl]{proof} में~$!B$ की
+शक्ल का ऐसा कोई चालू असंपशन नहीं बचता जिस पर लेबल~$x$ हो। लेबल~$x$ वाला और कोई असंपशन भी इसमें नहीं है, क्योंकि हमेशा की
+तरह हम मानते हैं कि दो अलग !!{formula}s एक ही लेबल वाले असंपशन बनकर नहीं आते। इसलिए नए !![obl]{proof} के चालू असंपशन वही हैं
+जो~$\delta_1$ के हैं। $\delta_2$ का जो भी कदम कुछ असंपशन निपटाता है, वह $\Subst{\delta_2}{\delta_3}{!B^x}$ में भी
+उन्हीं असंपशनों को निपटाता है। और $\delta_3$ का जो भी कदम कुछ असंपशन निपटाता है, उसकी अब शायद कई कॉपियाँ हैं, और वे
+$\Subst{\delta_2}{\delta_3}{!B^x}$ में अपनी-अपनी जगह के उन्हीं असंपशनों को निपटाती हैं।
+
+जो कट पूरा का पूरा $\delta_2$, $\delta_3$ या $\delta_4$ के अंदर है, या~$\delta$ में पूरा का पूरा~$\delta_1$ के बाहर है,
+वह वैसा ही रहता है जैसा था: उसमें अब भी वही !!{formula}s हैं, वह उन्हीं कदमों से गुज़रता है, और इसलिए खास तौर पर उसकी
+रैंक और लंबाई भी वही हैं जो~$\delta$ में इसी कट की थीं। हमने~$1$ लंबाई वाला एक सबसे बड़ा कट हटाया है। तो या तो हमने
+कट-लंबाई घटाई है, या कट-रैंक (अगर $\delta$ की कट-लंबाई~$1$ थी और सबसे बड़ा कट यही अकेला था)।
+
+लेकिन दो बातें हो सकती हैं:
+\begin{enumerate}
+  \item सारे असंपशनों $!B^x$ की जगह $\delta_3$ रखने से~$\delta_3$ के सारे कट भी उतनी ही बार आ गए। अगर उनमें से कुछ सबसे
+  बड़े कट थे, तो हो सकता है कि नए !![obl]{proof} की कट-लंबाई पुराने !![obl]{proof} की कट-लंबाई से ज़्यादा हो जाए। हमें
+  पक्का करना है कि ऐसा न हो। इसके लिए हम रिडक्शन वाले कन्वर्ज़न सबसे बड़े कटों में से सिर्फ \emph{सबसे दाहिने} (rightmost)
+  कटों पर लगाते हैं। ये वे कट हैं जिनके दाईं तरफ~$\delta$ की किसी शाखा पर कोई सबसे बड़ा कट न पड़ता हो। अगर~$\delta_3$ में
+  ऐसा कोई कट होता, तो वह उस कट के दाईं तरफ होता जिसे हम यहाँ रिड्यूस कर रहे हैं, और तब हमारा कट सबसे दाहिना होता ही नहीं।
+  हमेशा सबसे दाहिने कट चुनकर हम यह पक्का कर लेते हैं कि या तो !![obl]{proof} की कट-लंबाई घटे, या उसकी कट-रैंक ही घट जाए।
+  \item अब मान लीजिए $\delta_2$ का कोई असंपशन $!B^x$ किसी !![obl]{elimination}s कदम का मुख्य आधार है, और~$\delta_3$ का
+  आखिरी कदम \Elim{\lor}, \Elim{\lexists} या कोई !!{introduction} कदम है। तब ऐसे असंपशन पर, यानी $\delta_2$
+  पर,~$\delta_3$ की कलम लगाकर (grafting) हमने एक नया कट बना दिया। $\delta_2$ में जो बस एक असंपशन था, वह अब~$1$ लंबाई
+  वाला कट है (!![obl]{introduction}s कदम का निष्कर्ष और !![obl]{elimination}s कदम का मुख्य आधार), या फिर कट वाले किसी
+  सिलसिले में !![obl]{formula} की आखिरी जगह (!![obl]{elimination}s कदम का मुख्य आधार और~\Elim{\lor} या \Elim{\lexists} का
+  निष्कर्ष)। और अगर $!B^x$ किसी \Elim{\lor} या \Elim{\lexists} का सहायक आधार था, तो वह पहले से ही किसी सिलसिले में
+  !![obl]{formula} की पहली जगह था, और हो सकता है कि वह सिलसिला कट भी रहा हो। नए !![obl]{proof} में वह सिलसिला अब और लंबा हो
+  सकता है। लेकिन गौर कीजिए, यह नया कट या कट वाला यह पुराना सिलसिला जिस !![obl]{formula} से बना है, वह~$!B$ है, और
+  $\depth{!B} < \depth{!B \lif !C}$। इसलिए भले ही हमने शायद कुछ कट जोड़ दिए हों या कुछ कटों की लंबाई बढ़ा दी हो, इनमें से
+  कोई भी सबसे बड़ा कट नहीं है। इस तरह हमने या तो कट-रैंक घटाई है, या, अगर उसी रैंक के कट अब भी बचे हों, तो कट-लंबाई घटाई है।
+\end{enumerate}
+
+$1$ लंबाई वाले कट को रिड्यूस करना \emph{रिडक्शन वाला कन्वर्ज़न} (reduction conversion) कहलाता है (या \emph{चक्कर हटाने वाला
+कन्वर्ज़न})। नियमों की कुछ जोड़ियों के लिए इसका साँचा \olref{tab:reduction-conversions} में दिया है। (बाकी हम आप पर छोड़ते हैं।)
+
+\begin{table}
+\begin{multline*}
+\bottomAlignProof
+\AxiomC{$\Discharge{!B}{x}$}
+\RightLabel{$\delta_2$}
+\shortDeduce
+\DeduceC{$!C$}
+\DischargeRule{\Intro{\lif}}{x}
+\UnaryInfC{$!B \lif !C$}
+\AxiomC{}
+\RightLabel{$\delta_3$}
+\shortDeduce
+\DeduceC{$!B$}
+\RightLabel{\Elim{\lif}}
+\BinaryInfC{$!C$}
+\DisplayProof
+\quad \longrightarrow\quad
+\shoveright{\bottomAlignProof
+\AxiomC{}
+\RightLabel{$\delta_3$}
+\shortDeduce
+\DeduceC{$!B$}
+\RightLabel{$\Subst{\delta_2}{\delta_3}{!B^x}$}
+\shortDeduce
+\DeduceC{$!C$}
+\DisplayProof}
+\\[4ex]
+\shoveleft{\bottomAlignProof
+\AxiomC{}
+\RightLabel{$\delta_2$}
+\shortDeduce
+\DeduceC{$!B$}
+\AxiomC{}
+\RightLabel{$\delta_3$}
+\shortDeduce
+\DeduceC{$!C$}
+\RightLabel{\Intro{\land}}
+\BinaryInfC{$!B \land !C$}
+\RightLabel{\Elim{\land}[1]}
+\UnaryInfC{$!B$}
+\DisplayProof
+\quad \longrightarrow\quad
+\bottomAlignProof
+\AxiomC{}
+\RightLabel{$\delta_2$}
+\shortDeduce
+\DeduceC{$!B$}
+\DisplayProof}\qquad
+\shoveright{\bottomAlignProof
+\AxiomC{}
+\RightLabel{$\delta_2$}
+\shortDeduce
+\DeduceC{$!B$}
+\AxiomC{}
+\RightLabel{$\delta_3$}
+\shortDeduce
+\DeduceC{$!C$}
+\RightLabel{\Intro{\land}}
+\BinaryInfC{$!B \land !C$}
+\RightLabel{\Elim{\land}[2]}
+\UnaryInfC{$!C$}
+\DisplayProof
+\quad \longrightarrow\quad
+\bottomAlignProof
+\AxiomC{}
+\RightLabel{$\delta_3$}
+\shortDeduce
+\DeduceC{$!C$}
+\DisplayProof}
+\\[4ex]
+\bottomAlignProof
+\AxiomC{}
+\RightLabel{$\delta_2$}
+\shortDeduce
+\DeduceC{$!B$}
+\RightLabel{\Intro{\lor}[1]}
+\UnaryInfC{$!B \lor !C$}
+\AxiomC{$\Discharge{!B}{x}$}
+\RightLabel{$\delta_3$}
+\shortDeduce
+\DeduceC{$!D$}
+\AxiomC{$\Discharge{!C}{y}$}
+\RightLabel{$\delta_4$}
+\shortDeduce
+\DeduceC{$!D$}
+\DischargeRule{\Elim{\lor}}{x\,y}
+\TrinaryInfC{$!D$}
+\DisplayProof
+\quad \longrightarrow\quad
+\shoveright{\bottomAlignProof
+\AxiomC{}
+\RightLabel{$\delta_2$}
+\shortDeduce
+\DeduceC{$!B$}
+\RightLabel{$\Subst{\delta_3}{\delta_2}{!B^x}$}
+\shortDeduce
+\DeduceC{$!D$}
+\DisplayProof}
+\\[2ex]
+\shoveleft{\bottomAlignProof
+\AxiomC{}
+\RightLabel{$\delta_2$}
+\shortDeduce
+\DeduceC{$!B(c)$}
+\RightLabel{\Intro{\lforall}}
+\UnaryInfC{$\lforall[x][!B(x)]$}
+\RightLabel{\Elim{\lforall}}
+\UnaryInfC{$!B(t)$}
+\DisplayProof
+\quad \longrightarrow\quad
+\bottomAlignProof
+\AxiomC{}
+\RightLabel{$\Subst{\delta_2}{t}{c}$}
+\shortDeduce
+\DeduceC{$!B(t)$}
+\DisplayProof}
+\\[4ex]
+\shoveright{\bottomAlignProof
+\AxiomC{}
+\RightLabel{$\delta_2$}
+\shortDeduce
+\DeduceC{$!B(t)$}
+\RightLabel{\Intro{\lexists}}
+\UnaryInfC{$\lexists[x][!B(x)]$}
+\AxiomC{$\Discharge{!B(c)}{x}$}
+\RightLabel{$\delta_3$}
+\shortDeduce
+\DeduceC{$!D$}
+\DischargeRule{\Elim{\lexists}}{x}
+\BinaryInfC{$!D$}
+\DisplayProof
+\quad \longrightarrow\quad
+\bottomAlignProof
+\AxiomC{}
+\RightLabel{$\delta_2$}
+\shortDeduce
+\DeduceC{$!B(t)$}
+\RightLabel{$\Subst{\Subst{\delta_3}{t}{c}}{\delta_2}{!B(t)^x}$}
+\shortDeduce
+\DeduceC{$!D$}
+\DisplayProof}
+\end{multline*}
+\caption{\Log{N1i} के लिए रिडक्शन वाले कुछ कन्वर्ज़न।}
+\ollabel{tab:reduction-conversions}
+\end{table}
+
+\begin{prob}
+\Intro{\lnot} के बाद \Elim{\lnot} आए, तो रिडक्शन वाला कन्वर्ज़न क्या होगा, लिखिए।
+\end{prob}
+
+एक केस देखना अभी बाकी है। कट की परिभाषा में वह केस भी आता है जिसमें कट की लंबाई~$1$ हो, और~$!A$ एक तरफ~\FalseInt{} का
+निष्कर्ष हो और दूसरी तरफ किसी !![obl]{elimination}s कदम का मुख्य आधार। इससे हम करीब-करीब वैसे ही निपटते हैं जैसे उस केस से जिसमें $!A$ किसी !![obl]{introduction}s नियम का निष्कर्ष हो। जैसे, हम यह बदलाव करते हैं: \[
+\bottomAlignProof
+\AxiomC{}
+\RightLabel{$\delta_2$}
+\DeduceC{$\lfalse$}
+\UnaryInfC{$!B \lif !C$}
+\AxiomC{}
+\RightLabel{$\delta_3$}
+\DeduceC{$!B$}
+\RightLabel{\Elim{\lif}}
+\BinaryInfC{$!C$}
+\DisplayProof
+\quad\text{की जगह}\quad
+\bottomAlignProof
+\AxiomC{}
+\RightLabel{$\delta_2$}
+\DeduceC{$\lfalse$}
+\UnaryInfC{$!C$}
+\DisplayProof
+\] जिन केसों में $!A \ident (!B \lor !C)$ या $!A \ident \lexists[x][!B(x)]$ हो, उनमें थोड़ा सँभलकर चलना पड़ता
+है। जैसे, मान लीजिए हम यह बदलाव कर दें: \[
+\bottomAlignProof
+\AxiomC{}
+\RightLabel{$\delta_2$}
+\DeduceC{$\lfalse$}
+\RightLabel{\FalseInt}
+\UnaryInfC{$!B \lor !C$}
+\AxiomC{$\Discharge{!B}{x}$}
+\RightLabel{$\delta_3$}
+\DeduceC{$!D$}
+\AxiomC{$\Discharge{!C}{x}$}
+\RightLabel{$\delta_4$}
+\DeduceC{$!D$}
+\RightLabel{\Elim{\lor}}
+\TrinaryInfC{$!D$}
+\DisplayProof
+\quad\text{की जगह}\quad
+\bottomAlignProof
+\AxiomC{}
+\RightLabel{$\delta_2$}
+\DeduceC{$\lfalse$}
+\RightLabel{\FalseInt}
+\UnaryInfC{$!D$}
+\DisplayProof
+\] तब हो सकता है कि हम एक नया कट ले आएँ जिसका !!{formula}~$!D$ हो, और इसकी कोई गारंटी नहीं कि $\depth{!D} <
+\depth{!B \lor !C}$!{} इसलिए यहाँ भी हमें वही करना होगा जो हमने \Intro{\lor} और \Elim{\lor} की जोड़ी के रिडक्शन में किया
+था, और उसकी जगह यह रखना होगा:
+\[
+\bottomAlignProof
+\AxiomC{}
+\RightLabel{$\delta_2$}
+\DeduceC{$\lfalse$}
+\RightLabel{\FalseInt}
+\UnaryInfC{$!B$}
+\RightLabel{$\delta_3$}
+\DeduceC{$!D$}
+\DisplayProof
+\quad\text{या}\quad
+\bottomAlignProof
+\AxiomC{}
+\RightLabel{$\delta_2$}
+\DeduceC{$\lfalse$}
+\RightLabel{\FalseInt}
+\UnaryInfC{$!C$}
+\RightLabel{$\delta_4$}
+\DeduceC{$!D$}
+\DisplayProof
+\]
+
+\end{document}

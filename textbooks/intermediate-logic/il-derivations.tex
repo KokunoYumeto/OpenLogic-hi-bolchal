@@ -1,0 +1,362 @@
+
+\chapter{अंकगणित की थ्योरियों में डेरिवेशन}
+
+
+जब हमने दिखाया कि सारे जनरल रिकर्सिव फंक्शन~$\Th{Q}$ में दर्शाए जा सकते हैं, और जब इनकंप्लीटनेस थ्योरमों के सबूत दिए, तब हमने कई
+बातों के बारे में दावा किया था कि वे थ्योरी $\Th{Q}$ में और थ्योरी~$\Th{PA}$ में निकाली जा सकती हैं। लेकिन इन दावों के सबूतों में दलीलें
+बस आम भाषा में थीं; नेचुरल डिडक्शन के असली !!{derivation}s वहाँ नहीं दिखाए गए। उनमें से कुछ !!{derivation}s हम इस अध्याय में दे रहे हैं।
+
+जैसे, \olref[inc][req][bre]{lem:q-proves-add} में हमने साबित किया था कि हर $n$ और $m \in \Nat$ के लिए $\Th{Q} \Proves (\num{n} +
+\num{m}) = \num{n+m}$। यह हमने $m$ पर इंडक्शन से किया था।
+
+\begin{proof}[{\olref[inc][req][bre]{lem:q-proves-add}} का सबूत]
+पहला कदम: $m = 0$। तब साबित यह करना है कि हर $n$ के लिए $\Th{Q} \Proves \num{n} + \num{0} = \num{n+0}$। $\num{0}$ तो बस $\Obj 0$
+है और $\num{n+0}$ बस $\num{n}$, इसलिए इतना दिखाना काफी है कि $\Th{Q} \Proves (\num{n} + \Obj 0) = \num{n}$। यह !!{derivation}
+\begin{prooftree}
+  \AxiomC{$\lforall[x][(x + \Obj 0) = x]$}
+  \RightLabel{\Elim\lforall}
+  \UnaryInfC{$(\num{n} + \Obj 0) = \num{n}$}
+\end{prooftree}
+नेचुरल डिडक्शन में $(\num{n} + \Obj 0) = \num{n}$ का !!{derivation} है। इसमें एक चालू असंपशन है, और वह चालू असंपशन~$\Th{Q}$ का एक्सियम है।
+
+अगला कदम: मान लीजिए कि हर $n$ के लिए $\Th{Q} \Proves (\num{n} + \num{m}) = \num{n+m}$ (मान लीजिए !!{derivation} $\delta_{n,m}$
+से)। हमें दिखाना है कि तब $\Th{Q} \Proves (\num{n} + \num{m+1}) = \num{n+m+1}$ भी। ध्यान दीजिए कि $\num{m+1} \ident \num{m}'$ है, और
+$\num{n+m+1} \ident \num{n+m}'$। तो हमें~$\Th{Q}$ के एक्सियमों से $(\num{n} + \num{m}') = \num{n+m}'$ का !!{derivation} चाहिए। अपने
+!![obl]{derivation} में हम !!{derivation} $\delta_{n,m}$ से काम ले सकते हैं, जो इंडक्शन के असंपशन से हमारे पास है।
+\begin{prooftree}
+  \AxiomC{}
+  \RightLabel{$\delta_{n,m}$}
+  \DeduceC{$(\num{n} + \num{m}) = \num{n+m}$}
+  \AxiomC{$\lforall[x][\lforall[y][(x+y') = (x+y)']]$}
+  \RightLabel{\Elim\lforall}
+  \UnaryInfC{$\lforall[y][(\num{n}+y') = (\num{n}+y)']$}
+  \RightLabel{\Elim\lforall}
+  \UnaryInfC{$(\num{n}+\num{m}') = (\num{n}+\num{m})'$}
+    \RightLabel{\Elim=}
+    \BinaryInfC{$(\num{n}+\num{m}') = \num{n+m}'$}
+\end{prooftree}
+आखिर में जहाँ $\Elim=$ नियम लगा है, वहाँ हमने दाएँ आधार की दाईं तरफ $(\num{n} + \num{m})'$ के अंदर के सब-टर्म $\num{n} + \num{m}$ की जगह
+टर्म $\num{n+m}$ रख दिया है।
+\end{proof}
+
+\olref[inc][req][min]{lem:less-zero} में हमने दिखाया था कि $\Th{Q} \Proves \lforall[x][\lnot x < \Obj 0]$। तो इसका असली !!{derivation}
+दिखता कैसा है?
+
+\begin{proof}[{\olref[inc][req][min]{lem:less-zero}} का सबूत]
+इस तरह का ``हर'' वाला दावा साबित करने के लिए हम $\Intro\lforall$ लगाते हैं, और उसे $\lnot a < \Obj 0$ का !!{derivation} चाहिए। एक्सियम $!Q_8$
+को देखें, तो इसका मतलब है $\lnot \exists z (z' + a) = \Obj 0$ निकालना। साफ-साफ कहें, तो अगर हमारे पास इस बाद वाले का डेरिवेशन होता, तो
+$!Q_8$ के सहारे हम पहले वाला भी निकाल लेते (याद कीजिए कि $A \liff B$ असल में $(A \lif B) \land (B \lif A)$ का छोटा रूप है)।
+\begin{prooftree}\footnotesize
+  \AxiomC{$\lnot\lexists[z][(z' + a) = \Obj 0]$}
+  \AxiomC{$\lforall[x][\lforall[y][(x < y \liff \lexists[z][(z' + x) = y])]]$}
+  \RightLabel{\Elim\lforall}
+  \UnaryInfC{$\lforall[y][(a < y \liff \lexists[z][(z' + a) = y])]$}
+  \RightLabel{\Elim\lforall}
+  \UnaryInfC{$a < \Obj 0 \liff \lexists[z][(z' + a) = \Obj 0]$}
+  \RightLabel{\Elim\land}
+  \UnaryInfC{$a < \Obj 0 \lif \lexists[z][(z' + a) = \Obj 0]$}
+  \AxiomC{$\Discharge{a < \Obj 0}{1}$}
+  \RightLabel{\Elim\lif}
+  \BinaryInfC{$\lexists[z][(z' + a) = \Obj 0]$}
+  \RightLabel{\Elim\lnot}
+  \insertBetweenHyps{\hskip -3em}
+  \BinaryInfC{$\lfalse$}
+  \DischargeRule{\Intro\lnot}{1}
+  \UnaryInfC{$\lnot a<\Obj 0$}
+\end{prooftree}
+यह $\lnot\lexists[z][(z' + a) = \Obj 0]$ से (और~$!Q_8$ से) $\lnot a<\Obj 0$ का !!{derivation} है; इसे~$\delta_1$ कह लेते हैं।
+
+अब~$\Th{Q}$ के एक्सियमों से $\lnot\lexists[z][(z' + a) = \Obj 0]$ कैसे निकालें? इस तरह का ``नहीं'' वाला दावा निकालने के लिए हमें इस शक्ल का
+!!{derivation} चाहिए होगा:
+\begin{prooftree}
+  \AxiomC{$\Discharge{\lexists[z][(z' + a) = \Obj 0]}{2}$}
+  \DeduceC{$\lfalse$}
+  \DischargeRule{\Intro\lnot}{2}
+  \UnaryInfC{$\lnot\lexists[z][(z' + a) = \Obj 0]$}
+  \end{prooftree}
+``कोई'' वाले दावे से टकराव निकालना हो, तो जिस वेरिएबल~$z$ के आगे ``कोई'' लगा है, उसकी जगह हम एक कॉन्स्टेंट~$b$ ले आते हैं, और \Elim\lexists
+लगाते हैं:
+\begin{prooftree}
+  \AxiomC{$\Discharge{\lexists[z][(z' + a) = \Obj 0]}{2}$}
+  \AxiomC{$\Discharge{(b'+a) = \Obj 0}{3}$}
+  \RightLabel{$\delta_2$}
+    \DeduceC{$\lfalse$}
+    \DischargeRule{\Elim\exists}{3}
+    \BinaryInfC{$\lfalse$}
+  \DischargeRule{\Intro\lnot}{2}
+  \UnaryInfC{$\lnot\lexists[z][(z' + a) = \Obj 0]$}
+  \end{prooftree}
+अब काम यह बचा कि $\delta_2$ को भरें, यानी $(b'+a) = \Obj 0$ और~$\Th{Q}$ के एक्सियमों से $\lfalse$ निकालें। $Q_2$ कहता है कि $\Obj 0$ किसी
+नंबर का अगला नंबर नहीं हो सकता। तो एक रास्ता यह है कि हम दिखाएँ: $(b' + a)$ किसी नंबर के अगले नंबर के बराबर है। यह एक्सप्रेशन खुद एक जोड़ है,
+इसलिए जोड़ के एक्सियम यहाँ काम आएँगे ही। अगर $\eq[a][\Obj 0]$ हो, तो $Q_5$ हमें बताता है कि $\eq[(b' + a)][b']$, यानी $b' + a$ किसी नंबर का
+अगला नंबर है, और वह नंबर~$b$ है। दूसरी तरफ, अगर किसी $c$ के लिए $\eq[a][c']$ हो, तो \Elim\eq{} से $\eq[(b'+a)][(b'+c')]$, और~$Q_6$ से
+$\eq[(b'+c')][(b'+c)']$। तो यहाँ भी $b'+a$ किसी नंबर का अगला नंबर है, इस बार $b'+c$ का। इसलिए रणनीति यह है कि काम को इन दो केसों में बाँट
+दें। हमें यह भी जाँचना होगा कि $\Th{Q}$ से यह निकलता है कि इनमें से कोई एक केस सही है, यानी $\Th{Q} \Proves a = 0 \lor \lexists[y][(a =
+y')]$। लेकिन यह तो $Q_3$ पर \Elim\lforall{} लगाने से सीधे मिल जाता है। ये रहे दोनों केस:
+
+केस 1: $\eq[a][\Obj 0]$ और $\eq[(b'+a)][\Obj 0]$ से (और एक्सियम $Q_2$, $Q_5$ से) $\lfalse$ निकालिए:
+\begin{prooftree}\footnotesize
+  \AxiomC{$\lforall[x][\lnot \Obj 0 = x']$}
+  \RightLabel{\Elim\lforall}
+  \UnaryInfC{$\lnot \Obj 0 = b'$}
+  \AxiomC{$\lforall[x][(x+\Obj 0) = x]$}
+  \RightLabel{\Elim\lforall}
+  \UnaryInfC{$(b' + \Obj 0) = b'$}
+  \AxiomC{$a = \Obj 0$}
+  \AxiomC{$(b'+a) = \Obj 0$}
+  \RightLabel{\Elim=}
+  \BinaryInfC{$(b' + \Obj 0) = \Obj 0$}
+  \doubleLine
+  \UnaryInfC{$\Obj 0 = (b' + \Obj 0)$}
+      \insertBetweenHyps{\hskip -.5em}
+  \RightLabel{\Elim=}
+  \BinaryInfC{$\Obj 0 = b'$}
+  \RightLabel{\Elim\lnot}
+  \BinaryInfC{$\lfalse$}
+\end{prooftree}
+इस !![obl]{derivation} को~$\delta_3$ कहिए। ($(b' + \Obj 0) = \Obj 0$ से $\Obj 0 = (b' + \Obj 0)$ का जो !!{derivation} है, उसे हमने
+दोहरी लाइन से छोटे में लिख दिया है।)
+
+केस 2: $\lexists[y][a = y']$ और $\eq[(b'+a)][\Obj 0]$ से (और एक्सियम $Q_2$, $Q_6$ से) $\lfalse$ निकालिए। पहले हम दिखाते हैं कि $\eq[a][c']$
+और $\eq[(b'+a)][\Obj 0]$ से $\lfalse$ कैसे निकलता है।
+\begin{prooftree}\footnotesize
+  \AxiomC{$\lforall[x][\lnot \Obj 0 = x']$}
+  \RightLabel{\Elim\lforall}
+  \UnaryInfC{$\lnot \Obj 0 = (b'+c)'$}
+  \AxiomC{$a = c'$}
+  \AxiomC{$(b'+a) = \Obj 0$}
+  \RightLabel{\Elim=}
+          \insertBetweenHyps{\hskip -.3em}
+  \BinaryInfC{$\Obj (b'+c') = \Obj 0$}
+  \AxiomC{$\lforall[x][\lforall[y][(x+y') = (x+y)']]$}
+  \RightLabel{\Elim\lforall}
+  \UnaryInfC{$\lforall[y][(b'+y') = (b'+y)']$}
+  \RightLabel{\Elim\lforall}
+  \UnaryInfC{$(b' + c') = (b'+c)'$}
+  \RightLabel{\Elim=}
+        \insertBetweenHyps{\hskip .5em}
+  \BinaryInfC{$\Obj 0 = (b' + c)'$}
+  \RightLabel{\Elim\lnot}
+          \insertBetweenHyps{\hskip -.5em}
+  \BinaryInfC{$\lfalse$}
+\end{prooftree}
+इसे $\delta_4$ कहिए। अब $\Elim\lexists$ लगाकर असंपशन $\eq[a][c']$ को निपटा दें, तो हमें जो !!{derivation} चाहिए था, वह मिल जाता है:
+$\delta_5$।
+\begin{prooftree}
+  \AxiomC{$\lexists[y][a=y']$}
+  \AxiomC{$\Discharge{a = c'}{6} \quad \eq[(b'+a)][\Obj 0]$}
+  \RightLabel{$\delta_4$}
+  \DeduceC{$\lfalse$}
+  \DischargeRule{\Elim\exists}{6}
+  \BinaryInfC{$\lfalse$}
+\end{prooftree}
+
+  
+सब कुछ जोड़ दें, तो पूरा डेरिवेशन ऐसा दिखता है:
+\begin{prooftree}\footnotesize
+  \AxiomC{$\Discharge{\lexists[z][(z' + a) = \Obj 0]}{2}$}
+  \AxiomC{$\begin{gathered}
+  \lforall[x][(x = 0 \lor {}]\\
+  \lexists[y][(a = y')])
+  \end{gathered}$}
+  \RightLabel{\Elim\lforall}
+  \UnaryInfC{$\begin{gathered}a = 0 \lor {}\\
+  \lexists[y][(a = y')]
+  \end{gathered}$}
+  \AxiomC{$\begin{gathered}[b]
+      \Discharge{a = \Obj 0}{7} \\
+      \Discharge{(b'+a) = \Obj 0}{3}
+      \end{gathered}$}
+    \RightLabel{$\delta_3$}
+    \DeduceC{$\lfalse$}
+    \AxiomC{$\begin{gathered}[b]
+        \Discharge{\lexists[y][a=y']}{7} \\
+        \Discharge{(b'+a) = \Obj 0}{3}
+        \end{gathered}$\quad}
+    \RightLabel{$\delta_5$}
+    \DeduceC{$\lfalse$}
+    \DischargeRule{\Elim\lor}{7}
+    \insertBetweenHyps{\hskip -.5em}
+    \TrinaryInfC{$\lfalse$}
+    \RightSubproofLabel{$\delta_2$}
+    \DischargeRule{\Elim\exists}{3}
+    \BinaryInfC{$\lfalse$}
+  \DischargeRule{\Intro\lnot}{2}
+  \UnaryInfC{$\lnot\lexists[z][(z' + a) = \Obj 0]$}
+  \RightLabel{$\delta_1$}
+  \DeduceC{$\lnot a<\Obj 0$}
+  \RightLabel{\Intro\lforall}
+  \UnaryInfC{$\lforall[x][\lnot x < \Obj 0]$}
+\end{prooftree}
+\end{proof}
+
+\olref[inc][inp][ros]{thm:rosser} के सबूत में हमने $\ORProv(y)$ की परिभाषा यूँ दी थी: \[\lexists[x][(\OPrf(x, y) \land \lforall[z][(z < x
+    \lif \lnot \ORefut(z, y))])].\] $\OPrf(x,y)$ वह फॉर्मूला है जो~$\Th{T}$ के
+डेरिवेशन वाले रिलेशन को $\Th{Q}$ में दर्शाता है ($\Th{T}$ थ्योरी~$\Th{Q}$ का एक टकराव-मुक्त, एक्सियमेटाइज़ेबल एक्सटेंशन है), और
+$\ORefut(z, y)$ वह फॉर्मूला है जो झुठलाने वाले डेरिवेशन के रिलेशन को दर्शाता है। इसका मतलब है कि अगर $n$ फॉर्मूले~$!A$ के किसी डेरिवेशन का
+ग्योडेल नंबर है, तो $\Th{Q} \Proves \OPrf(\num{n}, \gn{!A})$, और नहीं तो $\Th{Q} \Proves \lnot\OPrf(\num{n}, \gn{!A})$। इसी तरह, अगर
+$n$ फॉर्मूले $\lnot !A$ के किसी डेरिवेशन का ग्योडेल नंबर है, तो $\Th{Q} \Proves \ORefut(\num{n}, \gn{!A})$, और नहीं तो $\Th{Q} \Proves
+\lnot\ORefut(\num{n}, \gn{!A})$। फिक्स्ड-पॉइंट लेमा से हम एक ऐसा वाक्य $!R$ ढूँढते हैं कि $\Th{Q} \Proves !R \liff \lnot
+\ORProv(\gn{!R})$। रॉसर की थ्योरम कहती है कि $\Th{T} \Proves/ !R$ और $\Th{T} \Proves/ \lnot !R$। दोनों दावे हमने उल्टा मानकर साबित किए थे:
+हम दिखाते हैं कि अगर $\Th{T} \Proves !R$, तो $\Th{T}$ में टकराव है, यानी $\Th{T} \Proves \lfalse$; और अगर $\Th{T} \Proves \lnot !R$, तब
+भी वही।
+
+\begin{proof}[{\olref[inc][inp][ros]{thm:rosser}} का सबूत]
+पहले हम~$<$ के बारे में कुछ बातें साबित करते हैं। \olref[inc][req][min]{lem:less-nsucc} से हम जानते हैं कि हर~$n$ के लिए $\Th{Q} \Proves
+\lforall[x][(x < \num {n+1} \lif (\eq[x][\Obj 0] \lor \dots \lor \eq[x][\num n]))]$। तो ज़ाहिर है, (अगर $n>1$ हो तो) $\Th{Q}
+\Proves \lforall[x][(x < \num {n} \lif (\eq[x][\Obj 0] \lor \dots \lor \eq[x][\num{n-1}]))]$ भी। इसके सहारे हम $a < \num{n}$ से
+$\eq[a][\Obj 0] \lor \dots \lor \eq[a][\num{n-1}]$ निकाल सकते हैं:
+\begin{prooftree}
+  \AxiomC{$a < \num{n}$}
+  \AxiomC{}
+  \DeduceC{$\lforall[x][(x < \num{n} \lif (x = \num{0} \lor 
+      \dots \lor x = \num{n-1}))]$}
+  \RightLabel{\Elim\forall}
+  \UnaryInfC{$a < \num{n} \lif (a = \num{0} \lor 
+      \dots \lor a = \num{n-1})$}
+  \RightLabel{\Elim\lif}
+  \BinaryInfC{$a = \num{0} \lor \dots \lor a = \num{n-1}$}
+\end{prooftree}
+इस !![obl]{derivation} को $\lambda_1$ कह लेते हैं।
+
+अब यह दिखाने के लिए कि $\Th{T} \Proves/ !R$, हम मान लेते हैं कि $\Th{T} \Proves !R$ (और इसका !!{derivation}~$\delta$ है), और दिखाते हैं
+कि तब $\Th{T}$ में टकराव होता। मान लीजिए $n$ डेरिवेशन~$\delta$ का ग्योडेल नंबर है। $\OPrf$ डेरिवेशन वाले रिलेशन को~$\Th{Q}$ में दर्शाता है,
+इसलिए $\OPrf(\num{n}, \gn{!R})$ का एक !!{derivation}~$\delta_1$ है। और हमने माना है कि $\Th{T}$ टकराव-मुक्त है, इसलिए कोई भी $k < n$
+वाक्य~$!R$ को झुठलाने वाले किसी डेरिवेशन का ग्योडेल नंबर नहीं है। तो हर $k < n$ के लिए $\Th{Q} \Proves \lnot \ORefut(\num{k},
+\gn{!R})$; इसका !!{derivation} $\rho_k$ मान लीजिए। अब हमें $\ORProv(\gn{!R})$ का एक !!{derivation} मिल जाता है:
+\begin{prooftree}\footnotesize
+  \AxiomC{}
+  \RightLabel{$\delta_1$}
+  \DeduceC{$\OPrf(\num{n}, \gn{!R})$}
+
+  \AxiomC{$\Discharge{a < \num{n}}{1}$}
+  \RightLabel{$\lambda_1$}
+  \DeduceC{$\begin{gathered}[b]
+      a= \num{0} \lor \dots {} \\
+      {} \lor a = \num{n-1}
+      \end{gathered}$}
+  \AxiomC{$\dots$}
+
+  \AxiomC{$\Discharge{a=\num{k}}{2}$}
+  \AxiomC{}
+  \RightLabel{$\rho_k$}
+  \DeduceC{$\lnot \ORefut(\num{k}, \gn{!R})$}
+  \RightLabel{\Elim=}
+  \BinaryInfC{$\lnot \ORefut(a, \gn{!R})$}
+  \AxiomC{$\dots$}
+  \DischargeRule{$\Elim\lor^*$}{2}
+  \doubleLine
+  \insertBetweenHyps{\hskip -1pt}
+  \QuaternaryInfC{$\lnot \ORefut(a, \gn{!R})$}
+  \DischargeRule{\Intro\lif}{1}
+  \UnaryInfC{$a < \num{n} \lif \lnot \ORefut(a, \gn{!R})$}
+  \RightLabel{\Intro\lforall}
+  \UnaryInfC{$\lforall[z][(z < \num{n} \lif \lnot \ORefut(z, \gn{!R}))]$}
+
+    \insertBetweenHyps{\hskip -5pt}
+  \RightLabel{\Intro\land}
+  \BinaryInfC{$\OPrf(\num{n}, \gn{!R}) \land \lforall[z][(z < \num{n} \lif \lnot \ORefut(\num{z}, \gn{!R}))]$}
+  \RightLabel{\Intro\lexists}
+  \UnaryInfC{$\lexists[x][(\OPrf(x, \gn{!R}) \land \lforall[z][(z < x \lif \lnot \ORefut(z, \gn{!R}))])]$}
+\end{prooftree}
+(ऊपर कई बार लगे $\Elim\lor$ को हमने छोटे में $\Elim\lor^*$ लिखा है।) तो हमने दिखा दिया कि अगर $\Th{T} \Proves !R$ होता,
+तो~$\ORProv(\gn{!R})$ का एक !!{derivation} होता। तब, क्योंकि $\Th{T} \Proves R \liff \lnot \ORProv(\gn{!R})$ है, और इसलिए $\Th{T}
+\Proves \ORProv(\gn{!R}) \lif \lnot R$ भी, हमें $\Th{T} \Proves \lnot !R$ मिलता, और $\Th{T}$ में टकराव होता।
+
+अब दिखाते हैं कि $\Th{T} \Proves/ \lnot !R$। यहाँ भी उल्टा मान लीजिए, यानी यह कि $\lnot !R$ निकलता है। तब $\lnot !R$ का एक !!{derivation} $\rho$ है, जिसका ग्योडेल नंबर
+$m$ है, यानी~$!R$ को झुठलाने वाला एक डेरिवेशन। इसलिए एक !!{derivation}~$\rho_1$ से $\Th{Q} \Proves \ORefut(\num{m}, \gn{!R})$। हम मान
+रहे हैं कि $\Th{T}$ टकराव-मुक्त है, इसलिए $\Th{T} \Proves/ !R$। तो कोई भी $k$ लें, $k$ वाक्य~$!R$ के किसी !![obl]{derivation} का ग्योडेल
+नंबर नहीं है, और इसलिए एक !!{derivation}~$\pi_k$ से $\Th{Q} \Proves \lnot \OPrf(\num{k}, \gn{!R})$। तो हमारे पास यह है:
+  
+\begin{prooftree}\footnotesize
+  \AxiomC{}
+  \RightLabel{$\lambda_2$}
+  \DeduceC{$\begin{gathered}[b] a = \num{0} \lor \dots \lor\\
+      a = \num{m} \lor \num{m} < a\end{gathered}$}
+  \AxiomC{$\dots$}
+  \AxiomC{$\begin{gathered}\Discharge{\OPrf(a, \gn{!R})}{1}\\
+    \Discharge{a = \num{k}}{2}\end{gathered}$}
+  \RightLabel{$\pi_k'$}
+  \DeduceC{$\lfalse$}
+  \RightLabel{$\lfalse_I$}
+  \UnaryInfC{$\num{m}<a$}
+  \AxiomC{$\dots$}
+  \AxiomC{$\Discharge{\num{m} < a}{2}$}
+  \DischargeRule{$\Elim\lor^*$}{2}
+  \insertBetweenHyps{\hspace{-.1em}}
+  \doubleLine
+  \QuinaryInfC{$\num{m} < a$}
+  \AxiomC{}
+  \RightLabel{$\rho_1$}
+  \DeduceC{$\ORefut(\num{m}, \gn{!R})$}
+  \RightLabel{\Intro\land}
+    \insertBetweenHyps{\hspace{-.1em}}
+  \BinaryInfC{$\num{m}
+    < a \land \ORefut(\num{m}, \gn{!R})$}
+  \RightLabel{\Intro\exists}
+  \UnaryInfC{$\exists z(z
+    < a \land \ORefut(z, \gn{!R}))$}
+  \DischargeRule{\Intro\lif}{1}
+  \UnaryInfC{$\OPrf(a, \gn{!R}) \lif \exists z(z
+    < a \land \ORefut(z, \gn{!R}))$}
+  \RightLabel{\Intro\forall}
+  \UnaryInfC{$\forall x(\OPrf(x, \gn{!R}) \lif \exists z(z
+    < x \land \ORefut(z, \gn{!R})))$}
+  \DeduceC{$\lnot\exists x(\OPrf(x, \gn{!R}) \land \forall z(z
+    < x \lif \lnot \ORefut(z, \gn{!R})))$}
+\end{prooftree}
+यहाँ $\pi_k'$ यह !!{derivation} है:
+\begin{prooftree}
+  \AxiomC{}
+  \RightLabel{$\pi_k$}
+  \DeduceC{$\lnot \OPrf(\num{k}, \gn{!R})$}
+  \AxiomC{$a = \num{k}$}
+  \AxiomC{$\OPrf(a, \gn{!R})$}
+  \RightLabel{\Elim=}
+  \BinaryInfC{$\OPrf(\num{k}, \gn{!R})$}
+  \RightLabel{\Elim\lnot}
+  \BinaryInfC{$\lfalse$}
+\end{prooftree}
+और $\lambda_2$ यह है:
+\begin{prooftree}\footnotesize
+  \AxiomC{}
+  \RightLabel{$\lambda_3$}
+  \DeduceC{$\begin{gathered}[b](a < \num{m} \lor {}\\a = \num{m}) \lor {}\\ \num{m} < a\end{gathered}$}
+
+  \AxiomC{$\Discharge{a < \num{m}}{3}$}
+  \RightLabel{$\lambda_1$}
+  \DeduceC{$\begin{gathered}[b]a = \num{0} \lor \dots \lor {}\\
+  a = \num{m-1}\end{gathered}$}
+  \doubleLine
+  \UnaryInfC{$\begin{gathered}[b]
+      a = \num{0} \lor \dots \lor \\
+      a = \num{m} \lor \num{m} < a
+    \end{gathered}$}
+
+  \AxiomC{$\Discharge{a = \num{m}}{3}$}
+  \doubleLine
+  \UnaryInfC{$\begin{gathered}[b]
+      a = \num{0} \lor \dots \lor \\
+      a = \num{m} \lor \num{m} < a
+    \end{gathered}$}
+  
+  \AxiomC{$\Discharge{\num{m} < a}{3}$}
+  \doubleLine
+  \RightLabel{$\Intro\lor^*$}
+  \UnaryInfC{$\begin{gathered}[b]
+      a = \num{0} \lor \dots \lor \\
+      a = \num{m} \lor \num{m} < a
+    \end{gathered}$}
+
+  \doubleLine
+  \DischargeRule{$\Elim\lor^2$}{3}
+  \QuaternaryInfC{$a = \num{0} \lor \dots \lor a = \num{m} \lor \num{m} < a$}
+\end{prooftree}
+(!!{derivation} $\lambda_3$ हमें \olref[inc][req][min]{lem:trichotomy} से मिलता है। बार-बार लगे $\Intro\lor$ को हमने छोटे में
+$\Intro\lor^*$ लिखा है। और $(a < \num{m} \lor a = \num{m}) \lor \num{m} < a$ से $a = \num{0} \lor \dots \lor a = \num{m} \lor
+\num{m} < a$ निकालने के लिए $\Elim\lor$ दो बार लगता है; उसे हमने $\Elim\lor^2$ लिखा है।)
+\end{proof}
+
+\OLEndChapterHook
+
+

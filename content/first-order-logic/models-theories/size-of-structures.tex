@@ -1,0 +1,65 @@
+% Part: first-order-logic
+% Chapter: models-theories
+% Section: size-of-structures
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[hi-bolchal]{fol}{mat}{siz}
+
+\olsection{स्ट्रक्चर कितना बड़ा है, यह वाक्यों से कहना}
+
+\begin{explain}
+स्ट्रक्चरों के कुछ गुण हम भाषा के लॉजिक से बाहर के सिंबलों के बिना भी कह सकते हैं। जैसे, ऐसे !!{sentence}s
+हैं जो !![obl]{structure} में तभी और सिर्फ तभी सच हैं जब !![obl]{structure} के !![obl]{domain} में कम से कम~$n$,
+ज़्यादा से ज़्यादा~$n$, या ठीक~$n$ !!{element}s हों, जहाँ~$n$ कोई एक तय नंबर है।
+\end{explain}
+
+\begin{prop}
+यह !!{sentence}
+\begin{multline*}
+  !A_{\ge n} \ident \lexists[x_1][\lexists[x_2][\dots\lexists[x_n][{}]]]\\
+  \begin{aligned}
+  (\eq/[x_1][x_2] \land {}
+  \eq/[x_1][x_3] \land \eq/[x_1][x_4] \land \dots \land \eq/[x_1][x_n] \land {}\\
+\eq/[x_2][x_3] \land \eq/[x_2][x_4] \land \dots \land {} \eq/[x_2][x_n] \land {} \\
+\vdots\\
+\eq/[x_{n-1}][x_n])
+\end{aligned}
+\end{multline*}
+!![obl]{structure}~$\Struct M$ में तभी और सिर्फ तभी सच है जब $\Domain M$ में कम से कम $n$ !!{element}s हों। इसलिए
+$\Sat{M}{\lnot !A_{\ge n+1}}$ तभी और सिर्फ तभी जब $\Domain M$ में ज़्यादा से ज़्यादा~$n$ !!{element}s हों।
+
+\end{prop}
+
+\begin{prop}
+यह !!{sentence}
+\begin{multline*}
+!A_{= n} \ident \lexists[x_1][\lexists[x_2][\dots\lexists[x_n][{}]]] \\
+\begin{aligned}
+  (\eq/[x_1][x_2] \land {}
+  \eq/[x_1][x_3] \land \eq/[x_1][x_4] \land \dots \land \eq/[x_1][x_n] \land {}\\
+\eq/[x_2][x_3] \land \eq/[x_2][x_4] \land \dots \land {} \eq/[x_2][x_n] \land {} \\
+\vdots\\
+\eq/[x_{n-1}][x_n] \land {} \\
+\lforall[y][(\eq[y][x_1] \lor \dots \lor \eq[y][x_n]]))
+\end{aligned}
+\end{multline*}
+!![obl]{structure}~$\Struct M$ में तभी और सिर्फ तभी सच है जब $\Domain M$ में ठीक $n$ !!{element}s हों।
+\end{prop}
+
+\begin{prop}
+!!{structure} तभी और सिर्फ तभी अनंत है जब वह इस सेट का मॉडल हो:
+\[
+\{!A_{\ge 1}, !A_{\ge 2}, !A_{\ge 3}, \dots \}.
+\]
+\end{prop}
+
+ऐसा कोई अकेला वाक्य नहीं है जिसमें सिर्फ लॉजिक के सिंबल हों और जो~$\Struct M$ में तभी और सिर्फ तभी सच हो जब $\Domain M$
+अनंत हो। लेकिन लॉजिक से बाहर के !!{predicate}s लेकर ऐसे !!{sentence}s ज़रूर दिए जा सकते हैं जिनके सिर्फ अनंत मॉडल हैं
+(हालाँकि हर अनंत !!{structure} उनका मॉडल नहीं होता)। स्ट्रक्चर का फाइनाइट होना, और स्ट्रक्चर का !!{nonenumerable}
+होना, ये दो गुण तो !![obl]{sentence}s के अनंत सेट से भी नहीं कहे जा सकते। ये बातें कॉम्पैक्टनेस थ्योरम और
+लोवेनहाइम–स्कोलेम थ्योरम से निकलती हैं।
+
+\end{document}

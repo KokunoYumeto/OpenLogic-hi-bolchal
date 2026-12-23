@@ -1,0 +1,95 @@
+% Part: sets-functions-relations
+% Chapter: arithmetization
+% Section: cuts
+%
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[hi-bolchal]{sfr}{arith}{cuts}
+\olsection{$\Rat$ से $\Real$ तक}
+
+असल में कंप्लीटनेस का गुण यह दिखाता है कि रियल नंबरों की लाइन का कोई भी बिंदु $\alpha$ लें, वह उस लाइन को बड़ी सफाई से दो
+हिस्सों में बाँट देता है: एक वह जिसकी सबसे छोटी ऊपरी हद $\alpha$ है, और दूसरा वह जिसकी सबसे बड़ी निचली हद $\alpha$ है।
+रैशनल नंबरों से रियल नंबर \emph{बनाने} के लिए डेडेकिंड ने यह सुझाया: रियल नंबरों को हम बस वे \emph{कट} मान लें जो रैशनल
+नंबरों का बँटवारा करते हैं। यानी $\sqrt{2}$ वही \emph{कट} है जो $< \sqrt{2}$ वाले रैशनल नंबरों को $> \sqrt{2}$ वाले
+रैशनल नंबरों से अलग करता है।
+
+चलिए, इसे ज़रा सलीके से कहते हैं। अगर हम रैशनल नंबरों को काटकर दो हिस्से कर दें, तो सिर्फ \emph{नीचे} वाला हिस्सा देखकर
+ही पक्का पता चल जाता है कि बँटवारा कौन-सा था। तो अब ठीक-ठीक परिभाषा यह है:
+
+\begin{defn}[कट]
+\emph{कट} (cut) $\alpha$ रैशनल नंबरों के शुरू का ऐसा हिस्सा है जो खाली न हो, जो सारे रैशनल नंबर न समेट ले, और जिसमें
+सबसे बड़ा सदस्य कोई न हो। यानी $\alpha$ तभी और सिर्फ तभी कट है जब:
+\begin{enumerate}
+	\item \emph{न खाली, न पूरा}: $\emptyset \neq \alpha \subsetneq \Rat$
+	\item \emph{शुरू का हिस्सा}: सभी $p,q \in \Rat$ के लिए: अगर $p < q \in \alpha$, तो $p \in \alpha$
+	\item \emph{सबसे बड़ा कोई नहीं}: हर $p \in \alpha$ के लिए ऐसा कोई $q \in \alpha$ है कि $p < q$
+\end{enumerate}
+तब $\Real$ सारे कटों का सेट है।
+\end{defn}
+
+तो अब हम कह सकते हैं कि $\sqrt{2} = \Setabs{p \in \Rat}{p^2 < 2\text{ या }p < 0}$। ज़ाहिर है, हमें जाँचना होगा
+कि यह सचमुच कट \emph{है}, लेकिन वह हमने \olref[check]{sec} के हवाले कर दिया है।
+
+पहले की तरह, चीज़ों की परिभाषा दे दी, तो अब उन पर बुनियादी फंक्शनों और रिलेशनों की परिभाषा भी देनी है। शुरुआत एक आसान
+वाले से करते हैं:
+\begin{align*}
+	\alpha \leq \beta \text{ तभी और सिर्फ तभी जब }\alpha \subseteq \beta
+\end{align*}
+ऑर्डर की इस परिभाषा से हम वह नतीजा \emph{कह} पाते हैं जिस पर यह सब टिका है: कटों के सेट में कंप्लीटनेस का गुण है। पूरा
+खोलकर कहें, तो बात की शक्ल यह है: अगर $S$ कटों का ऐसा सेट है जो खाली नहीं है और जिसकी कोई ऊपरी हद है, तो $S$ की एक
+सबसे छोटी ऊपरी हद भी है। और तफसील से: ऐसा एक कट $\lambda$ है जो $S$ की ऊपरी हद है, यानी $(\forall \alpha \in S)\alpha
+\subseteq \lambda$, और $\lambda$ ऐसे कटों में सबसे छोटा है, यानी $(\forall \beta \in \Real)((\forall \alpha \in
+S)\alpha \subseteq \beta \lif \lambda \subseteq \beta)$। अब इस नतीजे का सबूत देखिए:
+
+\begin{thm}\ollabel{realcompleteness}
+कटों के सेट में कंप्लीटनेस का गुण है।
+\end{thm}
+
+\begin{proof}
+मान लीजिए $S$ कटों का कोई भी ऐसा सेट है जो खाली नहीं है और जिसकी कोई ऊपरी हद है। मान लीजिए $\lambda = \bigcup S$।
+पहले हमारा दावा यह है कि $\lambda$ एक कट है:
+\begin{enumerate}
+\item $S$ खाली नहीं है, इसलिए $S$ में कम से कम एक कट है, तो $\emptyset \neq \lambda$। $S$ कटों का सेट है, इसलिए
+$\lambda \subseteq \Rat$। $S$ की कोई ऊपरी हद है, इसलिए कोई ऐसा $p \in \Rat$ है जो किसी भी कट $\alpha \in S$ में
+नहीं है। तो $p\notin \lambda$, और इसलिए $\lambda \subsetneq \Rat$।
+\item मान लीजिए $p < q \in \lambda$। तो ऐसा कोई $\alpha \in S$ है कि $q \in \alpha$। $\alpha$ कट है, इसलिए $p
+\in \alpha$। तो $p \in \lambda$।
+\item मान लीजिए $p \in \lambda$। तो ऐसा कोई $\alpha \in S$ है कि $p \in \alpha$। $\alpha$ कट है, इसलिए ऐसा कोई
+$q \in \alpha$ है कि $p < q$। तो $q \in \lambda$।
+\end{enumerate}
+दावा साबित हुआ। और यह भी साफ है कि $(\forall \alpha \in S)\alpha \subseteq \bigcup S = \lambda$, यानी
+$\lambda$ सेट $S$ की ऊपरी हद है। अब मान लीजिए $\beta \in \mathbb{R}$ भी एक ऊपरी हद है, यानी $(\forall \alpha \in
+S)\alpha \subseteq \beta$। कोई भी $p \in \Rat$ लें, अगर $p \in \lambda$, तो ऐसा कोई $\alpha \in S$ है कि $p
+\in \alpha$, और इसलिए $p \in \beta$। यह ऐसे हर नंबर के लिए सही है, तो $\lambda \subseteq \beta$। इसलिए $\lambda$
+सेट $S$ की \emph{सबसे छोटी} ऊपरी हद है।
+\end{proof}
+
+तो हमारे पास चीज़ों की एक ऐसी टोली है जिसमें कंप्लीटनेस का गुण है। इसे यूँ भी कह सकते हैं: हमारे कटों के बीच कोई ``खाली
+जगह'' नहीं है। (तो: अब रैशनल नंबरों की जगह रियल नंबरों के ``कट'' लेने लगें, तो उनसे कोई दिलचस्प नई चीज़ नहीं मिलेगी।)
+
+अब हमें रियल नंबरों पर कुछ ऑपरेशनों की परिभाषा देनी है। पहले हम रैशनल नंबरों को रियल नंबरों के अंदर बिठाते हैं। इसके लिए
+हम तय कर देते हैं कि हर एक $p \in \Rat$ के लिए $p_\Real = \Setabs{q \in \Rat}{q < p}$ है। फिर परिभाषाएँ ये हैं:
+\begin{align*}
+	\alpha + \beta &= \Setabs{p + q}{p \in \alpha \land q \in \beta}\\
+	\alpha \times \beta &= 
+	\Setabs{p \times q}{0 \leq p \in \alpha \land 0 \leq q \in \beta} \cup 0^\mathbb{R} & \text{अगर }\alpha, \beta \geq 0_\Real
+\end{align*}
+गुणा के बाकी केसों के लिए पहले यह मान लेते हैं:
+\begin{align*}
+	-\alpha &= \Setabs{p - q}{p < 0 \land q \notin \alpha}
+\end{align*}
+और फिर तय कर देते हैं:
+\begin{align*}
+	\alpha \times \beta &\defis 
+	\begin{cases}
+		\mathord{-}\alpha \times \mathord{-}\beta &\text{अगर }\alpha < 0_\Real\text{ और }\beta < 0_\Real\\
+		\mathord{-}(\mathord{-}\alpha \times \beta) &\text{अगर }\alpha < 0_\Real \text{ और }\beta > 0_\Real\\
+		\mathord{-}(\alpha \times \mathord{-}\beta) &\text{अगर }\alpha > 0_\Real \text{ और }\beta < 0_\Real
+	\end{cases}
+\end{align*}
+इसके बाद हमें जाँचना है कि इनमें से हर एक परिभाषा से हमेशा कट ही मिलता है। और आखिर में हमें एक आसान (लेकिन लंबे-चौड़े)
+सबूत से गुज़रना है कि इस तरह बनाए गए कट ठीक वैसे ही चलते हैं जैसे उन्हें चलना चाहिए। लेकिन वह सब हमने \olref[check]{sec}
+के हवाले कर दिया है।
+\end{document}

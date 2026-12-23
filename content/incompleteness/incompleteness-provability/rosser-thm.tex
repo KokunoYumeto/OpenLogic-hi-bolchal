@@ -1,0 +1,86 @@
+% Part: incompleteness
+% Chapter: incompleteness-provability
+% Section: rosser-thm
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[hi-bolchal]{inc}{inp}{ros}
+
+\olsection{रॉसर की थ्योरम}
+
+क्या ग्योडेल के सबूत में फेरबदल करके हम और ताकतवर नतीजा पा सकते हैं, जिसमें ``$\omega$-टकराव-मुक्त'' की जगह बस ``टकराव-मुक्त'' हो? जवाब है ``हाँ'', और इसके लिए वह तरकीब चाहिए जो रॉसर को सूझी थी। रॉसर की तरकीब यह है कि $\OProv[\Th{T}](y)$ की जगह !![obl]{derivability} के एक ``बदले हुए'' प्रेडिकेट $\ORProv_T(y)$ से काम लिया जाए।
+
+\begin{thm}
+\ollabel{thm:rosser}
+मान लीजिए $\Th{T}$ कोई भी टकराव-मुक्त, !!{axiomatizable} थ्योरी है जो $\Th{Q}$ का एक्सटेंशन है। तब $\Th{T}$ कंप्लीट नहीं है।
+\end{thm}
+
+\begin{proof}
+याद कीजिए कि $\OProv[\Th{T}](y)$ की परिभाषा $\lexists[x][\OPrf[\Th{T}](x,
+  y)]$ है, जहाँ $\OPrf[\Th{T}](x, y)$ उस डिसाइडेबल रिलेशन को दर्शाता है जो तभी और सिर्फ तभी सही है जब $x$ ग्योडेल नंबर~$y$ वाले !![obl]{sentence} के किसी !![obl]{derivation} का ग्योडेल नंबर हो। अब वह रिलेशन लीजिए जो $x$ और~$y$ के बीच तब होता है जब $x$~ग्योडेल नंबर~$y$ वाले वाक्य को \emph{झुठलाने वाले डेरिवेशन} (refutation) का ग्योडेल नंबर हो। यह रिलेशन भी डिसाइडेबल है। मान
+लीजिए $\fn{not}(x)$ वह प्रिमिटिव रिकर्सिव फंक्शन है जो यह करता है: अगर $x$ किसी फॉर्मूले $!A$ का कोड है, तो $\fn{not}(x)$ फॉर्मूले $\lnot
+!A$ का एक कोड है। तब $\Refut[\Th{T}](x, y)$ तभी और सिर्फ तभी सही है जब $\Prf[\Th{T}](x, \fn{not}(y))$। मान लीजिए $\ORefut[\Th{T}](x, y)$ उसे दर्शाता है। तब अगर $\Th{T} \Proves \lnot !A$, और $\delta$ इसका एक !!{derivation} है, तो $\Th{Q} \Proves
+\ORefut[\Th{T}](\gn{\delta}, \gn{!A})$। $\ORProv[\Th{T}](y)$ की परिभाषा हम ऐसे देते हैं:
+\[
+\lexists[x][(\OPrf[\Th{T}](x,y) \land \lforall[z][(z < x \lif \lnot
+  \ORefut[\Th{T}](z,y))])].
+\]
+मोटे तौर पर $\ORProv[\Th{T}](y)$ कहता है: ``$\Th{T}$ में $y$ का एक डेरिवेशन है, और~$y$ को झुठलाने वाला उससे छोटा कोई डेरिवेशन नहीं है।'' अगर मान लें कि $\Th{T}$ टकराव-मुक्त है, तो $\ORProv[\Th{T}](y)$ ठीक उन्हीं नंबरों के लिए सच है जिनके लिए $\OProv[\Th{T}](y)$ सच है; लेकिन~$\Th{T}$ में क्या \emph{निकाला जा सकता है}, इस नज़र से देखें (और अब हमें पता है कि सच होने में और निकाले जा सकने में
+फर्क है!), तो दोनों के गुण अलग-अलग हैं। और अगर $\Th{T}$ में \emph{टकराव} है, तो दोनों एक ही नंबरों के लिए सही हों, ऐसा \emph{नहीं} होता!{} ($\ORProv[\Th{T}](y)$ को अक्सर ``$y$ रॉसर के ढंग से निकाला जा सकता है'' पढ़ा जाता है। लेकिन जैसा अभी कहा, ``रॉसर के ढंग से निकलना'' निकलने की कोई खास किस्म नहीं है: टकराव वाली थ्योरियों में ऐसे !!{sentence}s होते हैं जो निकाले तो जा सकते हैं,
+लेकिन रॉसर के ढंग से नहीं। इसलिए यह नाम उलझन में डाल सकता है। उलझन से बचना हो, तो आप इसे यूँ पढ़ सकते हैं: ``$y$ विकाला जा सकता है।'')
+
+फिक्स्ड-पॉइंट लेमा से एक ऐसा फॉर्मूला $!R_\Th{T}$ है कि
+\begin{equation}
+  \Th{Q} \Proves !R_\Th{T} \liff \lnot \ORProv[\Th{T}](\gn{!R_\Th{T}}).
+  \ollabel{RT}
+\end{equation}
+\olref[1in]{thm:first-incompleteness} के सबूत से फर्क यह है कि यहाँ हमारा दावा है: अगर $\Th{T}$ टकराव-मुक्त है, तो $\Th{T}$ से $!R_\Th{T}$ नहीं निकलता, और $\Th{T}$ से $\lnot !R_\Th{T}$ भी नहीं निकलता। (दूसरे शब्दों में, हमें यह मानने की ज़रूरत नहीं कि वह $\omega$-टकराव-मुक्त है।)
+
+पहले दिखाते हैं कि $\Th{T} \Proves/ !R_{\Th{T}}$। मान लीजिए कि $\Th{T}$ से $!R_{\Th{T}}$ निकलता है, यानी उसका एक !!{derivation} है; उसका ग्योडेल नंबर $n$ हो। तब $\Th{Q} \Proves \OPrf[\Th{T}](\num{n}, \gn{!R_{\Th{T}}})$, क्योंकि $\OPrf[\Th{T}]$ थ्योरी~$\Th{Q}$ में $\Prf[\Th{T}]$ को दर्शाता है। साथ ही, हर $k < n$ के लिए, $k$ वाक्य $\lnot !R_{\Th{T}}$ के किसी !![obl]{derivation} का ग्योडेल नंबर नहीं है, क्योंकि $\Th{T}$
+टकराव-मुक्त है। तो हर $k < n$ के लिए $\Th{Q} \Proves \lnot
+\ORefut[\Th{T}](\num{k}, \gn{!R_{\Th{T}}})$। \olref[req][min]{lem:less-nsucc} से $\Th{Q} \Proves \lforall[z][(z < \num{n} \lif \lnot \ORefut[\Th{T}](z,
+  \gn{!R_{\Th{T}}}))]$। इस तरह
+\[
+\Th{Q} \Proves \lexists[x][(\OPrf[\Th{T}](x,\gn{!R_{\Th{T}}}) \land \lforall[z][(z
+    < x \lif \lnot \ORefut[\Th{T}](z,\gn{!R_{\Th{T}}}))])],
+\]
+लेकिन यह तो $\ORProv[\Th{T}](\gn{!R_{\Th{T}}})$ ही है। \olref{RT} से $\Th{Q}
+\Proves \lnot !R_{\Th{T}}$। $\Th{T}$ थ्योरी $\Th{Q}$ का एक्सटेंशन है, इसलिए $\Th{T}
+\Proves \lnot !R_{\Th{T}}$ भी। हमने माना है कि $\Th{T} \Proves !R_{\Th{T}}$, तो $\Th{T}$ में टकराव होता, जबकि थ्योरम में हमने माना है कि उसमें टकराव नहीं है।
+
+अब दिखाते हैं कि $\Th{T} \Proves/ \lnot !R_{\Th{T}}$। यहाँ भी मान लीजिए कि निकलता है, और $n$ वाक्य~$\lnot !R_{\Th{T}}$ के किसी !![obl]{derivation} का ग्योडेल नंबर है। तब $\Refut[\Th{T}](n, \Gn{!R_{\Th{T}}})$ सही है, और $\ORefut[\Th{T}]$ रिलेशन $\Refut[\Th{T}]$ को $\Th{Q}$ में दर्शाता है, इसलिए $\Th{Q} \Proves
+\ORefut[\Th{T}](\num{n}, \gn{!R_{\Th{T}}})$। यहाँ भी हम दिखाएँगे कि तब $\Th{T}$ में टकराव होता, क्योंकि उससे~$!R_{\Th{T}}$ भी निकलता। क्योंकि
+\begin{align*}
+\Th{Q} & \Proves !R_{\Th{T}} \liff \lnot \ORProv[\Th{T}](\gn{!R_{\Th{T}}}), 
+\intertext{और $\Th{T}$ थ्योरी~$\Th{Q}$ का एक्सटेंशन है, इसलिए इतना दिखाना काफी है कि}
+\Th{Q} & \Proves \lnot \ORProv[\Th{T}](\gn{!R_{\Th{T}}}).
+\end{align*}
+वाक्य $\lnot
+\ORProv[\Th{T}](\gn{!R_{\Th{T}}})$, यानी
+\begin{align*}
+  \lnot & \lexists[x][(\OPrf[\Th{T}](x,\gn{!R_{\Th{T}}}) \land
+    \lforall[z][(z < x \lif \lnot \ORefut[\Th{T}](z,\gn{!R_{\Th{T}}}))])],
+  \intertext{लॉजिक के हिसाब से वही बात है जो यह है:}
+  & \lforall[x][(\OPrf[\Th{T}](x,\gn{!R_{\Th{T}}}) \lif
+    \lexists[z][(z < x \land \ORefut[\Th{T}](z,\gn{!R_{\Th{T}}}))])].
+\end{align*}
+हम आम भाषा में दलील देते हैं, जिसमें लॉजिक काम आता है और वे बातें जो हमें $\Th{Q}$ के बारे में पता हैं, यानी यह कि उससे क्या-क्या निकलता है। मान लीजिए $x$ कुछ भी है और $\OPrf[\Th{T}](x,
+\gn{!R_{\Th{T}}})$। हमें पहले से पता है कि $\Th{T} \Proves/ !R_{\Th{T}}$, और इसलिए हर $k$ के लिए $\Th{Q} \Proves \lnot \OPrf[\Th{T}](\num{k}, \gn{!R_{\Th{T}}})$। इस तरह हर $k$ के लिए $\eq/[x][\num{k}]$ निकलता है। खास तौर पर यह निकलता है: (a) $\eq/[x][\num{n}]$। इसी से $\lnot(\eq[x][\num{0}]
+\lor \eq[x][\num{1}] \lor \dots \lor \eq[x][\num{n-1}])$ भी निकलता है, और इसलिए \olref[req][min]{lem:less-nsucc} से (b) $\lnot(x < \num{n})$। \olref[req][min]{lem:trichotomy} से $\num{n} < x$। $\Th{Q} \Proves
+\ORefut[\Th{T}](\num{n}, \gn{!R_{\Th{T}}})$ है, इसलिए $\num{n} < x \land \ORefut[\Th{T}](\num{n},
+\gn{!R_{\Th{T}}})$ निकलता है, और उससे $\lexists[z][(z < x
+\land \ORefut[\Th{T}](z,\gn{!R_{\Th{T}}}))]$। $x$ कुछ भी हो सकता था, इसलिए हमें वही मिल जाता है जो चाहिए था:
+\[
+\lforall[x][(\OPrf[\Th{T}](x,\gn{!R_{\Th{T}}}) \lif
+  \lexists[z][(z < x \land \ORefut[\Th{T}](z,\gn{!R_{\Th{T}}}))])].
+\]
+\end{proof}
+
+\begin{prob}
+नेचुरल नंबरों के दो सेट $A$ और $B$ \emph{कंप्यूटेबल ढंग से अलग नहीं किए जा सकते}, अगर ऐसा कोई !!{decidable} सेट~$X$ न हो कि $A \subseteq X$ और $B \subseteq \Complement{X}$ ($\Complement{X}$ का मतलब~$X$ का कॉम्प्लिमेंट है, यानी $\Nat \setminus X$)। मान लीजिए $\Th{T}$ थ्योरी $\Th{Q}$ का एक टकराव-मुक्त, !!{axiomatizable} एक्सटेंशन है। मान लीजिए $A$ उन !![obl]{sentence}s के ग्योडेल नंबरों का सेट है
+जो~$\Th{T}$ में निकाले जा सकते हैं, और $B$ उन वाक्यों के ग्योडेल नंबरों का सेट है जो~$\Th{T}$ में झुठलाए जा सकते हैं। साबित कीजिए कि $A$ और~$B$ कंप्यूटेबल ढंग से अलग नहीं किए जा सकते।
+\end{prob}
+
+\end{document}

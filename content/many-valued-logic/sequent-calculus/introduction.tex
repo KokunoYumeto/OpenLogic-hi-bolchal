@@ -1,0 +1,68 @@
+% Part: many-valued-logic
+% Chapter: sequent-calculus
+% Section: introduction
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[hi-bolchal]{mvl}{seq}{int}
+
+\olsection{परिचय}
+
+क्लासिकल लॉजिक का सीक्वेंट कैलकुलस (sequent calculus) !![obl]{derivation}s का एक सीधा-सादा और फुर्तीला सिस्टम है। अगर कई
+वैल्युओं वाला कोई लॉजिक ऐसे मैट्रिक्स से बना है जिसमें वैल्युओं की गिनती फाइनाइट है, यानी $V$ फाइनाइट है, तो उसके लिए भी एक सीक्वेंट
+कैलकुलस बनाया जा सकता है। यह कैसे करें, इसका सुराग हमें क्लासिकल लॉजिक से ही मिलता है: देखिए कि वहाँ सीक्वेंट का मतलब
+क्या होता है, और नतीजा निकालने के नियमों की शक्ल क्या है।
+
+याद कीजिए कि सीक्वेंट
+\begin{align*}
+    !A_1, \dots, !A_n & \Sequent !B_1, \dots, !B_n
+\intertext{को इस !![obl]{formula} की तरह पढ़ा जा सकता है:}
+    (!A_1 \land \cdots \land !A_m) & \lif (!B_1 \lor \cdots \lor
+!B_n)
+\end{align*}
+दूसरे शब्दों में, !!^a{valuation}~$\pAssign{v}$ पर सीक्वेंट $\Gamma \Sequent \Delta$ तभी और सिर्फ तभी \emph{खरा उतरता
+है} जब या तो किसी $!A \in \Gamma$ के लिए $\pValue{v}(!A) = \False$ हो, या किसी $!A \in \Delta$ के लिए $\pValue{v}(!A) =
+\True$। इस मतलब के साथ शुरुआती सीक्वेंट (initial sequent) $!A \Sequent !A$ हमेशा खरे उतरते हैं, क्योंकि या तो $\pValue
+v(!A) = \True$ होता है या $\pValue(!A) = \False$।
+
+$\Log{LK}$ में कंडीशनल के नतीजा निकालने के नियम ये रहे। साथ वाले फॉर्मूले (side formulas) $\Gamma$, $\Delta$ हमने यहाँ
+नहीं लिखे हैं:
+
+\begin{defish}
+    \Axiom$ \fCenter !A$
+    \Axiom$ !B \fCenter $
+    \RightLabel{\LeftR{\lif}}
+    \BinaryInf$ !A \lif !B \fCenter $
+    \DisplayProof
+    \hfill
+    \Axiom$ !A \fCenter !B$
+    \RightLabel{\RightR{\lif}}
+    \UnaryInf$ \fCenter !A \lif !B $
+    \DisplayProof
+\end{defish}
+
+सीक्वेंट का जो मतलब हमने अभी बताया, वह यहाँ लगाएँ, तो नियम $\LeftR{\lif}$ यह कहता है: अगर $\pValue v(!A) = \True$ और
+$\pValue v(!B) = \False$, तो $\pValue v(!A \lif !B) = \False$। इसी तरह नियम $\RightR{\lif}$ कहता है: अगर $\pValue
+v(!A) = \False$ या $\pValue v(!B) = \True$, तो $\pValue v(!A \lif !B) = \True$। और असल में ये ``अगर--तो'' सिर्फ एक दिशा में नहीं, दोनों दिशाओं में सही हैं: ``अगर'' की जगह ``तभी और सिर्फ तभी जब'' भी कह सकते हैं। नियम $\LeftR{\land}$ और $\RightR{\lor}$ जिस शक्ल में आम तौर पर लिखे जाते हैं, उसमें उनसे निकलने वाले ``अगर--तो'' सिर्फ एक ही दिशा में सही होते हैं। लेकिन इन नियमों के दूसरे रूप भी हैं, जिनमें वे दोनों दिशाओं में सही हैं:
+
+\begin{defish}
+    \Axiom$!A, !B, \Gamma \fCenter \Delta$
+    \RightLabel{\LeftR{\land}}
+    \UnaryInf$!A \land !B, \Gamma \fCenter \Delta$
+    \DisplayProof
+    \hfill
+    \Axiom$ \Gamma \fCenter \Delta, !A, !B$
+    \RightLabel{\RightR{\lor}}
+    \UnaryInf$ \Gamma \fCenter \Delta, !A \lor !B$
+    \DisplayProof
+\end{defish}
+
+इसी सीधी-सी बात को $n$ वैल्युओं वाले लॉजिक पर लगाएँ, तो ऐसा सीक्वेंट कैलकुलस मिलता है जिसमें दो नहीं, $n$ जगहें हैं, हर
+वैल्यू के लिए एक। तीन वैल्युओं वाले लॉजिक में, जहाँ $V = \{\False, \Undef, \True\}$, सीक्वेंट $\Gamma \mid \Pi \mid
+\Delta$ की शक्ल का होता है। वह !!a{valuation}~$\pAssign v$ पर तभी और सिर्फ तभी खरा उतरता है जब इनमें से कम से कम एक बात
+सही हो: किसी $!A \in \Gamma$ के लिए $\pValue{v}(!A) = \False$, या किसी $!A \in \Delta$ के लिए $\pValue{v}(!A) = \True$,
+या किसी $!A \in \Pi$ के लिए $\pValue{v}(!A) = \Undef$। इसलिए शुरुआती सीक्वेंट $!A \mid !A \mid !A$ हमेशा खरे उतरते हैं।
+
+\end{document}

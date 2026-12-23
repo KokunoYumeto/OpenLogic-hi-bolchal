@@ -1,0 +1,310 @@
+% Part: first-order-logic
+% Chapter: sequent-calculus
+% Section: proving-things
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\iftag{FOL}
+      {\olfileid[hi-bolchal]{fol}{seq}{pro}}
+      {\olfileid[hi-bolchal]{pl}{seq}{pro}}
+
+\olsection{डेरिवेशन बनाकर देखते हैं}
+
+\begin{ex}
+सीक्वेंट $!A \land !B \Sequent !A$ का एक $\Log{LK}$-!!{derivation} दीजिए।
+
+शुरुआत हम यहाँ से करते हैं कि जो आखिरी सीक्वेंट हमें चाहिए, उसे !![obl]{derivation} में सबसे नीचे लिख दें।
+\begin{prooftree}
+\AxiomC{}
+\UnaryInf$!A\land !B \fCenter !A$
+\end{prooftree}
+अब हमें पता करना है कि किस नियम का नीचे वाला सीक्वेंट इस शक्ल का हो सकता है। वह कोई स्ट्रक्चरल नियम भी हो सकता है, लेकिन अच्छा यह
+रहता है कि पहले लॉजिक वाला कोई नियम ढूँढें। नीचे वाले सीक्वेंट में लॉजिक का एक ही ऑपरेटर आता है, $\land$। तो हमें $\land$ का कोई
+नियम चाहिए। और सिंबल $\land$ बाएँ हिस्से में आता है, इसलिए यह नियम \LeftR{\land} होगा।
+\begin{prooftree}
+\AxiomC{}
+\RightLabel{\LeftR{\land}}
+\UnaryInf$!A\land !B \fCenter !A$
+\end{prooftree}
+नियम \LeftR{\land} के ऊपर वाले सीक्वेंट के लिए दो रास्ते हैं: ऊपर $!A \Sequent !A$ हो सकता है, या $!B \Sequent !A$। ज़ाहिर है,
+$!A \Sequent !A$ एक शुरुआती सीक्वेंट है (और यह अच्छी बात है), जबकि $!B \Sequent !A$ के बारे में ऐसा नहीं कि वह हर हाल में
+निकाला जा सके। तो हम ऊपर वाला सीक्वेंट भर देते हैं:
+\begin{prooftree}
+\Axiom$!A \fCenter !A$
+\RightLabel{\LeftR{\land}}
+\UnaryInf$!A\land !B \fCenter !A$
+\end{prooftree}
+अब हमारे पास सीक्वेंट $!A \land !B \Sequent !A$ का एक सही $\Log{LK}$-!!{derivation} है।
+\end{ex}
+
+\begin{ex}
+सीक्वेंट $\lnot !A \lor !B \Sequent !A \lif !B$ का एक $\Log{LK}$-!!{derivation} दीजिए।
+
+शुरुआत यहाँ से कीजिए कि जो आखिरी सीक्वेंट चाहिए, उसे !![obl]{derivation} में सबसे नीचे लिख दें।
+\begin{prooftree}
+\AxiomC{}
+\UnaryInf$\lnot !A \lor !B \fCenter !A \lif !B$
+\end{prooftree}
+हमें लॉजिक वाला ऐसा नियम ढूँढना है जिससे यह आखिरी सीक्वेंट मिल सके। इसके लिए हम इसमें आए लॉजिक के ऑपरेटर देखते हैं: $\lnot$,
+$\lor$ और $\lif$। अभी हमें सिर्फ $\lor$ और $\lif$ से मतलब है, क्योंकि आखिरी सीक्वेंट के !![obl]{sentence}s के !!{main
+operator}s यही हैं। $\lnot$ किसी दूसरे ऑपरेटर के दायरे के अंदर है, इसलिए उसे हम बाद में देखेंगे। तो आखिरी कदम के लिए लॉजिक वाले
+नियमों में से हमारे सामने दो हैं: \LeftR{\lor} और \RightR{\lif}। सच तो यह है कि हम दोनों में से कोई भी चुन सकते हैं। लेकिन चलिए,
+\RightR{\lif} चुनते हैं (और कोई वजह न सही, इतना तो है ही कि इससे दो शाखाओं में बँटना कुछ देर के लिए टल जाता है)। नियम
+\RightR{\lif} की जो शक्ल है, उसके हिसाब से यह नीचे वाला सीक्वेंट तभी मिल सकता है जब वह ऐसा दिखे:
+\begin{prooftree}
+\AxiomC{}
+\UnaryInf$ !A, \lnot !A \lor !B \fCenter !B $
+\RightLabel{\RightR{\lif}} \UnaryInf$ \lnot !A \lor !B \fCenter !A \lif !B $
+\end{prooftree}
+
+अगर हम $\lnot !A \lor !B$ को बाएँ हिस्से के बाहरी सिरे पर ले आएँ, तो हम \LeftR{\lor} नियम लगा सकते हैं। नियम के साँचे के हिसाब से
+यहाँ ऊपर दो सीक्वेंट बनने चाहिए, इस तरह:
+\begin{prooftree}
+\AxiomC{}
+\UnaryInf$\lnot !A, !A \fCenter !B$
+\AxiomC{}
+\UnaryInf$!B, !A \fCenter !B$
+\RightLabel{\LeftR{\lor}}
+\BinaryInf$ \lnot !A \lor !B, !A \fCenter !B $
+\RightLabel{\RightR{\Exchange}}
+\UnaryInf$ !A, \lnot !A \lor !B \fCenter !B $
+\RightLabel{\RightR{\lif}}
+\UnaryInf$ \lnot !A \lor !B \fCenter !A \lif !B $
+\end{prooftree}
+याद रखिए कि हम चढ़ते-चढ़ते शुरुआती सीक्वेंटों तक पहुँचना चाहते हैं, और लगता है कि हम काफी पास आ गए हैं!{} दाईं शाखा शुरुआती
+सीक्वेंट से बस एक वीकनिंग और एक एक्सचेंज दूर है, और फिर उसका काम पूरा:
+\begin{prooftree}
+\AxiomC{}
+\UnaryInf$\lnot !A, !A \fCenter !B$
+\Axiom$!B \fCenter !B$
+\RightLabel{\LeftR{\Weakening}}
+\UnaryInf$!A, !B \fCenter !B$
+\RightLabel{\LeftR{\Exchange}}
+\UnaryInf$!B, !A \fCenter !B$
+\RightLabel{\LeftR{\lor}}
+\BinaryInf$\lnot !A \lor !B, !A \fCenter !B $
+\RightLabel{\RightR{\Exchange}}
+\UnaryInf$ !A, \lnot !A \lor !B \fCenter !B $
+\RightLabel{\RightR{\lif}}
+\UnaryInf$ \lnot !A \lor !B \fCenter !A \lif !B $
+\end{prooftree}
+
+अब बाईं शाखा को देखिए। वहाँ किसी भी !![obl]{sentence} में लॉजिक का एक ही ऑपरेटर है: सिंबल $\lnot$, जो बाएँ हिस्से के
+!![obl]{sentence}s में है। तो यहाँ \LeftR{\lnot} नियम ही लगा होगा।
+\begin{prooftree}
+\AxiomC{}
+\UnaryInf$ !A \fCenter !B, !A$
+\RightLabel{\LeftR{\lnot}}
+\UnaryInf$\lnot !A, !A \fCenter !B$
+\Axiom$!B \fCenter !B$
+\RightLabel{\LeftR{\Weakening}}
+\UnaryInf$!A, !B \fCenter !B$
+\RightLabel{\LeftR{\Exchange}}
+\UnaryInf$!B, !A \fCenter !B$
+\RightLabel{\LeftR{\lor}}
+\BinaryInf$\lnot !A \lor !B, !A \fCenter !B $
+\RightLabel{\RightR{\Exchange}}
+\UnaryInf$ !A, \lnot !A \lor !B \fCenter !B $
+\RightLabel{\RightR{\lif}}
+\UnaryInf$ \lnot !A \lor !B \fCenter !A \lif !B $
+\end{prooftree}
+जैसे हमने दाईं शाखा पूरी की थी, वैसे ही इस बाईं शाखा को पूरा करने से भी हम बस एक वीकनिंग और एक एक्सचेंज दूर हैं।
+\begin{prooftree}
+\Axiom$!A \fCenter !A$
+\RightLabel{\RightR{\Weakening}}
+\UnaryInf$ !A \fCenter !A, !B$
+\RightLabel{\RightR{\Exchange}}
+\UnaryInf$ !A \fCenter !B, !A$
+\RightLabel{\LeftR{\lnot}}
+\UnaryInf$\lnot !A, !A \fCenter !B$
+\Axiom$!B \fCenter !B$
+\RightLabel{\LeftR{\Weakening}}
+\UnaryInf$!A, !B \fCenter !B$
+\RightLabel{\LeftR{\Exchange}}
+\UnaryInf$!B, !A \fCenter !B$
+\RightLabel{\LeftR{\lor}}
+\BinaryInf$\lnot !A \lor !B, !A \fCenter !B $
+\RightLabel{\RightR{\Exchange}}
+\UnaryInf$ !A, \lnot !A \lor !B \fCenter !B $
+\RightLabel{\RightR{\lif}}
+\UnaryInf$ \lnot !A \lor !B \fCenter !A \lif !B $
+\end{prooftree}
+\end{ex}
+
+\begin{ex}
+सीक्वेंट $\lnot !A \lor \lnot !B \Sequent \lnot (!A \land !B)$ का एक $\Log{LK}$-!!{derivation} दीजिए।
+
+ऊपर वाले तरीकों से ही चलते हैं: शुरू में जो आखिरी सीक्वेंट चाहिए, उसे सबसे नीचे लिख देते हैं।
+\begin{prooftree}
+\AxiomC{}
+\UnaryInf$ \lnot !A \lor \lnot !B \fCenter \lnot (!A \land !B) $
+\end{prooftree}
+आखिरी सीक्वेंट के !![obl]{sentence}s के जिन मुख्य ऑपरेटरों पर हम काम कर सकते हैं, वे $\lor$ और $\lnot$ हैं। यहाँ \LeftR{\lor}
+लगाएँ या \RightR{\lnot}, दोनों से काम चलेगा। लेकिन हम \RightR{\lnot} नियम से शुरू करते हैं, क्योंकि उससे दो शाखाओं में बँटना
+थोड़ी देर टल जाता है:
+\begin{prooftree}
+\AxiomC{}
+\UnaryInf$!A \land !B, \lnot !A \lor \lnot !B \fCenter $
+\RightLabel{\RightR{\lnot}}
+\UnaryInf$\lnot !A \lor \lnot !B \fCenter \lnot (!A \land !B)$
+\end{prooftree}
+अब हमें चुनना है कि \LeftR{\land} नियम देखें या \LeftR{\lor}। चलिए, देखते हैं कि \LeftR{\land} नियम लगाने पर क्या होता है। यहाँ
+भी चुनना है: शुरुआत सीक्वेंट $!A, \lnot !A \lor !B \Sequent \quad$ से करें, या सीक्वेंट $!B, \lnot !A \lor !B \Sequent
+\quad$ से। !!{derivation} में $!A$ और $!B$ की जगह एक-सी है, इसलिए पहले वाला ही ले लेते हैं:
+\begin{prooftree}
+\AxiomC{}
+\UnaryInf$!A, \lnot !A \lor \lnot !B \fCenter $
+\RightLabel{\LeftR{\land}}
+\UnaryInf$!A \land !B, \lnot !A \lor \lnot !B \fCenter $
+\RightLabel{\RightR{\lnot}}
+\UnaryInf$\lnot !A \lor \lnot !B \fCenter \lnot (!A \land !B)$
+\end{prooftree}
+!!{derivation} को आगे भरते हैं, तो पता चलता है कि हम एक मुश्किल में फँस गए:
+\begin{prooftree}
+\Axiom$!A \fCenter !A$
+\RightLabel{\LeftR{\lnot}}
+\UnaryInf$ \lnot !A, !A \fCenter$
+\AxiomC{}
+\RightLabel{?}
+\UnaryInf$!A \fCenter !B$
+\RightLabel{\LeftR{\lnot}}
+\UnaryInf$ \lnot !B, !A \fCenter$
+\RightLabel{\LeftR{\lor}}
+\BinaryInf$\lnot !A \lor \lnot !B, !A \fCenter $
+\RightLabel{\LeftR{\Exchange}}
+\UnaryInf$!A, \lnot !A \lor \lnot !B \fCenter $
+\RightLabel{\LeftR{\land}}
+\UnaryInf$!A \land !B, \lnot !A \lor \lnot !B \fCenter $
+\RightLabel{\RightR{\lnot}}
+\UnaryInf$\lnot !A \lor \lnot !B \fCenter \lnot (!A \land !B)$
+\end{prooftree}
+दाईं शाखा के सबसे ऊपर जो है, उसे और छोटा नहीं किया जा सकता, और स्ट्रक्चरल नियमों से उसे शुरुआती सीक्वेंट तक भी नहीं पहुँचाया जा
+सकता। तो यह रास्ता सही नहीं है। यानी साफ है कि ऊपर \LeftR{\land} नियम लगाना गलती थी। हम वहीं लौटते हैं जहाँ उससे पहले थे, और
+इस बार \LeftR{\lor} नियम लगाते हैं। तब हमें यह मिलता है:
+\begin{prooftree}
+\AxiomC{}
+\UnaryInf$\lnot !A, !A \land !B \fCenter $
+
+\AxiomC{}
+\UnaryInf$\lnot !B, !A \land !B \fCenter $
+
+\RightLabel{\LeftR{\lor}}
+\BinaryInf$\lnot !A \lor \lnot !B, !A \land !B \fCenter $
+\RightLabel{\LeftR{\Exchange}}
+\UnaryInf$!A \land !B, \lnot !A \lor \lnot !B \fCenter $
+\RightLabel{\RightR{\lnot}}
+\UnaryInf$\lnot !A \lor \lnot !B \fCenter \lnot (!A \land !B)$
+\end{prooftree}
+हर शाखा को वैसे ही पूरा करें जैसे पहले किया था, तो हमें मिलता है:
+\begin{prooftree}
+\Axiom$ !A \fCenter!A$
+\RightLabel{\LeftR{\land}}
+\UnaryInf$!A \land !B \fCenter !A$
+\RightLabel{\LeftR{\lnot}}
+\UnaryInf$\lnot !A, !A \land !B \fCenter $
+
+\Axiom$ !B \fCenter !B$
+\RightLabel{\LeftR{\land}}
+\UnaryInf$!A \land !B \fCenter !B$
+\RightLabel{\LeftR{\lnot}}
+\UnaryInf$\lnot !B, !A \land !B \fCenter $
+
+\RightLabel{\LeftR{\lor}}
+\BinaryInf$\lnot !A \lor \lnot !B, !A \land !B \fCenter $
+\RightLabel{\LeftR{\Exchange}}
+\UnaryInf$!A \land !B, \lnot !A \lor \lnot !B \fCenter $
+\RightLabel{\RightR{\lnot}}
+\UnaryInf$\lnot !A \lor \lnot !B \fCenter \lnot (!A \land !B)$
+\end{prooftree}
+(इन कदमों में हम $\land$ के नियम $\lnot$ के नियमों से नीचे भी लगा सकते थे, और तब भी !!{derivation} सही ही बनता।)
+\end{ex}
+
+\begin{ex}
+कॉन्ट्रैक्शन का नियम अब तक हमारे काम नहीं आया, लेकिन कभी-कभी उसके बिना बात नहीं बनती। यह रहा ऐसा एक उदाहरण। मान लीजिए हम $\quad
+\Sequent !A \lor \lnot !A$ को निकालना चाहते हैं। $\RightR{\lor}$ को उल्टी तरफ से लगाएँ, तो इन दो में से कोई एक !!{derivation}
+मिलेगा:
+\begin{prooftree}
+\AxiomC{}
+\UnaryInf$ \fCenter !A$
+\RightLabel{\RightR{\lor}}
+\UnaryInf$ \fCenter !A \lor \lnot !A$
+\DisplayProof\qquad\bottomAlignProof
+\AxiomC{}
+\UnaryInf$!A \fCenter $
+\RightLabel{\RightR{\lnot}}
+\UnaryInf$ \fCenter \lnot !A$
+\RightLabel{\RightR{\lor}}
+\UnaryInf$ \fCenter !A \lor \lnot !A$
+\end{prooftree}
+ज़ाहिर है, इनमें से कोई भी शुरुआती सीक्वेंट पर खत्म नहीं होता। तरकीब यह है: ध्यान दीजिए कि कॉन्ट्रैक्शन का नियम हमें एक ही
+!![obl]{sentence} की दो कॉपियों को मिलाकर एक करने देता है। तो जब हम डेरिवेशन ढूँढ रहे हों, यानी नीचे से ऊपर जा रहे हों, तब आधार
+में हम $!A \lor \lnot !A$ की एक कॉपी बचाकर रख सकते हैं, जैसे यूँ:
+\begin{prooftree}
+\AxiomC{}
+\UnaryInf$ \fCenter !A \lor \lnot !A, !A$
+\RightLabel{\RightR{\lor}}
+\UnaryInf$ \fCenter !A \lor \lnot !A, !A \lor \lnot !A$
+\RightLabel{\RightR{\Contraction}}
+\UnaryInf$ \fCenter !A \lor \lnot !A$
+\end{prooftree}
+अब हम $\RightR{\lor}$ को दूसरी बार लगा सकते हैं और~$\lnot !A$ भी पा सकते हैं, जिससे !!{derivation} पूरा हो जाता है।
+\begin{prooftree}
+\Axiom$!A \fCenter !A$
+\RightLabel{\RightR{\lnot}}
+\UnaryInf$\fCenter !A, \lnot !A$
+\RightLabel{\RightR{\lor}}
+\UnaryInf$\fCenter !A, !A \lor \lnot !A$
+\RightLabel{\RightR{\Exchange}}
+\UnaryInf$ \fCenter !A \lor \lnot !A, !A$
+\RightLabel{\RightR{\lor}}
+\UnaryInf$ \fCenter !A \lor \lnot !A, !A \lor \lnot !A$
+\RightLabel{\RightR{\Contraction}}
+\UnaryInf$ \fCenter !A \lor \lnot !A$
+\end{prooftree}
+\end{ex}
+
+\begin{prob}
+इन सीक्वेंटों के !!{derivation}s दीजिए:
+\begin{enumerate}
+\item $!A \land (!B \land !C) \Sequent (!A \land !B) \land !C$।
+\item $!A \lor (!B \lor !C) \Sequent (!A \lor !B) \lor !C$।
+\item $!A \lif (!B \lif !C) \Sequent !B \lif (!A \lif !C)$।
+\item $!A \Sequent \lnot\lnot !A$।
+\end{enumerate}
+\end{prob}
+
+\begin{prob}
+इन सीक्वेंटों के !!{derivation}s दीजिए:
+\begin{enumerate}
+\item $(!A \lor !B) \lif !C \Sequent !A \lif !C$।
+\item $(!A \lif !C) \land (!B \lif !C) \Sequent (!A \lor !B) \lif !C$।
+\item $\Sequent \lnot(!A \land \lnot !A)$।
+\item $!B \lif !A \Sequent \lnot !A \lif \lnot !B$।
+\item $\Sequent (!A \lif \lnot !A) \lif \lnot !A$।
+\item $\Sequent \lnot(!A \lif !B) \lif \lnot !B$।
+\item $!A \lif !C \Sequent \lnot (!A \land \lnot !C)$।
+\item $!A \land \lnot !C \Sequent \lnot (!A \lif !C)$।
+\item $!A \lor !B, \lnot !B \Sequent !A$।
+\item $\lnot !A \lor \lnot !B \Sequent \lnot(!A \land !B)$।
+\item $\Sequent (\lnot !A \land \lnot !B) \lif\lnot(!A \lor !B)$।
+\item $\Sequent \lnot(!A \lor !B) \lif (\lnot !A \land \lnot !B)$।
+\end{enumerate}
+\end{prob}
+
+\begin{prob}
+इन सीक्वेंटों के !!{derivation}s दीजिए:
+\begin{enumerate}
+\item $\lnot(!A \lif !B) \Sequent !A$।
+\item $\lnot(!A \land !B) \Sequent \lnot !A \lor \lnot !B$।
+\item $!A \lif !B \Sequent \lnot !A \lor !B$।
+\item $\Sequent \lnot \lnot !A \lif !A$।
+\item $!A \lif !B, \lnot !A \lif !B \Sequent !B$।
+\item $(!A \land !B) \lif !C \Sequent (!A \lif !C) \lor (!B \lif !C)$।
+\item $(!A \lif !B) \lif !A \Sequent !A$।
+\item $\Sequent (!A \lif !B) \lor (!B \lif !C)$।
+\end{enumerate}
+(इन सबमें $\RightR{\Contraction}$~नियम की ज़रूरत पड़ती है।)
+\end{prob}
+\end{document}

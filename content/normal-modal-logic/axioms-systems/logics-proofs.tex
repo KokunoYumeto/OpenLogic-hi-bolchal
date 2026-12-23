@@ -1,0 +1,74 @@
+% Part: normal-modal-logic
+% Chapter: axioms-systems
+% Section: logics-proofs
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[hi-bolchal]{nml}{prf}{prf}
+
+\olsection{डेरिवेशन और मोडल सिस्टम}
+
+पहले हम तय करते हैं कि नॉर्मल मोडल लॉजिकों के लिए !!{derivation} क्या है। मोटे तौर पर, !!{derivation} !![obl]{formula}s
+का एक सीक्वेंस है, जिसका हर सदस्य या तो कुछ तय \emph{एक्सियमों} में से किसी एक (का बदलने से बना नमूना) हो, या अपने से पहले
+के सदस्यों से नतीजा निकालने के गिने-चुने नियमों में से किसी एक के ज़रिए मिलता हो। नॉर्मल मोडल लॉजिकों के लिए टॉटोलॉजियों के सारे
+नमूने एक्सियम गिने जाते हैं, और साथ में\iftag{prvDiamond}{ \Ax{K} और~\Dual{}}{~\Ax{K}} के सारे नमूने भी। इससे मोडल
+सिस्टम~$\Log{K}$ मिलता है, यानी सबसे छोटा नॉर्मल मोडल लॉजिक। दूसरे सिस्टम पाने के लिए हम इसमें और एक्सियम भी जोड़ सकते हैं।
+लेकिन नियम हमेशा यही दो रहते हैं: मोडस पोनेंस~\MP{} और लाज़मी बनाने का नियम~\Nec।
+
+\begin{defn}
+  मान लीजिए $\Log{K} !A_1 \dots !A_n$ एक मोडल सिस्टम है और $!B$ एक !!{formula}। हम कहते हैं कि $!B$ सिस्टम
+  $\Log{K} !A_1 \dots !A_n$ में \emph{!!{derivable}} है, और $\Log{K} !A_1 \dots !A_n \Proves !B$ लिखते हैं, तभी और
+  सिर्फ तभी जब ऐसे !!{formula}s $!C_1$, \dots, $!C_k$ हों जिनमें $!C_k = !B$ है, और हर $!C_i$ या तो टॉटोलॉजी का
+  नमूना है, या $\Ax{K}$,\iftag{prvDiamond}{ $\Dual$,}{} $!A_1$, \dots, $!A_n$ में से किसी एक का नमूना, या
+  नियम \MP{} या~\Nec{} के ज़रिए अपने से पहले के !![obl]{formula}s से मिलता है।
+\end{defn}
+
+नीचे की प्रपोज़िशन की मदद से हम $!B \in \Sigma$ इस तरह दिखा सकते हैं कि~$!B$ का एक $\Sigma$-!!{derivation} सामने रख
+दें।
+
+\begin{prop}
+  $\Log{K} !A_1 \dots !A_n = \Setabs{!B}{\Log{K} !A_1 \dots !A_n \Proves !B}$।
+\end{prop}
+
+\begin{proof}
+  !![obl]{derivation}s की लंबाई पर इंडक्शन से हम दिखाते हैं कि
+  $\Setabs{!B}{\Log{K} !A_1 \dots !A_n \Proves !B} \subseteq
+  \Log{K} !A_1 \dots !A_n$।
+
+  अगर~$!B$ के !![obl]{derivation} की लंबाई~$1$ है, तो उसमें एक ही !!{formula} है। वह !!{formula} \MP{} या \Nec{}
+  के ज़रिए पहले के फॉर्मूलों से तो मिल नहीं सकता। इसलिए वह टॉटोलॉजी का नमूना होगा, या \Ax{K} का नमूना,\iftag{prvDiamond}{
+  या $\Dual$ का,}{} या $!A_1$, \dots,~$!A_n$ में से किसी एक का नमूना। लेकिन ये सब $\Log{K}!A_1\dots!A_n$ में भी हैं,
+  इसलिए $!B \in \Log{K}!A_1 \dots !A_n$।
+
+  अगर $!B$ के !![obl]{derivation} की लंबाई~$> 1$ है, तो इनके अलावा यह भी हो सकता है कि $!B$ \MP{} या \Nec{} के ज़रिए
+  ऐसे !![obl]{formula}s से मिला हो जो !![obl]{derivation} की आखिरी लाइन से पहले आते हैं। अगर $!B$ (\MP{} के ज़रिए)
+  $!C$ और $!C \lif !B$ से मिलता है, तो इंडक्शन के असंपशन से $!C$ और $!C \lif !B \in \Log{K}!A_1 \dots !A_n$। लेकिन
+  हर मोडल लॉजिक मोडस पोनेंस के तहत बंद है, इसलिए $!B \in \Log{K}!A_1 \dots !A_n$। अगर $!B \equiv \Box !C$ फॉर्मूले
+  $!C$ से \Nec{} के ज़रिए मिलता है, तो इंडक्शन के असंपशन से $!C \in \Log{K}!A_1 \dots !A_n$। लेकिन हर नॉर्मल मोडल
+  लॉजिक $\Nec$ के तहत बंद है, इसलिए $!B \in \Log{K}!A_1\dots!A_n$।
+
+  उल्टी तरफ से सबसेट होना ऐसे मिलता है: हम दिखाते हैं कि $\Sigma = \Setabs{!B}{\Log{K} !A_1 \dots !A_n \Proves !B }$
+  एक नॉर्मल मोडल लॉजिक है जिसमें $!A_1$, \dots, $!A_n$ के सारे नमूने हैं। और $\Log{K} !A_1 \dots !A_n$ तो अपनी
+  परिभाषा से ही ऐसा सबसे छोटा लॉजिक है।
+  \begin{enumerate}
+    \item हर टॉटोलॉजी~$!B$ टॉटोलॉजी का नमूना भी है, इसलिए $\Log{K}!A_1\dots!A_n \Proves !B$, और इस तरह $\Sigma$ में
+      सारी टॉटोलॉजियाँ हैं।
+    \item अगर $\Log{K}!A_1\dots!A_n \Proves !C$ और $\Log{K}!A_1\dots!A_n \Proves !C \lif !B$, तो
+      $\Log{K}!A_1\dots!A_n \Proves !B$: $!C$ के !![obl]{derivation} और $!C \lif !B$ के !![obl]{derivation} को
+      मिलाइए, और नीचे लाइन~$!B$ जोड़ दीजिए। यह आखिरी लाइन \MP{} से जायज़ है। इसलिए $\Sigma$ मोडस पोनेंस के तहत बंद है।
+    \item अगर $!B$ का कोई !!{derivation} है, तो~$!B$ के बदलने से बने हर नमूने का भी !!{derivation} है: वही बदलाव
+      !![obl]{derivation} के हर !![obl]{formula} में कर दीजिए। (सवाल: !![obl]{derivation}s की लंबाई पर इंडक्शन से
+      साबित कीजिए कि इससे जो मिलता है, वह भी सही !!{derivation} है।) इसलिए $\Sigma$ में अपने हर !![obl]{formula} के बदलने से बने सारे नमूने
+      भी हैं (uniform substitution)।
+      (अब हम देख चुके हैं कि $\Sigma$ मोडल लॉजिक होने की सारी शर्तें पूरी करता है।)
+    \item $\Log{K}!A_1\dots!A_n \Proves \Ax{K}$ है, इसलिए $K \in \Sigma$।
+    \tagitem{prvDiamond}{$\Log{K}!A_1\dots!A_n \Proves \Dual$ है, इसलिए
+      $\Dual \in \Sigma$।}{}
+    \item अगर $\Log{K}!A_1\dots!A_n \Proves !C$, तो आगे जोड़ी गई लाइन~$\Box !C$ नियम~\Nec{} से जायज़ है। इसलिए
+      $\Sigma$ नियम~\Nec{} के तहत बंद है। इस तरह $\Sigma$ नॉर्मल है।
+  \end{enumerate}
+\end{proof}
+
+\end{document}

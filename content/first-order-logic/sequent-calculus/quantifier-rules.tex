@@ -1,0 +1,90 @@
+% Part: first-order-logic
+% Chapter: sequent-calculus
+% Section: quantifier-rules
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[hi-bolchal]{fol}{seq}{qrl}
+
+\olsection{क्वांटिफायरों के नियम}
+
+\subsection{$\lforall$ के नियम}
+
+\begin{defish}
+\Axiom$ !A(t), \Gamma \fCenter \Delta$
+\RightLabel{\LeftR{\lforall}}
+\UnaryInf$ \lforall[x][!A(x)],\Gamma \fCenter \Delta$
+\DisplayProof
+\hfill
+\Axiom$ \Gamma \fCenter \Delta, !A(a) $
+\RightLabel{\RightR{\lforall}}
+\UnaryInf$ \Gamma \fCenter \Delta, \lforall[x][!A(x)]$
+\DisplayProof
+\end{defish}
+
+\LeftR{\lforall} में $t$ एक बंद टर्म है (यानी ऐसा टर्म जिसमें कोई वेरिएबल न हो)। \RightR{\lforall} में $a$~एक !!{constant} है,
+और उसे \RightR{\lforall} नियम के नीचे वाले सीक्वेंट में कहीं भी नहीं आना चाहिए। $a$ को हम \RightR{\forall} नियम का
+\emph{आइगनवेरिएबल} (eigenvariable) कहते हैं।\footnote{ऊपर के नियम में $a$ असल में !!{constant} है, फिर भी हम उसे
+``आइगनवेरिएबल'' कहते हैं। इसकी वजह इतिहास में है।}
+
+\subsection{$\lexists$ के नियम}
+
+\begin{defish}
+\Axiom$ !A(a), \Gamma \fCenter \Delta $
+\RightLabel{\LeftR{\lexists}}
+\UnaryInf$ \lexists[x][!A(x)], \Gamma \fCenter \Delta$
+\DisplayProof
+\hfill
+\Axiom$ \Gamma \fCenter \Delta, !A(t) $
+\RightLabel{\RightR{\lexists}}
+\UnaryInf$ \Gamma \fCenter \Delta, \lexists[x][!A(x)]$
+\DisplayProof
+\end{defish}
+
+यहाँ भी $t$~एक बंद टर्म है, और $a$~एक ऐसा !!{constant} है जो \LeftR{\lexists} नियम के नीचे वाले सीक्वेंट में नहीं आता। $a$ को
+हम \LeftR{\lexists} नियम का \emph{आइगनवेरिएबल} कहते हैं।
+
+यह शर्त कि आइगनवेरिएबल \RightR{\lforall} या \LeftR{\lexists} नियम के नीचे वाले सीक्वेंट में न आए, \emph{आइगनवेरिएबल की शर्त}
+(eigenvariable condition) कहलाती है।
+
+\begin{explain}
+याद कीजिए कि हमारे यहाँ रिवाज यह है: जब $!A$ ऐसा !!{formula} हो जिसमें !!{variable}~$x$ खुला है, तो यह दिखाने के लिए हम
+उसे~$!A(x)$ लिखते हैं। तब उसी जगह $!A(t)$ असल में~$\Subst{!A}{t}{x}$ का छोटा रूप है। इसलिए \RightR{\lexists} नियम को हम यूँ भी लिख
+सकते थे:
+\begin{prooftree}
+  \Axiom$\Gamma \fCenter \Delta, \Subst{!A}{t}{x}$
+  \RightLabel{\RightR{\lexists}}
+  \UnaryInf$\Gamma \fCenter \Delta, \lexists[x][!A]$
+\end{prooftree}
+ध्यान दीजिए कि हो सकता है $t$ पहले से ही~$!A$ में आता हो। जैसे, हो सकता है कि $!A$ फॉर्मूला~$\Atom{\Obj P}{t,x}$ हो। इसलिए
+$\Gamma \Sequent \Delta, \Atom{\Obj P}{t,t}$ से $\Gamma \Sequent \Delta, \lexists[x][\Atom{\Obj P}{t,x}]$
+निकालना~\RightR{\lexists} को सही ढंग से लगाना है। आधार में $t$~जहाँ-जहाँ आता है, उनमें से एक या ज़्यादा जगहों पर आप बँधा
+!!{variable}~$x$ ``रख'' सकते हैं, और ज़रूरी नहीं कि सब जगहों पर रखें। लेकिन \RightR{\lforall} और~\LeftR{\lexists} में
+आइगनवेरिएबल की शर्त यह कहती है कि !!{constant}~$a$ फॉर्मूले~$!A$ में न आए। इसलिए आप $\Gamma \Sequent \Delta, \Atom{\Obj
+P}{a,a}$ से $\Gamma \Sequent \Delta, \lforall[x][\Atom{\Obj P}{a,x}]$ को~$\RightR{\lforall}$ से सही-सही नहीं निकाल सकते।
+\end{explain}
+
+\begin{explain}
+\RightR{\lexists} और \LeftR{\lforall} में टर्म~$t$ पर कोई पाबंदी नहीं है। लेकिन \LeftR{\lexists} और \RightR{\lforall} नियमों
+में आइगनवेरिएबल की शर्त यह कहती है कि ऊपर वाले सीक्वेंट में !!{constant}~$a$ फॉर्मूले~$!A(a)$ के सिवा कहीं और न आए। यह शर्त इसलिए ज़रूरी
+है कि सिस्टम भरोसेमंद रहे, यानी उससे सिर्फ वैलिड सीक्वेंट निकलें। यह शर्त न हो, तो इसकी भी छूट मिल जाएगी:
+\begin{prooftree}
+  \Axiom$!A(a) \fCenter !A(a)$
+  \RightLabel{*\LeftR{\lexists}}
+  \UnaryInf$\lexists[x][!A(x)] \fCenter !A(a)$
+  \RightLabel{\RightR{\lforall}}
+  \UnaryInf$\lexists[x][!A(x)] \fCenter \lforall[x][!A(x)]$
+  \DisplayProof\bottomAlignProof
+  \qquad
+  \Axiom$!A(a) \fCenter !A(a)$
+  \RightLabel{*\RightR{\lforall}}
+  \UnaryInf$!A(a) \fCenter \lforall[x][!A(x)]$
+  \RightLabel{\LeftR{\lexists}}
+  \UnaryInf$\lexists[x][!A(x)] \fCenter \lforall[x][!A(x)]$
+\end{prooftree}
+जबकि $\lexists[x][!A(x)] \Sequent \lforall[x][!A(x)]$ वैलिड नहीं है।
+\end{explain}
+
+\end{document}

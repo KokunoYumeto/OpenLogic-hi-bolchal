@@ -1,0 +1,58 @@
+% Part: model-theory
+% Chapter: basics
+% Section: reducts-and-expansions
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[hi-bolchal]{mod}{bas}{red}
+\section{रिडक्ट और एक्सपैंशन}
+
+अक्सर ऐसी भाषाओं की तुलना करना काम आता है, या ज़रूरी होता है, जिनमें कुछ सिंबल साझा हों, और उन भाषाओं के !![obl]{structure}s की भी।
+सबसे ज़्यादा तो यही होता है कि !![obl]{language}~$\Lang{L}$ के सारे सिंबल !![obl]{language}~$\Lang{L'}$ में भी हों, यानी $\Lang{L}
+\subseteq \Lang{L'}$ हो। तब किसी भी $\Lang{L}$-!![obl]{structure}~$\Struct{M}$ को बढ़ाकर हमेशा एक $\Lang{L'}$-!!{structure}
+बनाया जा सकता है: जो सिंबल नए हैं उन्हें भी मतलब दे दीजिए, और साझा सिंबलों के मतलब वही रहने दीजिए। दूसरी तरफ, किसी
+$\Lang{L'}$-स्ट्रक्चर~$\Struct{M'}$ से हमें $\Lang{L}$-स्ट्रक्चर मिल सकता है, और उसके लिए बस इतना करना है कि जो
+सिंबल~$\Lang{L}$ में नहीं आते, उनके मतलब ``भूल जाएँ''।
+
+\begin{defn}
+\ollabel{defn:reduct}
+मान लीजिए $\Lang L \subseteq \Lang L'$ है, $\Struct M$ एक $\Lang L$-!!{structure} है और $\Struct M'$ एक $\Lang
+L'$-!!{structure}। तब $\Struct M$ भाषा $\Lang L$ के लिए $\Struct M'$ का \emph{रिडक्ट} (reduct) है, और $\Struct M'$ भाषा
+$\Lang L'$ के लिए $\Struct M$ का एक \emph{एक्सपैंशन}, तभी और सिर्फ तभी जब ये बातें सही हों:
+\begin{enumerate}
+\item $\Domain{M} = \Domain{M'}$
+\item हर !![obl]{constant}~$c \in \Lang L$ के लिए $\Assign{c}{M} =
+  \Assign{c}{M'}$।
+\item हर !![obl]{function}~$f \in \Lang L$ के लिए $\Assign{f}{M} =
+  \Assign{f}{M'}$।
+\item हर !![obl]{predicate}~$P \in \Lang L$ के लिए $\Assign{P}{M} =
+  \Assign{P}{M'}$।
+\end{enumerate}
+\end{defn}
+
+\begin{prop}
+\ollabel{prop:reduct}
+अगर $\Lang{L}$-!!{structure}~$\Struct{M}$ किसी $\Lang{L'}$-!![obl]{structure}~$\Struct{M'}$ का रिडक्ट है, तो हर
+$\Lang{L}$-!![obl]{sentence}~$!A$ के लिए
+\[
+\Sat{M}{!A} \text{ तभी और सिर्फ तभी जब } \Sat{M'}{!A}.
+\]
+\end{prop}
+
+\begin{proof}
+  इसका सबूत आप खुद दीजिए।
+\end{proof}
+
+\begin{prob}
+\olref[mod][bas][red]{prop:reduct} साबित कीजिए।
+\end{prob}
+
+\begin{defn}
+मान लीजिए $\Struct{M}$ एक $\Lang{L}$-स्ट्रक्चर है, और $\Lang{L}$ में $n$ जगहों वाला बस एक !!{predicate}~$P$ जोड़ने से भाषा
+$\Lang{L'} = \Lang{L} \cup \{P\}$ बनी है। अगर $R \subseteq \Domain{M}^n$ एक $n$ जगहों वाला रिलेशन है, तो~$\Struct{M}$ के
+उस एक्सपैंशन~$\Struct{M'}$ को, जिसमें $\Assign{P}{M'} = R$ है, हम $\Expan{M}{R}$ लिखते हैं।
+\end{defn}
+
+\end{document}

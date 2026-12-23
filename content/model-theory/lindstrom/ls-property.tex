@@ -1,0 +1,95 @@
+% Part: model-theory
+% Chapter: lindstrom
+% Section: ls-property
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[hi-bolchal]{mod}{lin}{lsp}
+
+\olsection{कॉम्पैक्टनेस और लोवेनहाइम--स्कोलेम वाले गुण}
+
+अब हम कॉम्पैक्टनेस और लोवेनहाइम--स्कोलेम को एब्स्ट्रैक्ट लॉजिकों तक फैलाते हैं, उसी तरह जैसे सबसे पहले सूझता है।
+
+\begin{defn}
+एब्स्ट्रैक्ट लॉजिक $\tuple{L, \models_L}$ में \emph{कॉम्पैक्टनेस वाला गुण} (Compactness Property) है, अगर
+$L(\Lang{L})$ के !![obl]{sentence}s के हर सेट $\Gamma$ के लिए यह सही हो: जब भी हर फाइनाइट $\Gamma_0 \subseteq \Gamma$
+खरा उतर सकता हो, तब $\Gamma$ भी खरा उतर सकता हो।
+\end{defn}
+
+\begin{defn}
+$\tuple{L, \models_L}$ में \emph{नीचे जाने वाला लोवेनहाइम--स्कोलेम गुण} (Downward L\"owenheim--Skolem property) है, अगर
+जो भी $\Gamma$ खरा उतर सकता हो, उसका एक !!{enumerable} मॉडल हो।
+\end{defn}
+
+
+\olref[bas][pis]{defn:partialisom} वाली पार्शियल आइसोमॉर्फिज़्म की बात पूरी तरह ``अल्जेब्रा वाली'' है (यानी उसे बताने में भाषा के
+!![obl]{sentence}s का कोई ज़िक्र नहीं आता, सिर्फ उन कॉन्स्टेंटों का जो !![obl]{structure}s की !![obl]{language}~$\Lang{L}$
+में हैं), और इसलिए वह एब्स्ट्रैक्ट लॉजिकों पर भी लागू होती है। फर्स्ट-ऑर्डर लॉजिक के लिए \olref[bas][pis]{thm:p-isom2} से हमें पता
+है कि अगर दो !!{structure}s पार्शियली आइसोमॉर्फिक हैं, तो उनमें हूबहू वही वाक्य सच हैं। वह सबूत एब्स्ट्रैक्ट लॉजिकों पर ज्यों का त्यों नहीं
+चलता, क्योंकि कोई भी $!E \in L(\Lang{L})$ ले लें, तो उसके लिए !![obl]{formula}s पर इंडक्शन शायद हो ही न सके। फिर भी थ्योरम सच है,
+बशर्ते लोवेनहाइम--स्कोलेम गुण हो।
+
+\begin{thm}
+\ollabel{thm:abstract-p-isom}
+मान लीजिए $\tuple{L, \models_L}$ ऐसा नॉर्मल लॉजिक है जिसमें लोवेनहाइम--स्कोलेम गुण है। तब जो भी दो !!{structure}s पार्शियली
+आइसोमॉर्फिक हों, वे $\tuple{L, \models_L}$ में हूबहू वही वाक्य सच करते हैं।
+\end{thm}
+
+\begin{proof}
+मान लीजिए $\Struct{M} \simeq_p \Struct{N}$ है, लेकिन किसी वाक्य $!E$ के लिए $\Struct{M} \models_L !E$ है, जबकि $\Struct{N}
+\not\models_L !E$। आइसोमॉर्फिज़्म वाले गुण से हम मान सकते हैं कि $\Domain{M}$ और $\Domain{N}$ में कुछ भी साझा नहीं है, और
+एक्सपैंशन वाले गुण से हम मान सकते हैं कि किसी फाइनाइट !![obl]{language}~$\Lang{L}$ के लिए $!E \in L(\Lang{L})$ है। मान लीजिए
+$\mathcal{I}$ स्ट्रक्चर $\Struct{M}$ और $\Struct{N}$ के बीच के पार्शियल आइसोमॉर्फिज़्मों का एक सेट है। हम यह भी मान सकते हैं, और
+इससे कुछ हाथ से नहीं जाता, कि अगर $p \in \mathcal{I}$ और $q \subseteq p$ हैं, तो $q \in \mathcal{I}$ भी है।
+
+सेट $\Domain{M}^{<\omega}$ में $\Domain{M}$ के !![obl]{element}s के सारे फाइनाइट सीक्वेंस हैं। मान लीजिए
+$\Domain{M}^{<\omega}$ पर $S$ तीन जगहों वाला वह रिलेशन है जो सिरे से सिरा जोड़ने को बताता है: अगर $\mathbf{a}, \mathbf{b},
+\mathbf{c} \in \Domain{M}^{<\omega}$ हैं, तो $S(\mathbf{a}, \mathbf{b}, \mathbf{c})$ तभी और सिर्फ तभी सही है जब
+$\mathbf{a}$ और $\mathbf{b}$ को सिरे से सिरा जोड़ने पर $\mathbf{c}$ बने। और मान लीजिए $T$ तीन जगहों वाला वह रिलेशन है जिसमें
+$b \in M$ और $\mathbf{a}, \mathbf{c} \in \Domain{M}^{<\omega}$ के लिए $T(\mathbf{a}, b, \mathbf{c})$ तभी और सिर्फ
+तभी सही है जब $\mathbf{a} = a_1, \dots a_n$ और $\mathbf{c} = a_1, \dots a_n, b$ हों। अब तीन जगहों वाले नए
+!!{predicate}s $P$ और $Q$ लीजिए, और !!{structure} $\Struct{M}^*$ बनाइए जिसका डोमेन $\Domain{M} \cup
+\Domain{M}^{<\omega}$ हो, जिसमें $\Struct{M}$ एक सब-स्ट्रक्चर हो, और जिसमें $P$ और $Q$ के मतलब सिरे से सिरा जोड़ने वाले
+रिलेशन $S$ और $T$ हों (यानी $\Struct{M}^*$ की !!{language} $\Lang{L} \cup \{ P, Q\}$ है)।
+
+$\Domain{N}^{<\omega}$, $S'$, $T'$, $P'$, $Q'$ और $\Struct{N}^*$ भी इसी तरह तय कीजिए। हमने माना है कि $\Struct{M}
+\simeq_p \Struct{N}$, इसलिए $\Domain{M}^{<\omega}$ और $\Domain{N}^{<\omega}$ के बीच ऐसा एक रिलेशन $I$ है कि
+$I(\mathbf{a}, \mathbf{b})$ तभी और सिर्फ तभी सही है जब $\mathbf{a}$ और $\mathbf{b}$ आइसोमॉर्फिक हों और
+\olref[bas][pis]{defn:partialisom} की आने-जाने वाली शर्त पूरी करते हों। अब एक और !!{structure} लीजिए, और उसे भी
+$\Struct{M}$ कहिए। वह ऐसा !!{structure} है जिसका !!{domain} $\Struct{M}^*$ और $\Struct{N}^*$ के !![obl]{domain}s का
+यूनियन है, जिसमें $\Struct{M}^*$ और $\Struct{N}^*$ सब-!!{structure}s हैं, और जिसकी !![obl]{language} में कुछ सिंबल और हैं: दो जगहों वाला एक !!{predicate}~$R$, जिसका मतलब
+रिलेशन~$I$ है, और वे !!{predicate}s जो डोमेनों $\Domain{M}^*$ और~$\Domain{N}*$ के नाम हैं।
+
+\begin{figure}[h]
+  \centering
+  \begin{tikzpicture}[node distance=2cm, auto, thick, >=stealth']
+    \draw [rounded corners] (0,0) -- (8,0) -- (8,4) -- (0,4) --  cycle;
+    \draw (2,2) circle (0.5cm);
+    \draw (2,2) circle (1.25cm);
+    \draw (6,2) circle (0.5cm);
+    \draw (6,2) circle (1.25cm);
+    \path node at (0.75,3.5) {\large $\Struct{M}$};
+    \path node at (2,2) {\large $\Struct{M}$};
+    \path node at (6,2) {\large $\Struct{N}$};
+    \path node at (3.5,1) {\large $\Struct{M}^*$};
+    \path node at (7.5,1) {\large $\Struct{N}^*$};
+    \node (Idom) at (2.8,2) {};
+    \node (Irng) at (5.2,2) {};
+    \draw[<->, bend left] (Idom) to node {\large $I$} (Irng) ;
+  \end{tikzpicture} 
+  \caption{!!^{structure}~$\Struct{M}$, जिसके अंदर ही पार्शियल आइसोमॉर्फिज़्म मौजूद है।}
+\end{figure}
+
+सारी बात इस पर टिकी है: !![obl]{structure}~$\Struct{M}$ की !![obl]{language} में एक \emph{फर्स्ट-ऑर्डर} !!{sentence} $!D_1$
+है जो $\Struct{M}$ में सच है और जो कहता है कि $\Struct{M} \models_L !E$ और $\Struct{N} \not\models_L !E$ हैं (इसके लिए एक
+हिस्से तक सीमित करने वाला गुण चाहिए)। और एक \emph{फर्स्ट-ऑर्डर} !!{sentence} $!D_2$ भी है जो $\Struct{M}$ में सच है और जो कहता है
+कि पार्शियल आइसोमॉर्फिज़्म~$I$ के सहारे $\Struct{M} \simeq_p \Struct{N}$ है। लोवेनहाइम--स्कोलेम गुण से $!D_1$ और $!D_2$ किसी
+!!{enumerable} मॉडल $\Struct{M}_0$ में साथ-साथ सच हैं। उसमें पार्शियली आइसोमॉर्फिक सब-स्ट्रक्चर $\Struct{M}_0$ और
+$\Struct{N}_0$ हैं, ऐसे कि $\Struct{M}_0 \models_L !E$ और $\Struct{N}_0 \not\models_L !E$। लेकिन जो !!{enumerable}
+!!{structure}s पार्शियली आइसोमॉर्फिक हों, वे \olref[bas][pis]{thm:p-isom1} से असल में आइसोमॉर्फिक ही होते हैं। और यह नॉर्मल
+एब्स्ट्रैक्ट लॉजिकों के आइसोमॉर्फिज़्म वाले गुण से टकराता है।
+\end{proof}
+
+\end{document}

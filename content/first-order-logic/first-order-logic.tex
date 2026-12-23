@@ -1,0 +1,52 @@
+% Part: first-order logic
+
+\documentclass[../../include/open-logic-part]{subfiles}
+
+\begin{document}
+
+\olpart{fol}{फर्स्ट-ऑर्डर लॉजिक: ``हर'' और ``कोई''}
+
+\begin{editorial}
+  इस भाग में कंप्लीटनेस तक फर्स्ट-ऑर्डर लॉजिक की मेटाथ्योरी है। फिलहाल यह भाग प्रपोज़िशनल लॉजिक की किसी अलग पढ़ाई पर नहीं टिका है: सब कुछ यहीं साबित किया गया है। अगर ``FOL'' टैग false हो, तो स्रोत फाइलें क्वांटिफायरों वाली
+  सामग्री छोड़ देती हैं (और ``!!{structure}'' की जगह ``!!{valuation}'', $\Struct{M}$ की जगह $\pAssign{v}$ वगैरह रख
+  देती हैं)। असल में प्रपोज़िशनल लॉजिक वाले भाग की ज़्यादातर सामग्री यही फर्स्ट-ऑर्डर वाली सामग्री है, बस ``FOL''
+  टैग बंद करके।
+
+  अगर प्रपोज़िशनल लॉजिक वाला भाग भी साथ हो, तो इससे बहुत कुछ दोहराया जाता है। लेकिन इरादा यह है कि आगे चलकर यह भाग
+  प्रपोज़िशनल लॉजिक की सामग्री का ध्यान रख सके (जो बातें वहाँ आ चुकी हैं उन्हें छोड़ दे, और प्रपोज़िशनल वाले भाग की
+  सही जगहों का हवाला देकर सबूत छोटे कर दे)।
+\end{editorial}
+
+\olimport[introduction]{introduction}
+
+\olimport[syntax-and-semantics]{syntax}
+
+\olimport[syntax-and-semantics]{semantics}
+
+\olimport[models-theories]{models-theories}
+
+\olimport[proof-systems]{proof-systems}
+
+\iftag{prfSC}{
+  \olimport[sequent-calculus]{sequent-calculus}
+}{}
+
+\iftag{prfND}{
+  \olimport[natural-deduction]{natural-deduction}
+}{}
+
+\iftag{prfTab}{
+  \olimport[tableaux]{tableaux}
+}{}
+
+\iftag{prfAX}{
+  \olimport[axiomatic-deduction]{axiomatic-deduction}
+}{}
+
+\olimport[completeness]{completeness}
+
+\olimport[beyond]{beyond}
+
+\OLEndPartHook
+
+\end{document}

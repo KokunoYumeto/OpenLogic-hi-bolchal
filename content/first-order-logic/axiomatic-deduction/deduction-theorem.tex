@@ -1,0 +1,109 @@
+% Part: first-order-logic 
+% Chapter: axiomatic-deduction 
+% Section: deduction-theorem
+
+% verification of properties of provability needed for maximally 
+% consistent sets in the completeness chapter.
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\iftag{FOL}
+      {\olfileid[hi-bolchal]{fol}{axd}{ded}}
+      {\olfileid[hi-bolchal]{pl}{axd}{ded}}
+
+\olsection{डिडक्शन थ्योरम}
+
+हमने देखा कि एक्सियमों वाले सिस्टम में !!{derivation}s देना झंझट का काम है, और उन्हें ढूँढना मुश्किल हो सकता है।
+!![obl]{formula}s की लंबी-लंबी लिस्टें सचमुच लिखने के मुकाबले आम तौर पर यह ज़्यादा आसान होता है कि कुछ सीधे-सादे नतीजों के सहारे
+दलील देकर दिखा दिया जाए कि ऐसे !!{derivation}s हैं। ऐसे तीन नतीजे हम साबित कर ही चुके हैं। \olref[ptn]{prop:reflexivity} कहती है कि जब हमें पता हो कि $!A \in
+\Gamma$, तब हम हमेशा कह सकते हैं कि $\Gamma \Proves !A$। \olref[ptn]{prop:monotonicity} कहती है कि अगर $\Gamma \Proves !A$ हो,
+तो $\Gamma \cup \{!B\} \Proves !A$ भी होता है। और \olref[ptn]{prop:transitivity} से मिलता है कि अगर $\Gamma \Proves !A$ और
+$!A \Proves !B$, तो $\Gamma \Proves !B$। ऐसा ही एक और सीधा नतीजा यह रहा, मोडस पोनेंस का ``मेटा'' रूप:
+
+\begin{prop}
+  \ollabel{prop:mp} अगर $\Gamma \Proves !A$ और $\Gamma \Proves !A \lif
+  !B$, तो $\Gamma \Proves !B$।
+\end{prop}
+
+\begin{proof}
+  हम देख सकते हैं कि $\{!A, !A \lif !B\} \Proves !B$:
+  \begin{derivation}
+    1. & $!A$ & Hyp.\\
+    2. & $!A \lif !B$ & Hyp.\\
+    3. & $!B$ & 1, 2, MP
+  \end{derivation}
+  \olref[ptn]{prop:transitivity} से $\Gamma \Proves !B$।
+\end{proof}
+
+इस सिलसिले में सबसे अहम नतीजा जो हमारे काम आएगा, वह है डिडक्शन थ्योरम (deduction theorem):
+
+\begin{thm}[डिडक्शन थ्योरम]
+\ollabel{thm:deduction-thm} $\Gamma \cup \{!A\} \Proves !B$ तभी और सिर्फ तभी जब $\Gamma \Proves !A \lif !B$।
+\end{thm}
+
+\begin{proof}
+दाएँ से बाएँ वाली बात तुरंत मिल जाती है। अगर $\Gamma \Proves !A \lif !B$ है, तो \olref[ptn]{prop:monotonicity} से $\Gamma
+\cup \{!A\} \Proves !A \lif !B$ भी है। और \olref[ptn]{prop:reflexivity} से $\Gamma \cup \{!A\} \Proves !A$ है। तो
+\olref{prop:mp} से $\Gamma \cup \{!A\} \Proves !B$।
+
+बाएँ से दाएँ वाली बात के लिए हम इस पर इंडक्शन करते हैं कि $\Gamma \cup \{!A\}$ से $!B$ का !!{derivation} कितना लंबा है।
+
+पहले कदम में हम यह दावा लंबाई~$1$ के हर !![obl]{derivation} के लिए साबित करते हैं। $\Gamma \cup \{!A\}$ से~$!B$ के लंबाई~$1$
+वाले !![obl]{derivation} में अकेला $!B$ होता है। और अगर वह सही है, तो $!B$ या तो सेट~$\Gamma \cup \{!A\}$ में है, या एक्सियम है। अगर $!B \in \Gamma$ है या $!B$ एक्सियम है, तो $\Gamma \Proves !B$। साथ ही \olref[prp]{ax:lif1} से $\Gamma \Proves !B
+\lif (!A \lif !B)$ है, और तब \olref{prop:mp} से $\Gamma \Proves !A \lif !B$ मिलता है। अगर $!B \in \{ !A\}$ है, तो भी $\Gamma
+\Proves !A \lif !B$ है, क्योंकि तब यह आखिरी !!{sentence}~$!A \lif !B$ वही है जो $!A \lif !A$, और उसे हम
+\olref[pro]{ex:identity} में निकाल चुके हैं।
+
+अगले कदम के लिए मान लीजिए कि $\Gamma \cup \{!A\}$ से~$!B$ का कोई !!{derivation} ऐसी लाइन~$!B$ पर खत्म होता है जो मोडस पोनेंस से
+जायज़ है। (अगर वह मोडस पोनेंस से जायज़ नहीं है, तो या $!B \in \Gamma$ है, या $!B \ident !A$, या $!B$ एक्सियम है, और तब वही
+दलील चलती है जो पहले कदम में दी थी।) तब !![obl]{derivation} में इससे पहले कहीं $!C \lif !B$ और $!C$ आ चुके हैं, जहाँ $!C$ कोई
+!!{formula} है। यानी $\Gamma \cup \{!A\} \Proves !C \lif !B$ और $\Gamma \cup \{!A\} \Proves !C$। और इन दोनों के
+!!{derivation}s छोटे हैं, इसलिए इन पर इंडक्शन का असंपशन लागू होता है। तो हमें ये दोनों बातें मिलती हैं:
+\begin{align*}
+  & \Gamma \Proves !A \lif (!C \lif !B); \\
+  & \Gamma \Proves !A \lif !C.
+\end{align*}
+लेकिन \olref[prp]{ax:lif2} से यह भी है कि
+\[
+\Gamma \Proves (!A \lif (!C \lif !B)) \lif
+((!A\lif !C)  \lif (!A \lif !B)),
+\]
+और अब \olref{prop:mp} को दो बार लगाने से $\Gamma \Proves !A \lif !B$ मिलता है, जो हमें चाहिए था।
+\end{proof}
+
+गौर कीजिए कि \olref[prp]{ax:lif1} और \olref[prp]{ax:lif2} चुने ही इसलिए गए थे कि डिडक्शन थ्योरम सही हो।
+
+क्या-क्या निकाला जा सकता है, इस बारे में काम की कुछ बातें नीचे दी हैं। इन्हें साबित करना हम आप पर छोड़ते हैं।
+
+\begin{prop}
+  \ollabel{prop:derivfacts}
+\begin{enumerate}
+\item $\Proves (!A \lif !B) \lif ((!B \lif !C)
+  \lif (!A \lif !C))$; \ollabel{derivfacts:a}
+\item अगर $\Gamma \cup \{ \lnot !A\}
+  \Proves \lnot !B$, तो $\Gamma \cup \{ !B\} \Proves
+  !A$ (कॉन्ट्रापॉज़िटिव का नियम); \ollabel{derivfacts:b}
+\item  $\{ !A, \lnot!A\} \Proves
+    !B$ (\emph{ex falso quodlibet}, यानी टकराव से सब कुछ निकल आता है; इसे विस्फोट (explosion) भी कहते हैं); \ollabel{derivfacts:c}
+\item  $\{ \lnot\lnot!A\} \Proves
+  !A$ (दोहरा नेगेशन हटाने का नियम);\ollabel{derivfacts:d}
+\item अगर $\Gamma \Proves \lnot\lnot!A$, तो $\Gamma \Proves
+  !A$;\ollabel{derivfacts:e}
+\end{enumerate}
+\end{prop}
+
+\tagprob{FOL}
+\begin{prob}
+  \olref[fol][axd][ded]{prop:derivfacts} साबित कीजिए।
+\end{prob}
+\tagendprob
+
+\tagprob{notFOL}
+\begin{prob}
+  \olref[pl][axd][ded]{prop:derivfacts} साबित कीजिए।
+\end{prob}
+\tagendprob
+
+\end{document}

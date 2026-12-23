@@ -1,0 +1,206 @@
+% Part: normal-modal-logic
+% Chapter: tableaux
+% Section: completeness
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[hi-bolchal]{nml}{tab}{cpl}
+
+\olsection{कंप्लीटनेस: \Log{K} के टैब्लो कोई नतीजा नहीं छोड़ते}
+
+\begin{explain}
+  !![obl]{tableau}s का तरीका कोई नतीजा नहीं छोड़ता, यह दिखाने के लिए हमें यह दिखाना है: जब भी $\Gamma \Proves !A$ दिखाने वाला
+  कोई बंद !!{tableau} न हो, तब $\Gamma \Entails/ !A$ होता है, यानी काट वाला कोई मॉडल होता है। लेकिन ``कोई बंद !!{tableau}
+  नहीं है'' का मतलब है कि उसे बनाने की हम जितनी भी तरह से कोशिश करें, हर कोशिश में कोई शाखा खुली रह ही जाएगी। असली तरकीब यह देख
+  लेने में है कि अगर हर तरीका नाकाम रहता है, तो एक खास तरीका भी नाकाम रहेगा, जो \emph{तरतीब से चलता है और कुछ नहीं छोड़ता}। और
+  अगर कोई बंद !!{tableau} होता है, तो तरतीब से चलने और कुछ न छोड़ने वाले इस तरीके से भी बंद टैब्लो ही बनेगा। इस एक टैब्लो की खुली
+  शाखाओं में वह सारी जानकारी होगी जो काट वाला मॉडल तय करने के लिए चाहिए। टैब्लो की किसी खुली शाखा से जो काट वाला मॉडल मिलता है,
+  उसकी दुनियाएँ वे सारे प्रिफिक्स होंगे जो उस शाखा पर इस्तेमाल हुए हैं, और !!{propositional variable}~$p$ दुनिया $\sigma$ में
+  तभी और सिर्फ तभी सच होगा जब $\sFmla{\True}{p}[\sigma]$ उस शाखा पर आता हो।
+\end{explain}
+
+\begin{defn}
+  !![obl]{tableau} की शाखा को हम पूरी बन चुकी (complete) कहते हैं, अगर यह बात सही हो: जब भी उसमें प्रिफिक्स वाला कोई ऐसा
+  !!{formula} $\sFmla{S}{!A}[\sigma]$ हो जिस पर कोई नियम लग सकता है, तब उसमें यह भी हो:
+  \begin{enumerate}
+    \item अगर वह प्रपोज़िशनल लॉजिक का ऐसा नियम है जो निष्कर्ष एक के नीचे एक लिखता है (stacking), तो निष्कर्ष के सारे प्रिफिक्स वाले !!{formula}s;
+    \item अगर वह प्रपोज़िशनल लॉजिक का ऐसा नियम है जिससे शाखा बँटती है (branching), तो निष्कर्ष के !![obl]{formula}s में से एक;
+    \item अगर वह ऐसा मोडल नियम है जिसे नया प्रिफिक्स चाहिए, तो उससे मिल सकने वाले
+      निष्कर्षों में से कम से कम एक;
+    \item अगर वह ऐसा मोडल नियम है जिसे पहले से इस्तेमाल हो चुका प्रिफिक्स चाहिए, तो
+      शाखा पर आने वाले हर प्रिफिक्स के लिए उस नियम का निष्कर्ष।
+  \end{enumerate}
+\end{defn}
+
+\begin{explain}
+जैसे, पूरी बन चुकी शाखा में जब भी $\sFmla{\True}{!B
+  \land !C}$ हो, तब $\sFmla{\True}{!B}[\sigma]$
+और $\sFmla{\True}{!C}[\sigma]$ दोनों होते हैं। अगर उसमें $\sFmla{\True}{!B \lor !C}[\sigma]$ हो, तो
+$\sFmla{\False}{!B}[\sigma]$ और
+$\sFmla{\True}{!C}[\sigma]$ में से कम से कम एक होता है। अगर उसमें \iftag{prvBox}
+{$\sFmla{\False}{\Box}[\sigma]$} {$\sFmla{\True}{\Diamond}[\sigma]$}
+हो, तो कम से कम एक~$n$ के लिए \iftag{prvBox} {$\sFmla{\False}{\Box}[\sigma.n]$}
+{$\sFmla{\True}{\Diamond}[\sigma.n]$} भी होता है। और
+जब भी उसमें \iftag{prvBox} {$\sFmla{\True}{\Box}[\sigma]$}
+{$\sFmla{\False}{\Diamond}[\sigma]$} हो, तब \iftag{prvBox}
+{$\sFmla{\True}{\Box}[\sigma.n]$}
+{$\sFmla{\False}{\Diamond}[\sigma.n]$} भी होता है, और वह हर उस~$n$ के लिए जिसके लिए $\sigma.n$ उस शाखा पर इस्तेमाल हो चुका है।
+\end{explain}
+
+\begin{prop}\ollabel{prop:complete-tableau}
+  हर फाइनाइट $\Gamma$ का ऐसा !!{tableau} होता है जिसकी हर शाखा पूरी बन चुकी हो।
+\end{prop}
+
+\begin{proof}
+  $\Gamma$ के किसी !![obl]{tableau} की कोई खुली शाखा लीजिए। शाखा में प्रिफिक्स वाले ऐसे !!{formula}s गिनती में फाइनाइट ही हैं जिन पर कोई
+  नियम लग सकता है। उन्हें किसी तय क्रम में लीजिए (जैसे ऊपर से नीचे)। प्रिफिक्स वाले जिस-जिस !![obl]{formula} के लिए शर्तें
+  (1)--(4) पहले से पूरी नहीं हैं, उस पर जो नियम लग सकते हैं वे लगाइए, और इस तरह शाखा को आगे बढ़ाइए। कभी-कभी इससे शाखा बँट जाएगी;
+  तब प्रिफिक्स वाले बाकी सारे !![obl]{formula}s का नियम हर बनी हुई शाखा के सिरे पर लगाइए। प्रिफिक्स वाले !![obl]{formula}s की गिनती फाइनाइट है, और शाखा पर इस्तेमाल हुए प्रिफिक्सों की भी। इसलिए इस तरीके से आखिरकार ऐसी (शायद बहुत-सी) शाखाएँ मिल जाती हैं जो पहली
+  शाखा को आगे बढ़ाती हैं। इनमें से हर एक पर यही तरीका चलाइए, और फिर दोहराइए। लेकिन बनाने के ढंग से ही, हर शाखा बंद है।
+\end{proof}
+
+\begin{thm}[कंप्लीटनेस]
+  \ollabel{thm:tableau-completeness}
+  अगर $\Gamma$ का कोई बंद !!{tableau} नहीं है, तो $\Gamma$ खरा उतर सकता है।
+\end{thm}
+
+\begin{proof}
+ऊपर वाली प्रपोज़िशन से $\Gamma$ का एक ऐसा !!{tableau} है जिसकी हर शाखा पूरी बन चुकी है। उसका कोई बंद !!{tableau} नहीं है,
+इसलिए उसका एक ऐसा !!{tableau} है जिसमें कम से कम एक शाखा खुली भी है और पूरी बन चुकी भी। मान लीजिए $\Delta$ उस शाखा के प्रिफिक्स
+वाले !![obl]{formula}s का सेट है, और $P(\Delta)$ उसमें आने वाले प्रिफिक्सों का सेट।
+
+हम एक मॉडल~$\mModel{M(\Delta)} = \tuple{P(\Delta), R, V}$ बनाते हैं। उसकी दुनियाएँ~$\Delta$ में आने वाले प्रिफिक्स हैं, और
+पहुँच का रिलेशन यह है:
+\[
+R\sigma\sigma' \quad \text{तभी और सिर्फ तभी जब किसी~$n$ के लिए} \quad
+\sigma'=\sigma.n
+\]
+और
+\[
+V(p) = \Setabs{\sigma}{\sFmla{\True}{p}[\sigma] \in \Delta}.
+\]
+हम~$!A$ पर इंडक्शन से दिखाते हैं कि अगर $\sFmla{\True}{!A}[\sigma] \in
+\Delta$, तो $\mSat{M(\Delta)}{!A}[\sigma]$, और अगर
+$\sFmla{\False}{!A}[\sigma] \in \Delta$, तो
+$\mSat/{M(\Delta)}{!A}[\sigma]$।
+
+\begin{enumerate}
+  \item \indcase{!A}{p}{अगर $\sFmla{\True}{\indfrm}[\sigma] \in \Delta$,
+    तो ($V$~की परिभाषा से) $\sigma \in V(p)$, और इसलिए
+    $\mSat{M(\Delta)}{\indfrm}[\sigma]$।
+
+    अगर $\sFmla{\False}{\indfrm}[\sigma] \in \Delta$, तो
+    $\sFmla{\True}{\indfrm}[\sigma] \notin \Delta$, वरना शाखा
+    बंद होती। इसलिए $\sigma \notin V(p)$, और इस तरह
+    $\mSat/{M(\Delta)}{\indfrm}[\sigma]$।}
+  \item \indcase{!A}{\lnot !B}{\iftag{probNot}{यह सवाल आपके लिए है।}{अगर
+      $\sFmla{\True}{\indfrm}[\sigma] \in \Delta$, तो
+      $\sFmla{\False}{!B}[\sigma] \in \Delta$, क्योंकि शाखा पूरी
+      बन चुकी है। इंडक्शन के असंपशन से
+      $\mSat/{M(\Delta)}{!B}[\sigma]$, और इस तरह
+      $\mSat{M(\Delta)}{\indfrm}[\sigma]$।
+
+      अगर $\sFmla{\False}{\indfrm}[\sigma] \in \Delta$, तो
+      $\sFmla{\True}{!B}[\sigma] \in \Delta$, क्योंकि शाखा पूरी
+      बन चुकी है। इंडक्शन के असंपशन से
+      $\mSat{M(\Delta)}{!B}[\sigma]$, और इस तरह
+      $\mSat/{M(\Delta)}{\indfrm}[\sigma]$।}}
+  \item \indcase{!A}{!B \land !C}{\iftag{probAnd}{यह सवाल आपके लिए है।}{अगर
+      $\sFmla{\True}{\indfrm}[\sigma] \in \Delta$, तो
+      $\sFmla{\True}{!B}[\sigma] \in \Delta$ और
+      $\sFmla{\True}{!C}[\sigma] \in \Delta$ दोनों हैं, क्योंकि शाखा पूरी
+      बन चुकी है। इंडक्शन के असंपशन से
+      $\mSat{M(\Delta)}{!B}[\sigma]$ और
+      $\mSat{M(\Delta)}{!C}[\sigma]$। इस तरह
+      $\mSat{M(\Delta)}{\indfrm}[\sigma]$।
+
+      अगर $\sFmla{\False}{\indfrm}[\sigma] \in \Delta$, तो या तो
+      $\sFmla{\False}{!B}[\sigma] \in \Delta$ या
+      $\sFmla{\False}{!C}[\sigma] \in \Delta$, क्योंकि शाखा पूरी
+      बन चुकी है। इंडक्शन के असंपशन से या तो
+      $\mSat/{M(\Delta)}{!B}[\sigma]$ या
+      $\mSat/{M(\Delta)}{!B}[\sigma]$। इस तरह
+      $\mSat/{M(\Delta)}{\indfrm}[\sigma]$।}}
+  \item \indcase{!A}{!B \lor !C}{\iftag{probOr}{यह सवाल आपके लिए है।}{अगर
+      $\sFmla{\True}{\indfrm}[\sigma] \in \Delta$, तो या तो
+      $\sFmla{\True}{!B}[\sigma] \in \Delta$ या
+      $\sFmla{\True}{!C}[\sigma] \in \Delta$, क्योंकि शाखा पूरी
+      बन चुकी है। इंडक्शन के असंपशन से या तो
+      $\mSat{M(\Delta)}{!B}[\sigma]$ या
+      $\mSat{M(\Delta)}{!C}[\sigma]$। इस तरह
+      $\mSat{M(\Delta)}{\indfrm}[\sigma]$।
+
+      अगर $\sFmla{\False}{\indfrm}[\sigma] \in \Delta$, तो
+      $\sFmla{\False}{!B}[\sigma] \in \Delta$ और
+      $\sFmla{\False}{!C}[\sigma] \in \Delta$ दोनों हैं, क्योंकि शाखा पूरी
+      बन चुकी है। इंडक्शन के असंपशन से
+      $\mSat/{M(\Delta)}{!B}[\sigma]$ और
+      $\mSat/{M(\Delta)}{!B}[\sigma]$ दोनों हैं। इस तरह
+      $\mSat/{M(\Delta)}{\indfrm}[\sigma]$।}}
+  \item \indcase{!A}{!B \lif !C}{\iftag{probIf}{यह सवाल आपके लिए है।}{अगर
+      $\sFmla{\True}{\indfrm}[\sigma] \in \Delta$, तो या तो
+      $\sFmla{\False}{!B}[\sigma] \in \Delta$ या
+      $\sFmla{\True}{!C}[\sigma] \in \Delta$, क्योंकि शाखा पूरी
+      बन चुकी है। इंडक्शन के असंपशन से या तो
+      $\mSat/{M(\Delta)}{!B}[\sigma]$ या
+      $\mSat{M(\Delta)}{!C}[\sigma]$। इस तरह
+      $\mSat{M(\Delta)}{\indfrm}[\sigma]$।
+
+      अगर $\sFmla{\False}{\indfrm}[\sigma] \in \Delta$, तो
+      $\sFmla{\True}{!B}[\sigma] \in \Delta$ और
+      $\sFmla{\False}{!C}[\sigma] \in \Delta$ दोनों हैं, क्योंकि शाखा पूरी
+      बन चुकी है। इंडक्शन के असंपशन से
+      $\mSat{M(\Delta)}{!B}[\sigma]$ और
+      $\mSat/{M(\Delta)}{!B}[\sigma]$ दोनों हैं। इस तरह
+      $\mSat/{M(\Delta)}{\indfrm}[\sigma]$।}}
+  \item \indcase{!A}{\Box !B}{\iftag{probBox}{यह सवाल आपके लिए है।}{अगर
+      $\sFmla{\True}{\indfrm}[\sigma] \in \Delta$, तो, शाखा पूरी
+      बन चुकी है, इसलिए हर उस $\sigma.n$ के लिए, जो शाखा पर इस्तेमाल हो चुका है,
+      $\sFmla{\True}{!B}[\sigma.n] \in \Delta$ है, यानी हर उस $\sigma'
+      \in P(\Delta)$ के लिए जिस तक $\sigma$ से पहुँच है: $R\sigma\sigma'$। इंडक्शन के
+      असंपशन से, जिस-जिस $\sigma'$ के लिए $R\sigma\sigma'$ है, उसके लिए
+      $\mSat{M(\Delta)}{!B}[\sigma']$ भी है। इसलिए
+      $\mSat{M(\Delta)}{\indfrm}[\sigma]$।
+
+      अगर $\sFmla{\False}{\indfrm}[\sigma] \in \Delta$, तो किसी
+      $\sigma.n$ के लिए $\sFmla{\False}{!B}[\sigma.n] \in \Delta$, क्योंकि
+      शाखा पूरी बन चुकी है। इंडक्शन के असंपशन से
+      $\mSat/{M(\Delta)}{!B}[\sigma.n]$। $R\sigma(\sigma.n)$ है,
+      इसलिए ऐसा कोई~$\sigma'$ है जिसके लिए $\mSat/{M(\Delta)}{!B}[\sigma']$ है। इस तरह
+      $\mSat/{M(\Delta)}{\indfrm}[\sigma]$।}}
+  \item \indcase{!A}{\Diamond !B}{\iftag{probDiamond}{यह सवाल आपके लिए है।}{अगर
+      $\sFmla{\True}{\indfrm}[\sigma] \in \Delta$, तो किसी
+      $\sigma.n$ के लिए $\sFmla{\True}{!B}[\sigma.n] \in \Delta$, क्योंकि
+      शाखा पूरी बन चुकी है। इंडक्शन के असंपशन से
+      $\mSat{M(\Delta)}{!B}[\sigma.n]$। $R\sigma(\sigma.n)$ है,
+      इसलिए ऐसा कोई~$\sigma'$ है जिसके लिए $\mSat{M(\Delta)}{!B}[\sigma']$ है। इस तरह
+      $\mSat{M(\Delta)}{\indfrm}[\sigma]$।
+
+      अगर $\sFmla{\False}{\indfrm}[\sigma] \in \Delta$, तो, शाखा पूरी
+      बन चुकी है, इसलिए हर उस $\sigma.n$ के लिए, जो शाखा पर इस्तेमाल हो चुका है,
+      $\sFmla{\False}{!B}[\sigma.n] \in \Delta$ है, यानी हर उस
+      $\sigma' \in P(\Delta)$ के लिए जिस तक $\sigma$ से पहुँच है: $R\sigma\sigma'$। इंडक्शन के
+      असंपशन से, जिस-जिस $\sigma'$ के लिए $R\sigma\sigma'$ है, उसके लिए
+      $\mSat/{M(\Delta)}{!B}[\sigma']$ भी है। इसलिए
+      $\mSat/{M(\Delta)}{\indfrm}[\sigma]$।}}
+\end{enumerate}
+$\Gamma \subseteq \Delta$ है, इसलिए $\mSat{M(\Delta)}{\Gamma}$।
+\end{proof}
+
+\begin{prob}
+\olref[nml][tab][cpl]{thm:tableau-completeness} का सबूत पूरा कीजिए।
+\end{prob}
+
+\begin{cor}
+\ollabel{cor:entailment-completeness}
+अगर $\Gamma \Entails !A$, तो $\Gamma \Proves !A$।
+\end{cor}
+
+\begin{cor}
+\ollabel{cor:weak-completeness}
+अगर $!A$ सारे मॉडलों में सच है, तो $\Proves !A$।
+\end{cor}
+
+\end{document}

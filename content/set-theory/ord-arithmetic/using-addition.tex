@@ -1,0 +1,99 @@
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[hi-bolchal]{sth}{ord-arithmetic}{using-addition}
+\olsection{ऑर्डिनलों के जोड़ से काम लेना}
+
+ऑर्डिनलों के जोड़ से हम कई सेटों की रैंक साफ-साफ बता सकते हैं, और रैंक का मतलब वही है जो \olref[spine][rank]{defnsetrank} में
+था:
+
+\begin{lem}\ollabel{rankcomputation}
+अगर $\setrank{A} = \alpha$ और $\setrank{B} = \beta$, तो:
+\begin{enumerate}
+	\item\ollabel{exrankpow} $\setrank{\Pow{A}} = \alpha\ordplus 1$
+	\item\ollabel{exrankpair} $\setrank{\{A, B\}} = \max(\alpha, \beta) \ordplus 1$
+	\item\ollabel{exrankcup} $\setrank{A \cup B} = \max(\alpha, \beta)$
+	\item\ollabel{exranktuple} $\setrank{\tuple{A,B}} = \max(\alpha, \beta) \ordplus  2$
+	\item\ollabel{exranktimes} $\setrank{A \times B} \leq \max(\alpha, \beta) \ordplus  2$
+	\item\ollabel{exrankunion} जब $\alpha$ खाली हो या लिमिट ऑर्डिनल हो, तब $\setrank{\bigcup A} = \alpha$; जब
+	$\alpha = \gamma\ordplus 1$ हो, तब $\setrank{\bigcup A} = \gamma$
+\end{enumerate}
+\end{lem}
+
+\begin{proof}
+पूरे सबूत में हम \olref[spine][rank]{ranksupstrict} बार-बार लगाते हैं।
+
+\emph{\olref{exrankpow}।} अगर $x \subseteq A$, तो $\setrank{x} \leq \setrank{A}$। इसलिए $\setrank{\Pow{A}}
+\leq \alpha \ordplus  1$। और खास तौर पर $A \in \Pow{A}$ है, इसलिए $\setrank{\Pow{A}} = \alpha \ordplus  1$।
+
+\emph{\olref{exrankpair}।} \olref[spine][rank]{ranksupstrict} से।
+
+\emph{\olref{exrankcup}।} \olref[spine][rank]{ranksupstrict} से।
+
+\emph{\olref{exranktuple}।} \olref{exrankpair} से, दो बार लगाकर।
+
+\emph{\olref{exranktimes}।} ध्यान दीजिए कि $A \times B \subseteq \Pow{\Pow{A \cup B}}$, और
+\olref{exranktuple} लगाइए।
+
+\emph{\olref{exrankunion}।} अगर $\alpha = \gamma\ordplus 1$, तो कोई ऐसा $c \in A$ है जिसके लिए $\setrank{c} =
+\gamma$, और $A$ के किसी !![obl]{element} की रैंक इससे ऊँची नहीं है; इसलिए $\setrank{\bigcup A} = \gamma$। अगर
+$\alpha$ लिमिट ऑर्डिनल है, तो $A$ में ऐसे !!{element}s हैं जिनकी रैंक $\alpha$ के जितना चाहें उतने करीब है (पर उससे छोटी ही
+है)। इसलिए $\bigcup A$ में भी ऐसे !!{element}s हैं जिनकी रैंक $\alpha$ के जितना चाहें उतने करीब है (पर उससे छोटी ही है), और
+इस तरह $\setrank{\bigcup A} = \alpha$।
+\end{proof}
+\noindent
+\olref{exranktimes} में बराबर की जगह \emph{छोटा या बराबर} क्यों है, यह दिखाना हम आप पर छोड़ते हैं।
+
+\begin{prob}
+ऐसे सेट $A$ और $B$ बताइए जिनके लिए $\setrank{A \times B}= \max(\setrank{A}, \setrank{B})$ हो। ऐसे सेट $A$ और $B$
+बताइए जिनके लिए $\setrank{A \times B} = \max(\setrank{A}, \setrank{B}) \ordplus  2$ हो। क्या इनके सिवा कोई और रैंक
+भी हो सकती है?
+\end{prob}
+
+अब हम यह भी दिखा सकते हैं कि किसी ऑर्डिनल को ``फाइनाइट'' या ``अनंत'' कहने के जो कई ठीक-ठाक मतलब हो सकते हैं, वे सब एक ही
+जगह पहुँचते हैं:
+
+\begin{lem}\ollabel{ordinfinitycharacter}
+ऑर्डिनल $\alpha$ कोई भी हो, ये सारी बातें एक साथ सच या एक साथ झूठ हैं:
+\begin{enumerate}
+	\item\ollabel{ord:notinomega} $\alpha\notin \omega$, यानी $\alpha$ नेचुरल नंबर नहीं है
+	\item\ollabel{ord:omegaplus} $\omega \leq \alpha$
+	\item\ollabel{ord:oneplus} $1 \ordplus  \alpha = \alpha$
+	\item\ollabel{ord:plusone} $\alpha \approx \alpha\ordplus 1$, यानी $\alpha$ और $\alpha\ordplus 1$ बराबर बड़े
+	हैं
+	\item\ollabel{ord:infinite} $\alpha$ डेडेकिंड-अनंत है
+	\end{enumerate}
+\end{lem}
+\noindent
+तो ऑर्डिनल के अनंत होने (या फाइनाइट होने) के लिए क्या चाहिए, इसे समझने के हमारे पास पाँच तरीके हैं, और साबित हो चुका है कि पाँचों एक ही
+बात कहते हैं।
+
+\begin{proof}
+\emph{\olref{ord:notinomega} $\Rightarrow$ \olref{ord:omegaplus}।} ट्राइकोटॉमी से।
+
+\emph{\olref{ord:omegaplus} $\Rightarrow$ \olref{ord:oneplus}।} कोई भी $\alpha \geq \omega$ लीजिए। अनंत के पार
+इंडक्शन से एक ऐसा सबसे छोटा ऑर्डिनल $\gamma$ है (जो $0$ भी हो सकता है) कि किसी लिमिट ऑर्डिनल $\beta$ के लिए $\alpha = \beta
+\ordplus \gamma$ हो। अब:
+\[
+	1 \ordplus \alpha =  
+	1 \ordplus (\beta \ordplus \gamma) = 
+	(1 \ordplus \beta) \ordplus \gamma =  
+	\supstrict_{\delta < \beta} (1 \ordplus  \delta) \ordplus  \gamma = 
+	\beta \ordplus  \gamma = 
+	\alpha.
+\]
+\emph{\olref{ord:oneplus} $\Rightarrow$ \olref{ord:plusone}।} साफ है कि एक !!{bijection} $f \colon (\alpha
+\disjointsum 1) \to (1 \disjointsum \alpha)$ होता है। अगर $1 \ordplus \alpha = \alpha$, तो एक आइसोमॉर्फिज़्म $g
+\colon (1 \disjointsum \alpha) \to \alpha$ भी है। अब $\comp{f}{g}$ को देखिए।
+
+\emph{\olref{ord:plusone} $\Rightarrow$ \olref{ord:infinite}।} अगर $\alpha \approx \alpha \ordplus 1$, तो एक
+!!{bijection} $f \colon (\alpha \disjointsum 1) \to \alpha$ है। हर एक $\gamma < \alpha$ के लिए $g(\gamma) =
+f(\gamma, 0)$ रखिए; यह !!{injection} दिखाता है कि $\alpha$ डेडेकिंड-अनंत है, क्योंकि $f(0,1) \in \alpha
+\setminus \ran{g}$।
+
+\emph{\olref{ord:infinite} $\Rightarrow$ \olref{ord:notinomega}।} यह
+\olref[z][infinity-again]{naturalnumbersarentinfinite} ही है।
+\end{proof}
+
+\end{document}

@@ -1,0 +1,161 @@
+% Part: normal-modal-logic
+% Chapter: syntax-and-semantics
+% Section: schemas
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[hi-bolchal]{nml}{syn}{sch}
+
+\olsection{साँचे, और वे कब वैलिड हैं}
+
+\begin{defn}
+  \emph{साँचा} !![obl]{formula}s का ऐसा सेट है जिसमें किसी मोडल !![obl]{formula}~$!C$ के बदलने से बने सारे नमूने
+  हों, और उनके सिवा कुछ न हो, यानी
+  \[
+  \Setabs{!B}{\lexists[!D_1], \dots, \lexists[!D_n] \left(!B =
+  \SSubst{!C}{\subst{!D_1}{p_1}, \dots, \subst{!D_n}{p_n}} \right) }.
+  \]
+  !![obl]{formula}~$!C$ को साँचे का \emph{पहचान वाला} (characteristic) !!{formula} कहते हैं, और !![obl]{propositional
+  variable}s के नाम बदलने को न गिनें, तो वह एक ही है। !!{formula}~$!A$ साँचे का \emph{नमूना} है अगर वह इस सेट का
+  सदस्य हो।
+\end{defn}
+
+साँचे को मेटाभाषा (metalanguage) में लिखना आसान पड़ता है: $!C$ के एटॉमिक हिस्सों की जगह ``$!A$'', ``$!B$'',~\dots\ रख
+दीजिए, तो जो एक्सप्रेशन मिले, उसी को साँचे का नाम मान लेते हैं। जैसे, ये साँचों के नाम हैं: ``$!A$'',
+``$!A \lif \Box!A$'', ``$!A \lif (!B \lif !A)$''। इनके पहचान वाले !!{formula}s ये हैं: $p$, $p \lif \Box p$,
+$p \lif (q \lif p)$। साँचा ``$!A$'' \emph{सारे} !![obl]{formula}s का सेट है।
+
+\begin{defn}
+  साँचा किसी मॉडल में तभी और सिर्फ तभी \emph{सच} है जब उसके सारे नमूने उस मॉडल में सच हों। और साँचा तभी और सिर्फ
+  तभी \emph{वैलिड} है जब वह हर मॉडल में सच हो।
+\end{defn}
+
+\begin{prop}\ollabel{prop:Kvalid}
+  यह साँचा \Ax{K} वैलिड है:
+  \begin{equation*}
+  \Box(!A \lif !B) \lif (\Box !A \lif \Box !B). \tag{\Ax{K}}
+  \end{equation*}
+\end{prop}
+
+\begin{proof}
+  हमें दिखाना है कि साँचे के सारे नमूने हर मॉडल की हर दुनिया में सच हैं। तो कोई भी $\mModel{M} = \tuple{W,R,V}$ और कोई
+  भी $w \in W$ लीजिए। कंडीशनल किसी दुनिया में सच है, यह दिखाने के लिए हम मान लेते हैं कि उसका पहला हिस्सा सच है, और
+  दिखाते हैं कि तब दूसरा हिस्सा भी सच है। यहाँ, मान लीजिए $\mSat{M}{\Box(!A \lif !B)}[w]$ और
+  $\mSat{M}{\Box !A}[w]$, दोनों सही हैं। हमें दिखाना है कि $\mSat{M}{\Box !B}[w]$। तो $Rww'$ वाला कोई भी $w'$
+  लीजिए। तब पहले असंपशन से $\mSat{M}{!A \lif !B}[w']$, और दूसरे असंपशन से $\mSat{M}{!A}[w']$। इससे
+  $\mSat{M}{!B}[w']$ मिलता है। और $w'$ कोई भी हो सकता था, इसलिए $\mSat{M}{\Box !B}[w]$।
+\end{proof}
+
+\begin{prop}\ollabel{prop:Dual-valid}
+  यह साँचा \Dual{} वैलिड है:
+  \begin{equation*}
+  \Diamond !A \liff \lnot\Box\lnot !A. \tag{\Dual}
+  \end{equation*}
+\end{prop}
+
+\begin{proof}
+  यह सवाल आपके लिए है।
+\end{proof}
+
+\begin{prob}
+  \olref[nml][syn][sch]{prop:Dual-valid} साबित कीजिए।
+\end{prob}
+
+\begin{prop}\ollabel{prop:soundMP}
+  अगर $!A$ और $!A \lif !B$ किसी मॉडल की किसी दुनिया में सच हों, तो $!B$ भी उस दुनिया में सच है। इसलिए वैलिड
+  !!{formula}s मोडस पोनेंस (modus ponens) के तहत बंद हैं।
+\end{prop}
+
+\begin{prop}\ollabel{prop:valid-instances}
+  !!{formula}~$!A$ तभी और सिर्फ तभी वैलिड है जब उसके बदलने से बने सारे नमूने वैलिड हों। यानी साँचा तभी और सिर्फ तभी
+  वैलिड है जब उसका पहचान वाला !!{formula} वैलिड हो।
+\end{prop}
+
+\begin{proof}
+  एक दिशा तो ज़ाहिर है: सारे नमूने वैलिड हों, तो $!A$ भी वैलिड है, क्योंकि $!A$ खुद भी अपना एक नमूना है।
+
+  दूसरी दिशा यह है कि $!A$ सिर्फ तभी वैलिड है जब उसके सारे नमूने वैलिड हों। इसे साबित करने के लिए हम यह दिखाते हैं:
+  मान लीजिए $\mModel{M} = \tuple{W, R, V}$ एक मोडल मॉडल है, और $!B \ident
+  \SSubst{!A}{\subst{!D_1}{p_1},\dots,\subst{!D_n}{p_n}}$ फॉर्मूले~$!A$ के बदलने से बना एक नमूना है। अब मॉडल
+  $\mModel{M'} = \tuple{W, R, V'}$ लीजिए, जिसमें $V'(p_i) = \Setabs{w}{\mSat{M}{!D_i}[w]}$ हो। तब हर~$w \in W$ के
+  लिए $\mSat{M}{!B}[w]$ तभी और सिर्फ तभी जब $\mSat{M'}{!A}[w]$। (इसका सबूत हम सवाल के तौर पर आपके लिए छोड़ते हैं।)
+  अब मान लीजिए कि $!A$ तो वैलिड था, लेकिन~$!A$ के बदलने से बना एक नमूना $!B$ वैलिड नहीं था। तब किसी
+  $\mModel{M} = \tuple{W, R, V}$ और किसी $w \in W$ के लिए $\mSat/{M}{!B}[w]$। लेकिन तब इस दावे से
+  $\mSat/{M'}{!A}[w]$, यानी $!A$ वैलिड नहीं है, और यह टकराव है।
+\end{proof}
+
+\begin{prob}
+  \olref[nml][syn][sch]{prop:valid-instances} के सबूत में ``सिर्फ तभी'' वाली दिशा के लिए जो दावा किया गया है, उसे
+  साबित कीजिए। (इशारा: $!A$ पर इंडक्शन कीजिए।)
+\end{prob}
+
+लेकिन ध्यान दीजिए, यह बात सही नहीं है कि साँचा किसी मॉडल में तभी और सिर्फ तभी सच है जब उसका पहचान वाला फॉर्मूला
+उसमें सच हो। बेशक इसकी ``सिर्फ तभी'' वाली दिशा सही है: अगर $!A$ का हर नमूना~$\mModel{M}$ में सच है, तो खुद
+$!A$~भी~$\mModel{M}$ में सच है। लेकिन ऐसा हो सकता है कि $!A$ तो~$\mModel{M}$ में सच हो, और~$!A$ का कोई एक नमूना~$\mModel{M}$ की किसी दुनिया में झूठ हो। इसकी एक बहुत सीधी-सादी काट के लिए ऐसे मॉडल में~$p$ लीजिए जिसमें
+एक ही दुनिया~$w$ है और $V(p) = \{w\}$, ताकि $p$ दुनिया~$w$ में सच हो। लेकिन $\lfalse$ भी~$p$ का एक नमूना है, और
+वह~$w$ में सच नहीं है।
+
+\begin{prob}
+  दिखाइए कि इनमें से कोई भी !!{formula} वैलिड नहीं है:
+  \begin{enumerate}
+    \item[\Ax{D}:] \quad $\Box p \lif \Diamond p$;
+    \item[\Ax{T}:] \quad $\Box p \lif p$;
+    \item[\Ax{B}:] \quad $p \lif \Box\Diamond p$;
+    \item[\Ax{4}:] \quad $\Box p \lif \Box \Box p$;
+    \item[\Ax{5}:] \quad $\Diamond p \lif \Box \Diamond
+      p$।
+  \end{enumerate}
+\end{prob}
+
+\begin{table}[t]
+    \centering
+    \begin{tabular}{| l || l |}
+      \hline
+      {\emph{वैलिड साँचे}} & {\emph{इनवैलिड साँचे}} \\
+      \hline\hline
+      $\Box(!A \lif !B) \lif (\Diamond !A \lif \Diamond !B)$
+      & $\Box (!A \lor !B) \lif (\Box !A \lor \Box !B)$ \\
+      $\Diamond (!A \lif !B) \lif (\Box !A \lif \Diamond
+      !B)$
+      & $(\Diamond !A \land \Diamond !B) \lif \Diamond (!A
+      \land !B)$\\
+      $\Box (!A \land !B) \liff (\Box !A \land \Box !B)$
+      & $!A \lif \Box !A$ \\
+      $\Box !A \lif \Box (!B \lif !A)$
+      & $\Box \Diamond !A \lif !B$ \\
+      $\lnot \Diamond !A \lif \Box (!A \lif !B)$
+      & $\Box \Box !A \lif \Box !A$ \\
+      $\Diamond (!A \lor !B) \liff (\Diamond !A \lor
+      \Diamond !B)$
+      & $\Box \Diamond !A \lif \Diamond \Box !A$. \\
+      \hline
+    \end{tabular}
+    \caption{वैलिड और (या?) इनवैलिड साँचे।}
+    \ollabel{tab:valid-invalidSchemas}
+\end{table}
+
+\begin{prob}
+  साबित कीजिए कि \olref[nml][syn][sch]{tab:valid-invalidSchemas} के पहले कॉलम के साँचे वैलिड हैं और दूसरे कॉलम के
+  साँचे वैलिड नहीं हैं।
+\end{prob}
+
+\begin{prob}
+  पता कीजिए कि ये साँचे वैलिड हैं या इनवैलिड:
+  \begin{enumerate}
+  \item $(\Diamond !A \lif \Box !B) \lif (\Box !A \lif \Box
+    !B)$;
+  \item $\Diamond(!A \lif !B) \lor \Box(!B \lif !A)$।
+  \end{enumerate}
+\end{prob}
+
+\begin{prob}
+  नीचे के हर साँचे के लिए ऐसा मॉडल $\mModel{M}$ ढूँढिए कि उस !![obl]{formula} का हर नमूना $\mModel{M}$ में सच हो:
+  \begin{enumerate}
+  \item $p \lif \Diamond\Diamond p$;
+  \item $\Diamond p \lif \Box p$।
+  \end{enumerate}
+\end{prob}
+
+\end{document}

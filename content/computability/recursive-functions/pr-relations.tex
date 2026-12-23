@@ -1,0 +1,148 @@
+% Part: computability
+% Chapter: recursive-functions
+% Section: pr-relations
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[hi-bolchal]{cmp}{rec}{prr}
+\olsection{प्रिमिटिव रिकर्सिव रिलेशन}
+
+
+\begin{defn}
+हम कहते हैं कि रिलेशन $R(\vec x)$ प्रिमिटिव रिकर्सिव है, अगर उसका हाँ-ना फंक्शन
+\[
+\Char{R}(\vec x) = \left\{
+  \begin{array}{ll}
+  1 & \mbox{अगर $R(\vec x)$ सही है} \\
+  0 & \mbox{नहीं तो}
+  \end{array}
+\right.
+\]
+प्रिमिटिव रिकर्सिव हो।
+\end{defn}
+
+दूसरे शब्दों में, जब कोई प्रिमिटिव रिकर्सिव रिलेशन $R(\vec x)$ की बात करता है, तो वह $\Char{R}(\vec x) = 1$ की
+शक्ल के रिलेशन की बात कर रहा होता है, जहाँ $\Char{R}$ एक ऐसा प्रिमिटिव रिकर्सिव फंक्शन है जो हर इनपुट पर या तो 1
+लौटाता है या 0। उदाहरण के लिए, रिलेशन $\fn{IsZero}(x)$ लीजिए, जो तभी और सिर्फ तभी सही है जब $x = 0$ हो। उससे जुड़ा
+फंक्शन $\Char{\fn{IsZero}}$ है, जिसकी परिभाषा प्रिमिटिव रिकर्शन से यह है:
+\begin{align*}
+\Char{\fn{IsZero}}(0) & = 1,\\
+\Char{\fn{IsZero}}(x+1) & = 0.
+\end{align*}
+
+इतना तो साफ ही है कि रिलेशनों के अंदर दूसरे प्रिमिटिव रिकर्सिव फंक्शन लगाए जा सकते हैं। इसलिए ये भी प्रिमिटिव
+रिकर्सिव हैं:
+\begin{enumerate}
+\item बराबरी वाला रिलेशन $x = y$, जिसकी परिभाषा $\fn{IsZero}(\left|x - y\right|)$ है
+\item ``से छोटा'' वाला रिलेशन $x \leq y$, जिसकी परिभाषा $\fn{IsZero}(x \tsub y)$ है
+\end{enumerate}
+
+
+\begin{prop}
+  प्रिमिटिव रिकर्सिव रिलेशनों का सेट बूलियन (Boolean) ऑपरेशनों के तहत बंद है। यानी अगर $P(\vec x)$ और $Q(\vec x)$
+  प्रिमिटिव रिकर्सिव हैं, तो ये भी हैं:
+  \begin{enumerate}
+  \item $\lnot P(\vec x)$
+  \item $P(\vec x) \land Q(\vec x)$
+  \item $P(\vec x) \lor Q(\vec x)$
+  \item $P(\vec x) \lif Q(\vec x)$
+  \end{enumerate}
+\end{prop}
+
+\begin{proof}
+  मान लीजिए $P(\vec x)$ और $Q(\vec x)$ प्रिमिटिव रिकर्सिव हैं, यानी उनके हाँ-ना फंक्शन $\Char{P}$ और $\Char{Q}$
+  प्रिमिटिव रिकर्सिव हैं। हमें दिखाना है कि $\lnot P(\vec x)$ वगैरह के हाँ-ना फंक्शन भी प्रिमिटिव रिकर्सिव हैं।
+\[
+  \Char{\lnot P}(\vec x) = \begin{cases}
+    0 & \text{अगर $\Char{P}(\vec x) = 1$}\\
+    1 & \text{नहीं तो}
+  \end{cases}
+  \]
+  $\Char{\lnot P}(\vec x)$ की परिभाषा हम $1 \tsub \Char{P}(\vec x)$ दे सकते हैं।
+\[
+  \Char{P \land Q}(\vec x) = \begin{cases}
+    1 & \text{अगर $\Char{P}(\vec x) = \Char{Q}(\vec x) = 1$}\\
+    0 & \text{नहीं तो}
+  \end{cases}
+  \]
+  $\Char{P \land Q}(\vec x)$ की परिभाषा हम $\Char{P}(\vec x) \cdot \Char{Q}(\vec x)$ दे सकते हैं, या फिर
+  $\fn{min}(\Char{P}(\vec x), \Char{Q}(\vec x))$। इसी तरह,
+\begin{align*}
+    \Char{P \lor Q}(\vec x) & = \fn{max}(\Char{P}(\vec x), \Char{Q}(\vec x)) \text{ और}\\
+    \Char{P \lif Q}(\vec x) & = \fn{max}(1 \tsub
+  \Char{P}(\vec x), \Char{Q}(\vec x)).
+  \end{align*}
+\end{proof}
+
+\begin{prop}
+  प्रिमिटिव रिकर्सिव रिलेशनों का सेट हद वाले क्वांटिफायरों (bounded quantification) के तहत बंद है। यानी अगर $R(\vec
+  x, z)$ प्रिमिटिव रिकर्सिव रिलेशन है, तो ये रिलेशन भी हैं:
+\begin{align*}
+    & \bforall{z < y}{R(\vec x, z)} \text{ और}\\
+    & \bexists{z < y}{R(\vec x, z)}.
+  \end{align*}
+  $\bforall{z < y}{R(\vec x, z)}$ इनपुट $\vec x$ और $y$ के लिए तभी और सिर्फ तभी सही है जब~$y$ से छोटे हर~$z$ के लिए
+  $R(\vec x, z)$ सही हो, और इसी तरह $\bexists{z < y}{R(\vec x, z)}$ तब, जब~$y$ से छोटे कम से कम एक~$z$ के लिए।
+\end{prop}
+
+\begin{proof}
+  $\bforall{z < 0}{R(\vec x, z)}$ को हम सच मान लेते हैं (इस सीधी-सी वजह से कि~$0$ से छोटा कोई $z$ है ही नहीं), और
+  $\bexists{z < 0}{R(\vec x, z)}$ को झूठ। हद वाला ``हर'' ठीक वैसे ही काम करता है जैसे कोई फाइनाइट गुणनफल, या बार-बार
+  सबसे छोटा नंबर लेते जाना। यानी अगर $P(\vec x, y) \defiff \bforall{z < y}{R(\vec x, z)}$ हो, तो $\Char{P}(\vec
+  x, y)$ की परिभाषा यूँ दी जा सकती है:
+\begin{align*}
+    \Char{P}(\vec x, 0) & = 1\\
+    \Char{P}(\vec x, y+1) & =
+    \fn{min}(\Char{P}(\vec x, y), \Char{R}(\vec x, y)).
+  \end{align*}
+  हद वाले ``कोई'' की परिभाषा भी इसी तरह $\fn{max}$ से दी जा सकती है। या फिर वह हद वाले ``हर'' से मिल जाती है, इस बात
+  के सहारे: $\bexists{z < y}{R(\vec x, z)} \liff \lnot \bforall{z < y}{\lnot R(\vec x, z)}$। ध्यान दीजिए कि,
+  मसलन, $\bexists{x \leq y}{\dots x\dots}$ की शक्ल का हद वाला क्वांटिफायर वही बात कहता है जो $\bexists{x < y+1}{\dots
+  x \dots}$ कहता है।
+\end{proof}
+
+\begin{prob}
+  दिखाइए कि तीन जगहों वाला रिलेशन $x \equiv y \mod n$ (यानी~$n$ से भाग देने पर दोनों में बाकी एक ही बचना, congruence
+  modulo $n$) प्रिमिटिव रिकर्सिव है।
+\end{prob}
+
+एक और काम का प्रिमिटिव रिकर्सिव फंक्शन है शर्त वाला फंक्शन (conditional function) $\fn{cond}(x,y,z)$, जिसकी परिभाषा
+यह है:
+\begin{align*}
+  \fn{cond}(x,y,z) & = \begin{cases}
+  y & \text{अगर $x = 0$} \\
+  z & \text{नहीं तो}.
+\end{cases}
+\intertext{इसकी रिकर्सिव परिभाषा यह है:}
+\fn{cond}(0,y,z) & = y,\\
+\fn{cond}(x+1,y,z) & = z.
+\end{align*}
+इसी के भरोसे हम प्रिमिटिव रिकर्सिव फंक्शनों की ऐसी परिभाषा भी दे सकते हैं जिसमें प्रिमिटिव रिकर्सिव रिलेशनों से
+अलग-अलग केस बाँटे गए हों:
+
+\begin{prop}
+अगर $g_0(\vec x)$, \dots, $g_m(\vec x)$ प्रिमिटिव रिकर्सिव फंक्शन हैं, और $R_0(\vec x)$, \dots,
+$R_{m-1}(\vec x)$ प्रिमिटिव रिकर्सिव रिलेशन, तो फंक्शन $f$ भी प्रिमिटिव रिकर्सिव है जिसकी परिभाषा यह है:
+\[
+f(\vec x) = \begin{cases}
+    g_0(\vec x) & \text{अगर $R_0(\vec{x})$ सही है} \\
+    g_1(\vec x) & \text{अगर $R_1(\vec{x})$ सही है और $R_0(\vec{x})$ नहीं} \\
+    \vdots & \\
+    g_{m-1}(\vec x) & \text{अगर $R_{m-1}(\vec{x})$ सही है और उससे पहले वालों में से कोई नहीं}
+    \\
+    g_m(\vec x) & \mbox{नहीं तो}
+\end{cases}
+\]
+\end{prop}
+
+\begin{proof}
+  $m = 1$ हो, तो यह बस वह फंक्शन है जिसकी परिभाषा यह है:
+\[
+  f(\vec x) = \fn{cond}(\Char{\lnot R_0}(\vec x),g_0(\vec x),g_1(\vec
+  x)).
+  \]
+  $m$ अगर $1$ से बड़ा हो, तो इसी शक्ल की परिभाषाओं को एक के अंदर एक लगाते जाइए।
+\end{proof}
+\end{document}

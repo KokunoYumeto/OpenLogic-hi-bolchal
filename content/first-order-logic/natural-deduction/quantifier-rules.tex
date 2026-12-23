@@ -1,0 +1,91 @@
+% Part: first-order-logic
+% Chapter: natural-deduction
+% Section: quantifier-rules
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[hi-bolchal]{fol}{ntd}{qrl}
+
+\olsection{क्वांटिफायरों के नियम}
+
+\subsection{$\lforall$ के नियम}
+
+\begin{defish}
+\AxiomC{$!A(a)$}
+\RightLabel{\Intro{\lforall}}
+\UnaryInfC{$\lforall[x][\Atom{!A}{x}]$}
+\DisplayProof
+\hfill
+\AxiomC{$\lforall[x][\Atom{!A}{x}]$}
+\RightLabel{\Elim{\lforall}}
+\UnaryInfC{$!A(t)$}
+\DisplayProof
+\end{defish}
+
+$\lforall$ के नियमों में $t$ एक बंद टर्म है (ऐसा टर्म जिसमें कोई वेरिएबल न हो)। और $a$~एक ऐसा !!{constant} है जो न
+निष्कर्ष~$\lforall[x][!A(x)]$ में आता है, न किसी ऐसे असंपशन में जो आधार~$!A(a)$ पर खत्म होने वाले !![obl]{derivation} में
+!!{undischarged} हो। $a$ को हम \Intro{\lforall} नियम का \emph{आइगनवेरिएबल} (eigenvariable) कहते हैं।\footnote{ऊपर के नियम
+में $a$ असल में कॉन्स्टेंट है, फिर भी हम उसे ``आइगनवेरिएबल'' कहते हैं। इसकी वजह इतिहास में है।}
+
+\subsection{$\lexists$ के नियम}
+
+\begin{defish}
+\AxiomC{$\Atom{!A}{t}$}
+\RightLabel{\Intro{\lexists}}
+\UnaryInfC{$\lexists[x][\Atom{!A}{x}]$}
+\DisplayProof
+\hfill
+\AxiomC{$\lexists[x][\Atom{!A}{x}]$}
+\AxiomC{[$\Atom{!A}{a}$]$^n$}
+\DeduceC{$!C$}
+\DischargeRule{\Elim{\lexists}}{n}
+\BinaryInfC{$!C$}
+\DisplayProof
+\end{defish}
+
+यहाँ भी $t$ एक बंद टर्म है। और $a$ एक ऐसा !!{constant} है जो न आधार $\lexists[x][!A(x)]$ में आता है, न निष्कर्ष~$!C$ में, न
+किसी ऐसे असंपशन में जो इन दो आधारों पर खत्म होने वाले !![obl]{derivation}s में !!{undischarged} हो ($!A(a)$ वाले असंपशनों को
+छोड़कर)। $a$ को हम \Elim{\lexists} नियम का \emph{आइगनवेरिएबल} कहते हैं।
+
+यह शर्त कि आइगनवेरिएबल न आधारों में आए, न किसी ऐसे असंपशन में जो \Intro{\lforall} या \Elim{\lexists} नियम के आधारों तक पहुँचने
+वाले !![obl]{derivation}s में !!{undischarged} हो, \emph{आइगनवेरिएबल की शर्त} (eigenvariable condition) कहलाती है।
+
+\begin{explain}
+याद कीजिए कि हमारे यहाँ रिवाज यह है: जब $!A$ ऐसा !!{formula} हो जिसमें !!{variable}~$x$ खुला है, तो यह दिखाने के लिए हम
+उसे~$!A(x)$ लिखते हैं। तब उसी जगह $!A(t)$ असल में~$\Subst{!A}{t}{x}$ का छोटा रूप है। इसलिए $\Intro\lexists$ नियम को हम यूँ भी
+लिख सकते थे:
+\begin{prooftree}
+\AxiomC{$\Subst{!A}{t}{x}$}
+\RightLabel{\Intro{\lexists}}
+\UnaryInfC{$\lexists[x][!A]$}
+\end{prooftree}
+ध्यान दीजिए कि हो सकता है $t$ पहले से ही~$!A$ में आता हो। जैसे, हो सकता है कि $!A$ फॉर्मूला~$\Atom{\Obj P}{t,x}$ हो।
+इसलिए~$\Atom{\Obj P}{t,t}$ से $\lexists[x][\Atom{\Obj P}{t,x}]$ निकालना~$\Intro\lexists$ को सही ढंग से लगाना है। आधार में
+$t$~जहाँ-जहाँ आता है, उनमें से एक या ज़्यादा जगहों पर आप बँधा !!{variable}~$x$ ``रख'' सकते हैं, और ज़रूरी नहीं कि सब जगहों पर
+रखें। लेकिन $\Intro\lforall$ और~$\Elim\lexists$ में आइगनवेरिएबल की शर्त यह कहती है कि !!{constant}~$a$ फॉर्मूले~$!A$ में न आए।
+इसलिए आप $\Atom{\Obj P}{a,a}$ से $\lforall[x][\Atom{\Obj P}{a,x}]$ को~$\Intro\lforall$ से सही-सही नहीं निकाल सकते।
+\end{explain}
+
+\begin{explain}
+\Intro{\lexists} और \Elim{\lforall} में कोई पाबंदी नहीं है, और टर्म~$t$ कुछ भी हो सकता है, इसलिए वहाँ हमें किसी शर्त की
+फिक्र नहीं करनी पड़ती। लेकिन \Elim{\lexists} और \Intro{\lforall} नियमों में आइगनवेरिएबल की शर्त यह कहती है कि
+!!{constant}~$a$ न निष्कर्ष में कहीं आए, न किसी !!{undischarged} असंपशन में। यह शर्त इसलिए ज़रूरी है कि सिस्टम भरोसेमंद रहे,
+यानी !!{undischarged} असंपशनों से वही !!{sentence}s निकलें जो सचमुच उनका लॉजिकल नतीजा हैं। यह शर्त न हो, तो इसकी भी छूट मिल
+जाएगी:
+\begin{prooftree}
+  \AxiomC{$\lexists[x][!A(x)]$}
+  \AxiomC{$\Discharge{!A(a)}{1}$}
+  \RightLabel{*\Intro{\lforall}}
+  \UnaryInfC{$\lforall[x][!A(x)]$}
+  \RightLabel{\Elim{\lexists}}
+  \BinaryInfC{$\lforall[x][!A(x)]$}
+\end{prooftree}
+जबकि $\lexists[x][!A(x)] \Entails/ \lforall[x][!A(x)]$।
+
+क्वांटिफायरों को हटाने वाले नियम !![obl]{variable}s की जगह सिर्फ बंद टर्म रखने देते हैं। इसका नतीजा यह है कि !![obl]{sentence}s के सेट से जो भी !!{formula} निकाला जा सकता है, वह खुद भी एक !!{sentence} है।
+\end{explain}
+
+
+\end{document}

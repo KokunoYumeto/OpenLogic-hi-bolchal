@@ -1,0 +1,94 @@
+% Part: first-order-logic
+% Chapter: tableaux
+% Section: quantifier-rules
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[hi-bolchal]{fol}{tab}{qrl}
+
+\olsection{क्वांटिफायरों के नियम}
+
+\subsection{$\lforall$ के नियम}
+
+\begin{defish}
+\AxiomC{\sFmla{\True}{\lforall[x][!A(x)]}}
+\RightLabel{\TRule{\True}{\forall}}
+\UnaryInfC{\sFmla{\True}{!A(t)}}
+\DisplayProof
+\hfill
+\AxiomC{\sFmla{\False}{\lforall[x][!A(x)]}}
+\RightLabel{\TRule{\False}{\lforall}}
+\UnaryInfC{\sFmla{\False}{!A(a)}}
+\DisplayProof
+\end{defish}
+
+\TRule{\True}{\lforall} में $t$ एक बंद टर्म है (यानी ऐसा टर्म जिसमें कोई वेरिएबल न हो)। \TRule{\False}{\lforall} में $a$~एक
+!!{constant} है, और उसे \TRule{\False}{\lforall} नियम से ऊपर शाखा में कहीं भी नहीं आना चाहिए। $a$ को हम
+\TRule{\False}{\forall} नियम का \emph{आइगनवेरिएबल} (eigenvariable) कहते हैं।\footnote{ऊपर के नियम में $a$ असल में
+!!{constant} है, फिर भी हम उसे ``आइगनवेरिएबल'' कहते हैं। इसकी वजह इतिहास में है।}
+
+\subsection{$\lexists$ के नियम}
+
+\begin{defish}
+\AxiomC{\sFmla{\True}{\lexists[x][!A(x)]}}
+\RightLabel{\TRule{\True}{\lexists}}
+\UnaryInfC{\sFmla{\True}{!A(a)}}
+\DisplayProof
+\hfill
+\AxiomC{\sFmla{\False}{\lexists[x][!A(x)]}}
+\RightLabel{\TRule{\False}{\lexists}}
+\UnaryInfC{\sFmla{\False}{!A(t)}}
+\DisplayProof
+\end{defish}
+
+यहाँ भी $t$~एक बंद टर्म है, और $a$~एक ऐसा !!{constant} है जो~\TRule{\True}{\lexists} नियम से ऊपर शाखा में नहीं आता। $a$ को हम
+\TRule{\True}{\lexists} नियम का \emph{आइगनवेरिएबल} कहते हैं।
+
+यह शर्त कि आइगनवेरिएबल \TRule{\False}{\lforall} या \TRule{\True}{\lexists} नियम से ऊपर शाखा में न आए, \emph{आइगनवेरिएबल की
+शर्त} (eigenvariable condition) कहलाती है।
+
+\begin{explain}
+याद कीजिए कि हमारे यहाँ रिवाज यह है: जब $!A$ ऐसा !!{formula} हो जिसमें !!{variable}~$x$ खुला है, तो यह दिखाने के लिए हम
+उसे~$!A(x)$ लिखते हैं। तब उसी जगह $!A(t)$ असल में~$\Subst{!A}{t}{x}$ का छोटा रूप है। इसलिए \TRule{\False}{\lexists} नियम को
+हम यूँ भी लिख सकते थे:
+\begin{prooftree}
+  \AxiomC{\sFmla{\False}{\lexists[x][!A]}}
+  \RightLabel{\TRule{\False}{\lexists}}
+  \UnaryInfC{\sFmla{\False}{\Subst{!A}{t}{x}}}
+\end{prooftree}
+ध्यान दीजिए कि हो सकता है $t$ पहले से ही~$!A$ में आता हो। जैसे, हो सकता है कि $!A$ फॉर्मूला~$\Atom{\Obj P}{t,x}$ हो। इसलिए~$
+\sFmla{\False}{\lexists[x][\Atom{\Obj P}{t,x}]}$ से $\sFmla{\False}{\Atom{\Obj P}{t,t}}$
+निकालना~\TRule{\False}{\lexists} को सही ढंग से लगाना है। लेकिन \TRule{\False}{\lforall} और~\TRule{\True}{\lexists} में
+आइगनवेरिएबल की शर्त यह कहती है कि !!{constant}~$a$ फॉर्मूले~$!A$ में न आए। इसलिए आप
+$\sFmla{\False}{\lforall[x][\Atom{\Obj P}{a,x}]}$ से $\sFmla{\False}{\Atom{\Obj P}{a,a}}$
+को~$\TRule{\False}{\lforall}$ से सही-सही नहीं निकाल सकते।
+\end{explain}
+
+\begin{explain}
+\TRule{\True}{\lforall} और \TRule{\False}{\lexists} में टर्म~$t$ पर कोई पाबंदी नहीं है। लेकिन \TRule{\True}{\lexists} और
+\TRule{\False}{\lforall} नियमों में आइगनवेरिएबल की शर्त यह कहती है कि !!{constant}~$a$ उस नियम से ऊपर शाखाओं में कहीं भी न आए।
+यह शर्त इसलिए ज़रूरी है कि सिस्टम भरोसेमंद रहे। यह शर्त न हो, तो फॉर्मूले $\lexists[x][\formula{A}(x)] \lif
+\lforall[x][\formula{A}(x)]$ का एक बंद !!{tableau} बन जाएगा:
+\begin{center}
+\begin{tableau}{}
+  [\sFmla{\False}{\lexists[x][\formula{A}(x)] \lif \lforall[x][\formula{A}(x)]}, just=\TAss
+    [\sFmla{\True}{\lexists[x][\formula{A}(x)]},
+      just={\TRule{\False}{\lif}[1]}
+      [\sFmla{\False}{\lforall[x][\formula{A}(x)]},
+        just={\TRule{\False}{\lif}[1]}
+        [\sFmla{\True}{\formula{A}(a)},
+          just={\TRule{\True}{\lexists}[2]}
+          [\sFmla{\False}{\formula{A}(a)},
+            just={\TRule{\False}{\lforall}[3]}, close]
+        ]
+      ]
+    ]
+  ]
+\end{tableau}
+\end{center}
+जबकि $\lexists[x][\formula{A}(x)] \lif \lforall[x][\formula{A}(x)]$ वैलिड नहीं है।
+\end{explain}
+
+\end{document}

@@ -1,0 +1,136 @@
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[hi-bolchal]{sth}{ordinals}{iso}
+\olsection{ऑर्डर-आइसोमॉर्फिज़्म}
+
+वेल-ऑर्डरिंग \emph{कितनी} मज़बूत चीज़ है, यह समझाने के लिए हम शुरुआत वेल-ऑर्डरिंगों की आपस में तुलना करने के एक तरीके से करेंगे।
+
+\begin{defn}
+\emph{वेल-ऑर्डरिंग} (well-ordering) एक जोड़ा $\tuple{A, <}$ है, जिसमें $<$ सेट $A$ को वेल-ऑर्डर करता है। वेल-ऑर्डरिंग
+$\tuple{A, <}$ और $\tuple{B, \lessdot}$ {तभी और सिर्फ तभी} आपस में \emph{ऑर्डर-आइसोमॉर्फिक} हैं जब कोई ऐसा
+!!{bijection} $f \colon A \to B$ हो कि: $x < y$ तभी और सिर्फ तभी जब $f(x) \lessdot  f(y)$। तब हम
+$\ordeq{\tuple{A, <}}{\tuple{B, \lessdot}}$ लिखते हैं, और $f$ को \emph{ऑर्डर-आइसोमॉर्फिज़्म} (order-isomorphism)
+कहते हैं।
+\end{defn}
+\noindent
+आगे बात छोटी रखने के लिए हम ``ऑर्डर-आइसोमॉर्फिज़्म'' की जगह सिर्फ ``आइसोमॉर्फिज़्म'' कहेंगे। सीधे शब्दों में, आइसोमॉर्फिज़्म वे
+!!{bijection}s हैं जो बनावट को ज्यों का त्यों रखते हैं। आइसोमॉर्फिज़्मों की कुछ सीधी-सी बातें ये रहीं।
+
+\begin{lem}\ollabel{isoscompose}
+आइसोमॉर्फिज़्मों का कंपोज़िशन भी आइसोमॉर्फिज़्म होता है, यानी: अगर $f \colon A \to B$ और $g \colon B \to C$
+आइसोमॉर्फिज़्म हैं, तो $(g \circ f) \colon A \to C$ भी आइसोमॉर्फिज़्म है।
+\end{lem}
+\begin{prob}
+	\olref[sth][ordinals][iso]{isoscompose} साबित कीजिए।
+\end{prob}
+\begin{proof}
+यह सबूत आपके लिए है।
+\end{proof}
+\begin{cor}\ollabel{ordisoisequiv}
+	$\ordeq{X}{Y}$ एक इक्विवेलेंस रिलेशन है।
+\end{cor}
+\begin{prop}\ollabel{ordisounique}
+अगर $\tuple{A, <}$ और $\tuple{B, \lessdot}$ आइसोमॉर्फिक वेल-ऑर्डरिंग हैं, तो उनके बीच का आइसोमॉर्फिज़्म एक ही है।
+\end{prop}
+
+\begin{proof}
+मान लीजिए $f$ और $g$ दोनों आइसोमॉर्फिज़्म $A \to B$ हैं। नतीजा हम इंडक्शन से साबित करेंगे, यानी \olref[wo]{propwoinduction}
+से। कोई भी $a\in A$ लीजिए, और (इंडक्शन के लिए) मान लीजिए कि $(\forall b < a)f(b) = g(b)$। कोई भी $x \in B$ लीजिए।
+
+अगर $x \lessdot f(a)$, तो $f^{-1}(x) < a$, इसलिए $g(f^{-1}(x)) \lessdot g(a)$; यहाँ हमने इसका सहारा लिया कि $f$ और
+$g$ आइसोमॉर्फिज़्म हैं। लेकिन $f^{-1}(x) < a$ है, इसलिए हमने जो माना था, उससे $x =f(f^{-1}(x)) = g(f^{-1}(x))$। तो $x
+\lessdot g(a)$। इसी तरह, अगर $x \lessdot g(a)$, तो $x \lessdot f(a)$।
+
+यह हर हाल में चलता है, यानी $(\forall x \in B)(x \lessdot f(a) \liff x \lessdot g(a))$। इसलिए
+\olref[sfr][rel][ord]{prop:extensionality-strictlinearorders} से $f(a) = g(a)$। तो \olref[wo]{propwoinduction}
+से $(\forall a \in A)f(a) = g(a)$।
+\end{proof}\noindent
+इससे थोड़ा अंदाज़ा होता है कि वेल-ऑर्डरिंग कितनी मज़बूत चीज़ है। लेकिन इसे आगे समझाने के लिए लिखने का थोड़ा और ढंग तय कर लेना अच्छा
+रहेगा।
+
+\begin{defn}
+जब $\tuple{A, <}$ एक वेल-ऑर्डरिंग हो और $a \in A$, तब मान लीजिए $A_a = \Setabs{x \in A}{x < a}$। हम कहते हैं कि
+$A_a$ सेट $A$ के \emph{शुरू का हिस्सा} है, और प्रॉपर हिस्सा है (proper initial segment)। (और इसकी छूट देते हैं कि $A$ खुद
+भी $A$ के शुरू का हिस्सा है, बस प्रॉपर नहीं।) मान लीजिए $<_a$ वह रिलेशन है जो $<$ को इस शुरू के हिस्से तक सीमित करने से मिलता है,
+यानी $\funrestrictionto{\mathord{<}}{A_a^2}$।
+\end{defn}
+\noindent
+इस ढंग से लिखकर हम कह सकते हैं, और साबित कर सकते हैं, कि कोई भी वेल-ऑर्डरिंग अपने शुरू के किसी प्रॉपर हिस्से से आइसोमॉर्फिक नहीं
+होती।
+
+\begin{lem}\ollabel{wellordnotinitial}
+अगर $\tuple{A, <}$ एक वेल-ऑर्डरिंग है और $a \in A$, तो $\ordneq{\tuple{A, <}}{\tuple{A_a, <_a}}$।
+\end{lem}
+
+\begin{proof}
+उल्टा मानकर चलते हैं: मान लीजिए $f \colon A \to A_a$ एक आइसोमॉर्फिज़्म है। $f$ बाइजेक्शन है और $A_a \subsetneq A$, इसलिए
+\olref[wo]{wo:strictorder} से हम $b \in A$ को $<$ के हिसाब से $A$ का वह सबसे छोटा !!{element} रख सकते हैं जिसके लिए $b
+\neq f(b)$ हो। हम दिखाएँगे कि $(\forall x \in A)(x<b \liff x < f(b))$। इससे
+\olref[sfr][rel][ord]{prop:extensionality-strictlinearorders} के ज़रिए $b = f(b)$ मिल जाएगा, और यही टकराव हमें चाहिए।
+
+मान लीजिए $x < b$। तो $x = f(x)$, क्योंकि $b$ को हमने चुना ही ऐसे है। और $f(x) < f(b)$, क्योंकि $f$ आइसोमॉर्फिज़्म है। इसलिए
+$x < f(b)$।
+
+मान लीजिए $x < f(b)$। तो $f^{-1}(x) < b$, क्योंकि $f$ आइसोमॉर्फिज़्म है, और इसलिए $f^{-1}(x) = x$, क्योंकि $b$ को हमने चुना
+ही ऐसे है। इसलिए $x < b$।
+\end{proof}
+
+अगला नतीजा, मोटे तौर पर कहें, तो यह दिखाता है कि आइसोमॉर्फिज़्म के ``शुरू का हिस्सा'' भी आइसोमॉर्फिज़्म होता है:
+
+\begin{lem}\ollabel{wellordinitialsegment}
+मान लीजिए $\tuple{A, <}$ और $\tuple{B, \lessdot}$ वेल-ऑर्डरिंग हैं। अगर $f \colon A \to B$ आइसोमॉर्फिज़्म है और $a \in
+A$, तो $\funrestrictionto{f}{A_{a}} : A_a \to B_{f(a)}$ भी आइसोमॉर्फिज़्म है।
+\end{lem}
+
+\begin{proof}
+$f$ आइसोमॉर्फिज़्म है, इसलिए:
+\begin{align*}
+	\funimage{f}{A_a} &= \funimage{f}{\Setabs{x \in A}{x < a}}\\
+	&= \funimage{f}{\Setabs{f^{-1}(y) \in A}{f^{-1}(y) < a}} \\
+	&= \Setabs{y \in B}{y \lessdot f(a)} \\
+	&=B_{f(a)} 
+\end{align*}
+और $\funrestrictionto{f}{A_a}$ क्रम को बनाए रखता है, क्योंकि $f$ बनाए रखता है।
+\end{proof}
+
+अगले दो नतीजे यह साबित करते हैं कि वेल-ऑर्डरिंगों की आपस में तुलना हमेशा हो सकती है:
+
+\begin{lem}\ollabel{lemordsegments}
+मान लीजिए $\tuple{A, <}$ और $\tuple{B, \lessdot}$ वेल-ऑर्डरिंग हैं। अगर $\ordeq{\tuple{A_{a_1},
+<_{a_1}}}{\tuple{B_{b_1}, \lessdot_{b_1}}}$ और $\ordeq{\tuple{A_{{a_2}}, <_{a_2}}}{\tuple{B_{{b_2}},
+\lessdot_{b_2}}}$, तो ${a_1}  < {a_2} \text{ तभी और सिर्फ तभी जब }{b_1} \lessdot {b_2}$
+\end{lem}
+
+\begin{proof}
+हम \emph{बाएँ से दाएँ} वाली तरफ साबित करेंगे; दूसरी तरफ भी इसी तरह है। मान लीजिए $\ordeq{\tuple{A_{a_1},
+<_{a_1}}}{\tuple{B_{b_1}, \lessdot_{b_1}}}$ और $\ordeq{\tuple{A_{{a_2}}, <_{a_2}}}{\tuple{B_{{b_2}},
+\lessdot_{b_2}}}$, दोनों सच हैं, और दूसरा आइसोमॉर्फिज़्म $f \colon A_{{a_2}} \to B_{{b_2}}$ है। मान लीजिए ${a_1} <
+{a_2}$; तब \olref{wellordinitialsegment} से $\ordeq{\tuple{A_{a_1}, <_{a_1}}}{\tuple{B_{f({a_1})},
+\lessdot_{f({a_1})}}}$। तो $\ordeq{\tuple{B_{b_1}, \lessdot_{b_1}}}{\tuple{B_{f({a_1})},
+\lessdot_{f({a_1})}}}$, और इसलिए \olref{wellordnotinitial} से ${b_1} = f({a_1})$। अब ${b_1} \lessdot {b_2}$,
+क्योंकि $f$ का डोमेन $B_{{b_2}}$ है।
+\end{proof}
+
+\begin{thm}\ollabel{thm:woalwayscomparable}
+कोई भी दो वेल-ऑर्डरिंग लें, उनमें से एक दूसरी के शुरू के किसी हिस्से से आइसोमॉर्फिक होती है (ज़रूरी नहीं कि वह हिस्सा प्रॉपर हो)।
+\end{thm}
+
+\begin{proof}
+मान लीजिए $\tuple{A, <}$ और $\tuple{B, \lessdot}$ वेल-ऑर्डरिंग हैं। छाँटने के साँचे से हम यह सेट ले सकते हैं:
+\[
+	f = \Setabs{\tuple{a, b} \in A \times B}{
+		\ordeq{\tuple{A_a, <_a}}{\tuple{B_b, \lessdot_b}}}.
+\]
+\olref{lemordsegments} से, सभी $\tuple{a_1, b_1}, \tuple{a_2, b_2} \in f$ के लिए $a_1 < a_2$ तभी और सिर्फ तभी जब
+$b_1 \lessdot b_2$। इसलिए $f \colon \dom{f} \to \ran{f}$ एक आइसोमॉर्फिज़्म है।
+
+अगर $a_2 \in \dom{f}$ और $a_1 < a_2$, तो \olref{wellordinitialsegment} से $a_1 \in \dom{f}$; इसलिए $\dom{f}$ सेट
+$A$ के शुरू का हिस्सा है। इसी तरह $\ran{f}$ सेट $B$ के शुरू का हिस्सा है। उल्टा मानकर चलते हैं: मान लीजिए दोनों शुरू के
+\emph{प्रॉपर} हिस्से हैं। तब $<$ के हिसाब से $A \setminus \dom{f}$ के सबसे छोटे !![obl]{element} को $a$ कहिए, यानी
+$\dom{f} = A_a$। और $\lessdot$ के हिसाब से $B \setminus \ran{f}$ के सबसे छोटे !![obl]{element} को $b$ कहिए, यानी
+$\ran{f} = B_b$। तो $f \colon A_a \to B_b$ एक आइसोमॉर्फिज़्म है, और इसलिए $\tuple{a, b} \in f$, और यह टकराव है।
+\end{proof}
+
+\end{document}

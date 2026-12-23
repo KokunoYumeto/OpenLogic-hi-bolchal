@@ -1,0 +1,81 @@
+% Part: normal-modal-logic
+% Chapter: tableaux
+% Section: simple-S5
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[hi-bolchal]{nml}{tab}{s5}
+
+\olsection{\Log{S5} के सीधे-सादे \usetoken{P}{tableau}}
+
+\Log{S5} सबको जोड़ने वाले मॉडलों की क्लास के लिए भरोसेमंद है और कोई नतीजा नहीं छोड़ता। ये वे मॉडल हैं जिनमें हर दुनिया से हर
+दुनिया तक पहुँच है। ऐसे मॉडलों में पहुँच के रिलेशन से कोई फर्क नहीं पड़ता: ``ऐसी कोई दुनिया~$w$ है जिसमें $\mSat{M}{!A}[w]$'' तभी और सिर्फ तभी सच है जब ऐसी कोई $w$ हो और उस तक दुनिया~$u$ से पहुँच भी हो। तो \Log{S5} में हम मॉडल को बस दुनियाओं का एक सेट और एक
+वैल्यूएशन~$V$ मान सकते हैं। इससे लगता है कि !![obl]{tableau} के नियम भी और सीधे बनाए जा सकते हैं। आम तौर पर हम पॉज़िटिव पूर्णांकों
+के सीक्वेंसों को प्रिफिक्स बनाते हैं, ताकि यह हिसाब रहे कि कौन-सा प्रिफिक्स ऐसी दुनिया का नाम है जहाँ तक किसी दूसरी से पहुँच है:
+$\sigma.n$ ऐसी दुनिया का नाम है जहाँ तक~$\sigma$ से पहुँच है। लेकिन \Log{S5} में किसी भी दुनिया से किसी भी दुनिया तक पहुँच है,
+तो यह हिसाब रखने की ज़रूरत ही नहीं। उसकी जगह हम सीधे पॉज़िटिव पूर्णांकों को प्रिफिक्स बना सकते हैं। ये सीधे-सादे नियम
+\olref{tab:rules-S5} में दिए हैं।
+
+\begin{table}
+  \begin{center}
+    \def\arraystretch{3}\def\fCenter{}
+    \begin{tabular}{|c|c|}
+    \hline
+    \iftag{prvBox}{
+      \AxiomC{\sFmla{\True}{\Box !A}[n]}
+      \RightLabel{\TRule{\True}{\Box}}
+      \UnaryInfC{\sFmla{\True}{!A}[m]}
+      \DisplayProof
+      &
+      \AxiomC{\sFmla{\False}{\Box !A}[n]}
+      \RightLabel{\TRule{\False}{\Box}}
+      \UnaryInfC{\sFmla{\False}{!A}[m]}
+      \DisplayProof\\
+      $m$ इस्तेमाल हो चुका है & $m$ नया है
+      \\[1ex]
+      \hline}{}
+    \iftag{prvDiamond}{
+      \AxiomC{\sFmla{\True}{\Diamond !A}[n]}
+      \RightLabel{\TRule{\True}{\Diamond}}
+      \UnaryInfC{\sFmla{\True}{!A}[m]}
+      \DisplayProof
+      &
+      \AxiomC{\sFmla{\False}{\Diamond !A}[n]}
+      \RightLabel{\TRule{\False}{\Diamond}}
+      \UnaryInfC{\sFmla{\False}{!A}[m]}
+      \DisplayProof\\
+      $m$ नया है & $m$ इस्तेमाल हो चुका है
+      \\[1ex]
+      \hline}{}
+    \end{tabular}
+  \end{center}
+  \caption{\Log{S5} के सीधे-सादे नियम।}
+  \ollabel{tab:rules-S5}
+\end{table}
+
+\begin{ex}
+  यह सीधा-सादा बंद टैब्लो दिखाता है कि $\Log{S5} \Proves
+  \Ax{5}$, यानी $\Diamond!A \lif \Box\Diamond!A$।
+  \begin{oltableau}
+    [\pFmla{\False}{\Diamond\formula{A} \lif \Box\Diamond \formula{A}}{1},
+      just = \TAss
+      [\pFmla{\True}{\Diamond \formula{A}}{1}, just = {\TRule{\False}{\lif}[1]}
+        [\pFmla{\False}{\Box\Diamond \formula{A}}{1},
+          just = {\TRule{\False}{\lif}[1]}
+          [\pFmla{\False}{\Diamond \formula{A}}{2},
+            just = {\TRule{\False}{\Box}[3]}
+            [\pFmla{\True}{\formula{A}}{3},
+              just = {\TRule{\True}{\Diamond}[2]}
+                [\pFmla{\False}{\formula{A}}{3},
+                  just = {\TRule{\False}{\Diamond}[4]}, close]
+            ]
+          ]
+        ]
+      ]
+    ]
+  \end{oltableau}
+\end{ex}
+
+\end{document}

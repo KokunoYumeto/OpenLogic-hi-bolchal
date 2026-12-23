@@ -1,0 +1,69 @@
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[hi-bolchal]{sth}{choice}{hartogs}
+\olsection{क्या हर दो सेट तुलना लायक हैं? हार्टोग्स का लेमा}
+
+यह तो हुआ फायदा। अब नुकसान सुनिए। चुनने का एक्सियम न हो, तो सब कुछ \emph{गड्डमड्ड} हो जाता है। क्यों, यह देखने के लिए
+\cite{Hartogs1915} का यह सुंदर नतीजा देखिए:
+
+\begin{lem}[\emph{$\ZF$ में}]\ollabel{HartogsLemma}
+सेट $A$ कोई भी हो, ऐसा एक ऑर्डिनल $\alpha$ है कि $\cardnless{\alpha}{A}$।
+\end{lem}
+
+\begin{proof}
+अगर $B \subseteq A$ और $R \subseteq B^2$, तो \olref[ord-arithmetic][using-addition]{rankcomputation} से
+$\tuple{B, R} \subseteq V_{\setrank{A}+4}$। तो छाँटने के साँचे से यह सेट देखिए:
+\[
+	C = \Setabs{\tuple{B, R} \in V_{\setrank{A}+5}}{B\subseteq A 
+	\text{ और $\tuple{B, R}$ एक वेल-ऑर्डरिंग है}}
+\]
+बदलने के साँचे और \olref[ordinals][ordtype]{thmOrdinalRepresentation} से यह सेट बनाइए:
+\[
+	\alpha = \Setabs{\ordtype{B, R}}{\tuple{B, R} \in C}.
+\]
+\olref[ordinals][basic]{corordtransitiveord} से $\alpha$ एक ऑर्डिनल है, क्योंकि वह ऑर्डिनलों का ट्रांज़िटिव सेट है। आखिर, अगर
+$\gamma \in \beta \in \alpha$, तो किसी $B \subseteq R$ के लिए $\beta = \ordtype{B, R}$, और तब
+\olref[ordinals][iso]{wellordinitialsegment} से किसी $b \in B$ के लिए $\gamma = \ordtype{B_b, R_b}$, इसलिए
+$\gamma \in \alpha$।
+
+उल्टा मानकर चलते हैं: मान लीजिए कोई !!{injection} $f \colon \alpha \to A$ है। तब यह रखिए:
+\begin{align*}
+	B &= \ran{f}\\
+	R &= \Setabs{\tuple{f(\alpha), f(\beta)} \in A \times A}{\alpha \in \beta}.
+\end{align*}
+साफ है कि $\alpha = \ordtype{B, R}$ और $\tuple{B, R} \in C$। इसलिए $\alpha \in \alpha$, और यह टकराव है।
+\end{proof}
+
+इससे एक गहरा नतीजा मिलता है:
+
+\begin{thm}[\emph{$\ZF$ में}]
+ये दोनों दावे एक साथ सच या एक साथ झूठ हैं:
+\begin{enumerate}
+	\item\ollabel{equivwo} वेल-ऑर्डरिंग का एक्सियम
+	\item\ollabel{equivcompare} सेट $A$ और $B$ कोई भी हों, या तो $\cardle{A}{B}$ है या $\cardle{B}{A}$
+\end{enumerate}
+\end{thm}
+
+\begin{proof}
+\emph{\olref{equivwo} $\Rightarrow$ \olref{equivcompare}।} कोई भी $A$ और $B$ लीजिए। \olref{equivwo} से वेल-ऑर्डरिंग
+$\tuple{A, R}$ और $\tuple{B, S}$ हैं। \olref[ordinals][ordtype]{thmOrdinalRepresentation} से हम मान सकते हैं कि $f
+\colon \alpha \to \tuple{A, R}$ और $g \colon \beta \to \tuple{B, S}$ आइसोमॉर्फिज़्म हैं।
+\olref[sth][ordinals][basic]{ordinalsaresubsets} से या तो $\alpha \subseteq \beta$ है या $\beta \subseteq
+\alpha$। अगर $\alpha \subseteq \beta$, तो $\comp{f^{-1}}{g} \colon A \to B$ एक !!{injection} है, और इसलिए
+$\cardle{A}{B}$; इसी तरह, अगर $\beta \subseteq \alpha$, तो $\cardle{B}{A}$।
+
+\emph{\olref{equivcompare} $\Rightarrow$ \olref{equivwo}।} कोई भी $A$ लीजिए; \olref{HartogsLemma} से ऐसा कोई ऑर्डिनल
+$\beta$ है कि $\cardnless{\beta}{A}$। तो \olref{equivcompare} से $\cardle{A}{\beta}$। यानी कोई !!{injection} $f
+\colon A \to \beta$ है, और उसी से हम $A$ के सदस्यों को वेल-ऑर्डर कर सकते हैं, यह ऑर्डर रखकर: $\Setabs{\tuple{a, b} \in A
+\times A}{f(a) \in f(b)}$।
+\end{proof}
+\noindent
+इसका एक नतीजा तुरंत मिलता है: अगर वेल-ऑर्डरिंग का एक्सियम झूठ है, तो कुछ सेट ऐसे हैं जो साइज़ के मामले में \emph{सचमुच तुलना लायक ही
+नहीं} हैं। तो अगर वेल-ऑर्डरिंग का एक्सियम झूठ है, तो अनंत के पार कार्डिनलों का अंकगणित गड्डमड्ड हो जाएगा। जैसे, हमें यह खयाल छोड़ना
+पड़ेगा कि अगर $A$ और $B$ अनंत हैं, तो $\cardeq{\cardeq{A \disjointsum B}{A \times B}}{M}$, जहाँ $M$ सेट $A$ और $B$ में से वह है जो बड़ा
+हो (\olref[card-arithmetic][simp]{cardplustimesmax} देखिए)। मुश्किल सीधी-सी है: अगर हम $A$ और $B$ के साइज़ की
+\emph{तुलना} ही नहीं कर सकते, तो यह पूछना ही बेमानी है कि बड़ा कौन है।
+
+\end{document}

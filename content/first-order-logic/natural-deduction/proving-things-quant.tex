@@ -1,0 +1,218 @@
+% Part: first-order-logic
+% Chapter: natural-deduction
+% Section: proving-things-quant
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[hi-bolchal]{fol}{ntd}{prq}
+
+\olsection{क्वांटिफायरों वाले डेरिवेशन}
+
+\begin{ex}
+क्वांटिफायर हों, तो हमें ध्यान रखना पड़ता है कि आइगनवेरिएबल की शर्त न टूटे, और कभी-कभी इसके लिए नियम लगाने के क्रम से थोड़ा खेलना
+पड़ता है। ज़्यादातर इससे मदद मिलती है कि जिन नियमों पर आइगनवेरिएबल की शर्त लागू होती है, उन्हें पहले निपटाने की कोशिश करें (पूरे बने
+डेरिवेशन में वे नीचे की तरफ होंगे)।
+
+देखते हैं कि !![obl]{formula} $\lexists[x][\lnot !A(x)] \lif \lnot \lforall[x][!A(x)]$ का !!{derivation} हम कैसे देंगे। हमेशा की तरह सबसे पहले हम यह लिखते हैं:
+\begin{prooftree}
+\AxiomC{}
+\UnaryInfC{$\lexists[x][\lnot !A(x)]\lif \lnot \lforall[x][!A(x)]$}
+\end{prooftree}
+सबसे पहले हम वह लिख लेते हैं जो इस आखिरी कदम को \Intro{\lif} नियम से जायज़ ठहराने के लिए चाहिए।
+\begin{prooftree}
+\AxiomC{$\Discharge{\lexists[x][\lnot !A(x)]}{1}$}
+\DeduceC{$\lnot \lforall[x][!A(x)]$}
+\DischargeRule{\Intro{\lif}}{1}
+\UnaryInfC{$\lexists[x][\lnot !A(x)]\lif \lnot \lforall[x][!A(x)]$}
+\end{prooftree}
+$\lnot \lforall[x][!A(x)]$ पर लगाने के लिए कोई नियम सीधे-सीधे नहीं दिखता। इसलिए हम !!{derivation} को इस तरह जमाते हैं कि
+\Elim{\lexists} नियम लगा सकें। यहाँ हमें आइगनवेरिएबल की शर्त पर ध्यान देना है, और ऐसा कॉन्स्टेंट चुनना है जो न
+$\lexists[x][!A(x)]$ में आता हो, न किसी ऐसे असंपशन में जिस पर यह !!{formula} टिका है। (लेकिन यहाँ कोई !!{constant} आता ही नहीं, इसलिए चाहे
+जो चुन लें, काम चलेगा।)
+\begin{prooftree}
+\AxiomC{$\Discharge{\lexists[x][\lnot !A(x)]}{1}$}
+\AxiomC{$\Discharge{\lnot !A(a)}{2}$}
+\DeduceC{$\lnot \lforall[x][!A(x)]$}
+\DischargeRule{\Elim{\lexists}}{2}
+\BinaryInfC{$\lnot \lforall[x][!A(x)]$}
+\DischargeRule{\Intro{\lif}}{1}
+\UnaryInfC{$\lexists[x][\lnot !A(x)] \lif \lnot \lforall[x][!A(x)]$}
+\end{prooftree}
+$\lnot \lforall[x][!A(x)]$ निकालने के लिए हम \Intro{\lnot} नियम आज़माएँगे। इसके लिए हमें एक टकराव निकालना होगा, और उसमें हम
+$\lforall[x][!A(x)]$ को एक और असंपशन की तरह इस्तेमाल कर सकते हैं। ज़ाहिर है, इस टकराव में असंपशन $\lnot !A(a)$ भी आ सकता है,
+जो आगे \Elim{\lexists} नियम से निपट जाएगा। इसे हम यूँ जमा सकते हैं:
+\begin{prooftree}
+\AxiomC{$\Discharge{\lexists[x][\lnot !A(x)]}{1}$}
+\AxiomC{$\Discharge{\lnot !A(a)}{2}, \Discharge{\lforall[x][!A(x)]}{3}$}
+\DeduceC{$\lfalse$}
+\DischargeRule{\Intro{\lnot}}{3}
+\UnaryInfC{$\lnot \lforall[x][!A(x)]$}
+\DischargeRule{\Elim{\lexists}}{2}
+\BinaryInfC{$\lnot \lforall[x][!A(x)]$}
+\DischargeRule{\Intro{\lif}}{1}
+\UnaryInfC{$\lexists[x][\lnot !A(x)]\lif \lnot \lforall[x][!A(x)]$}
+\end{prooftree}
+लगता है कि टकराव अब पास ही है। सबसे आसानी से लगने वाला नियम है \Elim{\lforall}, जिस पर आइगनवेरिएबल की कोई शर्त नहीं। ``हर''
+वाले~$x$ की जगह हम जो चाहें वह टर्म रख सकते हैं, इसलिए समझदारी इसी में है कि~$a$ को ही लेकर चलते रहें, ताकि टकराव तक पहुँच
+सकें।
+\begin{prooftree}
+\AxiomC{$\Discharge{\lexists[x][\lnot !A(x)]}{1}$}
+\AxiomC{$\Discharge{\lnot !A(a)}{2}$}
+\AxiomC{$\Discharge{\lforall[x][!A(x)]}{3}$}
+\RightLabel{\Elim{\lforall}}
+\UnaryInfC{$!A(a)$}
+\RightLabel{\Elim{\lnot}}
+\BinaryInfC{$\lfalse$}
+\DischargeRule{\Intro{\lnot}}{3}
+\UnaryInfC{$\lnot \lforall[x][!A(x)]$}
+\DischargeRule{\Elim{\lexists}}{2}
+\BinaryInfC{$\lnot \lforall[x][!A(x)]$}
+\DischargeRule{\Intro{\lif}}{1}
+\UnaryInfC{$\lexists[x][\lnot !A(x)]\lif \lnot \lforall[x][!A(x)]$}
+\end{prooftree}
+
+यहाँ आकर, और खास तौर पर जब क्वांटिफायर हों, एक बार फिर जाँच लेना ज़रूरी है कि आइगनवेरिएबल की शर्त कहीं टूटी तो नहीं। हमने जो नियम
+लगाए, उनमें आइगनवेरिएबल की शर्त सिर्फ \Elim{\exists} पर लागू होती है। और आइगनवेरिएबल~$a$ ऐसे किसी असंपशन में नहीं आता जिस पर यह कदम टिका हो। इसलिए यह सही !!{derivation} है।
+\end{ex}
+
+\begin{ex}
+कभी-कभी हम कोई !!{formula} दूसरे !![obl]{formula}s से निकालते हैं। तब हो सकता है कुछ असंपशन चालू रह जाएँ। ऐसे में अपने असंपशनों का
+भी हिसाब रखना ज़रूरी है, और इसका भी कि आखिर में पहुँचना कहाँ है।
+
+देखते हैं कि असंपशनों $\lexists[x][(!A(x) \land !B(x))]$ और $\lforall[x][(!B(x) \lif !C(x,b))]$ से !![obl]{formula}
+$\lexists[x][!C(x,b)]$ का !!{derivation} हम कैसे देंगे। हमेशा की तरह सबसे पहले हम निष्कर्ष को सबसे नीचे लिखते हैं।
+\begin{prooftree}
+\AxiomC{}
+\UnaryInfC{$\lexists[x][!C(x,b)]$}
+\end{prooftree}
+
+हमारे हाथ में दो आधार हैं। पहले से काम लेने के लिए, यानी $\lexists[x][(!A(x) \land !B(x))]$ से $\lexists[x][!C(x, b)]$ का
+!!{derivation} ढूँढने के लिए, हम \Elim{\lexists} नियम लगाएँगे। उस पर आइगनवेरिएबल की शर्त है, इसलिए पहले उसी को लगाते हैं। हमें
+यह मिलता है:
+\begin{prooftree}
+\AxiomC{$\lexists[x][(!A(x) \land !B(x))]$}
+\AxiomC{$\Discharge{!A(a) \land !B(a)}{1}$}
+\DeduceC{$\lexists[x][!C(x,b)]$}
+\DischargeRule{\Elim{\lexists}}{1}
+\BinaryInfC{$\lexists[x][!C(x,b)]$}
+\end{prooftree}
+जिन दो असंपशनों से हम काम ले रहे हैं, उन दोनों में~$!B$ है। तो यहाँ \Elim{\land} लगाकर~$!B(a)$ को अलग कर लेना काम आ सकता है।
+\begin{prooftree}
+\AxiomC{$\lexists[x][(!A(x) \land !B(x)])$}
+\AxiomC{$\Discharge{!A(a) 
+\land !B(a)}{1}$}
+\RightLabel{\Elim{\land}}
+\UnaryInfC{$!B(a)$}
+\DeduceC{$\lexists[x][!C(x,b)]$}
+\DischargeRule{\Elim{\lexists}}{1}
+\BinaryInfC{$\lexists[x][!C(x,b)]$}
+\end{prooftree}
+
+दूसरा असंपशन जो हमारे हाथ में है, वह है~$\lforall[x][(!B(x) \lif !C(x,b))]$। यहाँ आइगनवेरिएबल की कोई शर्त नहीं है, इसलिए
+\Elim{\lforall} लगाकर हम $x$ की जगह !!{constant}~$a$ रख सकते हैं, और हमें $!B(a) \lif !C(a, b)$ मिल जाता है। अब हमारे पास
+$!B(a) \lif !C(a,b)$ भी है और $!B(a)$ भी। तो अगली चाल सीधी है: \Elim{\lif} नियम लगा दीजिए।
+\begin{prooftree}
+\AxiomC{$\lexists[x][(!A(x) \land !B(x))]$}
+\AxiomC{$\lforall[x][(!B(x) \lif !C(x,b))]$}
+\RightLabel{\Elim{\lforall}}
+\UnaryInfC{$!B(a) \lif !C(a,b)$}
+\AxiomC{$\Discharge{!A(a) 
+\land !B(a)}{1}$}
+\RightLabel{\Elim{\land}}
+\UnaryInfC{$!B(a)$}
+\RightLabel{\Elim{\lif}}
+\BinaryInfC{$!C(a,b)$}
+\DeduceC{$\lexists[x][!C(x,b)]$}
+\DischargeRule{\Elim{\lexists}}{1}
+\insertBetweenHyps{\hspace{-5em}}
+\BinaryInfC{$\lexists[x][!C(x,b)]$}
+\end{prooftree}
+बस, पहुँच ही गए!{} एक बार \Intro{\lexists} लगाना है, और मंज़िल सामने है।
+\begin{prooftree}
+\AxiomC{$\lexists[x][(!A(x) \land !B(x))]$}
+\AxiomC{$\lforall[x][(!B(x) \lif !C(x,b))]$}
+\RightLabel{\Elim{\lforall}}
+\UnaryInfC{$!B(a) \lif !C(a,b)$}
+\AxiomC{$\Discharge{!A(a) 
+\land !B(a)}{1}$}
+\RightLabel{\Elim{\land}}
+\UnaryInfC{$!B(a)$}
+\RightLabel{\Elim{\lif}}
+\BinaryInfC{$!C(a,b)$}
+\RightLabel{\Intro{\lexists}}
+\UnaryInfC{$\lexists[x][!C(x,b)]$}
+\DischargeRule{\Elim{\lexists}}{1}
+\insertBetweenHyps{\hspace{-5em}}
+\BinaryInfC{$\lexists[x][!C(x,b)]$}
+\end{prooftree}
+हर कदम पर हमने ध्यान रखा है कि आइगनवेरिएबल की शर्तें न टूटें, इसलिए हम पूरे भरोसे के साथ कह सकते हैं कि यह सही !!{derivation} है।
+\end{ex}
+
+\begin{ex}
+असंपशनों $\lforall[x][!A(x)] \lif \lexists[y][!B(y)]$ और $\lnot\lexists[y][!B(y)]$ से !![obl]{formula}
+$\lnot\lforall[x][!A(x)]$ का एक !!{derivation} दीजिए। हमेशा की तरह सबसे पहले हम वह !!{formula} सबसे नीचे लिखते हैं जहाँ पहुँचना है।
+\begin{prooftree}
+\AxiomC{}
+\UnaryInfC{$\lnot\lforall[x][!A(x)]$}
+\end{prooftree}
+!![obl]{derivation} की आखिरी लाइन एक नेगेशन है, तो \Intro{\lnot} आज़माकर देखते हैं। इसके लिए हमें पता करना होगा कि टकराव कैसे
+निकले।
+\begin{prooftree}
+\AxiomC{$\Discharge{\lforall[x][!A(x)]}{1}$}
+\DeduceC{$\lfalse$}
+\DischargeRule{\Intro{\lnot}}{1}
+\UnaryInfC{$\lnot\lforall[x][!A(x)]$}
+\end{prooftree}
+यहाँ तक तो सब ठीक है। हम \Elim{\lforall} लगा सकते हैं, लेकिन यह साफ नहीं दिखता कि उससे हम मंज़िल की तरफ बढ़ेंगे। उसकी जगह अपने एक असंपशन से काम लेते हैं। $\lforall[x][!A(x)] \lif \lexists[y][!B(y)]$ और $\lforall[x][!A(x)]$ साथ हों, तो हम \Elim{\lif}
+नियम लगा सकते हैं।
+\begin{prooftree}
+\AxiomC{$\lforall[x][!A(x)] \lif \lexists[y][!B(y)]$}
+\AxiomC{$\Discharge{\lforall[x][!A(x)]}{1}$}
+\RightLabel{\Elim{\lif}}
+\BinaryInfC{$\lexists[y][!B(y)]$}
+\DeduceC{$\lfalse$}
+\DischargeRule{\Intro{\lnot}}{1}
+\UnaryInfC{$\lnot\lforall[x][!A(x)]$}
+\end{prooftree}
+अब हमारे हाथ में एक आखिरी असंपशन बचा है, और लगता है कि \Elim{\lnot} लगाकर उससे हम टकराव तक पहुँच जाएँगे।
+\begin{prooftree}
+\AxiomC{$\lnot\lexists[y][!B(y)]$}
+\AxiomC{$\lforall[x][!A(x)] \lif \lexists[y][!B(y)]$}
+\AxiomC{$\Discharge{\lforall[x][!A(x)]}{1}$}
+\RightLabel{\Elim{\lif}}
+\BinaryInfC{$\lexists[y][!B(y)]$}
+\RightLabel{\Elim{\lnot}}
+\BinaryInfC{$\lfalse$}
+\DischargeRule{\Intro{\lnot}}{1}
+\UnaryInfC{$\lnot\lforall[x][!A(x)]$}
+\end{prooftree}
+\end{ex}
+
+\begin{prob}
+ऐसे !!{derivation}s दीजिए जो ये बातें दिखाएँ:
+\begin{enumerate}
+\item $\Proves (\lforall[x][!A(x)] \land \lforall[y][!B(y)]) \lif
+\lforall[z][(!A(z) \land !B(z))]$।
+\item $\Proves (\lexists[x][!A(x)] \lor \lexists[y][!B(y)]) \lif
+\lexists[z][(!A(z) \lor !B(z))]$।
+\item $\lforall[x][(!A(x) \lif !B)] \Proves \lexists[y][!A(y)] \lif !B$।
+\item $\lforall[x][\lnot !A(x)] \Proves \lnot\lexists[x][!A(x)]$।
+\item $\Proves \lnot\lexists[x][!A(x)] \lif \lforall[x][\lnot !A(x)]$।
+\item $\Proves \lnot\lexists[x][\lforall[y][((!A(x,y) \lif \lnot
+!A(y,y)) \land (\lnot !A(y,y) \lif !A(x,y)))]]$।
+\end{enumerate}
+\end{prob}
+
+\begin{prob}
+ऐसे !!{derivation}s दीजिए जो ये बातें दिखाएँ:
+\begin{enumerate}
+\item $\Proves \lnot\lforall[x][!A(x)] \lif \lexists[x][\lnot!A(x)]$।
+\item $(\lforall[x][!A(x)] \lif !B) \Proves \lexists[y][(!A(y) \lif !B)]$।
+\item $\Proves \lexists[x][(!A(x) \lif \lforall[y][!A(y)])]$।
+\end{enumerate}
+(इन सबमें $\FalseCl$~नियम की ज़रूरत पड़ती है।)
+\end{prob}
+
+\end{document}

@@ -1,0 +1,53 @@
+% part: intuitionistic-logic
+% chapter: soundness-completeness
+% section: soundness-axd
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[hi-bolchal]{int}{sc}{sax}
+
+\olsection{एक्सियमों वाले \usetoken{P}{derivation} भरोसेमंद हैं}
+
+\begin{editorial}
+  साउंडनेस का यह सबूत इस बात पर टिका है कि सारे एक्सियम इंट्यूशनिस्टिक लॉजिक में वैलिड हैं; इसे साबित करना अभी बाकी है, जैसे
+  सिमेंटिक्स वाले अध्याय में।
+\end{editorial}
+
+\begin{thm}[साउंडनेस]
+  \ollabel{thm:soundness}
+  अगर $\Gamma \Proves !A$, तो $ \Gamma \Entails !A$।
+\end{thm}
+
+\begin{proof}
+  हम साबित करते हैं कि अगर $\Gamma \Proves !A$, तो $\Gamma \Entails !A$। सबूत~$\Gamma$ से~$!A$ के !![obl]{derivation} के
+  !![obl]{formula}s की गिनती~$n$ पर इंडक्शन से है। हम दिखाते हैं कि अगर $!A_1$, \dots, $!A_n = !A$ सेट~$\Gamma$ से एक
+  !!{derivation} है, तो $\Gamma \Entails !A_n$। ध्यान दीजिए कि अगर $!A_1$, \dots, $!A_n$ एक !!{derivation} है, तो हर $k<n$
+  के लिए $!A_1$, \dots, $!A_k$ भी एक !!{derivation} है।
+
+  लंबाई~$0$ का कोई !!{derivation} होता ही नहीं, इसलिए $n=0$ के लिए दावा खोखला सच है। तो दावा उन सारे
+  !![obl]{derivation}s के लिए सही है जिनकी लंबाई~$<n$ है। $!A_n$ किस वजह से जायज़ है, इस हिसाब से हम अलग-अलग केस देखते हैं।
+
+  \begin{enumerate}
+  \item $!A_n$ एक्सियम है। सारे एक्सियम वैलिड हैं, इसलिए हर~$\Gamma$ के लिए $\Gamma \Entails
+    !A_n$।
+  \item $!A_n \in \Gamma$। ज़ाहिर है, तब $\mModel{M}$ और $w$ कोई भी हों, अगर
+    $\mSat{M}{\Gamma}[w]$, तो $\mSat{M}{!A_n}[w]$ भी,
+    यानी $\Gamma \Entails !A$।
+  \item $!A_n$ फॉर्मूलों $!A_i$ और $!A_j \ident !A_i \lif
+    !A_n$ से \MP{} से मिलता है। $!A_1$, \dots, $!A_i$ और $!A_1$, \dots, $!A_j$, दोनों
+    सेट~$\Gamma$ से !!{derivation}s हैं, इसलिए इंडक्शन के असंपशन से $\Gamma
+    \Entails !A_i$ और $\Gamma \Entails !A_i \lif !A_n$।
+
+    मान लीजिए $\mSat{M}{\Gamma}[w]$। $\mSat{M}{\Gamma}[w]$ है और
+    $\Gamma \Entails !A_i \lif !A_n$ भी, इसलिए $\mSat{M}{!A_i \lif
+      !A_n}[w]$। परिभाषा से इसका मतलब है कि जिस-जिस $w'$ के लिए $Rww'$ है, उसके लिए यह सही है: अगर $\mSat{M}{!A_i}[w']$, तो $\mSat{M}{!A_n}[w']$।
+    $R$ रिफ्लेक्सिव है, इसलिए $Rww'$ वाली इन $w'$ में खुद $w$ भी है, यानी
+    अगर $\mSat{M}{!A_i}[w]$, तो $\mSat{M}{!A_n}[w]$। और
+    $\Gamma \Entails !A_i$ है, इसलिए $\mSat{M}{!A_i}[w]$। तो
+    $\mSat{M}{!A_n}[w]$, और यही हमें दिखाना था।
+  \end{enumerate}
+\end{proof}
+
+\end{document}

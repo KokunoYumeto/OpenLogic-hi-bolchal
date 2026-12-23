@@ -1,0 +1,36 @@
+% Part: model-theory
+% Chapter: basics
+% Section: overspill
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[hi-bolchal]{mod}{bas}{ove}
+\olsection{ओवरस्पिल: फाइनाइट मॉडलों से अनंत मॉडल तक}
+
+\begin{thm}
+\ollabel{overspill} अगर वाक्यों के किसी सेट $\Gamma$ के जितने बड़े चाहें उतने बड़े फाइनाइट मॉडल हैं, तो उसका एक अनंत मॉडल भी है।
+\end{thm}
+
+\begin{proof}
+$\Gamma$ की भाषा में नए कॉन्स्टेंट $c_0$, $c_1$, \dots\ जोड़कर उसे बढ़ा लीजिए, और इन कॉन्स्टेंटों का सेट अनंत काउंटेबल हो। अब सेट
+$\Gamma \cup \{c_i \neq c_j : i \neq j\}$ देखिए। $\Gamma$ के जितने बड़े चाहें उतने बड़े फाइनाइट मॉडल हैं, इसका मतलब यह है कि
+हर $m >0$ के लिए ऐसा $n\ge m$ है कि $\Gamma$ का साइज़~$n$ वाला एक मॉडल है। इससे यह मिलता है कि $\Gamma \cup \{c_i \neq c_j :
+i \neq j\}$ फाइनाइट हिस्सों में खरा उतर सकता है। कॉम्पैक्टनेस से $\Gamma \cup \{c_i \neq c_j : i \neq j\}$ का एक मॉडल
+$\Struct M$ है। और उसका डोमेन अनंत ही हो सकता है, क्योंकि उसमें ``बराबर नहीं'' वाली ये सारी बातें, $c_i \neq c_j$, खरी उतरती
+हैं।
+\end{proof}
+
+\begin{prop}
+\ollabel{inf-not-fo} 
+किसी भी फर्स्ट-ऑर्डर भाषा में ऐसा कोई वाक्य $!A$ नहीं है जो !![obl]{structure}~$\Struct M$ में तभी और सिर्फ तभी सच हो जब
+!![obl]{structure} का डोमेन $\Domain{M}$ अनंत हो।
+\end{prop}
+
+\begin{proof}
+अगर ऐसा कोई $!A$ होता, तो उसका नेगेशन $\lnot !A$ सारे फाइनाइट !![obl]{structure}s में सच होता, और सिर्फ उन्हीं में। तब उसके
+जितने बड़े चाहें उतने बड़े फाइनाइट मॉडल होते, लेकिन अनंत मॉडल एक भी न होता। और यह \olref{overspill} से टकराता है।
+\end{proof}
+
+\end{document}

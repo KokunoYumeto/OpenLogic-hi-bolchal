@@ -1,0 +1,96 @@
+% Part: sets-functions-relations
+% Chapter: arithmetization
+% Section: From N to Z
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+
+\begin{document}
+
+\olfileid[hi-bolchal]{sfr}{arith}{int}
+\olsection{$\Nat$ से $\Int$ तक}
+
+शुरू में ही दो सीधी-सी बातें ध्यान में आती हैं:
+	\begin{enumerate}
+		\item हर पूर्णांक को $n - m$ की शक्ल में लिखा जा सकता है, जिसमें $n, m \in\Nat$ हों।
+		\item $n - m$ लिखने से जो जानकारी मिलती है, वह क्रम वाले जोड़े $\tuple{n, m}$ में भी उतनी ही अच्छी तरह
+		रखी जा सकती है।
+	\end{enumerate}
+यह तो हमें पहले से पता है कि नेचुरल नंबरों के क्रम वाले जोड़े $\Nat^2$ के !!{element}s हैं। और हम मानकर चल रहे हैं कि
+$\Nat$ हमारी समझी हुई चीज़ है। तो इन दो बातों से एक भोला-सा सुझाव बनता है: \emph{चलिए, पूर्णांकों को नेचुरल नंबरों
+के क्रम वाले जोड़े ही मान लेते हैं}।
+
+असल में यह सुझाव कुछ ज़्यादा ही भोला है। ज़ाहिर है, हम चाहते हैं कि $0- 2 = 4 - 6$ हो। लेकिन सामने दिख रहा है कि
+$\tuple{0, 2 }\neq \tuple{4, 6}$। तो हम यूँ ही नहीं कह सकते कि पूर्णांकों का सेट $\Nat^2$ है।
+
+यह मुश्किल सिर्फ इन्हीं नंबरों की नहीं है। हम हर जगह यह चाहते हैं:
+	$$a - b = c - d \text{ तभी और सिर्फ तभी जब }a + d = c + b$$
+(पूर्णांकों से यही \emph{उम्मीद} की जाती है, यह तो साफ ही होगा: बस दोनों तरफ $b$ और $d$ जोड़ दीजिए।) और इसे पक्का
+करने का आसान तरीका यह है कि हम क्रम वाले जोड़ों के बीच एक इक्विवेलेंस रिलेशन $\Intequiv$ की परिभाषा दे दें:
+$$\tuple{ a, b } \Intequiv \tuple{c, d}\text{ तभी और सिर्फ तभी जब }a + d = c + b$$
+अब हमें दिखाना है कि यह सचमुच इक्विवेलेंस रिलेशन है।
+\begin{prop} $\Intequiv$ एक इक्विवेलेंस रिलेशन है।
+\end{prop}
+	\begin{proof}
+	हमें दिखाना है कि $\Intequiv$ रिफ्लेक्सिव, सिमेट्रिक और ट्रांज़िटिव है।
+
+	\emph{रिफ्लेक्सिव होना:} साफ है कि $\tuple{a, b} \Intequiv \tuple{a, b}$, क्योंकि $a + b = b + a$।
+
+	\emph{सिमेट्रिक होना:} मान लीजिए $\tuple{a, b} \Intequiv \tuple{c, d}$, यानी $a + d = c + b$। तब $c + b =
+	a + d$, और इसलिए $\tuple{c, d} \Intequiv \tuple{a, b}$।
+
+	\emph{ट्रांज़िटिव होना:} मान लीजिए $\tuple{a, b} \Intequiv \tuple{c, d}\Intequiv \tuple{m, n}$। तो $a +
+	d = c + b$ और $c + n = m + d$। तो $a + d + c + n = c + b + m + d$, और इसलिए $a + n = m + b$। इस तरह
+	$\tuple{a, b } \Intequiv \tuple{m, n}$।
+\end{proof}
+
+अब इस इक्विवेलेंस रिलेशन से हम इक्विवेलेंस क्लासें ले सकते हैं:
+
+\begin{defn}
+		पूर्णांक नेचुरल नंबरों के क्रम वाले जोड़ों की इक्विवेलेंस क्लासें हैं, $\Intequiv$ के हिसाब से; यानी $\Int =
+		\equivclass{\Nat^2}{\Intequiv}$।
+\end{defn}
+
+अब, इस तरह बस तय कर दी गई परिभाषा पर मन में तरह-तरह के \emph{दार्शनिक} सवाल उठ सकते हैं। लेकिन उन पर आने से पहले
+थोड़ा तकनीकी काम और कर लेना अच्छा रहेगा।
+
+पूर्णांक क्या हैं, यह तो हमने कह दिया; अब उन पर कुछ बुनियादी फंक्शनों और रिलेशनों की परिभाषा भी देनी होगी।
+$\Intequiv$ के हिसाब से जिस इक्विवेलेंस क्लास का एक !!{element} $\tuple{m, n}$ है, उसे हम $\equivrep{m,
+n}{\Intequiv}$ लिखेंगे।\footnote{ध्यान दीजिए: \olref[sfr][rel][eqv]{def:equivalenceclass} में जो लिखने का तरीका
+बताया था, उससे हम इसी को $\equivrep{\tuple{m,n}}{\Intequiv}$ लिखते। पर वह पढ़ने में बस ज़रा मुश्किल है।} यानी:
+	$$\equivrep{m, n}{\Intequiv} = \Setabs{\tuple{a, b} \in \Nat^2}{\tuple{a, b}\Intequiv \tuple{m, n}}$$
+तो अब हम कुछ परिभाषाएँ देते हैं:
+	\begin{align*}
+		\equivrep{a, b}{\Intequiv} + \equivrep{c, d}{\Intequiv} &= \equivrep{a + c, b + d}{\Intequiv}\\
+		\equivrep{a, b}{\Intequiv} \times \equivrep{c, d}{\Intequiv} &= \equivrep{a c + b  d, a  d + b c}{\Intequiv}\\
+		\equivrep{a, b}{\Intequiv} \leq \equivrep{c, d}{\Intequiv} &\text{ तभी और सिर्फ तभी जब }a + d \leq b + c
+	\end{align*}
+(जैसा चलन है, मैं ``$(a \times b)$'' की जगह ``$ab$'' लिख रहा हूँ, बस इसलिए कि एक्सियम पढ़ने में आसान रहें।) अब हमें
+पक्का करना है कि ये परिभाषाएँ वैसे ही चलती हैं जैसे इन्हें चलना \emph{चाहिए}। इसका मतलब खोलकर बताना, और फिर सब कुछ
+जाँचना, खासी मेहनत का काम है; वह सारी तफसील हमने \olref[check]{sec} के हवाले कर दी है। लेकिन कहने की बात इतनी-सी है:
+सब कुछ ठीक चलता है!
+
+एक आखिरी चीज़ बची है। हमने पूर्णांक नेचुरल नंबरों से बनाए हैं। लेकिन इसका मतलब यह हुआ कि नेचुरल नंबर \emph{खुद पूर्णांक
+नहीं हैं}। दर्शन के लिहाज़ से इसका क्या मतलब है, इस पर हम \olref[ref]{sec} में लौटेंगे। लेकिन सिर्फ तकनीकी लिहाज़ से भी
+हमें कोई तरीका चाहिए जिससे नेचुरल नंबरों को पूर्णांक \emph{मानकर} चला जा सके। वह काफी आसान है: हर एक $n \in \Nat$ के
+लिए हम बस तय कर देते हैं कि $n_\Int = \equivrep{n, 0}{\Intequiv}$ है। हमें जाँचना होगा कि यह परिभाषा ठीक से चलती है,
+यानी सभी $m, n \in \Nat$ के लिए यह सही है:
+\begin{align*}
+	(m + n)_\Int &= m_\Int + n_\Int\\
+	(m \times n)_\Int &= m_\Int \times n_\Int\\
+	m \leq n &\liff m_\Int \leq n_\Int
+\end{align*}
+लेकिन यह सब काफी सीधा है। जैसे, इनमें से दूसरी बात दिखानी हो, तो नेचुरल नंबरों का हिसाब कैसे चलता है, यह हमें पता ही है; उसी का
+सहारा लेकर हम यूँ सोच सकते हैं:
+	\begin{align*}
+		(m \times n)_\Int  &= \equivrep{m \times n, 0}{\Intequiv} \\
+		&= \equivrep{m \times n + 0 \times 0, m \times 0 + 0 \times n}{\Intequiv} \\
+		&= \equivrep{m, 0}{\Intequiv} \times \equivrep{n, 0}{\Intequiv} \\
+		&= m_\Int \times n_\Int
+	\end{align*}
+बाकी दोनों शर्तें भी पूरी होती हैं, यह जाँचना हम आपके लिए छोड़ते हैं।
+\begin{prob}
+	दिखाइए कि सभी $m, n \in \Nat$ के लिए $(m + n)_\Int = m_\Int + n_\Int$ और $m \leq n \liff m_\Int \leq
+	n_\Int$ है।
+\end{prob}
+\end{document}

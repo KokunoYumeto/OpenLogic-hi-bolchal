@@ -1,0 +1,476 @@
+% open-logic-config.sty : the words of the everyday Hindi edition. Read after the config file of the project; it holds only what differs.
+\settexttoken{height}{ऊँचाई}{ऊँचाइयाँ}[ऊँचाई][ऊँचाइयाँ]
+\settokenform{obl}{height}{ऊँचाई}{ऊँचाइयों}[ऊँचाई][ऊँचाइयों]
+\settexttoken{hp}{ऊँचाई बढ़ाए बिना}{ऊँचाई बढ़ाए बिना}[ऊँचाई बढ़ाए बिना][ऊँचाई बढ़ाए बिना]
+\settexttoken{depth}{गहराई}{गहराइयाँ}[गहराई][गहराइयाँ]
+\settokenform{obl}{depth}{गहराई}{गहराइयों}[गहराई][गहराइयों]
+\settexttoken{language}{भाषा}{भाषाएँ}[भाषा][भाषाएँ]
+\settokenform{obl}{language}{भाषा}{भाषाओं}[भाषा][भाषाओं]
+\settexttoken{formula}{फॉर्मूला}{फॉर्मूले}[फॉर्मूला][फॉर्मूले]
+\settokenform{obl}{formula}{फॉर्मूले}{फॉर्मूलों}[फॉर्मूले][फॉर्मूलों]
+\settexttoken{subformula}{सब-फॉर्मूला}{सब-फॉर्मूले}[सब-फॉर्मूला][सब-फॉर्मूले]
+\settokenform{obl}{subformula}{सब-फॉर्मूले}{सब-फॉर्मूलों}[सब-फॉर्मूले][सब-फॉर्मूलों]
+\settexttoken{sentence}{वाक्य}{वाक्य}[वाक्य][वाक्य]
+\settokenform{obl}{sentence}{वाक्य}{वाक्यों}[वाक्य][वाक्यों]
+\settexttoken{variable}{वेरिएबल}{वेरिएबल}[वेरिएबल][वेरिएबल]
+\settokenform{obl}{variable}{वेरिएबल}{वेरिएबलों}[वेरिएबल][वेरिएबलों]
+\settexttoken{propositional variable}{प्रपोज़िशनल वेरिएबल}{प्रपोज़िशनल वेरिएबल}[प्रपोज़िशनल वेरिएबल][प्रपोज़िशनल वेरिएबल]
+\settokenform{obl}{propositional variable}{प्रपोज़िशनल वेरिएबल}{प्रपोज़िशनल वेरिएबलों}[प्रपोज़िशनल वेरिएबल][प्रपोज़िशनल वेरिएबलों]
+\settexttoken{constant}{कॉन्स्टेंट सिंबल}{कॉन्स्टेंट सिंबल}[कॉन्स्टेंट सिंबल][कॉन्स्टेंट सिंबल]
+\settokenform{obl}{constant}{कॉन्स्टेंट सिंबल}{कॉन्स्टेंट सिंबलों}[कॉन्स्टेंट सिंबल][कॉन्स्टेंट सिंबलों]
+\settexttoken{predicate}{प्रेडिकेट सिंबल}{प्रेडिकेट सिंबल}[प्रेडिकेट सिंबल][प्रेडिकेट सिंबल]
+\settokenform{obl}{predicate}{प्रेडिकेट सिंबल}{प्रेडिकेट सिंबलों}[प्रेडिकेट सिंबल][प्रेडिकेट सिंबलों]
+\settexttoken{function}{फंक्शन सिंबल}{फंक्शन सिंबल}[फंक्शन सिंबल][फंक्शन सिंबल]
+\settokenform{obl}{function}{फंक्शन सिंबल}{फंक्शन सिंबलों}[फंक्शन सिंबल][फंक्शन सिंबलों]
+\settexttoken{operator}{ऑपरेटर}{ऑपरेटर}[ऑपरेटर][ऑपरेटर]
+\settokenform{obl}{operator}{ऑपरेटर}{ऑपरेटरों}[ऑपरेटर][ऑपरेटरों]
+\settexttoken{main operator}{मुख्य ऑपरेटर}{मुख्य ऑपरेटर}[मुख्य ऑपरेटर][मुख्य ऑपरेटर]
+\settokenform{obl}{main operator}{मुख्य ऑपरेटर}{मुख्य ऑपरेटरों}[मुख्य ऑपरेटर][मुख्य ऑपरेटरों]
+\settexttoken{free for}{खुला}{खुले}[खुला][खुले]
+\settokenform{f}{free for}{खुली}{खुली}[खुली][खुली]
+\settokenform{obl}{free for}{खुले}{खुले}[खुले][खुले]
+\settexttoken{identity}{बराबरी}{बराबरियाँ}[बराबरी][बराबरियाँ]
+\settokenform{obl}{identity}{बराबरी}{बराबरियों}[बराबरी][बराबरियों]
+\settexttoken{conditional}{कंडीशनल}{कंडीशनल}[कंडीशनल][कंडीशनल]
+\settokenform{obl}{conditional}{कंडीशनल}{कंडीशनलों}[कंडीशनल][कंडीशनलों]
+\settexttoken{biconditional}{बाइकंडीशनल}{बाइकंडीशनल}[बाइकंडीशनल][बाइकंडीशनल]
+\settokenform{obl}{biconditional}{बाइकंडीशनल}{बाइकंडीशनलों}[बाइकंडीशनल][बाइकंडीशनलों]
+\settexttoken{falsity}{झूठ}{झूठ}[झूठ][झूठ]
+\settokenform{obl}{falsity}{झूठ}{झूठों}[झूठ][झूठों]
+\settexttoken{truth}{सच}{सच}[सच][सच]
+\settokenform{obl}{truth}{सच}{सच}[सच][सच]
+\settexttoken{structure}{स्ट्रक्चर}{स्ट्रक्चर}[स्ट्रक्चर][स्ट्रक्चर]
+\settokenform{obl}{structure}{स्ट्रक्चर}{स्ट्रक्चरों}[स्ट्रक्चर][स्ट्रक्चरों]
+\settexttoken{valuation}{वैल्यूएशन}{वैल्यूएशन}[वैल्यूएशन][वैल्यूएशन]
+\settokenform{obl}{valuation}{वैल्यूएशन}{वैल्यूएशनों}[वैल्यूएशन][वैल्यूएशनों]
+\settexttoken{domain}{डोमेन}{डोमेन}[डोमेन][डोमेन]
+\settokenform{obl}{domain}{डोमेन}{डोमेनों}[डोमेन][डोमेनों]
+\settexttoken{value}{वैल्यू}{वैल्यू}[वैल्यू][वैल्यू]
+\settokenform{obl}{value}{वैल्यू}{वैल्युओं}[वैल्यू][वैल्युओं]
+\settexttoken{relational model}{रिलेशनल मॉडल}{रिलेशनल मॉडल}[रिलेशनल मॉडल][रिलेशनल मॉडल]
+\settokenform{obl}{relational model}{रिलेशनल मॉडल}{रिलेशनल मॉडलों}[रिलेशनल मॉडल][रिलेशनल मॉडलों]
+\settexttoken{derivation}{डेरिवेशन}{डेरिवेशन}[डेरिवेशन][डेरिवेशन]
+\settokenform{obl}{derivation}{डेरिवेशन}{डेरिवेशनों}[डेरिवेशन][डेरिवेशनों]
+\settexttoken{derive}{निकालना}{निकालता है}[निकालना][निकालता है]
+\settexttoken{derivable}{निकाला जा सकता}{निकाले जा सकते}[निकाला जा सकता][निकाले जा सकते]
+\settokenform{f}{derivable}{निकाली जा सकती}{निकाली जा सकती}[निकाली जा सकती][निकाली जा सकती]
+\settokenform{obl}{derivable}{निकाले जा सकते}{निकाले जा सकते}[निकाले जा सकते][निकाले जा सकते]
+\settexttoken{derivability}{निकाला जा सकना}{निकाला जा सकना}[निकाला जा सकना][निकाला जा सकना]
+\settokenform{obl}{derivability}{निकाले जा सकने}{निकाले जा सकने}[निकाले जा सकने][निकाले जा सकने]
+\settexttoken{nonderivability}{न निकाला जा सकना}{न निकाला जा सकना}[न निकाला जा सकना][न निकाला जा सकना]
+\settokenform{obl}{nonderivability}{न निकाले जा सकने}{न निकाले जा सकने}[न निकाले जा सकने][न निकाले जा सकने]
+\settexttoken{proof}{डेरिवेशन}{डेरिवेशन}[डेरिवेशन][डेरिवेशन]
+\settokenform{obl}{proof}{डेरिवेशन}{डेरिवेशनों}[डेरिवेशन][डेरिवेशनों]
+\settexttoken{prove}{निकालना}{निकालता है}[निकालना][निकालता है]
+\settexttoken{proving}{निकालना}{निकालना}[निकालना][निकालना]
+\settokenform{obl}{proving}{निकालने}{निकालने}[निकालने][निकालने]
+\settexttoken{provable}{निकाला जा सकता}{निकाले जा सकते}[निकाला जा सकता][निकाले जा सकते]
+\settokenform{f}{provable}{निकाली जा सकती}{निकाली जा सकती}[निकाली जा सकती][निकाली जा सकती]
+\settokenform{obl}{provable}{निकाले जा सकते}{निकाले जा सकते}[निकाले जा सकते][निकाले जा सकते]
+\settexttoken{provability}{निकाला जा सकना}{निकाला जा सकना}[निकाला जा सकना][निकाला जा सकना]
+\settokenform{obl}{provability}{निकाले जा सकने}{निकाले जा सकने}[निकाले जा सकने][निकाले जा सकने]
+\settexttoken{nonprovability}{न निकाला जा सकना}{न निकाला जा सकना}[न निकाला जा सकना][न निकाला जा सकना]
+\settokenform{obl}{nonprovability}{न निकाले जा सकने}{न निकाले जा सकने}[न निकाले जा सकने][न निकाले जा सकने]
+\settexttoken{introduction}{लाने वाला}{लाने वाले}[लाने वाला][लाने वाले]
+\settokenform{f}{introduction}{लाने वाली}{लाने वाली}[लाने वाली][लाने वाली]
+\settokenform{obl}{introduction}{लाने वाले}{लाने वाले}[लाने वाले][लाने वाले]
+\settexttoken{elimination}{हटाने वाला}{हटाने वाले}[हटाने वाला][हटाने वाले]
+\settokenform{f}{elimination}{हटाने वाली}{हटाने वाली}[हटाने वाली][हटाने वाली]
+\settokenform{obl}{elimination}{हटाने वाले}{हटाने वाले}[हटाने वाले][हटाने वाले]
+\settexttoken{tableau}{टैब्लो}{टैब्लो}[टैब्लो][टैब्लो]
+\settokenform{obl}{tableau}{टैब्लो}{टैब्लो}[टैब्लो][टैब्लो]
+\settexttoken{signed formula}{निशान वाला फॉर्मूला}{निशान वाले फॉर्मूले}[निशान वाला फॉर्मूला][निशान वाले फॉर्मूले]
+\settokenform{obl}{signed formula}{निशान वाले फॉर्मूले}{निशान वाले फॉर्मूलों}[निशान वाले फॉर्मूले][निशान वाले फॉर्मूलों]
+\settexttoken{complete}{कंप्लीट}{कंप्लीट}[कंप्लीट][कंप्लीट]
+\settokenform{f}{complete}{कंप्लीट}{कंप्लीट}[कंप्लीट][कंप्लीट]
+\settokenform{obl}{complete}{कंप्लीट}{कंप्लीट}[कंप्लीट][कंप्लीट]
+\settexttoken{axiomatizable}{एक्सियमेटाइज़ेबल}{एक्सियमेटाइज़ेबल}[एक्सियमेटाइज़ेबल][एक्सियमेटाइज़ेबल]
+\settokenform{f}{axiomatizable}{एक्सियमेटाइज़ेबल}{एक्सियमेटाइज़ेबल}[एक्सियमेटाइज़ेबल][एक्सियमेटाइज़ेबल]
+\settokenform{obl}{axiomatizable}{एक्सियमेटाइज़ेबल}{एक्सियमेटाइज़ेबल}[एक्सियमेटाइज़ेबल][एक्सियमेटाइज़ेबल]
+\settexttoken{axiomatized}{एक्सियमों से बना}{एक्सियमों से बने}[एक्सियमों से बना][एक्सियमों से बने]
+\settokenform{f}{axiomatized}{एक्सियमों से बनी}{एक्सियमों से बनी}[एक्सियमों से बनी][एक्सियमों से बनी]
+\settokenform{obl}{axiomatized}{एक्सियमों से बने}{एक्सियमों से बने}[एक्सियमों से बने][एक्सियमों से बने]
+\settexttoken{axiomatizability}{एक्सियमेटाइज़ेबल होना}{एक्सियमेटाइज़ेबल होना}[एक्सियमेटाइज़ेबल होना][एक्सियमेटाइज़ेबल होना]
+\settokenform{obl}{axiomatizability}{एक्सियमेटाइज़ेबल होने}{एक्सियमेटाइज़ेबल होने}[एक्सियमेटाइज़ेबल होने][एक्सियमेटाइज़ेबल होने]
+\settexttoken{represents}{दर्शाना}{दर्शाता है}[दर्शाना][दर्शाता है]
+\settexttoken{discharge}{निपटाना}{निपटाता है}[निपटाना][निपटाता है]
+\settexttoken{discharged}{निपटा हुआ}{निपटे हुए}[निपटा हुआ][निपटे हुए]
+\settokenform{f}{discharged}{निपटी हुई}{निपटी हुई}[निपटी हुई][निपटी हुई]
+\settokenform{obl}{discharged}{निपटे हुए}{निपटे हुए}[निपटे हुए][निपटे हुए]
+\settexttoken{undischarged}{चालू}{चालू}[चालू][चालू]
+\settokenform{f}{undischarged}{चालू}{चालू}[चालू][चालू]
+\settokenform{obl}{undischarged}{चालू}{चालू}[चालू][चालू]
+\settexttoken{enumerable}{काउंटेबल}{काउंटेबल}[काउंटेबल][काउंटेबल]
+\settokenform{f}{enumerable}{काउंटेबल}{काउंटेबल}[काउंटेबल][काउंटेबल]
+\settokenform{obl}{enumerable}{काउंटेबल}{काउंटेबल}[काउंटेबल][काउंटेबल]
+\settexttoken{nonenumerable}{अनकाउंटेबल}{अनकाउंटेबल}[अनकाउंटेबल][अनकाउंटेबल]
+\settokenform{f}{nonenumerable}{अनकाउंटेबल}{अनकाउंटेबल}[अनकाउंटेबल][अनकाउंटेबल]
+\settokenform{obl}{nonenumerable}{अनकाउंटेबल}{अनकाउंटेबल}[अनकाउंटेबल][अनकाउंटेबल]
+\settexttoken{denumerable}{अनंत काउंटेबल}{अनंत काउंटेबल}[अनंत काउंटेबल][अनंत काउंटेबल]
+\settokenform{f}{denumerable}{अनंत काउंटेबल}{अनंत काउंटेबल}[अनंत काउंटेबल][अनंत काउंटेबल]
+\settokenform{obl}{denumerable}{अनंत काउंटेबल}{अनंत काउंटेबल}[अनंत काउंटेबल][अनंत काउंटेबल]
+\settexttoken{element}{सदस्य}{सदस्य}[सदस्य][सदस्य]
+\settokenform{obl}{element}{सदस्य}{सदस्यों}[सदस्य][सदस्यों]
+\settexttoken{injective}{वन-वन}{वन-वन}[वन-वन][वन-वन]
+\settokenform{f}{injective}{वन-वन}{वन-वन}[वन-वन][वन-वन]
+\settokenform{obl}{injective}{वन-वन}{वन-वन}[वन-वन][वन-वन]
+\settexttoken{injection}{वन-वन फंक्शन}{वन-वन फंक्शन}[वन-वन फंक्शन][वन-वन फंक्शन]
+\settokenform{obl}{injection}{वन-वन फंक्शन}{वन-वन फंक्शनों}[वन-वन फंक्शन][वन-वन फंक्शनों]
+\settexttoken{surjective}{ऑनटू}{ऑनटू}[ऑनटू][ऑनटू]
+\settokenform{f}{surjective}{ऑनटू}{ऑनटू}[ऑनटू][ऑनटू]
+\settokenform{obl}{surjective}{ऑनटू}{ऑनटू}[ऑनटू][ऑनटू]
+\settexttoken{surjection}{ऑनटू फंक्शन}{ऑनटू फंक्शन}[ऑनटू फंक्शन][ऑनटू फंक्शन]
+\settokenform{obl}{surjection}{ऑनटू फंक्शन}{ऑनटू फंक्शनों}[ऑनटू फंक्शन][ऑनटू फंक्शनों]
+\settexttoken{bijective}{वन-वन और ऑनटू}{वन-वन और ऑनटू}[वन-वन और ऑनटू][वन-वन और ऑनटू]
+\settokenform{f}{bijective}{वन-वन और ऑनटू}{वन-वन और ऑनटू}[वन-वन और ऑनटू][वन-वन और ऑनटू]
+\settokenform{obl}{bijective}{वन-वन और ऑनटू}{वन-वन और ऑनटू}[वन-वन और ऑनटू][वन-वन और ऑनटू]
+\settexttoken{bijection}{बाइजेक्शन}{बाइजेक्शन}[बाइजेक्शन][बाइजेक्शन]
+\settokenform{obl}{bijection}{बाइजेक्शन}{बाइजेक्शनों}[बाइजेक्शन][बाइजेक्शनों]
+\settexttoken{decidable}{डिसाइडेबल}{डिसाइडेबल}[डिसाइडेबल][डिसाइडेबल]
+\settokenform{f}{decidable}{डिसाइडेबल}{डिसाइडेबल}[डिसाइडेबल][डिसाइडेबल]
+\settokenform{obl}{decidable}{डिसाइडेबल}{डिसाइडेबल}[डिसाइडेबल][डिसाइडेबल]
+\settexttoken{computably enumerable}{कंप्यूटेबली इन्यूमरेबल}{कंप्यूटेबली इन्यूमरेबल}[कंप्यूटेबली इन्यूमरेबल][कंप्यूटेबली इन्यूमरेबल]
+\settokenform{f}{computably enumerable}{कंप्यूटेबली इन्यूमरेबल}{कंप्यूटेबली इन्यूमरेबल}[कंप्यूटेबली इन्यूमरेबल][कंप्यूटेबली इन्यूमरेबल]
+\settokenform{obl}{computably enumerable}{कंप्यूटेबली इन्यूमरेबल}{कंप्यूटेबली इन्यूमरेबल}[कंप्यूटेबली इन्यूमरेबल][कंप्यूटेबली इन्यूमरेबल]
+\settexttoken{c.e.}{c.e.}{c.e.}[c.e.][c.e.]
+\settokenform{f}{c.e.}{c.e.}{c.e.}[c.e.][c.e.]
+\settokenform{obl}{c.e.}{c.e.}{c.e.}[c.e.][c.e.]
+\settexttoken{parameter}{पैरामीटर}{पैरामीटर}[पैरामीटर][पैरामीटर]
+\settokenform{obl}{parameter}{पैरामीटर}{पैरामीटरों}[पैरामीटर][पैरामीटरों]
+\settexttoken{lambda define}{लैम्ब्डा में लिखना}{लैम्ब्डा में लिखता है}[लैम्ब्डा में लिखना][लैम्ब्डा में लिखता है]
+\settexttoken{lambda defined}{लैम्ब्डा में लिखा}{लैम्ब्डा में लिखे}[लैम्ब्डा में लिखा][लैम्ब्डा में लिखे]
+\settokenform{f}{lambda defined}{लैम्ब्डा में लिखी}{लैम्ब्डा में लिखी}[लैम्ब्डा में लिखी][लैम्ब्डा में लिखी]
+\settokenform{obl}{lambda defined}{लैम्ब्डा में लिखे}{लैम्ब्डा में लिखे}[लैम्ब्डा में लिखे][लैम्ब्डा में लिखे]
+\settexttoken{lambda definable}{लैम्ब्डा-डेफिनेबल}{लैम्ब्डा-डेफिनेबल}[लैम्ब्डा-डेफिनेबल][लैम्ब्डा-डेफिनेबल]
+\settokenform{f}{lambda definable}{लैम्ब्डा-डेफिनेबल}{लैम्ब्डा-डेफिनेबल}[लैम्ब्डा-डेफिनेबल][लैम्ब्डा-डेफिनेबल]
+\settokenform{obl}{lambda definable}{लैम्ब्डा-डेफिनेबल}{लैम्ब्डा-डेफिनेबल}[लैम्ब्डा-डेफिनेबल][लैम्ब्डा-डेफिनेबल]
+\settexttoken{colorC}{लाल}{लाल}[लाल][लाल]
+\settokenform{f}{colorC}{लाल}{लाल}[लाल][लाल]
+\settokenform{obl}{colorC}{लाल}{लाल}[लाल][लाल]
+\settexttoken{colorD}{नीला}{नीले}[नीला][नीले]
+\settokenform{f}{colorD}{नीली}{नीली}[नीली][नीली]
+\settokenform{obl}{colorD}{नीले}{नीले}[नीले][नीले]
+\settexttoken{colorE}{हरा}{हरे}[हरा][हरे]
+\settokenform{f}{colorE}{हरी}{हरी}[हरी][हरी]
+\settokenform{obl}{colorE}{हरे}{हरे}[हरे][हरे]
+
+% Hindi has no article: !!a{...} prints the word alone
+\setagreement{a}{}
+
+% नियमों और स्थितियों के अनुसार दिए गए प्रमाणों में आने वाले शब्द
+\RenewDocumentCommand{\TAss}{}{असंपशन}
+\RenewDocumentCommand \indcase { s t{!} m m +m }{%
+  \DeclareDocumentMacro \indfrm {#3}%
+  \DeclareDocumentMacro \indfrmp {#3}%
+  \DeclareDocumentMacro \indcomplex {#4}%
+  \IfBooleanTF{#1}{$#3$ एटॉमिक है: }{$#3 \ident #4$: }%
+  \IfBooleanTF{#2}{यह आपके लिए सवाल है।}{#5}}
+
+% समुच्चय-पदानुक्रम के चरणों के बारे में सिद्धांत
+\renewcommand\stageshier{\emph{चरण ही सब कुछ हैं}}
+\renewcommand\stagesord{\emph{चरणों में क्रम है}}
+\renewcommand\stagesacc{\emph{चरण जमा होते जाते हैं}}
+\renewcommand\stagessucc{\emph{चरण चलते रहते हैं}}
+\renewcommand\stagesinf{\emph{चरण अनंत तक पहुँचते हैं}}
+\renewcommand\limofsize{\emph{साइज़ की हद}}
+\renewcommand\stagesinex{\emph{चरण कभी खत्म नहीं होते}}
+\renewcommand\stagescofin{\emph{हर सेट जितने चरणों के आगे भी चरण हैं}}
+
+% शीर्षकों में तर्कशास्त्रों के नाम न बदलें (G2i, G2I नहीं)
+\AddToNoCaseChangeList{\Log}
+
+% अक्षर-संयोजन: पंक्तियों में थोड़ा लचीलापन
+\setlength{\emergencystretch}{3em}
+
+% \coloneq (:=), which Richard's math font newtxmath provides and set theory's \defis uses; this
+% localization typesets mathematics in Palatino (mathpazo), which has no \coloneq
+\providecommand*{\coloneq}{\mathrel{\mathop:}=}
+
+% मशीन-आरेखों में आरंभिक अवस्था के तीर पर लिखा शब्द
+\AtBeginDocument{\tikzset{initial text/.try=शुरू}}
+
+% Fitting, as in the SLC driver of this localization (21 Dec 2026): no line of a translated textbook may stick out
+% beyond the margin. The textbooks keep Richard's drivers, so the fitting is here, where LOCALIZATION.md puts redefinitions;
+% its internal names differ from the copy in the SLC and complete-text drivers, which are read later and set the same;
+% titles and running heads only in the textbook class; the comma rule is set inside each formula.
+% Fitting (the words of this script are long): a chapter or part title whose widest word is wider than
+% the line is set smaller, so that the word fits; a running head wider than the room beside the page
+% number is scaled down; a display, proof tree or table wider than the line is scaled down to the line. What fits
+% is set as before.
+\RequirePackage{adjustbox}
+% a web address (\url) may break between any two of its characters, so that an address alone on its line stays
+% inside the margin (xurl; 21 Dec 2026)
+\RequirePackage{xurl}
+\setlength{\emergencystretch}{3em}
+\edef\OLPlocfitrestoreat{\catcode`\noexpand\@=\the\catcode`\@\relax}\makeatletter
+\ExplSyntaxOn
+\dim_new:N \g__olplocfit_dim
+\seq_new:N \l__olplocfit_seq
+\box_new:N \l__olplocfit_box
+\cs_new_protected:Npn \OLPlocfittitle #1#2
+  {
+    \dim_gzero:N \g__olplocfit_dim
+    \tl_if_in:nnF {#2} { $ }
+      {
+        \seq_set_split:Nnn \l__olplocfit_seq { ~ } {#2}
+        \seq_map_inline:Nn \l__olplocfit_seq
+          {
+            \hbox_set:Nn \l__olplocfit_box {##1}
+            \dim_compare:nNnT { \box_wd:N \l__olplocfit_box } > { \g__olplocfit_dim }
+              { \dim_gset:Nn \g__olplocfit_dim { \box_wd:N \l__olplocfit_box } }
+          }
+      }
+    \dim_compare:nNnT { \g__olplocfit_dim } > { \linewidth }
+      {
+        \iow_log:n { OLPlocfit:~title~set~smaller }
+        \fontsize
+          { \dim_eval:n { #1 * \dim_ratio:nn { \linewidth } { \g__olplocfit_dim } * 97 / 100 } }
+          { \dim_eval:n { #1 * \dim_ratio:nn { \linewidth } { \g__olplocfit_dim } * 97 / 100 } }
+        \selectfont
+      }
+  }
+\ExplSyntaxOff
+\ifdefined\barwidth
+\renewcommand*{\printchaptertitle}[1]{%
+  \chaptitlefont\OLPlocfittitle{\f@size pt}{#1}#1\\[-\baselineskip]%
+  \hspace*{-20pt}%
+  \smash{\color{OLPcolor}\rule{\barwidth}{350pt}}}
+\renewcommand*{\printparttitle}[1]{\parttitlefont\OLPlocfittitle{\f@size pt}{#1}#1}
+\fi
+\newsavebox\OLP@locfitbox
+\newlength\OLP@locfitwd
+\newcommand*{\OLPlocfithead}[1]{%
+  \setlength\OLP@locfitwd{\dimexpr\linewidth-3em\relax}% inside memoir's head parbox
+  \sbox\OLP@locfitbox{#1}%
+  \ifdim\wd\OLP@locfitbox>\OLP@locfitwd\wlog{OLPlocfit: running head scaled}%
+    \resizebox{\OLP@locfitwd}{!}{\usebox\OLP@locfitbox}\else\usebox\OLP@locfitbox\fi}
+\AtBeginDocument{\ifcsname ps@OLPpage\endcsname
+  \def\OLP@loctmp{screen}%
+  \ifx\OLPassetversion\OLP@loctmp
+    \makeoddhead{OLPpage}{\small\sffamily\color{OLPcolor}\OLPlocfithead{\leftmark}}{}{\color{OLPcolor}\sffamily\bfseries\thepage}%
+    \makeevenhead{OLPpage}{\small\sffamily\color{OLPcolor}\OLPlocfithead{\leftmark}}{}{\color{OLPcolor}\sffamily\bfseries\thepage}%
+  \else
+    \makeoddhead{OLPpage}{\small\sffamily\color{OLPcolor}\OLPlocfithead{\rightmark}}{}{\color{OLPcolor}\sffamily\bfseries\thepage}%
+    \makeevenhead{OLPpage}{\color{OLPcolor}\sffamily\bfseries\thepage}{}{\small\sffamily\color{OLPcolor}\OLPlocfithead{\leftmark}}%
+  \fi\fi}
+% displays: measured first; one with \intertext, a tag or a label is left as it is
+\newif\ifOLP@locplain
+% \in@ of the kernel, for an argument that may contain a blank line
+\long\def\OLP@locin#1#2{\long\def\OLP@locin@##1#1##2##3\OLP@locin@{\ifx\OLP@locmark##2\in@false\else\in@true\fi}%
+  \OLP@locin@#2#1\OLP@locmark\OLP@locin@}
+\long\def\OLP@loccheckplain#1{\OLP@locplaintrue
+  \OLP@locin{\intertext}{#1}\ifin@\OLP@locplainfalse\fi
+  \OLP@locin{\shortintertext}{#1}\ifin@\OLP@locplainfalse\fi
+  \OLP@locin{\tag}{#1}\ifin@\OLP@locplainfalse\fi
+  \OLP@locin{\notag}{#1}\ifin@\OLP@locplainfalse\fi
+  \OLP@locin{\nonumber}{#1}\ifin@\OLP@locplainfalse\fi
+  \OLP@locin{\label}{#1}\ifin@\OLP@locplainfalse\fi}
+\long\def\[#1\]{\OLP@loccheckplain{#1}%
+  \ifOLP@locplain\sbox\OLP@locfitbox{$\displaystyle#1$}\fi
+  \ifOLP@locplain\ifdim\wd\OLP@locfitbox>\linewidth\else\OLP@locplainfalse\fi\fi
+  \ifOLP@locplain\wlog{OLPlocfit: display scaled from \the\wd\OLP@locfitbox\space to \the\linewidth}%
+    \begin{equation*}\resizebox{\linewidth}{!}{\usebox\OLP@locfitbox}\end{equation*}%
+  \else\begin{equation*}#1\end{equation*}\fi}
+% proof trees (bussproofs, as open-logic.sty defines prooftree)
+% (the finished proof is in the box register \thecur{myBox}; it is scaled there, and \DisplayProof places it)
+\renewenvironment{prooftree}
+  {\begin{center}\bottomAlignProof}
+  {\edef\OLP@loccur{\thecur{myBox}}%
+   \ifdim\wd\OLP@loccur>\linewidth
+     \wlog{OLPlocfit: proof tree scaled from \the\wd\OLP@loccur\space to \the\linewidth}%
+     \setbox\OLP@loccur=\hbox{\resizebox{\linewidth}{!}{\box\OLP@loccur}}%
+   \fi
+   \DisplayProof\end{center}}
+% tables in a table float
+\newif\ifOLP@locintable
+\AtBeginEnvironment{table}{\OLP@locintabletrue}
+\BeforeBeginEnvironment{tabular}{\ifOLP@locintable\begin{adjustbox}{max width=\linewidth,max totalheight=.86\textheight}\fi}
+\AfterEndEnvironment{tabular}{\ifOLP@locintable\end{adjustbox}\fi}
+% a web address (\url) may also break after a hyphen
+\g@addto@macro\UrlBreaks{\do\-}
+% a comma in an inline formula may end a line, with the penalty of a binary operator
+\mathchardef\OLP@loccomma=\mathcode`\,
+\begingroup\lccode`\~=`\,\lowercase{\endgroup\def~}{\OLP@loccomma\ifinner\penalty\binoppenalty\fi}
+\everymath\expandafter{\the\everymath\mathcode`\,=32768\relax}
+% the text of a link (\href) may break after a dot, as a web address does: only a text of plain characters
+% (no command, no formula), and only where hyperref's \href@split is the one this was written for
+\protected\long\def\OLP@locbreakdots#1{%
+  \edef\OLP@loctmpa{\detokenize{#1}}%
+  \edef\OLP@loctmpb{\noexpand\in@{\@backslashchar}{\OLP@loctmpa}}\OLP@loctmpb
+  \ifin@\else\edef\OLP@loctmpb{\noexpand\in@{\string$}{\OLP@loctmpa}}\OLP@loctmpb\fi
+  \ifin@\expandafter\@firstoftwo\else\expandafter\@secondoftwo\fi
+    {#1}{\OLP@locbreakdots@{#1}}}
+\ExplSyntaxOn
+\tl_new:N \l__olplocfit_tl
+\cs_new_protected:Npn \OLP@locbreakdots@ #1
+  {
+    \tl_set:Nn \l__olplocfit_tl {#1}
+    \tl_replace_all:Nnn \l__olplocfit_tl { . } { . \penalty \exhyphenpenalty }
+    \tl_use:N \l__olplocfit_tl
+  }
+\ExplSyntaxOff
+\begingroup
+  \catcode`\$=6 \catcode`\#=12
+  \gdef\OLP@lochrefsplit@old$1#$2#$3\\$4{\hyper@@link{$1}{$2}{$4}\endgroup}%
+  \gdef\OLP@lochrefsplit@new$1#$2#$3\\$4{\hyper@@link{$1}{$2}{\OLP@locbreakdots{$4}}\endgroup}%
+\endgroup
+\AddToHook{begindocument/end}{\ifx\href@split\OLP@lochrefsplit@old\let\href@split\OLP@lochrefsplit@new
+  \else\ifx\href@split\OLP@hrefsplit@new\else\PackageWarning{OpenLogic}{fitting: link texts are left as they are (hyperref's \string\href@split\space differs)}\fi\fi}
+% align* and multline*: a display too wide is set as aligned or gathered and scaled down to the line. An
+% align* with \intertext keeps its common alignment unless one of its parts is too wide; then each part is set on
+% its own, with the text between them. (In right-to-left books babel ends every align* with an empty \tag*{};
+% \tag@true below keeps that hook for the inner align* only.)
+\newif\ifOLP@locwide
+\expandafter\let\expandafter\OLP@localignstar\csname align*\endcsname
+\expandafter\let\expandafter\OLP@locendalignstar\csname endalign*\endcsname
+\renewenvironment{align*}{\collect@body\OLP@localign}{\ignorespacesafterend}
+\long\def\OLP@localign#1{\OLP@locin{\intertext}{#1}%
+  \ifin@
+    \global\OLP@locwidefalse
+    \OLP@locmeasure#1\intertext{}\OLP@locend\OLP@locmeasureall{#1}
+    \ifOLP@locwide\OLP@locsplitalign#1\intertext{}\OLP@locend\else\OLP@locorigalign{#1}\fi
+  \else\OLP@localignpart{#1}\fi
+  \tag@true}
+\long\def\OLP@locmeasure#1\intertext#2#3\OLP@locend{%
+  \ifblank{#1}{}{\OLP@loccheckplain{#1}%
+    \ifOLP@locplain\sbox\OLP@locfitbox{$\displaystyle\begin{aligned}#1\end{aligned}$}%
+      \ifdim\wd\OLP@locfitbox>\linewidth\global\OLP@locwidetrue\fi\fi}%
+  \ifblank{#3}{}{\OLP@locmeasure#3\OLP@locend}}
+\long\def\OLP@locsplitalign#1\intertext#2#3\OLP@locend{%
+  \OLP@localignpart{#1}#2%
+  \ifblank{#3}{}{\OLP@locsplitalign#3\OLP@locend}}
+\long\def\OLP@localignpart#1{\ifblank{#1}{}{\OLP@localignpart@{#1}}}
+\long\def\OLP@localignpart@#1{\OLP@loccheckplain{#1}%
+  \ifOLP@locplain\sbox\OLP@locfitbox{$\displaystyle\begin{aligned}#1\end{aligned}$}\fi
+  \ifOLP@locplain\ifdim\wd\OLP@locfitbox>\linewidth\else\OLP@locplainfalse\fi\fi
+  \ifOLP@locplain\wlog{OLPlocfit: display scaled from \the\wd\OLP@locfitbox\space to \the\linewidth}%
+    \begin{equation*}\resizebox{\linewidth}{!}{\usebox\OLP@locfitbox}\end{equation*}%
+  \else\OLP@locorigalign{#1}\fi}
+\long\def\OLP@locorigalign#1{\begingroup
+    \expandafter\let\csname align*\endcsname\OLP@localignstar
+    \expandafter\let\csname endalign*\endcsname\OLP@locendalignstar
+    \begin{align*}#1\end{align*}%
+  \endgroup}
+\expandafter\let\expandafter\OLP@locmultlinestar\csname multline*\endcsname
+\expandafter\let\expandafter\OLP@locendmultlinestar\csname endmultline*\endcsname
+\renewenvironment{multline*}{\collect@body\OLP@locmultline}{\ignorespacesafterend}
+\long\def\OLP@locmultline#1{\OLP@loccheckplain{#1}%
+  \ifOLP@locplain\sbox\OLP@locfitbox{$\displaystyle\begin{gathered}#1\end{gathered}$}\fi
+  \ifOLP@locplain\ifdim\wd\OLP@locfitbox>\linewidth\else\OLP@locplainfalse
+    % it fits the line, but multline* sets its first line \multlinegap from the left margin and its last line
+    % \multlinegap from the right one: a smaller gap for this display, so that its widest line fits
+    \ifdim\wd\OLP@locfitbox>\dimexpr\linewidth-\multlinegap\relax
+      \multlinegap=\dimexpr\linewidth-\wd\OLP@locfitbox\relax
+      \wlog{OLPlocfit: multline gap set to \the\multlinegap}%
+    \fi\fi\fi
+  \ifOLP@locplain\wlog{OLPlocfit: display scaled from \the\wd\OLP@locfitbox\space to \the\linewidth}%
+    \begin{equation*}\resizebox{\linewidth}{!}{\usebox\OLP@locfitbox}\end{equation*}%
+  \else\begingroup
+    \expandafter\let\csname multline*\endcsname\OLP@locmultlinestar
+    \expandafter\let\csname endmultline*\endcsname\OLP@locendmultlinestar
+    \begin{multline*}#1\end{multline*}%
+  \endgroup\fi}
+% (for the six textbooks, 21 Dec 2026) the material that Sets, Logic, Computation does not have:
+% with \intertext, the parts of an align* share their columns, so the whole is measured too
+\long\def\OLP@locmeasureall#1{\OLP@locplaintrue
+  \OLP@locin{\tag}{#1}\ifin@\OLP@locplainfalse\fi
+  \OLP@locin{\notag}{#1}\ifin@\OLP@locplainfalse\fi
+  \OLP@locin{\nonumber}{#1}\ifin@\OLP@locplainfalse\fi
+  \OLP@locin{\label}{#1}\ifin@\OLP@locplainfalse\fi
+  \ifOLP@locplain\sbox\OLP@locfitbox{$\displaystyle\def\intertext##1{\\}\def\shortintertext##1{\\}\begin{aligned}#1\end{aligned}$}%
+    \ifdim\wd\OLP@locfitbox>\linewidth\global\OLP@locwidetrue\fi\fi}
+% derivations are tables too: scaled down to the line, and no taller than the page leaves room for
+\AtBeginEnvironment{derivation}{\OLP@locintabletrue}
+% tableaux (oltableau): set in a box first; one wider than the line is scaled down to it
+\newsavebox\OLP@loctabbox
+\renewenvironment{oltableau}
+  {\center\setbox\OLP@loctabbox\hbox\bgroup\tableau{}}
+  {\endtableau\egroup
+   \ifdim\wd\OLP@loctabbox>\linewidth
+     \wlog{OLPlocfit: tableau scaled from \the\wd\OLP@loctabbox\space to \the\linewidth}%
+     \resizebox{\linewidth}{!}{\usebox\OLP@loctabbox}%
+   \else\usebox\OLP@loctabbox\fi
+   \endcenter}
+% a proof tree placed with \DisplayProof outside the prooftree environment is scaled down to the line as well
+\let\OLP@locDisplayProof\DisplayProof
+\def\DisplayProof{\edef\OLP@loccur{\thecur{myBox}}%
+  \ifdim\wd\OLP@loccur>\linewidth
+    \wlog{OLPlocfit: proof tree scaled from \the\wd\OLP@loccur\space to \the\linewidth}%
+    \setbox\OLP@loccur=\hbox{\resizebox{\linewidth}{!}{\box\OLP@loccur}}%
+  \fi\OLP@locDisplayProof}
+% eqnarray*: measured as its three columns, as LaTeX sets them; one wider than the line is scaled down to it
+\expandafter\let\expandafter\OLP@loceqnstar\csname eqnarray*\endcsname
+\expandafter\let\expandafter\OLP@locendeqnstar\csname endeqnarray*\endcsname
+\renewenvironment{eqnarray*}{\collect@body\OLP@loceqnarray}{\ignorespacesafterend}
+\def\OLP@loceqcr{{\ifnum0=`}\fi\@ifstar\OLP@loceqcr@\OLP@loceqcr@}
+\def\OLP@loceqcr@{\@ifnextchar[\OLP@loceqcr@@{\ifnum0=`{\fi}\cr}}
+\def\OLP@loceqcr@@[#1]{\ifnum0=`{\fi}\cr\noalign{\vskip#1}}
+\long\def\OLP@loceqnarray#1{\OLP@loccheckplain{#1}%
+  \ifOLP@locplain\sbox\OLP@locfitbox{$\displaystyle\vcenter{\let\\\OLP@loceqcr\m@th\openup\jot\tabskip\z@skip
+    \halign{\hfil$\displaystyle{##}$&\hskip2\arraycolsep\hfil${##}$\hfil&\hskip2\arraycolsep$\displaystyle{##}$\hfil\cr
+      #1\crcr}}$}\fi
+  \ifOLP@locplain\ifdim\wd\OLP@locfitbox>\linewidth\else\OLP@locplainfalse\fi\fi
+  \ifOLP@locplain\wlog{OLPlocfit: display scaled from \the\wd\OLP@locfitbox\space to \the\linewidth}%
+    \begin{equation*}\resizebox{\linewidth}{!}{\usebox\OLP@locfitbox}\end{equation*}%
+  \else\begingroup
+    \expandafter\let\csname eqnarray*\endcsname\OLP@loceqnstar
+    \expandafter\let\csname endeqnarray*\endcsname\OLP@locendeqnstar
+    \begin{eqnarray*}#1\end{eqnarray*}%
+  \endgroup\fi}
+% \multirow{..}{*}{text} in a column of fixed width (p): text wider than the column is set to the column's width, as with
+% {=}, so that it stays inside its cell; in other columns, and where it fits, it is set as before
+% (multirow is loaded by open-logic.sty before this file is read)
+\ifdefined\@xmultirow
+  \patchcmd\@xmultirow{\if*#4\multirow@vbox{#1}{}{\hbox{\strut#6\strut}}}{\if*#4\OLP@locmrstar{#1}{#6}}%
+    {\wlog{OLPlocfit: multirow * capped at the column width}}{\wlog{OLPlocfit: multirow left as it is}}\fi
+\long\def\OLP@locmrstar#1#2{\setbox\z@\hbox{\strut#2\strut}%
+  \ifdim\wd\z@>\linewidth
+    \wlog{OLPlocfit: multirow text set to the column width (\the\wd\z@\space for \the\linewidth)}%
+    \multirow@vbox{#1}{\setlength\hsize{\linewidth}\@parboxrestore}{\strut#2\strut\par}%
+  \else\multirow@vbox{#1}{}{\box\z@}\fi}
+% a list that starts right after a run-in heading (a definition or theorem whose text opens with a list): when the heading and
+% the first label do not fit on the line together, the heading is first set as a paragraph of its own (it can then break, as a
+% heading followed by text does), and the list starts on the next line
+\newdimen\OLP@loclistdim
+\def\OLP@loclisthead{%
+  \if@inlabel\ifvmode
+    \OLP@loclistdim\wd\@labels \advance\OLP@loclistdim\itemindent
+    \ifdim\OLP@loclistdim>\dimexpr\linewidth-\leftmargin-\rightmargin\relax
+      \wlog{OLPlocfit: list after a run-in heading moved to the next line}%
+      \leavevmode
+    \fi
+  \fi\fi}
+\patchcmd\list{\@trivlist}{\OLP@loclisthead\@trivlist}%
+  {\wlog{OLPlocfit: a list after a long run-in heading starts on the next line}}{\wlog{OLPlocfit: list left as it is}}
+% a numbered align whose widest row is wider than the line (long words or references in its \text parts) is set in a smaller
+% size, so that it fits; numbers and labels kept.
+% amsmath ends align*, flalign and alignat with \endalign, so \endalign stays as it is except at the end of an align this has set;
+% the rows are measured as aligned, where a tag or label is skipped: amsmath's \invalid@tag (which aligned calls for \tag)
+% only removes the tag, read as an argument, so that a tag with braces inside it is read whole.
+\newif\ifOLP@locnumwrap
+\let\OLP@locnalign\align
+\let\OLP@locendnalign\endalign
+\def\align{\collect@body\OLP@locnumalign}
+\def\endalign{\ifOLP@locnumwrap\ignorespacesafterend\else\expandafter\OLP@locendnalign\fi}
+\long\def\OLP@locnumalignorig#1{\begingroup\let\align\OLP@locnalign\let\endalign\OLP@locendnalign\OLP@locnumwrapfalse
+  \begin{align}#1\end{align}\endgroup}
+\long\def\OLP@locnumalign#1{\OLP@locplaintrue
+  \OLP@locin{\intertext}{#1}\ifin@\OLP@locplainfalse\fi
+  \OLP@locin{\shortintertext}{#1}\ifin@\OLP@locplainfalse\fi
+  \OLP@locin{\displaybreak}{#1}\ifin@\OLP@locplainfalse\fi
+  \ifOLP@locplain
+    \begingroup
+      \def\invalid@tag##1{\gobble@tag}\let\label\@gobble\let\ollabel\@gobble\let\notag\relax\let\nonumber\relax
+      \global\setbox\OLP@locfitbox\hbox{$\displaystyle\begin{aligned}#1\end{aligned}$}%
+    \endgroup
+    \ifdim\wd\OLP@locfitbox>\linewidth\else\OLP@locplainfalse\fi
+  \fi
+  \ifOLP@locplain
+    \wlog{OLPlocfit: numbered display set smaller (\the\wd\OLP@locfitbox\space for \the\linewidth)}%
+    \begingroup
+      \fontsize{\the\dimexpr\dimexpr\f@size pt*\linewidth/\wd\OLP@locfitbox\relax*97/100\relax}{\f@baselineskip}\selectfont
+      \OLP@locnumalignorig{#1}%
+    \endgroup
+  \else\OLP@locnumalignorig{#1}\fi
+  \OLP@locnumwraptrue}
+\OLPlocfitrestoreat

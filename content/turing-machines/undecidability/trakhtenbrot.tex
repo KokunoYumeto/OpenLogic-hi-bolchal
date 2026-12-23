@@ -1,0 +1,149 @@
+% Part: turing-machines
+% Chapter: undecidability
+% Section: trakhtenbrot
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[hi-bolchal]{tur}{und}{tra}
+\olsection{ट्राख्टेनब्रॉट की थ्योरम: फाइनाइट मॉडल लेने से भी काम आसान नहीं होता}
+
+\begin{explain}
+  \olref[rep]{sec} में हमने ट्यूरिंग मशीन~$M$ और इनपुट स्ट्रिंग~$w$ के लिए दो !!{sentence}s बनाए, $!T(M,w)$ और~$!E(M,w)$। फिर \olref[ver]{lem:valid-if-halt} और \olref[ver]{lem:halt-if-valid} में हमने दिखाया कि $!T(M,w) \lif !E(M,w)$ तभी और सिर्फ तभी वैलिड है जब इनपुट~$w$ पर चलाने से $M$ कभी न कभी रुकती हो। रुकने का सवाल अनडिसाइडेबल है, इसलिए इससे निकलता है कि फर्स्ट-ऑर्डर लॉजिक के !![obl]{sentence}s के बारे में ये
+  दोनों सवाल भी अनडिसाइडेबल हैं: वाक्य वैलिड है या नहीं, और वह खरा उतर सकता है या नहीं
+  (\zcref{tur:und:uns:thm:decision-prob,tur:und:uns:cor:undecidable-sat})।
+
+  लेकिन वाक्यों के वैलिड होने और खरा उतर सकने की परिभाषा में हर तरह के !!{structure}s आते हैं, फाइनाइट भी और अनंत भी। आपको लग सकता है कि यह फैसला करना ज़्यादा आसान होगा कि कोई !!a{sentence} किसी फाइनाइट !!{structure} में खरा उतर सकता है या नहीं (या सारे फाइनाइट !![obl]{structure}s में वैलिड है या नहीं)। फैसले का सवाल हल नहीं हो सकता, इसके सबूत को हम थोड़ा बदलकर दिखा सकते हैं कि ऐसा नहीं है।
+
+  पहले, अगर आप \olref[ver]{lem:halt-if-valid} के सबूत पर वापस जाएँ, तो देखेंगे कि वहाँ हमने~$!T(M,w)$ का एक मॉडल~$\Struct M$ बनाया था, जो ठीक-ठीक बताता है कि इनपुट~$w$ पर चलाने से मशीन~$M$ क्या-क्या करती है। उस मॉडल का डोमेन~$\Nat$ था, यानी अनंत। लेकिन अगर $M$ इनपुट~$w$ पर सचमुच रुकती है, तो हम उसी तरह एक फाइनाइट मॉडल~$\Struct M'$ बना सकते हैं। मान लीजिए इनपुट~$w$ पर चलाने से $M$ ठीक~$k$ कदमों के बाद रुकती है। डोमेन~$\Domain{M'}$ के लिए सेट
+  $\{0, \dots, n\}$ लीजिए, जहाँ $n$ इन दोनों में से जो बड़ा हो, वह है: $k$, और~$w$ की लंबाई। और मान लीजिए
+  \[
+    \Assign{\prime}{M'}(x) = 
+    \begin{cases}
+      x + 1 &\text{अगर $x < n$}\\
+      n &\text{नहीं तो,}
+    \end{cases}
+  \]
+  और $\tuple{x,y} \in \Assign{<}{M'}$ तभी और सिर्फ तभी जब $x < y$ या $x = y = n$। बाकी सब में $\Struct{M'}$ की परिभाषा ठीक वैसी ही है जैसी~$\Struct{M}$ की। स्ट्रक्चर~$\Struct{M'}$ की परिभाषा से, ठीक वैसे ही जैसे \olref[ver]{lem:halt-if-valid} के सबूत में, $\Sat{M'}{!T(M,w)}$ है। और हमने माना है कि $M$ इनपुट~$w$ पर रुकती है, इसलिए $\Sat{M'}{!E(M,w)}$ भी है। तो वाक्य~$!T(M,w) \land !E(M,w)$ का एक फाइनाइट मॉडल मिल गया, $\Struct{M'}$ (ध्यान
+  दीजिए, हमने $\lif$ की जगह~$\land$ रख दिया है)।
+
+  हम आधे रास्ते पहुँच गए: हमने दिखा दिया कि अगर $M$ इनपुट~$w$ पर रुकती है, तो $!T(M,w) \land !E(M,w)$ का एक फाइनाइट मॉडल है। अफसोस, उल्टी दिशा में यह बात सही नहीं है। यानी ऐसी ट्यूरिंग मशीनें हैं जो किसी इनपुट~$w$ पर नहीं रुकतीं, लेकिन $!T(M,w) \land !E(M,w)$ का फिर भी एक फाइनाइट मॉडल है। जैसे, वह मशीन~$M$ लीजिए जिसमें एक ही स्टेट $q_0$ है और निर्देश $\delta(q_0,\TMblank) = \tuple{q_0,\TMblank,\TMstay}$ है। खाली इनपुट~$w = \emptyseq$
+  पर चलाएँ, तो यह मशीन कभी नहीं रुकती: वह कभी न खत्म होने वाले चक्कर में फँसी है, लेकिन न टेप पर कुछ बदलती है, न हेड को खिसकाती है। उसकी पूरी हालत हर कदम पर वही रहती है (वही स्टेट, हेड की वही जगह, टेप पर वही लिखा हुआ)। हम एक ऐसा फाइनाइट !!{structure}~$\Struct{M''}$ बना सकते हैं जिसमें $!T(M,\emptyseq) \land !E(M,\emptyseq)$ खरा उतरता हो (यह सवाल आपके लिए है)। लेकिन हम~$!T(M,w)$ को ठीक ढंग से बदल सकते हैं, ताकि ऐसे !!{structure}s बाहर हो
+  जाएँ।
+
+  \begin{prob}
+    मान लीजिए $M$ ऐसी ट्यूरिंग मशीन है जिसमें एक ही स्टेट $q_0$ है और एक ही निर्देश $\delta(q_0,\TMblank) = \tuple{q,\TMblank,\TMstay}$ है। मान लीजिए $\Domain{M''} = \{0, 1, 2\}$, $\Assign{\prime}{M''}(0) = \Assign{\prime}{M'}(1) = 1$ और $\Assign{\prime}{M''}(2) = 2$, और $\Assign{<}{M''} = \{\tuple{0,1}, \tuple{1,1}, \tuple{2,2}\}$। $\Assign{\Obj Q_{q_0}}{M''}$, $\Assign{\Obj S_{\TMblank}}{M''}$ और $\Assign{\Obj S_{\TMendtape}}{M''}$ की परिभाषा ऐसे
+    दीजिए कि $!T(M,\emptyseq)$ और $!E(M,\emptyseq)$ सच हो जाएँ, और समझाइए कि वे सच क्यों हैं। इशारा: देखिए कि $\delta(q_0, \TMendtape)$ की वैल्यू नहीं है। पक्का कीजिए कि
+    \begin{align*}
+    & \Obj Q_{q_0}(\num{1}, \num{n}) \land \Obj S_{\TMendtape}(\num{0}, \num{n})
+      \land 
+      \lforall[x][(\num{0} < x \lif \Obj S_\TMblank(x, \num{n}))] \text{\quad हर $n \in \Nat$ के लिए}\\
+    & \lexists[y][(\Obj Q_{q_0}(\num{0}, y) \land \Obj S_{\TMendtape}(\num{0}, y))]
+    \end{align*}
+    ये दोनों~$\Struct{M''}$ में सच हों।
+  \end{prob}
+\end{explain}
+
+इनपुट $w = \sigma_{i_1}\dots\sigma_{i_k}$ पर ट्यूरिंग मशीन~$M$ कैसे चलती है, यह बताने वाले ये !!{sentence}s देखिए:
+\begin{enumerate}
+\item नंबरों और~$<$ के बारे में एक्सियम (ठीक वैसे ही जैसे \olref[rep]{sec} में~$!T(M,w)$ की परिभाषा में)।
+\item इनपुट वाली पूरी हालत के बारे में एक्सियम: ठीक वैसे ही जैसे~$!T(M,w)$ की परिभाषा में।
+\item इस बारे में एक्सियम कि एक पूरी हालत से अगली कैसे बनती है:
+
+आगे के लिए मान लीजिए $!A(x, y)$ वही है जो पहले था, और
+\[
+  !B(y) \ident \lforall[x][(x < y \lif \eq/[x][y])].
+\]
+\begin{enumerate}
+\item \ollabel{rep-right} हर निर्देश $\delta(q_i, \sigma) = \tuple{q_j, \sigma', \TMright}$ के लिए यह !!{sentence}:
+\begin{align*}
+& \lforall[x][\lforall[y][(
+   (\Obj Q_{q_i}(x, y) \land \Obj S_{\sigma}(x, y)) \lif {}]] \\
+&\qquad   (\Obj Q_{q_j}(x', y') \land \Obj S_{\sigma'}(x, y') \land
+!A(x, y) \land !B(y')))
+\end{align*}
+\item \ollabel{rep-left} हर निर्देश $\delta(q_i, \sigma) = \tuple{q_j, \sigma', \TMleft}$ के लिए यह !!{sentence}:
+\begin{align*}
+& \lforall[x][\lforall[y][
+    ((\Obj Q_{q_i}(x', y) \land \Obj S_{\sigma}(x', y)) \lif {}]]\\
+& \qquad   (\Obj Q_{q_j}(x, y') \land \Obj S_{\sigma'}(x', y') \land
+!A(x, y))) \land {}\\
+& \lforall[y][((\Obj Q_{q_i}(\num{0}, y) \land \Obj S_{\sigma}(\num{0},
+    y)) \lif {}]\\
+& \qquad (\Obj Q_{q_j}(\num{0}, y') \land \Obj S_{\sigma'}(\num{0},
+  y') \land !A(\num{0}, y) \land !B(y')))
+\end{align*}
+\item \ollabel{rep-stay} हर निर्देश $\delta(q_i, \sigma) = \tuple{q_j, \sigma', \TMstay}$ के लिए यह !!{sentence}:
+\begin{align*}
+& \lforall[x][\lforall[y][(
+   (\Obj Q_{q_i}(x, y) \land \Obj S_{\sigma}(x, y)) \lif {}]] \\
+&\qquad (\Obj Q_{q_j}(x, y') \land \Obj S_{\sigma'}(x, y') \land
+!A(x, y) \land !B(y')))
+\end{align*}
+\end{enumerate}
+आप देख सकते हैं कि $M$ का एक पूरी हालत से अगली में जाना बताने वाले !!{sentence}s वही हैं जो~$!T(M,w)$ में थे, बस हमने आखिर में $!B(y')$ जोड़ दिया है। $!B(y')$ यह पक्का करता है कि ``अगली'' पूरी हालत का नंबर $y'$ पिछले सारे नंबरों $\Obj 0$, $\Obj 0'$, \dots\ से अलग हो।
+\end{enumerate}
+मान लीजिए $!T'(M, w)$ ट्यूरिंग मशीन~$M$ और इनपुट~$w$ के लिए ऊपर के सारे !![obl]{sentence}s को ``और'' से जोड़ने पर बना वाक्य है।
+
+\begin{lem}\ollabel{lem:halts-sat}
+  अगर इनपुट~$w$ पर चलाने से $M$ रुकती है, तो $!T'(M,w) \land !E(M,w)$ का एक फाइनाइट मॉडल है।
+\end{lem}
+
+\begin{proof}
+  मान लीजिए $\Struct{M'}$ वैसा ही है जैसा \olref[ver]{lem:halt-if-valid} के सबूत में था, बस इतना छोड़कर कि
+  \begin{align*}
+    \Domain{M'} & = \{0, \dots, n\},\\
+    \Assign{\prime}{M'}(x) & = 
+    \begin{cases}
+      x + 1 &\text{अगर $x < n$}\\
+      n &\text{नहीं तो,}
+    \end{cases} \\
+    \tuple{x,y} \in \Assign{<}{M'} &\text{तभी और सिर्फ तभी जब $x < y$ या $x = y = n$ हो,}
+  \end{align*}
+  जहाँ $n = \max(k,\len{w})$ है, और $k$ वह सबसे छोटा नंबर है जिसके लिए इनपुट~$w$ पर चलाने से~$k$ कदमों के बाद $M$ रुक चुकी हो। $\Sat{M'}{!T'(M,w) \land !E(M,w)}$ है, इसकी जाँच हम सवालों के लिए छोड़ते हैं।
+\end{proof}
+
+\begin{prob}
+  $\Sat{M'}{!T(M,w) \land E(M,w)}$ साबित करके \olref[tur][und][tra]{lem:halts-sat} का सबूत पूरा कीजिए।
+\end{prob}
+
+\begin{lem}\ollabel{lem:sat-halts}
+  अगर $!T'(M,w) \land !E(M,w)$ का कोई फाइनाइट मॉडल है, तो इनपुट~$w$ पर चलाने से $M$ रुकती है।
+\end{lem}
+
+\begin{proof}
+  हम कॉन्ट्रापॉज़िटिव दिखाते हैं: अगर $M$ रुकती नहीं, तो कोई फाइनाइट मॉडल भी नहीं है। मान लीजिए~$w$ पर चलाने से $M$ नहीं रुकती। अगर $!T'(M,w) \land !E(M,w)$ का कोई मॉडल है ही नहीं, तो काम हो गया। तो मान लीजिए वाक्य~$!T(M,w) \land !E(M, w)$ का एक मॉडल $\Struct{M}$ है। हमें दिखाना है कि वह फाइनाइट नहीं हो सकता।
+
+  ठीक \olref[ver]{lem:config} की तरह हम साबित कर सकते हैं कि अगर इनपुट~$w$ पर चलाने से~$n$ कदमों के बाद~$M$ रुकी नहीं है, तो $!T'(M,w) \Entails !C(M, w, n) \land !B(\num{n})$। इनपुट~$w$ पर चलाने से $M$ रुकती ही नहीं, इसलिए हर~$n \in \Nat$ के लिए $!T'(M,w) \Entails !C(M, w, n) \land !B(\num{n})$ है। ध्यान दीजिए कि \olref[rep]{prop:mlessk} से हर~$k < n$ के लिए $!T'(M,w) \Entails \num{k} < \num{n}$ है। और $!B(\num{n}) \Entails \num{k} <
+  \num{n} \lif \eq/[\num{k}][\num{n}]$ भी है। तो हर~$k < n$ के लिए $\Sat{M}{\eq/[\num{k}][\num{n}]}$ है, यानी अनंत टर्म~$\num{k}$ हैं, और~$\Struct{M}$ में सबकी वैल्यू ज़रूर अलग-अलग होगी। लेकिन इसके लिए ज़रूरी है कि $\Domain{M}$ अनंत हो। इसलिए $\Struct{M}$, यानी वाक्य~$!T'(M,w) \land !E(M, w)$ का यह मॉडल, फाइनाइट नहीं हो सकता।
+\end{proof}
+
+\begin{prob}
+  \olref[tur][und][tra]{lem:sat-halts} का सबूत पूरा कीजिए। इसके लिए साबित कीजिए कि अगर इनपुट~$w$ पर चलाने से~$n$ कदमों के बाद~$M$ रुकी नहीं है, तो $!T'(M,w) \Entails !B(\num{n})$।
+\end{prob}
+
+\begin{thm}[ट्राख्टेनब्रॉट की थ्योरम]
+  \ollabel{thm:trakhtenbrodt}
+  फर्स्ट-ऑर्डर लॉजिक का कोई भी !!{sentence} दिया हो, उसका कोई फाइनाइट मॉडल है या नहीं (यानी वह फाइनाइट मॉडल में खरा उतर सकता है (finitely satisfiable) या नहीं), यह सवाल अनडिसाइडेबल है।
+\end{thm}
+
+\begin{proof}
+  मान लीजिए ऐसी एक ट्यूरिंग मशीन~$F$ होती जो फाइनाइट मॉडल में खरा उतर सकने के सवाल का फैसला कर दे। तब कोई भी ट्यूरिंग मशीन~$M$ और इनपुट~$w$ दिया हो, हम वाक्य~$!T'(M,w) \land !E(M,w)$ निकाल सकते थे, और~$F$ से फैसला करवा सकते थे कि उसका कोई फाइनाइट मॉडल है या नहीं। \zcref{tur:und:tra:lem:halts-sat,tur:und:tra:lem:sat-halts} से, ऐसा मॉडल तभी और सिर्फ तभी है जब इनपुट~$w$ पर चलाने से $M$ रुकती हो। तो $F$ से हम रुकने का सवाल हल कर लेते, और हम
+  जानते हैं कि वह हल नहीं हो सकता।
+\end{proof}
+
+\begin{cor}\ollabel{cor:fproof-incomp}
+  ऐसा कोई !!{derivation} सिस्टम नहीं हो सकता जो \emph{फाइनाइट} मायने में वैलिड होने के लिए भरोसेमंद (sound) भी हो और कंप्लीट भी, यानी ऐसा !!a{derivation} सिस्टम जिसमें $\Proves !B$ तभी और सिर्फ तभी हो जब हर फाइनाइट !!{structure}~$\Struct{M}$ के लिए $\Sat{M}{!B}$ हो।
+\end{cor}
+
+\begin{proof}
+  इसका सबूत आप खुद दीजिए।
+\end{proof}
+
+\begin{prob}
+  \olref[tur][und][tra]{cor:fproof-incomp} साबित कीजिए। देखिए कि $!B$ हर फाइनाइट !!{structure} में तभी और सिर्फ तभी खरा उतरता है जब $\lnot !B$ फाइनाइट मॉडल में खरा नहीं उतर सकता। समझाइए कि फाइनाइट मॉडल में खरा उतर सकना \olref[tur][und][uns]{thm:valid-ce} वाले मायने में सेमी-डिसाइडेबल क्यों है। इससे यह दलील दीजिए कि अगर फाइनाइट मायने में वैलिड होने के लिए कोई !!a{derivation} सिस्टम होता, तो फाइनाइट मॉडल में खरा उतर सकना डिसाइडेबल होता।
+\end{prob}
+
+
+\end{document}

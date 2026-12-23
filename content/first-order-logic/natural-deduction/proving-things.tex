@@ -1,0 +1,277 @@
+% Part: first-order-logic
+% Chapter: natural-deduction
+% Section: proving-things
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\iftag{FOL}
+      {\olfileid[hi-bolchal]{fol}{ntd}{pro}}
+      {\olfileid[hi-bolchal]{pl}{ntd}{pro}}
+
+\olsection{डेरिवेशन बनाकर देखते हैं}
+
+\begin{ex}
+चलिए, !![obl]{sentence} $(!A \land !B) \lif !A$ का एक !!{derivation} देते हैं।
+
+शुरुआत हम यहाँ से करते हैं कि जो निष्कर्ष हमें चाहिए, उसे !![obl]{derivation} में सबसे नीचे लिख दें।
+\begin{prooftree}
+\AxiomC{}
+\UnaryInfC{$(!A\land !B) \lif !A$}
+\end{prooftree}
+
+अब हमें पता करना है कि किस नियम से इस शक्ल का !!{sentence} मिल सकता है। निष्कर्ष का !!{main operator} $\lif$ है, तो हम निष्कर्ष
+तक \Intro{\lif} नियम से पहुँचने की कोशिश करेंगे। सबसे अच्छा यह रहता है कि आगे बढ़ते-बढ़ते ही असंपशन लिखते जाएँ और नियमों पर नंबर
+डालते जाएँ। तब डेरिवेशन के आखिर में आसानी से दिख जाता है कि सारे असंपशन निपटे या नहीं।
+\begin{prooftree}
+\AxiomC{$\Discharge{!A \land !B}{1}$}
+\DeduceC{$!A$}
+\DischargeRule{\Intro{\lif}}{1} 
+\UnaryInfC{$(!A\land !B) \lif !A$}
+\end{prooftree}
+
+अब हमें असंपशन $!A \land !B$ से $!A$ तक के कदम भरने हैं। हमारे सामने एक ही ऑपरेटर है, $\land$, इसलिए हमें $\land$ को हटाने
+वाला नियम ही लगाना होगा। इससे हमें यह डेरिवेशन मिलता है:
+\begin{prooftree}
+\AxiomC{$\Discharge{!A \land !B}{1}$}
+\RightLabel{\Elim{\land}}
+\UnaryInfC{$!A$}
+\DischargeRule{\Intro{\lif}}{1} 
+\UnaryInfC{$(!A\land !B) \lif !A$}
+\end{prooftree}
+अब हमारे पास $(!A \land !B) \lif !A$ का एक सही !!{derivation} है।
+\end{ex}
+
+\begin{ex}
+अब $(\lnot !A \lor !B) \lif (!A \lif !B)$ का एक !!{derivation} देते हैं।
+
+शुरुआत हम यहाँ से करते हैं कि जो निष्कर्ष हमें चाहिए, उसे !![obl]{derivation} में सबसे नीचे लिख दें।
+\begin{prooftree}
+\AxiomC{}
+\UnaryInfC{$(\lnot !A \lor !B) \lif (!A \lif !B)$}
+\end{prooftree}
+हमें लॉजिक वाला ऐसा नियम ढूँढना है जिससे यह निष्कर्ष मिल सके। इसके लिए हम निष्कर्ष में आए लॉजिक के ऑपरेटर देखते हैं: $\lnot$,
+$\lor$ और $\lif$। अभी हमें सिर्फ पहले वाले $\lif$ से मतलब है, क्योंकि आखिरी सीक्वेंट के !![obl]{sentence} का !!{main
+operator} वही है। $\lnot$, $\lor$ और दूसरी बार आया $\lif$ किसी दूसरे ऑपरेटर के दायरे के अंदर हैं, इसलिए उन्हें हम बाद में
+देखेंगे। तो हम \Intro{\lif} नियम से शुरू करते हैं। वह सही लगा हो, तो ऐसा दिखना चाहिए:
+\begin{prooftree}
+\AxiomC{$\Discharge{\lnot !A \lor !B}{1}$}
+\DeduceC{$!A \lif !B$}
+\DischargeRule{\Intro{\lif}}{1}
+\UnaryInfC{$(\lnot !A \lor !B) \lif (!A \lif !B)$}
+\end{prooftree}
+अब आगे बढ़ने के दो रास्ते हैं। या तो हम नीचे से ऊपर की तरफ चलते रहें और \Intro{\lif} नियम को एक बार और लगाने की जगह ढूँढें, या
+ऊपर से नीचे की तरफ चलें और \Elim{\lor} नियम लगाएँ। चलिए, दूसरा रास्ता लेते हैं। असंपशन $\lnot !A \lor !B$ को हम \Elim{\lor} का
+सबसे बायाँ आधार बनाएँगे। \Elim{\lor} सही लगे, इसके लिए बाकी दोनों आधार हूबहू निष्कर्ष $!A \lif !B$ ही होने चाहिए। लेकिन उनमें से
+हर एक को अपने-अपने एक और असंपशन से निकाला जा सकता है, यानी $\lnot !A \lor !B$ के दो हिस्सों में से एक-एक से। तो हमारा
+!!{derivation} ऐसा दिखेगा:
+\begin{prooftree}
+\AxiomC{$\Discharge{\lnot !A \lor !B}{1}$}
+\AxiomC{$\Discharge{\lnot !A}{2}$}
+\DeduceC{$!A \lif !B$}
+\AxiomC{$\Discharge{!B}{2}$}
+\DeduceC{$!A \lif !B$}
+\DischargeRule{\Elim{\lor}}{2}
+\TrinaryInfC{$!A \lif !B$}
+\DischargeRule{\Intro{\lif}}{1} 
+\UnaryInfC{$(\lnot !A \lor !B) \lif (!A \lif !B)$}
+\end{prooftree}
+
+दाईं तरफ की दोनों शाखाओं में हमें $!A \lif !B$ निकालना है, और इसके लिए सबसे अच्छा है \Intro{\lif}।
+\begin{prooftree}
+\AxiomC{$\Discharge{\lnot !A \lor !B}{1}$}
+\AxiomC{$\Discharge{\lnot !A}{2}, \Discharge{!A}{3}$}
+\DeduceC{$!B$}
+\DischargeRule{\Intro{\lif}}{3}
+\UnaryInfC{$!A \lif !B$}
+\AxiomC{$\Discharge{!B}{2}, \Discharge{!A}{4}$}
+\DeduceC{$!B$}
+\DischargeRule{\Intro{\lif}}{4}
+\UnaryInfC{$!A \lif !B$}
+\DischargeRule{\Elim{\lor}}{2}
+\TrinaryInfC{$!A \lif !B$}
+\DischargeRule{\Intro{\lif}}{1} 
+\UnaryInfC{$(\lnot !A \lor !B) \lif (!A \lif !B)$}
+\end{prooftree}
+
+!![obl]{derivation} के दो हिस्से अभी खाली हैं। उनके लिए हमें $!B$ के !!{derivation}s चाहिए: बीच वाले में $\lnot !A$ और $!A$ से,
+और बाईं तरफ वाले में $!A$ और $!B$ से। पहले बीच वाला लेते हैं। $\lnot !A$ और $!A$ मिलकर \Elim{\lnot} के दो आधार हैं:
+\begin{prooftree}
+\AxiomC{$\Discharge{\lnot !A}{2}$}
+\AxiomC{$\Discharge{!A}{3}$}
+\RightLabel{\Elim{\lnot}}
+\BinaryInfC{$\lfalse$}
+\DeduceC{$!B$}
+\end{prooftree}
+\FalseInt{} लगाकर हम निष्कर्ष में $!B$ पा सकते हैं, और यह शाखा पूरी हो जाती है।
+\begin{prooftree}
+\AxiomC{$\Discharge{\lnot !A \lor !B}{1}$}
+\AxiomC{$\Discharge{\lnot !A}{2}$}
+\AxiomC{$\Discharge{!A}{3}$}
+\RightLabel{\Elim{\lnot}}
+\BinaryInfC{$\lfalse$}
+\RightLabel{\FalseInt}
+\UnaryInfC{$!B$}
+\DischargeRule{\Intro{\lif}}{3}
+\UnaryInfC{$!A \lif !B$}
+\AxiomC{$\Discharge{!B}{2}, \Discharge{!A}{4}$}
+\DeduceC{$!B$}
+\DischargeRule{\Intro{\lif}}{4}
+\UnaryInfC{$!A \lif !B$}
+\DischargeRule{\Elim{\lor}}{2}
+\TrinaryInfC{$!A \lif !B$}
+\DischargeRule{\Intro{\lif}}{1} 
+\UnaryInfC{$(\lnot !A \lor !B) \lif (!A \lif !B)$}
+\end{prooftree}
+
+अब सबसे दाईं शाखा को देखिए। यहाँ यह समझ लेना ज़रूरी है कि !![obl]{derivation} की परिभाषा असंपशनों को \emph{निपटाने की इजाज़त देती
+है}, लेकिन यह \emph{ज़रूरी नहीं ठहराती} कि उन्हें निपटाया ही जाए। दूसरे शब्दों में, अगर $!A$ और $!B$ में से एक ही असंपशन से $!B$ निकल
+आए और दूसरे की ज़रूरत न पड़े, तो कोई हर्ज नहीं। और~$!B$ से $!B$ निकालने में तो करना ही कुछ नहीं है: अकेला $!B$ अपने आप में ऐसा
+!!{derivation} है, और कोई नियम लगाने की ज़रूरत नहीं। तो हम असंपशन~$!A$ को बस मिटा सकते हैं।
+\begin{prooftree}
+\AxiomC{$\Discharge{\lnot !A \lor !B}{1}$}
+\AxiomC{$\Discharge{\lnot !A}{2}$}
+\AxiomC{$\Discharge{!A}{3}$}
+\RightLabel{\Elim{\lnot}}
+\BinaryInfC{$\lfalse$}
+\RightLabel{\FalseInt}
+\UnaryInfC{$!B$}
+\DischargeRule{\Intro{\lif}}{3}
+\UnaryInfC{$!A \lif !B$}
+\AxiomC{$\Discharge{!B}{2}$}
+\RightLabel{\Intro{\lif}}
+\UnaryInfC{$!A \lif !B$}
+\DischargeRule{\Elim{\lor}}{2}
+\TrinaryInfC{$!A \lif !B$}
+\DischargeRule{\Intro{\lif}}{1} 
+\UnaryInfC{$(\lnot !A \lor !B) \lif (!A \lif !B)$}
+\end{prooftree}
+ध्यान दीजिए कि पूरे बने !![obl]{derivation} में सबसे दाईं तरफ लगा \Intro{\lif} असल में एक भी असंपशन नहीं निपटाता।
+\end{ex}
+
+\begin{ex}
+\FalseCl{} नियम की ज़रूरत हमें अब तक नहीं पड़ी। उसमें खास बात यह है कि वह हमें ऐसा असंपशन निपटाने देता है जो नियम के निष्कर्ष का
+सब-फॉर्मूला नहीं है। \FalseInt{} नियम से उसका नज़दीकी नाता है। असल में \FalseInt{} नियम \FalseCl{} नियम का ही एक खास केस है;
+``इंट्यूशनिस्टिक लॉजिक'' नाम का एक लॉजिक है जिसमें सिर्फ \FalseInt{} की इजाज़त है। जब और कुछ काम न आए, तब \FalseCl{} नियम आखिरी
+सहारा है। जैसे, मान लीजिए हम $!A \lor \lnot !A$ निकालना चाहते हैं। हमारी आम रणनीति यह होगी कि $!A \lor \lnot !A$ को
+$\Intro{\lor}$ से निकालने की कोशिश करें। लेकिन इसके लिए हमें बिना किसी असंपशन के $!A$ या $\lnot !A$ में से एक निकालना पड़ेगा, और
+यह हो नहीं सकता। ऐसे में बचाने आता है \FalseCl{}!
+\begin{prooftree}
+  \AxiomC{$\Discharge{\lnot(!A \lor \lnot !A)}{1}$}
+  \DeduceC{$\lfalse$}
+  \DischargeRule{\FalseCl}{1}
+  \UnaryInfC{$!A \lor \lnot !A$}
+\end{prooftree}
+अब हमें $\lnot(!A \lor \lnot !A)$ से $\lfalse$ का एक !!{derivation} चाहिए। $\lfalse$ नियम $\Elim{\lnot}$ का निष्कर्ष होता है,
+तो उसी को आज़माकर देख सकते हैं:
+\begin{prooftree}
+  \AxiomC{$\Discharge{\lnot(!A \lor \lnot !A)}{1}$}
+  \DeduceC{$\lnot !A$}
+  \AxiomC{$\Discharge{\lnot(!A \lor \lnot !A)}{1}$}
+  \DeduceC{$!A$}
+  \RightLabel{\Elim{\lnot}}
+  \BinaryInfC{$\lfalse$}
+  \DischargeRule{\FalseCl}{1}
+  \UnaryInfC{$!A \lor \lnot !A$}
+\end{prooftree}
+$\lnot !A$ का !!{derivation} ढूँढने की हमारी रणनीति कहती है कि यहाँ~$\Intro{\lnot}$ लगाना चाहिए:
+\begin{prooftree}
+  \AxiomC{$\Discharge{\lnot(!A \lor \lnot !A)}{1}, \Discharge{!A}{2}$}
+  \DeduceC{$\lfalse$}
+  \DischargeRule{\Intro{\lnot}}{2}
+  \UnaryInfC{$\lnot !A$}
+  \AxiomC{$\Discharge{\lnot(!A \lor \lnot !A)}{1}$}
+  \DeduceC{$!A$}
+  \RightLabel{\Elim{\lnot}}
+  \BinaryInfC{$\lfalse$}
+  \DischargeRule{\FalseCl}{1}
+  \UnaryInfC{$!A \lor \lnot !A$}
+\end{prooftree}
+यहाँ $\lfalse$ आसानी से मिल जाता है। बस $\Elim{\lnot}$ को असंपशन $\lnot(!A \lor \lnot !A)$ और $!A \lor \lnot !A$ पर लगाना
+है, और यह दूसरा हमारे नए असंपशन $!A$ से~$\Intro{\lor}$ लगाकर मिल जाता है:
+\begin{prooftree}
+  \AxiomC{$\Discharge{\lnot(!A \lor \lnot !A)}{1}$}
+  \AxiomC{$\Discharge{!A}{2}$}
+  \RightLabel{\Intro{\lor}}
+  \UnaryInfC{$!A \lor \lnot !A$}
+  \RightLabel{\Elim{\lnot}}
+  \BinaryInfC{$\lfalse$}
+  \DischargeRule{\Intro{\lnot}}{2}
+  \UnaryInfC{$\lnot !A$}
+  \AxiomC{$\Discharge{\lnot(!A \lor \lnot !A)}{1}$}
+  \DeduceC{$!A$}
+  \RightLabel{\Elim{\lnot}}
+  \BinaryInfC{$\lfalse$}
+  \DischargeRule{\FalseCl}{1}
+  \UnaryInfC{$!A \lor \lnot !A$}
+\end{prooftree}
+दाईं तरफ भी हम यही रणनीति लेते हैं, बस वहाँ $!A$ हमें~\FalseCl{} से मिलता है:
+\begin{prooftree}
+  \AxiomC{$\Discharge{\lnot(!A \lor \lnot !A)}{1}$}
+  \AxiomC{$\Discharge{!A}{2}$}
+  \RightLabel{\Intro{\lor}}
+  \UnaryInfC{$!A \lor \lnot !A$}
+  \RightLabel{\Elim{\lnot}}
+  \BinaryInfC{$\lfalse$}
+  \DischargeRule{\Intro{\lnot}}{2}
+  \UnaryInfC{$\lnot !A$}
+  \AxiomC{$\Discharge{\lnot(!A \lor \lnot !A)}{1}$}
+  \AxiomC{$\Discharge{\lnot !A}{3}$}
+  \RightLabel{\Intro{\lor}}
+  \UnaryInfC{$!A \lor \lnot !A$}
+  \RightLabel{\Elim{\lnot}}
+  \BinaryInfC{$\lfalse$}
+  \DischargeRule{\FalseCl}{3}
+  \UnaryInfC{$!A$}
+  \RightLabel{\Elim{\lnot}}
+  \BinaryInfC{$\lfalse$}
+  \DischargeRule{\FalseCl}{1}
+  \UnaryInfC{$!A \lor \lnot !A$}
+\end{prooftree}
+\end{ex}
+
+\begin{prob}
+ऐसे !!{derivation}s दीजिए जो ये बातें दिखाएँ:
+\begin{enumerate}
+\item $!A \land (!B \land !C) \Proves (!A \land !B) \land !C$।
+\item $!A \lor (!B \lor !C) \Proves (!A \lor !B) \lor !C$।
+\item $!A \lif (!B \lif !C) \Proves !B \lif (!A \lif !C)$।
+\item $!A \Proves \lnot\lnot !A$।
+\end{enumerate}
+\end{prob}
+
+\begin{prob}
+ऐसे !!{derivation}s दीजिए जो ये बातें दिखाएँ:
+\begin{enumerate}
+\item $(!A \lor !B) \lif !C \Proves !A \lif !C$।
+\item $(!A \lif !C) \land (!B \lif !C) \Proves (!A \lor !B) \lif !C$।
+\item $\Proves \lnot(!A \land \lnot !A)$।
+\item $!B \lif !A \Proves \lnot !A \lif \lnot !B$।
+\item $\Proves (!A \lif \lnot !A) \lif \lnot !A$।
+\item $\Proves \lnot(!A \lif !B) \lif \lnot !B$।
+\item $!A \lif !C \Proves \lnot (!A \land \lnot !C)$।
+\item $!A \land \lnot !C \Proves \lnot (!A \lif !C)$।
+\item $!A \lor !B, \lnot !B \Proves !A$।
+\item $\lnot !A \lor \lnot !B \Proves \lnot(!A \land !B)$।
+\item $\Proves (\lnot !A \land \lnot !B) \lif\lnot(!A \lor !B)$।
+\item $\Proves \lnot(!A \lor !B) \lif (\lnot !A \land \lnot !B)$।
+\end{enumerate}
+\end{prob}
+
+\begin{prob}
+ऐसे !!{derivation}s दीजिए जो ये बातें दिखाएँ:
+\begin{enumerate}
+\item $\lnot(!A \lif !B) \Proves !A$।
+\item $\lnot(!A \land !B) \Proves \lnot !A \lor \lnot !B$।
+\item $!A \lif !B \Proves \lnot !A \lor !B$।
+\item $\Proves \lnot \lnot !A \lif !A$।
+\item $!A \lif !B, \lnot !A \lif !B \Proves !B$।
+\item $(!A \land !B) \lif !C \Proves (!A \lif !C) \lor (!B \lif !C)$।
+\item $(!A \lif !B) \lif !A \Proves !A$।
+\item $\Proves (!A \lif !B) \lor (!B \lif !C)$।
+\end{enumerate}
+(इन सबमें $\FalseCl$~नियम की ज़रूरत पड़ती है।)
+\end{prob}
+
+\end{document}

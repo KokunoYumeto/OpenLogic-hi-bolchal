@@ -1,0 +1,90 @@
+% Part: lambda-calculus
+% Chapter: church-rosser
+% Section: parallel-beta-eta-reduction
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[hi-bolchal]{lam}{cr}{pbe}
+
+\olsection{पैरेलल $\beta\eta$-रिडक्शन}
+
+$\beta\eta$-रिडक्शन का जो पैरेलल रूप है, उसे पैरेलल $\beta\eta$-रिडक्शन कहते हैं। इस सेक्शन में हम साबित करेंगे कि
+उसमें भी चर्च--रॉसर गुण है।
+
+\begin{defn}[पैरेलल $\beta\eta$-रिडक्शन, $\beredpar$] \ollabel{defn:beredpar}
+  टर्मों का \emph{पैरेलल $\beta\eta$-रिडक्शन} ($\beredpar$) कदम-दर-कदम इस तरह तय होता है:
+  \begin{enumerate}
+    \item \ollabel{defn:beredpar1} $x \beredpar x$।
+    \item \ollabel{defn:beredpar2} अगर $N \xrightarrow{\beta} N'$, तो $\lambd[x][N] \beredpar
+      \lambd[x][N']$।
+    \item \ollabel{defn:beredpar3} अगर $P \beredpar P'$ और $Q \beredpar Q'$, तो $PQ \beredpar
+      P'Q'$।
+    \item \ollabel{defn:beredpar4} अगर $N \beredpar N'$ और $Q \beredpar Q'$, तो
+      $(\lambd[x][N])Q \beredpar \Subst{N'}{Q'}{x}$।
+    \item \ollabel{defn:beredpar5} अगर $N \beredpar N'$, तो $\lambd[x][Nx]
+      \beredpar N'$, बशर्ते $x \notin FV(N)$।
+  \end{enumerate}
+\end{defn}
+
+\begin{thm}\ollabel{thm:refl}
+  $M \beredpar M$।
+\end{thm}
+
+\begin{proof}
+  इसका सबूत आप खुद दीजिए।
+\end{proof}
+
+\begin{prob}
+  \olref[lam][cr][pbe]{thm:refl} साबित कीजिए।
+\end{prob}
+
+\begin{defn}[पूरा $\beta\eta$-डेवलपमेंट]\ollabel{defn:becd}
+  $M$ का \emph{पूरा $\beta\eta$-डेवलपमेंट}~$\becd{M}$ इस तरह बनता है:
+  \begin{align}
+    \becd{x} &= x \ollabel{defn:becd1} \\
+    \becd{(\lambd[x][N])} &= \lambd[x][\becd{N}] \ollabel{defn:becd2}\\
+    \becd{(PQ)} &= \becd{P}\becd{Q} && \text{अगर $P$ कोई $\lambd$-एब्स्ट्रैक्शन न हो} 
+    \ollabel{defn:becd3} \\
+    \becd{((\lambd[x][N])Q)} &= \Subst{\becd{N}}{\becd{Q}}{x}
+                             \ollabel{defn:becd4} \\
+    \becd{(\lambd[x][Nx])} &= \becd{N} \ollabel{defn:becd5} & \text{अगर $x \notin FV(N)$}
+  \end{align}
+\end{defn}
+
+\begin{lem}\ollabel{lem:comp}
+  अगर $M \beredpar M'$ और $R \beredpar R'$, तो $\Subst{M}{R}{y}
+  \beredpar \Subst{M'}{R'}{y}$।
+\end{lem}
+
+\begin{proof}
+  $M \beredpar M'$ के !![obl]{derivation} पर इंडक्शन से।
+
+  पहले चार केस हूबहू वैसे ही हैं जैसे \olref[pb]{lem:comp} में। अगर आखिरी नियम \olref{defn:beredpar5} है, तो किसी $x$
+  और~$N'$ के लिए $M$ टर्म $\lambd[x][Nx]$ है और $M'$ टर्म $N'$, जहाँ $x \notin FV(N)$ और $N \beredpar N'$। हमें
+  दिखाना है कि $\Subst{(\lambd[x][Nx])}{R}{y} \beredpar \Subst{N'}{R'}{y}$, यानी $\lambd[x][\Subst{N}{R}{y} x]
+  \beredpar \Subst{N'}{R'}{y}$। यह \olref{defn:beredpar}\olref{defn:beredpar5} और इंडक्शन के असंपशन से निकलता है।
+\end{proof}
+
+\begin{lem}\ollabel{lem:cont}
+  अगर $M \beredpar M'$, तो $M' \beredpar \becd{M}$।
+\end{lem}
+
+\begin{proof}
+  $M \beredpar M'$ के !![obl]{derivation} पर इंडक्शन से।
+
+  पहले चार केस वैसे ही हैं जैसे \olref[pb]{lem:cont} में। अगर आखिरी नियम \olref{defn:beredpar5} है, तो किसी $x$, $N$,
+  $N'$ के लिए $M$ टर्म $\lambd[x][Nx]$ है और $M'$ टर्म $N'$, जहाँ $x \notin FV(N)$ और $N \beredpar N'$। हमें दिखाना है
+  कि $N' \beredpar \becd{(\lambd[x][Nx])}$, यानी $N' \beredpar \becd{N}$, और यह इंडक्शन के असंपशन से तुरंत निकल आता है।
+\end{proof}
+
+\begin{thm}\ollabel{thm:cr}
+  $\beredpar$ में चर्च--रॉसर गुण है।
+\end{thm}
+
+\begin{proof}
+  यह \olref{lem:cont} से तुरंत निकलता है।
+\end{proof}
+
+\end{document}

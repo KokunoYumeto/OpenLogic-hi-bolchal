@@ -1,0 +1,57 @@
+% Part: counterfactuals
+% Chapter: minimal-change-semantics
+% Section: contraposition
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[hi-bolchal]{cnt}{min}{cpo}
+
+\olsection{काउंटरफैक्चुअल और उसका कॉन्ट्रापॉज़िटिव}
+
+मटीरियल और स्ट्रिक्ट कंडीशनल अपने-अपने कॉन्ट्रापॉज़िटिव के इक्विवेलेंट होते हैं। काउंटरफैक्चुअल नहीं होते। क्राट्ज़र का
+यह उदाहरण देखिए:
+\begin{quote}
+  अगर ग्योथे 1832 में न गुज़रे होते, तो (भी) आज वे ज़िंदा न होते।
+
+  अगर ग्योथे आज ज़िंदा होते, तो वे 1832 में गुज़र गए होते।
+\end{quote}
+पहला वाक्य सच है: इंसान सैकड़ों साल नहीं जीते। दूसरा साफ तौर पर झूठ है: अगर ग्योथे आज ज़िंदा होते, तो इसका मतलब होता कि वे अब तक जी रहे हैं, और तब 1832 में तो वे गुज़र ही नहीं सकते थे।
+
+\begin{ex}\ollabel{ex:contraposition-counterex}
+  गोलों वाली सिमेंटिक्स में कॉन्ट्रापॉज़िटिव तक जाने का कदम वैलिड नहीं है, यानी $p
+  \cif q \Entails/ \lnot q \cif \lnot p$। $p$ को समझिए ``ग्योथे 1832 में नहीं गुज़रे'' और $q$ को ``ग्योथे आज ज़िंदा नहीं हैं।''
+  यह बात हम इस मॉडल से पकड़ सकते हैं: $\mModel{M_1} = \tuple{W, O, V}$, जिसमें $W =
+  \{w, w_1, w_2\}$, $O = \{\{w\}, \{w, w_1\}, \{w, w_1, w_2\}\}$,
+  $V(p) = \{w_1, w_2\}$ और $V(q) = \{w, w_1\}$। तो $w$ हमारी असली दुनिया है, जिसमें ग्योथे 1832 में गुज़रे और आज ज़िंदा नहीं हैं; $w_1$ वह (नज़दीक की) दुनिया है जिसमें ग्योथे कुछ बाद में, जैसे 1833 में, गुज़रे और आज ज़िंदा नहीं हैं; और $w_2$ वह (दूर की)
+  दुनिया है जिसमें ग्योथे आज भी ज़िंदा हैं।
+\begin{figure}
+\begin{center}
+\begin{tikzpicture}[scale=.6,layerwidth=1.5]\tiny
+  \spheresystem{3}
+  \begin{scope}
+    \clip \propositionplot{0}{.8}{50}{4.5} -- (4.5,-4.5) -- (-4.5,-4.5) -- (-4.5,4.5) -- (4.5,4.5);
+    \spherelayer{3}
+  \end{scope}
+  \propositionintersect{0}{2}{110}{5.5}
+  \proposition{0}{.8}{50}{4.5}
+  \path (0,0) node[world] {$w$};
+  \spherepos{0}{2}{node[world] {$w_1$}}
+  \spherepos{-50}{3}{node[world] {$w_2$}}
+  \spherepos{28}{3}{node {$q$}}
+  \spherepos{42}{3}{node {$\lnot q$}}
+  \spherepos{-55}{4}{node {$p$}}
+  \spherepos{-67}{4}{node {$\lnot p$}}
+\end{tikzpicture}
+\caption{कॉन्ट्रापॉज़िटिव तक जाने वाले कदम की काट}
+\ollabel{fig:contraposition}
+\end{center}
+\end{figure}
+इसमें $p$ वाला एक गोला $S =
+\{w, w_1\}$ है, और उसकी हर दुनिया में $p \lif q$ सच है, इसलिए $\mSat{M}{p
+  \cif q}[w]$। लेकिन $\lnot q$ वाले गोले $\{w, w_1,
+w_2\}$ में एक दुनिया ऐसी है, यानी~$w_2$, जिसमें $q$ झूठ है और $p$ सच, इसलिए $\mSat/{M}{\lnot q \lif \lnot p}[w_2]$।
+\end{ex}
+
+\end{document}

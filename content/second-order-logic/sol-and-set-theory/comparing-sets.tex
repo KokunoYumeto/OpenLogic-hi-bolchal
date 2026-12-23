@@ -1,0 +1,64 @@
+% Part: second-order-logic
+% Chapter: sol-and-set-theory
+% Section: comparing-sets
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[hi-bolchal]{sol}{set}{cmp}
+
+\olsection{सेटों की तुलना}
+
+\begin{prop}
+!!^{formula} $\lforall[x][(X(x) \lif Y(x))]$ सबसेट होने के रिलेशन को बताता है, यानी $\Sat{M}{\lforall[x][(X(x) \lif Y(x))]}[s]$ तभी और सिर्फ तभी जब $s(X)
+\subseteq s(Y)$।
+\end{prop}
+
+\begin{prop}
+!!^{formula} $\lforall[x][(X(x) \liff Y(x))]$ सेटों की बराबरी के रिलेशन को बताता है, यानी $\Sat{M}{\lforall[x][(X(x) \liff Y(x))]}[s]$ तभी और सिर्फ तभी जब $s(X) = s(Y)$।
+\end{prop}
+
+\begin{prop}
+!!^{formula} $\lexists[x][X(x)]$ खाली न होने के गुण को बताता है, यानी $\Sat{M}{\lexists[x][X(x)]}[s]$ तभी और सिर्फ तभी जब $s(X) \neq
+\emptyset$।
+\end{prop}
+
+सेट~$X$ सेट~$Y$ से बड़ा नहीं है, यानी $\cardle{X}{Y}$, तभी और सिर्फ तभी जब ऐसा कोई !!{injective} फंक्शन $f\colon X \to Y$ हो। हम यह कह सकते हैं कि $X$ के इनपुट पर किसी फंक्शन की वैल्यू~$Y$ में पड़ती हैं, और यह भी कि वह वन-वन है। इसलिए हम डोमेन के सबसेटों पर ``से बड़ा नहीं'' वाले रिलेशन को भी फॉर्मूले से बता सकते हैं।
+
+\begin{prop}
+यह फॉर्मूला
+\begin{multline*}
+\lexists[u][(\lforall[x][(X(x) \lif Y(u(x)))] \land {}\\
+\lforall[x][\lforall[y][((X(x) \land X(y) \land \eq[u(x)][u(y)]) \lif
+      \eq[x][y])]])]
+\end{multline*}
+``से बड़ा नहीं'' वाले रिलेशन को बताता है।
+\end{prop}
+
+दो सेट ``बराबर बड़े'' (equinumerous) हैं, और इसे हम $\cardeq{X}{Y}$ लिखते हैं, तभी और सिर्फ तभी जब ऐसा कोई !!{bijective} फंक्शन~$f\colon X \to Y$ हो।
+
+\begin{prop}
+यह फॉर्मूला
+\begin{multline*}
+  \lexists[u][(\lforall[x][(X(x) \lif Y(u(x)))] \land {}\\
+    \lforall[x][\lforall[y][((X(x) \land X(y) \land \eq[u(x)][u(y)]) \lif \eq[x][y])]]
+  \land {} \\\lforall[y][(Y(y) \lif \lexists[x][(X(x)
+      \land \eq[y][u(x)])])])]
+\end{multline*}
+``बराबर बड़े'' वाले रिलेशन को बताता है।
+\end{prop}
+
+इन !![obl]{formula}s को हम छोटे में, इसी क्रम में, $X \subseteq Y$, $X = Y$, $X \neq \emptyset$, $\cardle{X}{Y}$ और $\cardeq{X}{Y}$ लिखेंगे। (इससे थोड़ी उलझन हो सकती है, क्योंकि जब हम आम भाषा में सेटों $X$ और $Y$ की बात करते हैं, तब भी यही निशान लिखते हैं; लेकिन यहाँ ये निशान सेकंड-ऑर्डर लॉजिक के उन !![obl]{formula}s का छोटा रूप हैं जिनमें एक जगह वाले रिलेशन वेरिएबल $X$ और~$Y$ आते हैं।)
+
+\begin{prop}
+!!^{sentence} $\lforall[X][\lforall[Y][((\cardle{X}{Y} \land
+    \cardle{Y}{X}) \lif \cardeq{X}{Y})]]$ वैलिड है।
+\end{prop}
+
+\begin{proof}
+यह !!{sentence} !!{structure}~$\Struct{M}$ में सच है, अगर हर दो सबसेटों $X \subseteq \Domain{M}$ और $Y \subseteq \Domain{M}$ के लिए यह बात सही हो: अगर $\cardle{X}{Y}$ और $\cardle{Y}{X}$, तो $\cardeq{X}{Y}$। लेकिन यह तो \emph{हर} दो सेटों $X$ और $Y$ के लिए सही है: यही श्रोडर--बर्नस्टीन थ्योरम है।
+\end{proof}
+
+
+\end{document}

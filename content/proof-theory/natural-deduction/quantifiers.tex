@@ -1,0 +1,138 @@
+% Part: proof-theory
+% Chapter: natural-deduction
+% Section: quantifiers
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[hi-bolchal]{pt}{nat}{qua}
+
+\olsection{रेगुलर \usetoken{P}{proof}, और कॉन्स्टेंट की जगह टर्म रखना}
+
+क्वांटिफायरों के नियमों से कुछ पेचीदगियाँ आ जाती हैं। इनकी वजह वे ``आइगनवेरिएबल की शर्तें'' हैं जो \Elim{\lexists}
+और~\Intro{\lforall} नियमों पर लगती हैं। अगर हम पक्का कर लें कि इन कदमों का !!{constant}~$c$ कभी दोबारा इस्तेमाल न हो, तो इनमें से ज़्यादातर पेचीदगियाँ सुलझ जाती हैं। इसके लिए यह परिभाषा ले आते हैं।
+
+\begin{defn}
+नेचुरल डिडक्शन का !!{proof}~$\delta$ \emph{रेगुलर} (regular) है, अगर
+\begin{enumerate}
+  \item कोई भी आइगनवेरिएबल~$a$ एक से ज़्यादा \Elim{\lexists} या~\Intro{\lforall} कदमों का आइगनवेरिएबल न हो, और
+  \item जब भी $a$ किसी \Elim{\lexists} या~\Intro{\lforall} कदम का आइगनवेरिएबल हो, तब वह सिर्फ ठीक ऊपर के उस सब-!!{proof} में आए जो सहायक आधार तक (या \Intro{\lforall} हो, तो आधार तक) पहुँचाता है।
+\end{enumerate}
+\end{defn}
+
+\begin{lem}\ollabel{lem:subst-regular} मान लीजिए $\delta$ रेगुलर है और~$!C$ पर खत्म होता है, $c$ ऐसा !!{constant} है जो~$\delta$ में आइगनवेरिएबल का काम नहीं करता, और $t$~ऐसा टर्म है जिसमें~$\delta$ का कोई आइगनवेरिएबल नहीं है।~$\delta$ में
+जहाँ-जहाँ~$c$ आता है, वहाँ~$t$ रख दीजिए। इससे जो $\Subst{\delta}{t}{c}$ बनता है, वह भी एक रेगुलर !!{proof} है। $\Subst{\delta}{t}{c}$ का आखिरी !!{formula} $\Subst{!C}{t}{c}$ है। और अगर~$\delta$ का एक चालू असंपशन $!A^x$ है, तो~$\Subst{\delta}{t}{c}$ का एक चालू असंपशन
+$\Subst{!A}{t}{c}^x$ है।
+\end{lem}
+
+\begin{proof}
+  $\pheight{\delta}$ पर इंडक्शन से। अगर $\pheight{\delta} = 0$ है, तो $\delta$ में बस एक असंपशन~$!A^x$ है। तब $\Subst{\delta}{t}{c}$ यह है:~$\Subst{!A}{t}{c}^x$।
+
+  अगर $\pheight{\delta} > 0$ है, तो हम~$\delta$ के आखिरी कदम के हिसाब से केस बाँटते हैं। प्रपोज़िशनल ऑपरेटरों के नियमों वाले केस आसान हैं, और इन्हें हम आपके लिए छोड़ देते हैं। हम वे केस देखते हैं जिनमें $\delta$ किसी क्वांटिफायर वाले कदम
+  पर खत्म होता है।
+  \begin{enumerate}
+    \item अगर आखिरी कदम $\Intro{\lforall}$ है, तो $\delta$ की शक्ल यह है:
+    \[
+    \AxiomC{}
+    \RightLabel{$\delta'$}
+    \DeduceC{$!A(a,c)$}
+    \RightLabel{\Intro{\lforall}}
+    \UnaryInfC{$\lforall[x][!A(x,c)]$}
+    \DisplayProof
+    \]
+    इंडक्शन के असंपशन से !!{proof}~$\Subst{\delta'}{t}{c}$ रेगुलर है, और वह फॉर्मूले $!A(a,t)$ का है। $a$ तो~$\delta$ का एक आइगनवेरिएबल है, इसलिए टर्म~$t$ में $a$ नहीं आता। इसलिए $\Subst{\delta}{t}{c}$ का आखिरी कदम, यानी
+    \[
+    \AxiomC{}
+    \RightLabel{$\Subst{\delta'}{t}{c}$}
+    \DeduceC{$!A(a,t)$}
+    \RightLabel{\Intro{\lforall}}
+    \UnaryInfC{$\lforall[x][!A(x,t)]$}
+    \DisplayProof
+    \]
+    सही है: $t$ में~$a$ नहीं है, इसलिए~$a$ न निष्कर्ष में आता है, न किसी चालू असंपशन में।
+    \item अगर आखिरी कदम $\Elim{\lforall}$ है, तो $\delta$ की शक्ल यह है:
+    \[
+    \AxiomC{}
+    \RightLabel{$\delta'$}
+    \DeduceC{$\lforall[x][!A(x,c)]$}
+    \RightLabel{\Elim{\lforall}}
+    \UnaryInfC{$!A(s(c),c)$}
+    \DisplayProof
+    \]
+    इंडक्शन के असंपशन से !!{proof}~$\Subst{\delta'}{t}{c}$ रेगुलर है, और वह फॉर्मूले $\lforall[x][!A(x,t)]$ का है। (निष्कर्ष के टर्म~$s(c)$ में~$c$ आ सकता है, लेकिन ज़रूरी नहीं कि आए।) $\Subst{\delta}{t}{c}$ का आखिरी कदम, यानी
+    \[
+    \AxiomC{}
+    \RightLabel{$\Subst{\delta'}{t}{c}$}
+    \DeduceC{$\lforall[x][!A(x,t)]$}
+    \RightLabel{\Elim{\lforall}}
+    \UnaryInfC{$!A(s(t),t)$}
+    \DisplayProof
+    \]
+    सही है, और $!A(s(t),t) \ident \Subst{!A(s(c),c)}{t}{c}$। \Intro{\lexists} वाला केस ऐसा ही है।
+  \item अगर आखिरी कदम $\Elim{\lexists}$ है, तो $\delta$ की शक्ल यह है:
+    \[
+    \AxiomC{}
+    \RightLabel{$\delta_1'$}
+    \DeduceC{$\lexists[x][!A(x,c)]$}
+    \AxiomC{$\Discharge{!A(a,c)}{x}$}
+    \RightLabel{$\delta_2'$}
+    \DeduceC{$!C$}
+    \DischargeRule{\Elim{\lexists}}{x}
+    \BinaryInfC{$!C$}
+    \DisplayProof
+    \]
+    इंडक्शन के असंपशन से $\Subst{\delta_1'}{t}{c}$ और $\Subst{\delta_2'}{t}{c}$ रेगुलर !!{proof}s हैं: पहला $\lexists[x][!A(x,c)]$ का, और दूसरा चालू असंपशन~$!A(a,t)$ से $!C$ का। $a$ तो~$\delta$ का एक आइगनवेरिएबल है, इसलिए टर्म~$t$ में $a$ नहीं
+    आता। इसलिए $\Subst{\delta}{t}{c}$ का आखिरी कदम, यानी
+    \[
+    \AxiomC{}
+    \RightLabel{$\Subst{\delta'}{t}{c}$}
+    \DeduceC{$!A(a,t)$}
+    \RightLabel{\Intro{\lforall}}
+    \UnaryInfC{$\lforall[x][!A(x,t)]$}
+    \DisplayProof
+    \]
+    सही है: $\Subst{!A(x,t)}{a}{x} \ident \Subst{!A(a,c)}{t}{c}$, और~$a$ न निष्कर्ष~$!C$ में आता है, न किसी चालू असंपशन में।
+  \end{enumerate}
+\end{proof}
+
+\begin{prop}\ollabel{prop:regular}
+अगर !!{proof}~$\delta$ सिस्टम \Log{N1c} या \Log{N1i} का है, तो एक ऐसा रेगुलर !!{proof}~$\delta'$ है जिसकी बनावट वही है (और इसलिए खास तौर पर !!{height} भी वही), और जो $\delta$ से सिर्फ इस बात में अलग है कि उसके आइगनवेरिएबल बदल दिए गए हैं।
+\end{prop}
+
+\begin{proof}
+सिर्फ इसी सबूत के लिए एक नाम रख लेते हैं।~$\delta$ के आइगनवेरिएबल वाले किसी कदम को हम \emph{साफ} कहेंगे अगर उसका आइगनवेरिएबल न किसी और कदम का आइगनवेरिएबल हो, और न~$\delta$ में उस कदम के ठीक ऊपर के सब-!!{proof} को छोड़कर कहीं और आता हो। नहीं तो
+उसे \emph{मैला} कहेंगे। मान लीजिए~$\delta$ में आइगनवेरिएबल वाले मैले कदमों की गिनती $n$ है। हम~$n$ पर इंडक्शन से दिखाते हैं कि $\delta$~को वैसे रेगुलर !![obl]{proof}~$\delta'$ में बदला जा सकता है जैसा हमें चाहिए। अगर $n=0$ है, तो~$\delta$ में
+आइगनवेरिएबल वाले सारे कदम साफ हैं, इसलिए $\delta$ रेगुलर है, और साबित करने को कुछ बचता नहीं। नहीं तो आइगनवेरिएबल वाला कोई ऐसा कदम चुनिए जिससे ऊपर वैसा और कोई कदम न हो, जैसे कोई \Intro{\lforall}। इस पर खत्म होने वाला~$\delta$ का
+सब-!!{proof}~$\delta_1$ इस शक्ल का है:
+    \[
+    \AxiomC{}
+    \RightLabel{$\delta_2$}
+    \DeduceC{$!A(c)$}
+    \RightLabel{\Intro{\lforall}}
+    \UnaryInfC{$\lforall[x][!A(x)]$}
+    \DisplayProof
+    \]
+ध्यान दीजिए कि $c$ आइगनवेरिएबल है, इसलिए वह न~$\lforall[x][!A(x)]$ में आता है, न किसी चालू असंपशन में। !!{proof} $\delta_2$ रेगुलर है, क्योंकि उसमें आइगनवेरिएबल वाला एक भी कदम नहीं है। मान लीजिए $a$ ऐसा !!{constant} है जो~$\delta$ में नहीं आता।
+\olref{lem:subst-regular} से !!{proof}~$\Subst{\delta_2}{a}{c}$ रेगुलर है और फॉर्मूले $!A(a)$ का है। आइगनवेरिएबल की शर्त की वजह से~$\delta_2$ के किसी चालू असंपशन में~$c$ नहीं है, इसलिए~$\Subst{\delta_2}{a}{c}$ के किसी चालू असंपशन में~$a$ नहीं है। इस तरह
+हम~$\Intro{\lforall}$ लगा सकते हैं। अगर हम~$\delta$ में $\delta_1$ की जगह यह !!{proof} $\delta_1'$ रख दें,
+    \[
+    \AxiomC{}
+    \RightLabel{$\Subst{\delta_2}{a}{c}$}
+    \DeduceC{$!A(a)$}
+    \RightLabel{\Intro{\lforall}}
+    \UnaryInfC{$\lforall[x][!A(x)]$}
+    \DisplayProof
+    \]
+तो हमने आइगनवेरिएबल वाले एक मैले कदम की जगह साफ कदम रख दिया, और फर्क बस इतना है कि आइगनवेरिएबल $c$ की जगह~$a$ आ गया। अब जो !!{proof} बना, उसमें आइगनवेरिएबल वाले मैले कदम $n$ से कम हैं, और बाकी बात इंडक्शन के असंपशन से निकल आती है।
+\end{proof}
+
+\begin{prob}
+\olref{prop:regular} के सबूत का वह केस बताइए जिसमें आइगनवेरिएबल वाला सबसे ऊपर का कदम~\Elim{\lexists} है।
+\end{prob}
+
+अभी-अभी साबित की गई इस प्रपोज़िशन का हम अलग से नाम नहीं लेंगे, लेकिन यह मानकर चलेंगे कि जिन !![obl]{proof}s की बात हो, वे सब रेगुलर हैं: अगर न हों, तो आइगनवेरिएबल बदलकर हम उन्हें हमेशा रेगुलर बना सकते हैं।
+
+\Olref{lem:subst-regular} और \olref{prop:regular} \Log{N2c} और~\Log{N2i} के लिए भी सही हैं। इनके सबूत आप खुद दीजिए।
+
+\end{document}

@@ -1,0 +1,178 @@
+% Part: many-valued-logic
+% Chapter: three-valued-logics
+% Section: kleene
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[hi-bolchal]{mvl}{thr}{skl}
+
+\olsection{क्लेनी लॉजिक}
+
+स्टीफन क्लेनी तीन वैल्युओं वाले दो लॉजिक लाए। उनके पीछे सोच यह थी कि सच-झूठ की वैल्यू को हम हिसाब
+लगाने के किसी तरीके का नतीजा मानें। ऐसे तरीके से $\True$ या $\False$ मिल सकता है, लेकिन यह भी हो सकता है कि वह कभी
+रुके ही नहीं। तब उस बात की सच-झूठ की कोई वैल्यू नहीं होती, और यह हम वैल्यू~$\Undef$ से दिखाते हैं।
+
+किसी बात~$!A$ के नेगेशन का हिसाब लगाना हो, तो पहले आप~$!A$ की वैल्यू निकालेंगे, और फिर जो मिले उसकी उलटी वैल्यू लौटा
+देंगे। अगर $!A$ का हिसाब कभी न रुके, तो पूरा काम भी नहीं रुकता: इसलिए $\Undef$ का नेगेशन $\Undef$ है।
+
+``और'' वाले फॉर्मूले $!A \land !B$ का हिसाब लगाने के दो रास्ते हैं। एक यह कि पहले~$!A$ का हिसाब लगाएँ, फिर $!B$ का, और
+दोनों~$\True$ निकलें तो $\True$ लौटाएँ, नहीं तो $\False$। अगर दोनों में से किसी का भी हिसाब न रुके, तो पूरा काम भी नहीं
+रुकता। तो इस रास्ते पर, अगर एक हिस्से की वैल्यू न हो, तो पूरे फॉर्मूले की भी नहीं होती। ``या'' वाले फॉर्मूले में भी यही बात है।
+
+लेकिन अगर हम $!A$ और $!B$ का हिसाब साथ-साथ चला सकें, तो इससे अच्छा कर सकते हैं। तब जैसे ही दोनों में से एक का हिसाब
+रुके और $\False$ लौटाए, हम रुक सकते हैं, क्योंकि जवाब तो अब झूठ ही होगा। तो इस रास्ते पर ``और'' वाला फॉर्मूला, जिसका एक हिस्सा झूठ हो, झूठ ही है, चाहे दूसरे हिस्से की वैल्यू न भी हो। इसी तरह ``या'' वाले फॉर्मूले का हिसाब साथ-साथ लगाएँ, तो जैसे
+ही एक हिस्से से सच मिले, हम रुक सकते हैं: तब पूरा फॉर्मूला सच ही होगा। तो इस रास्ते पर कभी-कभी हमें जोड़कर बनी बात का नतीजा पता चल जाता है, भले ही उसके एक हिस्से की वैल्यू न हो। इस मतलब के साथ हम $\Undef$ को ``वैल्यू है नहीं'' की जगह
+``पता नहीं'' पढ़ सकते हैं।
+
+इन दो मतलबों से क्लेनी के दो लॉजिक बनते हैं, मज़बूत और कमज़ोर। कंडीशनल को दोनों में $\lnot !A \lor !B$ के बराबर रखा जाता
+है।
+
+\begin{defn}
+\emph{मज़बूत क्लेनी लॉजिक} (strong Kleene logic)~$\LogKs$ का मैट्रिक्स यह है:
+\begin{enumerate}
+  \item प्रपोज़िशनल लॉजिक की आम भाषा $\Lang L_0$, जिसमें
+  $\lnot$, $\land$, $\lor$, $\lif$ हैं।
+  \item सच-झूठ की वैल्युओं का सेट $V = \{\True, \Undef, \False\}$।
+  \item सच गिनी जाने वाली वैल्यू सिर्फ $\True$ है, यानी $V^+ = \{\True\}$।
+  \item सच-झूठ के फंक्शन इन टेबलों से मिलते हैं:
+  \begin{center}
+    \begin{tabular}{c|c} 
+      $\tf{\lnot}$ & \\ 
+      \hline  
+      $\True$ & $\False$ \\ 
+      $\Undef$ & $\Undef$ \\
+      $\False$ & $\True$ 
+    \end{tabular}
+    \quad
+    \begin{tabular}{c|ccc} 
+      $\tf{\land}[\LogKs]$ & $\True$ & $\Undef$ & $\False$ \\ 
+      \hline 
+      $\True$ & $\True$ & $\Undef$ & $\False$ \\ 
+      $\Undef$ & $\Undef$ & $\Undef$ & $\False$\\ 
+      $\False$ & $\False$ & $\False$ & $\False$ 
+    \end{tabular}
+    \\[2ex]
+    \begin{tabular}{c|ccc} 
+      $\tf{\lor}[\LogKs]$ & $\True$ & $\Undef$ & $\False$ \\ 
+      \hline 
+      $\True$ & $\True$ & $\True$ & $\True$ \\ 
+      $\Undef$ & $\True$ & $\Undef$ & $\Undef$ \\
+      $\False$ & $\True$ & $\Undef$ & $\False$ 
+    \end{tabular}
+    \quad
+    \begin{tabular}{c|ccc} 
+      $\tf{\lif}[\LogKs]$ & $\True$ & $\Undef$ & $\False$ \\ 
+      \hline 
+      $\True$ & $\True$ & $\Undef$ & $\False$ \\ 
+      $\Undef$ & $\True$ & $\Undef$ & $\Undef$  \\ 
+      $\False$ & $\True$ & $\True$ & $\True$ 
+    \end{tabular}
+  \end{center}
+\end{enumerate}
+\end{defn}
+
+\begin{defn}
+\emph{कमज़ोर क्लेनी लॉजिक} (weak Kleene logic)~$\LogKw$ का मैट्रिक्स यह है:
+\begin{enumerate}
+  \item प्रपोज़िशनल लॉजिक की आम भाषा $\Lang L_0$, जिसमें
+  $\lnot$, $\land$, $\lor$, $\lif$ हैं।
+  \item सच-झूठ की वैल्युओं का सेट $V = \{\True, \Undef, \False\}$।
+  \item सच गिनी जाने वाली वैल्यू सिर्फ $\True$ है, यानी $V^+ = \{\True\}$।
+  \item सच-झूठ के फंक्शन इन टेबलों से मिलते हैं:
+  \begin{center}
+    \begin{tabular}{c|c} 
+      $\tf{\lnot}$ & \\ 
+      \hline  
+      $\True$ & $\False$ \\ 
+      $\Undef$ & $\Undef$ \\
+      $\False$ & $\True$ 
+    \end{tabular}
+    \quad
+    \begin{tabular}{c|ccc} 
+      $\tf{\land}[\LogKw]$ & $\True$ & $\Undef$ & $\False$ \\ 
+      \hline 
+      $\True$ & $\True$ & $\Undef$ & $\False$ \\ 
+      $\Undef$ & $\Undef$ & $\Undef$ & $\Undef$\\ 
+      $\False$ & $\False$ & $\Undef$ & $\False$ 
+    \end{tabular}
+    \\[2ex]
+    \begin{tabular}{c|ccc} 
+      $\tf{\lor}[\LogKw]$ & $\True$ & $\Undef$ & $\False$ \\ 
+      \hline 
+      $\True$ & $\True$ & $\Undef$ & $\True$ \\ 
+      $\Undef$ & $\Undef$ & $\Undef$ & $\Undef$ \\
+      $\False$ & $\True$ & $\Undef$ & $\False$ 
+    \end{tabular}
+    \quad
+    \begin{tabular}{c|ccc} 
+      $\tf{\lif}[\LogKw]$ & $\True$ & $\Undef$ & $\False$ \\ 
+      \hline 
+      $\True$ & $\True$ & $\Undef$ & $\False$ \\ 
+      $\Undef$ & $\Undef$ & $\Undef$ & $\Undef$  \\ 
+      $\False$ & $\True$ & $\Undef$ & $\True$ 
+    \end{tabular}
+  \end{center}
+\end{enumerate}
+\end{defn}
+
+\begin{prop}
+  $\LogKs$ और $\LogKw$ में कोई टॉटोलॉजी नहीं है।
+\end{prop}
+
+\begin{proof}
+  अगर हर !![obl]{propositional variable}~$p$ के लिए $\pAssign v(p) = \Undef$, तो हर फॉर्मूले~$!A$ की वैल्यू~$\pValue
+  v(!A) = \Undef$ होगी, क्योंकि दोनों लॉजिकों में
+  \[
+    \tf{\lnot}(\Undef) = \tf{\lor}(\Undef, \Undef) = \tf{\land}(\Undef,
+  \Undef) = \tf{\lif}(\Undef, \Undef) = \Undef
+  \]
+  और $\Undef \notin V^+$, चाहे $\LogKs$ लें या $\LogKw$। इसलिए इस !![obl]{valuation} में $!A$ की वैल्यू सच गिनी जाने वाली
+  वैल्यू नहीं होगी।
+\end{proof}
+
+कमज़ोर और मज़बूत, दोनों क्लेनी लॉजिकों में कोई टॉटोलॉजी नहीं है। फिर भी उनमें लॉजिकल नतीजे का रिलेशन मामूली नहीं है।
+
+\begin{prob}
+  इनमें से कौन-सी बातें (a) मज़बूत और
+  (b) कमज़ोर क्लेनी लॉजिक में सही हैं? हर एक के लिए सच-झूठ की टेबल दीजिए।
+  \begin{enumerate}
+    \item $p, p \lif q \Entails q$
+    \item $p \lor q, \lnot p \Entails q$
+    \item $p \land q \Entails p$
+    \item $p \Entails p \land p$
+    \item $p \Entails p \lor q$
+  \end{enumerate}
+\end{prob}
+
+द्मित्री बोचवार ने $\Undef$ का मतलब ``बेमानी'' लिया, और उससे झूठे के पैराडॉक्स जैसे पैराडॉक्स सुलझाने
+की कोशिश की: उन्होंने तय कर दिया कि ऐसे पैराडॉक्स वाले वाक्यों की वैल्यू~$\Undef$ है। उनका लॉजिक असल में कमज़ोर क्लेनी
+लॉजिक ही है, जिसमें कुछ और ऑपरेटर जोड़ दिए गए हैं। उनमें से दो हैं ``बाहरी नेगेशन'' (external negation) और ``की वैल्यू
+नहीं है'' वाला ऑपरेटर:
+\begin{center}
+  \begin{tabular}{c|c} 
+    $\tf{\sim}$ & \\ 
+    \hline  
+    $\True$ & $\False$ \\ 
+    $\Undef$ & $\True$ \\
+    $\False$ & $\True$ 
+  \end{tabular}
+\quad
+  \begin{tabular}{c|c} 
+    $\tf{+}$ & \\ 
+    \hline  
+    $\True$ & $\False$ \\ 
+    $\Undef$ & $\True$ \\
+    $\False$ & $\False$ 
+  \end{tabular}
+\end{center}
+
+\begin{prob}
+  क्या आप बोचवार के लॉजिक में $\sim$ को $\lnot$ और~$+$ से बना सकते हैं? यानी ऐसा !!a{formula} ढूँढिए जिसमें सिर्फ
+  !!{propositional variable}~$p$ हो, $\sim$ कहीं न आए, और जिसकी वैल्यू हमेशा वही हो जो~$\mathord{\sim}p$ की है।
+  आपका जवाब सही है, यह सच-झूठ की टेबल देकर दिखाइए।
+\end{prob}
+
+
+\end{document}

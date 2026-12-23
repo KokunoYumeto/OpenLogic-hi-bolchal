@@ -1,0 +1,51 @@
+% Part: computability
+% Chapter: computability-theory
+% Section: non-comp-set
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[hi-bolchal]{cmp}{thy}{ncp}
+\olsection{ऐसे सेट भी हैं जो कंप्यूटेबल नहीं}
+
+
+ऊपर हमने देखा कि हर कंप्यूटेबल सेट कंप्यूटेबली इन्यूमरेबल है। क्या यह बात उल्टी दिशा में भी सही है? आगे की थ्योरम दिखाती है कि ज़रूरी नहीं।
+
+\begin{thm}\ollabel{thm:K-0}
+मान लीजिए $K_0$ यह सेट है: $\Setabs{\tuple{e, x}}{\cfind{e}(x) \fdefined}$। तब $K_0$ कंप्यूटेबली इन्यूमरेबल है, लेकिन कंप्यूटेबल नहीं।
+\end{thm}
+
+\begin{proof}
+$K_0$ कंप्यूटेबली इन्यूमरेबल है, यह देखने के लिए ध्यान दीजिए कि वह इस फंक्शन~$f$ का डोमेन है:
+\[
+f(z) = \umin{y}{(\len{z} = 2 \land T((z)_0, (z)_1, y))}.
+\]
+वजह यह है: अगर $\cfind{e}(x)$ की वैल्यू है, तो $f(\tuple{e, x})$ रुक जाने वाले हिसाब का एक सीक्वेंस ढूँढ लेता है; अगर $\cfind{e}(x)$ की वैल्यू नहीं है, तो
+$f(\tuple{e, x})$ की भी नहीं है; और अगर $z$ किसी जोड़े का कोड ही नहीं है, तो भी $f(z)$ की वैल्यू नहीं है।
+
+और $K_0$ कंप्यूटेबल नहीं है, यह तो बस रुकने के सवाल का डिसाइडेबल न होना ही है, यानी \olref[hlt]{thm:halting-problem}।
+\end{proof}
+
+सेट $K_0$ उन जोड़ों $\tuple{e,x}$ का सेट है जिनके लिए $\cfind{e}(x) \fdefined$, यानी $\tuple{e,x} \in K_0$ तभी और सिर्फ तभी जब इनपुट~$x$ पर $\cfind{e}$
+की वैल्यू हो (हिसाब रुके)। इसलिए इसे ``रुकने वाला सेट'' (halting set) भी कहते हैं। सेट $K = \Setabs{e}{\cfind{e}(e) \fdefined}$ ``खुद पर रुकने वाला सेट''
+(self-halting set) है। जब कोई एक पक्का नमूना चाहिए हो कि अनडिसाइडेबल सेट कैसा होता है, तो अक्सर इसी को लेते हैं।
+
+\begin{thm}\ollabel{thm:K}
+खुद पर रुकने वाला सेट $K = \Setabs{e}{\cfind{e}(e) \fdefined}$ !!{c.e.} है, लेकिन डिसाइडेबल नहीं।
+\end{thm}
+
+\begin{proof}
+  मान लीजिए $K$ डिसाइडेबल है, यानी उसका हाँ-ना फंक्शन $\Char{K}$ कंप्यूटेबल है। यह फंक्शन लीजिए:
+\[d(e) = \begin{cases}
+  1 & \text{अगर $\Char{K}(e) = 0$}\\
+  \fundefined & \text{नहीं तो।}
+  \end{cases}
+  \]
+  मान लीजिए फंक्शन~$d$ का इंडेक्स $k$ है, यानी $d \simeq \cfind{k}$। तब $d(k) \simeq \cfind{k}(k)$। लेकिन~$d$ की परिभाषा से $d(k) \fdefined$ तभी और सिर्फ तभी जब
+  $\cfind{k}(k) \fundefined$, और यह उससे टकराता है।
+
+  फंक्शन $f(x) = \umin{y}{T(x,x,y)}$ का डोमेन $K$ है, इसलिए वह !!{c.e.} है।
+\end{proof}
+
+\end{document}

@@ -1,0 +1,160 @@
+% Part: lambda-calculus
+% Chapter: syntax
+% Section: substitution
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[hi-bolchal]{lam}{syn}{sub}
+\olsection{वेरिएबल की जगह टर्म रखना}
+
+\begin{explain}
+खुले वेरिएबल माहौल के वेरिएबलों की तरफ इशारा करते हैं। इसलिए खुले वेरिएबल की जगह सचमुच कोई खास वैल्यू रख देने की बात बनती है। जैसे, $\lambd[x][f x]$ में $f$ की जगह हम कोई खास टर्म रखना चाह सकते हैं, मसलन आइडेंटिटी फंक्शन
+(identity function) $\lambd[y][y]$। तब हमें $\lambd[x][(\lambd[y][y]) x]$ मिलता है। खुले वेरिएबलों की जगह लैम्ब्डा
+टर्म रखने के इसी काम को ``वेरिएबल की जगह टर्म रखना'' (substitution) कहते हैं।
+\end{explain}
+
+\begin{defn}[वेरिएबल की जगह टर्म रखना] \ollabel{defn:substitution}
+  किसी टर्म $M$ में वेरिएबल $x$ की \emph{जगह} टर्म $N$ \emph{रखने} पर जो टर्म $\Subst{M}{N}{x}$ मिलता है, वह
+  कदम-दर-कदम इस तरह बनता है:
+  \begin{enumerate}
+    \item $\Subst{x}{N}{x} = N$। \ollabel{defn:substitution-1}
+    \item $\Subst{y}{N}{x}  = y$, अगर $x \neq y$। \ollabel{defn:substitution-2}
+    \item $\Subst{PQ}{N}{x}  = (\Subst{P}{N}{x}) (\Subst{Q}{N}{x})$।
+      \ollabel{def:substitution-3}
+    \item $\Subst{(\lambd[y][P])}{N}{x} = \lambd[y][\Subst{P}{N}{x}]$, अगर $x \neq y$ और $y \notin \FV{N}$; नहीं
+      तो यह बनता ही नहीं।
+      \ollabel{defn:substitution-4}
+  \end{enumerate}
+\end{defn}
+
+\begin{explain}
+\olref{defn:substitution}\olref{defn:substitution-4} में हमने $x \neq y$ की शर्त इसलिए रखी है कि~$M$ में जिन जगहों
+पर वेरिएबल~$x$ \emph{बँधा} है, वहाँ हम उसकी जगह~$N$ नहीं रखना चाहते। जैसे, अगर हम $\Subst{\lambd[x][x]}{y}{x}$
+निकालें, तो जवाब $\lambd[x][y]$ नहीं, बस $\lambd[x][x]$ होना चाहिए।
+
+$\lambd[y][P]$ में~$x$ की जगह $N$ रखते समय हम यह शर्त भी रखते हैं कि $y \notin \FV{N}$। जैसे, $\lambd[y][x]$ में
+$x$ की जगह $y$ नहीं रखा जा सकता, यानी $\Subst{\lambd[y][x]}{y}{x}$ नहीं बन सकता। क्योंकि तब हमें $\lambd[y][y]$
+मिलता, और यह तो उस फंक्शन का टर्म है जो एक इनपुट लेता है और उसे सीधे लौटा देता है। जबकि टर्म $\lambd[y][x]$ उस
+फंक्शन का है जो हमेशा टर्म~$x$ लौटाता है (या वह चीज़ जिसकी तरफ $x$ इशारा करता हो)। तो असल में हमें ऐसा फंक्शन
+चाहिए जो एक इनपुट ले, उसे छोड़ दे, और माहौल का वेरिएबल~$y$ लौटाए। इसे ठीक से करना हो, तो पहले बँधे वेरिएबल~$y$ का
+``नाम बदलना'' पड़ेगा।
+\end{explain}
+
+\begin{prob}
+  इनमें वेरिएबल की जगह टर्म रखने पर क्या मिलता है?
+  \begin{enumerate}
+  \item $\Subst{\lambd[y][x(\lambd[w][vwx])]}{(uv)}{x}$
+  \item $\Subst{\lambd[y][x(\lambd[x][x])]}{(\lambd[y][xy])}{x}$
+  \item $\Subst{y(\lambd[v][xv])}{(\lambd[y][vy])}{x}$
+  \end{enumerate}
+\end{prob}
+
+\begin{thm} \ollabel{thm:notinfv}
+  अगर $x \notin \FV{M}$, तो $\FV{\Subst{M}{N}{x}} = \FV{M}$, बशर्ते बाईं तरफ वाला हिस्सा बनता हो।
+\end{thm}
+
+\begin{proof}
+  $M$ की बनावट पर इंडक्शन से।
+  \begin{enumerate}
+  \item $M$ एक वेरिएबल है: यह आप खुद कीजिए।
+  \item $M$ की शक्ल $(PQ)$ है: यह भी आपके लिए है।
+  \item $M$ की शक्ल $\lambd[y][P]$ है। $\Subst{\lambd[y][P]}{N}{x}$ बनता है, इसलिए वह
+    $\lambd[y][\Subst{P}{N}{x}]$ ही होगा। तब $\Subst{P}{N}{x}$ भी बनता होगा; साथ ही $x \neq y$ और $x \notin
+    \FV{Q}$। अब:
+    \begin{multline*}
+      \FV{\Subst{\lambd[y][P]}{N}{x}} \\
+    \begin{aligned}
+      & = \FV{\lambd[y][\Subst{P}{N}{x}]} &&
+      \text{\olref{defn:substitution-4} से}\\
+      & = \FV{\Subst{P}{N}{x}} \setminus \{y\} &&
+      \text{\olref[fv]{def:fv}\olref[fv]{def:fv2} से}\\
+      & = \FV{P} \setminus \{y\} && \text{इंडक्शन के असंपशन से} \\
+      & = \FV{\lambd[y][P]} && \text{\olref[fv]{def:fv}\olref[fv]{def:fv2} से}
+    \end{aligned}
+    \end{multline*}
+  \end{enumerate}
+\end{proof}
+
+\begin{prob}
+  \olref[lam][syn][sub]{thm:notinfv} का सबूत पूरा कीजिए।
+\end{prob}
+
+\begin{thm} \ollabel{thm:infv}
+  अगर $x \in \FV{M}$, तो $\FV{\Subst{M}{N}{x}} = (\FV{M} \setminus \{x\}) \cup \FV{N}$, बशर्ते बाईं तरफ वाला
+  हिस्सा बनता हो।
+\end{thm}
+
+\begin{proof}
+  $M$ की बनावट पर इंडक्शन से।
+  \begin{enumerate}
+  \item $M$ एक वेरिएबल है: यह आप खुद कीजिए।
+  \item $M$ की शक्ल $PQ$ है: $\Subst{(PQ)}{N}{y}$ बनता है, इसलिए वह $(\Subst{P}{N}{x})(\Subst{Q}{N}{x})$ ही होगा,
+    और इसके दोनों हिस्से बनते होंगे। साथ ही, $x \in \FV{PQ}$, इसलिए या तो $x \in \FV{P}$ या $x \in \FV{Q}$,
+    या दोनों। बाकी का सबूत आपके लिए है।
+  \item $M$ की शक्ल $\lambd[y][P]$ है। $\Subst{\lambd[y][P]}{N}{x}$ बनता है, इसलिए वह
+    $\lambd[y][\Subst{P}{N}{x}]$ ही होगा, और तब $\Subst{P}{N}{x}$ बनता है, $x \neq y$ और $y \notin \FV{N}$। साथ
+    ही, $y \in \FV{\lambd[x][P]}$, इसलिए $y \in \FV{P}$ भी। अब:
+    \begin{multline*}
+      \FV{\Subst{(\lambd[y][P])}{N}{x}} \\
+      \begin{aligned}
+      & = \FV{\lambd[y][\Subst{P}{N}{x}]} \\
+      & = \FV{\Subst{P}{N}{x}} \setminus \{y\} \\
+      & = ((\FV{P} \setminus \{y\}) \cup (\FV{N} \setminus \{x\})
+       && \text{इंडक्शन के असंपशन से} \\
+      & = (\FV{P} \setminus \{x, y\}) \cup \FV{N}
+       && x \notin \FV{N} \\
+      & = (\FV{\lambd[y][P]} \setminus \{x\}) \cup \FV{N}
+      \end{aligned}
+      \end{multline*}
+  \end{enumerate}
+\end{proof}
+
+\begin{prob}
+  \olref[lam][syn][sub]{thm:infv} का सबूत पूरा कीजिए।
+\end{prob}
+
+\begin{thm}\ollabel{thm:clr}
+  $x \notin \FV{\Subst{M}{N}{x}}$, अगर दाईं तरफ वाला हिस्सा बनता हो और $x \notin \FV{N}$।
+\end{thm}
+
+\begin{proof}
+  इसका सबूत आप खुद दीजिए।
+\end{proof}
+
+\begin{prob}
+  \olref[lam][syn][sub]{thm:clr} साबित कीजिए।
+\end{prob}
+
+
+\begin{thm}\ollabel{thm:inv}
+  अगर $\Subst{M}{y}{x}$ बनता हो और $y \notin \FV{M}$, तो $\Subst{\Subst{M}{y}{x}}{x}{y} = M$।
+\end{thm}
+
+\begin{proof}
+  $M$ की बनावट पर इंडक्शन से।
+  \begin{enumerate}
+  \item $M$ एक वेरिएबल $z$ है: यह आप खुद कीजिए।
+  \item $M$ की शक्ल $(PQ)$ है। तब:
+    \begin{align*}
+      \Subst{\Subst{(PQ)}{y}{x}}{x}{y}
+      &=\Subst{((\Subst{P}{y}{x})(\Subst{Q}{y}{x}))}{x}{y} \\
+      &= (\Subst{\Subst{P}{y}{x}}{x}{y})(\Subst{\Subst{Q}{y}{x}}{x}{y}) \\
+      &= (PQ) \text{ इंडक्शन के असंपशन से}
+    \end{align*}
+  \item $M$ की शक्ल $\lambd[z][N]$ है। $\Subst{\lambd[z][N]}{y}{x}$ बनता है, इसलिए हम जानते हैं कि $z \neq y$। तो:
+    \begin{align*}
+      \Subst{\Subst{(\lambd[z][N])}{y}{x}}{x}{y}\\
+      & = \Subst{(\lambd[z][\Subst{N}{y}{x}])}{x}{y} \\
+      & = \lambd[z][\Subst{\Subst{N}{y}{x}}{x}{y}] \\
+      &= \lambd[z][N] \text{ इंडक्शन के असंपशन से} 
+    \end{align*}
+  \end{enumerate}
+\end{proof}
+
+\begin{prob}
+  \olref[lam][syn][sub]{thm:inv} का सबूत पूरा कीजिए।
+\end{prob}
+
+\end{document}

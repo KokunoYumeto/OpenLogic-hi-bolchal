@@ -1,0 +1,79 @@
+% Part: first-order-logic
+% Chapter: axiomatic-deduction
+% Section: provability-propositional
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\iftag{FOL}
+      {\olfileid[hi-bolchal]{fol}{axd}{ppr}}
+      {\olfileid[hi-bolchal]{pl}{axd}{ppr}}
+
+\olsection{निकाला जा सकना और लॉजिक के ऑपरेटर}
+
+\begin{explain}
+  अब हम दिखाते हैं कि एक्सियमों वाले !![obl]{derivation}s का रिलेशन~$\Proves$ इतना ताकतवर है
+  कि उससे प्रपोज़िशनल ऑपरेटरों की कुछ बुनियादी बातें मिल जाएँ, जैसे यह कि $!A \land !B
+  \Proves !A$ और $!A, !A \lif !B \Proves !B$ (मोडस पोनेंस)। कंप्लीटनेस थ्योरम के सबूत में
+  इन बातों की ज़रूरत पड़ती है।
+\end{explain}
+
+\begin{prop}\ollabel{prop:provability-land}
+  \begin{enumerate}
+  \item \ollabel{prop:provability-land-left} $!A \land !B \Proves
+    !A$ और $!A \land !B \Proves !B$ दोनों सही हैं।
+  \item \ollabel{prop:provability-land-right} $!A, !B \Proves !A \land !B$।
+  \end{enumerate}
+\end{prop}
+
+\begin{proof}
+  \begin{enumerate}
+    \item \olref[prp]{ax:land1} और \olref[prp]{ax:land2} से, मोडस पोनेंस लगाकर।
+  \item \olref[prp]{ax:land3} से, दो बार मोडस पोनेंस लगाकर।
+  \end{enumerate}
+\end{proof}
+
+
+\begin{prop}\ollabel{prop:provability-lor}
+  \begin{enumerate}
+  \item $!A \lor !B, \lnot !A, \lnot !B$ टकराव वाला है।
+  \item $!A \Proves !A \lor !B$ और $!B \Proves !A \lor !B$ दोनों सही हैं।
+  \end{enumerate}
+\end{prop}
+
+\begin{proof}
+  \begin{enumerate}
+  \item \olref[prp]{ax:lnot2} से हमें $\Proves \lnot !A \lif (!A
+    \lif \lfalse)$ और $\Proves \lnot !B \lif (!B \lif \lfalse)$ मिलते हैं। तो
+    डिडक्शन थ्योरम से $\{\lnot !A\} \Proves !A \lif \lfalse$ और $\{\lnot !B\}
+    \Proves !B \lif \lfalse$। अब \olref[prp]{ax:lor3} से $\{\lnot !A, \lnot
+    !B\} \Proves (!A \lor !B) \lif \lfalse$ मिलता है। और डिडक्शन थ्योरम से
+    $\{!A \lor !B, \lnot !A, \lnot !B\} \Proves \lfalse$।
+  \item \olref[prp]{ax:lor1} और \olref[prp]{ax:lor2} से, मोडस पोनेंस लगाकर।
+  \end{enumerate}
+\end{proof}
+
+\begin{prop}\ollabel{prop:provability-lif}
+  \begin{enumerate}
+  \item \ollabel{prop:provability-lif-left}  $!A, !A \lif !B \Proves !B$।
+  \item \ollabel{prop:provability-lif-right}
+    $\lnot !A \Proves !A \lif !B$ और $!B \Proves !A \lif !B$ दोनों सही हैं।
+  \end{enumerate}
+\end{prop}
+
+\begin{proof}
+  \begin{enumerate}
+  \item हम यह निकाल सकते हैं:
+    \begin{derivation}
+      1. & $!A$ & \Hyp\\
+      2. & $!A \lif !B$ & \Hyp\\
+      3. & $!B$ & 1, 2, \MP
+    \end{derivation}
+    
+  \item पहली बात \olref[prp]{ax:lnot2} और डिडक्शन थ्योरम से निकलती है, और दूसरी
+    \olref[prp]{ax:lif1} और डिडक्शन थ्योरम से।
+  \end{enumerate}
+\end{proof}
+
+\end{document}

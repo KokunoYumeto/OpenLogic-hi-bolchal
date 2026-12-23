@@ -1,0 +1,117 @@
+% Part: first-order-logic
+% Chapter: natural-deduction
+% Section: identity
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[hi-bolchal]{fol}{ntd}{ide}
+
+\olsection{बराबरी वाले डेरिवेशन}
+
+!!{identity} वाले !![obl]{derivation}s के लिए नतीजा निकालने के कुछ और नियम चाहिए।
+
+\begin{defish}
+\AxiomC{}
+\RightLabel{\Intro{\eq}}
+\UnaryInfC{$\eq[t][t]$}
+\DisplayProof
+\hfill
+\begin{tabular}{r}
+\AxiomC{$\eq[t_1][t_2]$}
+\AxiomC{$!A(t_1)$}
+\RightLabel{\Elim{\eq}}
+\BinaryInfC{$!A(t_2)$}
+\DisplayProof
+\\[3ex]
+\AxiomC{$\eq[t_1][t_2]$}
+\AxiomC{$!A(t_2)$}
+\RightLabel{\Elim{\eq}}
+\BinaryInfC{$!A(t_1)$}
+\DisplayProof
+\end{tabular}
+\end{defish}
+
+ऊपर के नियमों में $t$, $t_1$ और $t_2$ बंद टर्म हैं। \Intro{\eq} नियम हमें $\eq[t][t]$ की शक्ल की बराबरी सीधे-सीधे निकालने देता
+है, बिना किसी असंपशन के।
+
+\begin{ex}
+अगर $s$ और $t$ बंद टर्म हैं, तो $!A(s), \eq[s][t] \Proves !A(t)$:
+\begin{prooftree}
+\AxiomC{$\eq[s][t]$}
+\AxiomC{$!A(s)$}
+\RightLabel{$\Elim{\eq}$}
+\BinaryInfC{$!A(t)$}
+\end{prooftree}
+हो सकता है आप इसे इस नाम से जानते हों: ``बराबर चीज़ों को एक-दूसरे की जगह रख सकने का नियम'', या लाइब्नित्स का नियम (Leibniz'
+Law)।
+\end{ex}
+
+\begin{prob}
+साबित कीजिए कि $=$ सिमेट्रिक भी है और ट्रांज़िटिव भी, यानी इनके !!{derivation}s दीजिए: $\lforall[x][\lforall[y][(\eq[x][y]
+\lif \eq[y][x])]]$ और $\lforall[x][\lforall[y][\lforall[z]((\eq[x][y] \land \eq[y][z]) \lif \eq[x][z])]]$।
+\end{prob}
+
+\begin{ex}
+हम यह !!{sentence} निकालते हैं:
+\begin{align*}
+& \lforall[x][\lforall[y][((!A(x) \land !A(y)) \lif \eq[x][y])]]
+\intertext{और निकालते हैं इस !![obl]{sentence} से:}
+& \lexists[x][\lforall[y][(!A(y) \lif \eq[y][x])]]
+\end{align*}
+!!{derivation} को हम उल्टी तरफ से बनाते हैं:
+\begin{prooftree}
+\AxiomC{$\lexists[x][\lforall[y][(!A(y) \lif \eq[y][x])]]
+\quad \Discharge{!A(a) \land !A(b)}{1}$}
+\DeduceC{$\eq[a][b]$}
+\DischargeRule{\Intro{\lif}}{1}
+\UnaryInfC{$((!A(a) \land !A(b)) \lif \eq[a][b])$}
+\RightLabel{\Intro{\lforall}}
+\UnaryInfC{$\lforall[y][((!A(a) \land !A(y)) \lif \eq[a][y])]$}
+\RightLabel{\Intro{\lforall}}
+\UnaryInfC{$\lforall[x][\lforall[y][((!A(x) \land !A(y)) \lif \eq[x][y])]]$}
+\end{prooftree}
+अब हमें अपने मुख्य असंपशन से काम लेना पड़ेगा। वह ``कोई'' वाला !!{formula} है, इसलिए बीच का निष्कर्ष $\eq[a][b]$ निकालने के लिए
+हम \Elim{\lexists} लगाते हैं।
+\begin{prooftree}
+\AxiomC{$\lexists[x][\lforall[y][(!A(y) \lif \eq[y][x])]]$}
+\AxiomC{$\Discharge{\lforall[y][(!A(y) \lif \eq[y][c]])}{2}$}
+\noLine
+\UnaryInfC{$\Discharge{!A(a) \land !A(b)}{1}$}
+\DeduceC{$\eq[a][b]$}
+\DischargeRule{\Elim{\lexists}}{2}
+\BinaryInfC{$\eq[a][b]$}
+\DischargeRule{\Intro{\lif}}{1}
+\UnaryInfC{$((!A(a) \land !A(b)) \lif \eq[a][b])$}
+\RightLabel{\Intro{\lforall}}
+\UnaryInfC{$\lforall[y][((!A(a) \land !A(y)) \lif \eq[a][y])]$}
+\RightLabel{\Intro{\lforall}}
+\UnaryInfC{$\lforall[x][\lforall[y][((!A(x) \land !A(y)) \lif \eq[x][y])]]$}
+\end{prooftree}
+ऊपर दाईं तरफ जो सब-!!{derivation} है, वह तब पूरा होगा जब हम उसके असंपशनों से $\eq[a][c]$ और $\eq[b][c]$ निकाल लें। इसके लिए दो
+अलग-अलग !!{derivation}s चाहिए। $\eq[a][c]$ का !!{derivation} यह है:
+\begin{prooftree}
+\AxiomC{$\Discharge{\lforall[y][(!A(y) \lif \eq[y][c]])}{2}$}
+\RightLabel{\Elim{\lforall}}
+\UnaryInfC{$!A(a) \lif \eq[a][c]$}
+\AxiomC{$\Discharge{!A(a) \land !A(b)}{1}$}
+\RightLabel{\Elim{\land}}
+\UnaryInfC{$!A(a)$}
+\RightLabel{\Elim{\lif}}
+\BinaryInfC{$\eq[a][c]$}
+\end{prooftree}
+$\eq[a][c]$ और $\eq[b][c]$ से हम \Elim{\eq} लगाकर $\eq[a][b]$ निकाल लेते हैं।
+\end{ex}
+
+\begin{prob}
+इन !![obl]{formula}s के !!{derivation}s दीजिए:
+\begin{enumerate}
+\item $\lforall[x][\lforall[y][((\eq[x][y] \land !A(x)) \lif !A(y))]]$
+\item $\lexists[x][!A(x)] \land \lforall[y][\lforall[z][((!A(y) \land
+    !A(z)) \lif \eq[y][z])]] \lif \lexists[x][(!A(x) \land
+  \lforall[y][(!A(y) \lif \eq[y][x])])]$
+\end{enumerate}
+\end{prob}
+
+\end{document}

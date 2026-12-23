@@ -1,0 +1,167 @@
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[hi-bolchal]{sth}{ordinals}{basic}
+\olsection{ऑर्डिनलों के बुनियादी गुण}
+
+हमने देखा कि पहले कुछ ऑर्डिनल नेचुरल नंबर ही हैं। ऑर्डिनलों की थ्योरी बनाने की सबसे बड़ी वजह यह है कि इंडक्शन का जो नियम नेचुरल
+नंबरों पर चलता है, उसे आगे तक ले जाया जाए। हम शुरुआती नतीजों की एक लड़ी से होते हुए वहाँ तक पहुँचेंगे।
+
+\begin{lem}\ollabel{ordmemberord}
+ऑर्डिनल का हर !!{element} भी ऑर्डिनल होता है।
+\end{lem}
+
+\begin{proof}
+मान लीजिए $\alpha$ एक ऑर्डिनल है और $b \in \alpha$। $\alpha$ ट्रांज़िटिव है, इसलिए $b \subseteq \alpha$। तो $\in$ सेट $b$
+को वेल-ऑर्डर करता है, क्योंकि $\in$ ऑर्डिनल $\alpha$ को वेल-ऑर्डर करता है।
+
+$b$ ट्रांज़िटिव है, यह देखने के लिए मान लीजिए $x \in c \in b$। तो $c \in \alpha$, क्योंकि $b \subseteq \alpha$। फिर से,
+$\alpha$ ट्रांज़िटिव है, इसलिए $c \subseteq \alpha$, और इस तरह $x \in \alpha$। तो $x, c, b \in \alpha$। लेकिन $\in$
+ऑर्डिनल $\alpha$ को वेल-ऑर्डर करता है, इसलिए \olref[sth][ordinals][wo]{wo:strictorder} से $\in$ ऑर्डिनल $\alpha$ पर
+ट्रांज़िटिव रिलेशन है। तो $x \in c \in b$ से $x \in b$ निकलता है। यह बात ऐसे हर सदस्य के लिए सच है, इसलिए $c \subseteq b$।
+\end{proof}
+
+\begin{cor}\ollabel{ordissetofsmallerord}
+ऑर्डिनल~$\alpha$ कोई भी हो, $\alpha = \Setabs{\beta \in \alpha}{\beta \text{ एक ऑर्डिनल है}}$।
+\end{cor}
+
+\begin{proof}
+\olref{ordmemberord} से तुरंत।
+\end{proof}
+
+अगले दो खास नतीजों, \olref{ordinductionschema} और \olref{ordtrichotomy}, का मोटा-मोटा मतलब यह है कि सदस्य होने का रिलेशन खुद
+ऑर्डिनलों को वेल-ऑर्डर करता है:
+
+\begin{thm}[अनंत के पार इंडक्शन]\ollabel{ordinductionschema}
+फॉर्मूला $\phi(x)$ कोई भी हो:
+\[
+	\text{अगर }\exists \alpha \phi(\alpha)\text{, तो }\exists \alpha(\phi(\alpha)
+	\land  (\forall \beta \in \alpha) \lnot \phi(\beta))
+\]
+यहाँ जो क्वांटिफायर दिख रहे हैं, वे बिना कहे ऑर्डिनलों तक सीमित हैं।
+\end{thm}
+
+\begin{proof}
+मान लीजिए किसी ऑर्डिनल $\alpha$ के लिए $\phi(\alpha)$ सच है। अगर $ (\forall \beta \in \alpha) \lnot \phi(\beta)$, तो
+काम हो गया। नहीं तो, $\alpha$ ऑर्डिनल है, इसलिए उसके जिन !![obl]{element}s पर $\phi$ सच है, उनमें $\in$ के हिसाब से एक सबसे
+छोटा है, और \olref{ordmemberord} से वह भी ऑर्डिनल है।
+\end{proof}
+\noindent
+ध्यान दीजिए कि \olref{ordinductionschema} (transfinite induction) को हम उतनी ही अच्छी तरह इस साँचे की शक्ल में भी कह सकते
+हैं:
+\[
+\text{अगर }\forall \alpha((\forall \beta \in \alpha)\phi(\beta) \lif 
+\phi(\alpha))\text{, तो }\forall \alpha\phi(\alpha)
+\]
+बस \olref{ordinductionschema} में $\lnot\phi(\alpha)$ ले लीजिए, और फिर थोड़ा-सा शुरुआती लॉजिक लगा दीजिए।
+
+\begin{thm}[ट्राइकोटॉमी]\ollabel{ordtrichotomy}
+ऑर्डिनल $\alpha$ और $\beta$ कोई भी हों, $\alpha \in \beta \lor \alpha = \beta \lor \beta \in \alpha$।
+\end{thm}
+
+\begin{proof}
+यह सबूत दोहरे इंडक्शन से है, यानी इसमें \olref{ordinductionschema} दो बार लगता है। हम कहेंगे कि $x$ और $y$ आपस में \emph{तुलना
+लायक} हैं तभी और सिर्फ तभी जब $x \in y \lor x = y \lor y \in x$।
+
+इंडक्शन के लिए मान लीजिए कि~$\alpha$ का हर ऑर्डिनल \emph{हर} ऑर्डिनल से तुलना लायक है। अंदर वाले इंडक्शन के लिए मान लीजिए कि
+$\alpha$ खुद~$\beta$ के हर ऑर्डिनल से तुलना लायक है। हम दिखाएँगे कि $\alpha$ और~$\beta$ आपस में तुलना लायक हैं। तब~$\beta$ पर
+इंडक्शन से मिल जाएगा कि $\alpha$ हर ऑर्डिनल से तुलना लायक है; और फिर~$\alpha$ पर इंडक्शन से मिल जाएगा कि \emph{हर} ऑर्डिनल
+\emph{हर} ऑर्डिनल से तुलना लायक है, और यही चाहिए। इसके लिए यह मान लेना काफी है कि $\alpha \notin \beta$ और $\beta \notin
+\alpha$, और फिर दिखाना है कि $\alpha = \beta$।
+
+$\alpha \subseteq \beta$ दिखाने के लिए कोई भी $\gamma \in \alpha$ लीजिए; \olref{ordmemberord} से यह भी ऑर्डिनल है। तो पहले
+इंडक्शन के असंपशन से $\gamma$ और $\beta$ आपस में तुलना लायक हैं। लेकिन अगर $\gamma = \beta$ या $\beta \in \gamma$ हो, तो
+$\beta \in \alpha$ होगा (ज़रूरत पड़े, तो यहाँ इस बात से काम लीजिए कि $\alpha$ ट्रांज़िटिव है), और यह हमारे माने हुए के खिलाफ है;
+इसलिए $\gamma \in \beta$। यह बात ऐसे हर सदस्य के लिए सच है, तो $\alpha \subseteq \beta$।
+
+हूबहू ऐसी ही दलील, इस बार दूसरे इंडक्शन के असंपशन से, दिखाती है कि $\beta \subseteq \alpha$। इसलिए $\alpha = \beta$।
+\end{proof}\noindent तो हम कभी-कभी $\alpha \in \beta$ की जगह $\alpha <\beta$ लिखेंगे, क्योंकि $\in$ यहाँ ऑर्डर वाले रिलेशन की
+तरह चल रहा है। इसके पीछे कोई गहरी वजह नहीं है। बस यह जाना-पहचाना है, और $\alpha \in \beta \lor \alpha = \beta$ लिखने से
+$\alpha \leq \beta$ लिखना आसान है।\footnote{हम $\alpha \mathrel{\underline{\in}} \beta$ भी लिख सकते थे; लेकिन ऐसा कोई
+नहीं लिखता।}
+
+पिछले नतीजों से दो बातें झट से मिल जाती हैं, और पहली में तो लिखने का यह नया ढंग काम भी आ जाता है:
+
+\begin{cor}\ollabel{ordordered}
+अगर $\exists \alpha\phi(\alpha)$, तो $\exists \alpha(\phi(\alpha) \land \forall \beta(\phi(\beta) \lif \alpha
+\leq \beta))$। इतना ही नहीं, ऑर्डिनल $\alpha, \beta, \gamma$ कोई भी हों, $\alpha \notin \alpha$ और $\alpha \in
+\beta \in \gamma \lif \alpha \in \gamma$, दोनों सच हैं।
+\end{cor}
+
+\begin{proof}
+ठीक \olref[wo]{wo:strictorder} की तरह।
+\end{proof}
+
+\begin{prob}
+\olref[sth][ordinals][basic]{ordtrichotomy} के सबूत में जो ``हूबहू ऐसी ही दलील'' है, उसे पूरा कीजिए।
+\end{prob}
+
+\begin{cor}\ollabel{corordtransitiveord}
+$A$ तभी और सिर्फ तभी ऑर्डिनल है जब $A$ ऑर्डिनलों का एक ट्रांज़िटिव सेट हो।
+\end{cor}
+
+\begin{proof}
+\emph{बाएँ से दाएँ।} \olref{ordmemberord} से। \emph{दाएँ से बाएँ।} अगर $A$ ऑर्डिनलों का ट्रांज़िटिव सेट है, तो
+\olref{ordinductionschema} और \olref{ordtrichotomy} से $\in$ सेट $A$ को वेल-ऑर्डर करता है।
+\end{proof}
+
+अब, हमने \olref{ordinductionschema} और \olref{ordtrichotomy} का मतलब यह बताया था कि $\in$ ऑर्डिनलों को वेल-ऑर्डर करता है।
+लेकिन ऐसे दावे में हमें \emph{बहुत सँभलकर} चलना होगा, और इसकी वजह यह नतीजा है:
+
+\begin{thm}[बुराली-फोर्ती का पैराडॉक्स]\ollabel{buraliforti}
+सारे ऑर्डिनलों का कोई सेट होता ही नहीं।
+\end{thm}
+
+\begin{proof}
+उल्टा मानकर चलते हैं: मान लीजिए $O$ सारे ऑर्डिनलों का सेट है। अगर $\alpha \in \beta \in O$, तो \olref{ordmemberord} से
+$\alpha$ एक ऑर्डिनल है, इसलिए $\alpha \in O$। तो $O$ ट्रांज़िटिव है, और इसलिए \olref{corordtransitiveord} से $O$ ऑर्डिनल
+है। इसलिए $O \in O$, और यह \olref{ordordered} से टकराता है।
+\end{proof}
+\noindent
+इस नतीजे का नाम \citeauthor{Burali-Forti1897} पर रखा गया है। लेकिन यह मान लेने में \emph{टकराव} है कि सारे ऑर्डिनलों का एक सेट
+होता है, यह बात सबसे पहले कांटोर ने साफ देखी, 1899 में, डेडेकिंड के नाम एक चिट्ठी में। वान हाइयेनोर्ट इसे यूँ समझाते हैं:
+\begin{quote}
+  बुराली-फोर्ती खुद यह मानते थे कि इस टकराव से, यानी उल्टा मानकर चलने से (\emph{reductio ad absurdum}), यह नतीजा साबित होता है कि ऑर्डिनलों का जो
+  अपना ऑर्डर है, वह बस एक पार्शियल ऑर्डर है।
+  \citep[p.~105]{Heijenoort1967}
+\end{quote}
+बुराली-फोर्ती की गलती को एक तरफ रख दें, तो अब तक की बात का निचोड़ यह है। ऑर्डिनल ऐसे सेट हैं जिनमें से हर एक को सदस्य होने का
+रिलेशन वेल-ऑर्डर करता है, और वही रिलेशन सारे ऑर्डिनलों को मिलाकर भी वेल-ऑर्डर करता है (बस मिलकर उनका कोई सेट नहीं बनता)।
+
+बात पूरी करने के लिए, ऑर्डिनलों के कुछ और बुनियादी गुण ये रहे, जो \olref{ordinductionschema} और \olref{ordtrichotomy} से
+मिलते हैं।
+
+\begin{prop}
+ऑर्डिनलों का हर ऐसा सीक्वेंस फाइनाइट है जो हर कदम पर नीचे उतरता जाए।
+\end{prop}
+
+\begin{proof}
+ऑर्डिनलों के ऐसे किसी भी अनंत सीक्वेंस $\alpha_0 > \alpha_1 > \alpha_2 > \ldots$ में, जो हर कदम पर नीचे उतरता हो, कोई
+$<$-मिनिमल सदस्य नहीं है, और यह \olref{ordinductionschema} से टकराता है।
+\end{proof}
+
+\begin{prop}\ollabel{ordinalsaresubsets}
+ऑर्डिनल $\alpha, \beta$ कोई भी हों, $\alpha \subseteq \beta \lor \beta \subseteq \alpha$।
+\end{prop}
+
+\begin{proof}
+अगर $\alpha \in \beta$, तो $\alpha \subseteq \beta$, क्योंकि $\beta$ ट्रांज़िटिव है। इसी तरह, अगर $\beta \in \alpha$, तो
+$\beta \subseteq \alpha$। और अगर $\alpha = \beta$, तो $\alpha \subseteq \beta$ भी है और $\beta \subseteq \alpha$
+भी। तो \olref{ordtrichotomy} से काम हो गया।
+\end{proof}
+
+\begin{prop}\ollabel{ordisoidentity}
+ऑर्डिनल $\alpha, \beta$ कोई भी हों, $\alpha = \beta$ तभी और सिर्फ तभी जब $\ordeq{\alpha}{\beta}$।
+\end{prop}
+
+\begin{proof}
+ऑर्डिनल वेल-ऑर्डरिंग हैं; इसलिए यह ट्राइकोटॉमी (\olref[basic]{ordtrichotomy}) और \olref[iso]{wellordnotinitial} से तुरंत
+मिल जाता है।
+\end{proof}
+
+\begin{prob}\ollabel{probunionordinalsordinal}
+साबित कीजिए कि अगर $X$ का हर सदस्य ऑर्डिनल है, तो $\bigcup X$ भी ऑर्डिनल है।
+\end{prob}
+
+\end{document}

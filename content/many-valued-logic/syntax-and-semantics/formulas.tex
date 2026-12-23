@@ -1,0 +1,36 @@
+% Part: many-valued-logic
+% Chapter: syntax-and-semantics
+% Section: formulas
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[hi-bolchal]{mvl}{syn}{fml}
+
+\olsection{\usetoken{P}{formula}}
+
+\begin{defn}[फॉर्मूला]
+\ollabel{defn:formulas}
+प्रपोज़िशनल भाषा~$\Lang L$ के \emph{!![obl]{formula}s} का सेट~$\Frm[L]$ कदम-दर-कदम इस तरह बनता है:
+\begin{enumerate}
+\item हर !!{propositional variable}~$\Obj p_i$ एक एटॉमिक !!{formula} है।
+\item~$\Lang L$ का हर $0$ जगहों वाला ऑपरेटर (प्रपोज़िशनल कॉन्स्टेंट) एक एटॉमिक !!{formula} है।
+\item अगर~$\Lang L$ में $\star$ ऐसा ऑपरेटर है जिसमें $n$ जगहें हैं, और $!A_1$, \dots, $!A_n$ !!{formula}s हैं, तो
+  $\star(!A_1, \dots, !A_n)$ एक !!{formula} है।
+\tagitem{limitClause}{इनके सिवा और कुछ भी !!a{formula} नहीं है।}{}
+\end{enumerate}
+अगर $\star$ में $1$ ही जगह हो, तो $\star(!A_1)$ को अक्सर सिर्फ $\star !A_1$ लिखेंगे। अगर $\star$ में $2$ जगहें हों, तो
+$\star(!A_1,!A_2)$ को अक्सर $(!A_1 \star !A_2)$ लिखेंगे।
+\end{defn}
+
+हमेशा की तरह, सबसे बाहर वाले ब्रैकेट हम अक्सर चुपचाप छोड़ देंगे।
+
+\begin{ex}
+  आम भाषा~$\Lang{L_0}$ में $\Obj p_1 \lif (\Obj p_1
+  \land \lnot \Obj p_2)$ एक फॉर्मूला है। प्रोडक्ट लॉजिक की भाषा में इसी की जगह $\Obj p_1 \lif (\Obj p_1 \odot
+  \lnot \Obj p_2)$ लिखा जाएगा। अगर हम भाषा में $1$ जगह वाला $\triangle$ भी जोड़ लें, तो $\triangle (\Obj p_1
+  \land \Obj p_2) \lif (\triangle \Obj p_1 \land \triangle \Obj p_2)$ जैसे फॉर्मूले भी मिलेंगे।
+\end{ex}
+
+\end{document}

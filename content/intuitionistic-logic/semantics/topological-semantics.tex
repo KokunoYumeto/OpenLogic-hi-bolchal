@@ -1,0 +1,77 @@
+% part: intuitionistic-logic
+% chapter: semantics
+% section: topological-semantics
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[hi-bolchal]{int}{sem}{top}
+
+\olsection{टोपोलॉजी वाली सिमेंटिक्स}
+
+इंट्यूशनिस्टिक लॉजिक की सिमेंटिक्स देने का एक और रास्ता गणित की एक चीज़ से होकर जाता है, जिसे टोपोलॉजी कहते हैं।
+
+\begin{defn}
+  मान लीजिए $X$ एक सेट है। \emph{$X$ पर टोपोलॉजी} (topology) एक सेट $\Top{O}
+  \subseteq \Pow{X}$ है जिसमें नीचे के गुण हों। $\Top{O}$ के !!{element}s टोपोलॉजी के \emph{ओपन सेट} (open set) कहलाते
+  हैं। सेट $X$ और साथ में $\Top{O}$, दोनों मिलकर \emph{टोपोलॉजिकल स्पेस} (topological space) कहलाते हैं।
+  \begin{enumerate}
+  \item खाली सेट और पूरा स्पेस, दोनों ओपन हैं: $\emptyset$, $X \in
+    \Top{O}$।
+  \item गिनती में फाइनाइट ओपन सेटों का इंटरसेक्शन भी ओपन होता है: अगर $U$, $V \in
+    \Top{O}$, तो $U \cap V \in \Top{O}$
+  \item ओपन सेटों का यूनियन भी हमेशा ओपन होता है, चाहे सेट कितने भी हों: अगर हर $i \in I$ के लिए
+    $U_i \in \Top{O}$, तो $\bigcup \Setabs{U_i}{i \in
+      I} \in \Top{O}$।
+  \end{enumerate}
+\end{defn}
+
+अगर आगे-पीछे की बातों से साफ हो कि ओपन सेट कौन-से हैं, तो हम टोपोलॉजी को बस $X$ लिख सकते हैं। फिर भी ध्यान रखिए कि $X$ को
+टोपोलॉजी तभी कहा जा सकता है जब उसके ओपन सेट तय कर दिए गए हों।
+
+\begin{defn}
+  इंट्यूशनिस्टिक प्रपोज़िशनल लॉजिक का \emph{टोपोलॉजी वाला मॉडल} (topological model) एक तिकड़ी
+  $\mModel{X} = \tuple{X, \Top{O}, V}$ है, जहाँ $\Top{O}$ सेट~$X$ पर एक टोपोलॉजी है, और $V$ एक फंक्शन जो हर प्रपोज़िशनल
+  वेरिएबल को $\Top{O}$ का एक ओपन सेट देता है।
+
+  टोपोलॉजी वाला मॉडल~$\mModel{X}$ दिया हो, तो $\Prop{X}{!A}$ को हम इंडक्शन से इस तरह तय कर सकते हैं:
+  \begin{enumerate}
+  \item $\Prop{X}{\lfalse} = \emptyset$
+  \item $\Prop{X}{p} = V(p)$
+  \item $\Prop{X}{!A \land !B} = \Prop{X}{!A} \cap \Prop{X}{!B}$
+  \item $\Prop{X}{!A \lor !B} = \Prop{X}{!A} \cup \Prop{X}{!B}$
+  \item $\Prop{X}{!A \lif !B} = \Interior{(X \setminus \Prop{X}{!A}) \cup
+    \Prop{X}{!B}}$
+  \end{enumerate}
+  यहाँ $\Interior{V}$ वह फंक्शन है जो सेट $V \subseteq X$ को उसके \emph{अंदरूनी हिस्से} (interior) पर ले जाता है, यानी उन
+  सारे ओपन सेटों के यूनियन पर जो $V$ के अंदर हैं। दूसरे शब्दों में,
+  \[
+  \Interior{V} = \bigcup \Setabs{U}{U \subseteq V \text{ और } U \in \Top{O}}.
+  \]
+\end{defn}
+
+ध्यान दीजिए कि किसी भी सेट का अंदरूनी हिस्सा हमेशा ओपन होता है, क्योंकि वह ओपन सेटों का यूनियन है। इसलिए $\Prop{X}{!A}$ हमेशा
+एक ओपन सेट है।
+
+टोपोलॉजी वाली सिमेंटिक्स बहुत एब्स्ट्रैक्ट है। फिर भी उसे कुछ इस तरह सोचा जा सकता है कि उसका मकसद समझ में आए। मान लीजिए कि $X$ के
+!!{element}s, यानी उसके ``बिंदु'', ऐसे बिंदु हैं जिन पर बातों का सच-झूठ देखा जा सकता है। जिन-जिन बिंदुओं पर $!A$ सच है, उन सबका
+सेट वह प्रपोज़िशन है जिसे~$!A$ बताता है। बिंदुओं का हर सेट प्रपोज़िशन नहीं बन सकता; सिर्फ $\Top{O}$ के !!{element}s बन सकते
+हैं। $!A \Entails !B$ तभी और सिर्फ तभी जब $!B$ हर उस बिंदु पर सच हो जिस पर~$!A$ सच है, यानी हर~$X$ के लिए $\Prop{X}{!A}
+\subseteq \Prop{X}{!B}$ हो। सरासर झूठी बात~$\lfalse$ कभी सच नहीं होती, इसलिए $\Prop{X}{\lfalse} = \emptyset$।
+
+अब सवाल यह है: $!B \land !C$, $!B \lor !C$ और $!B \lif !C$ जो प्रपोज़िशन बताते हैं, उनका $!B$ और~$!C$ की प्रपोज़िशनों से
+क्या रिश्ता होना चाहिए, ताकि इंट्यूशनिस्टिक लॉजिक में वैलिड नियम सही रहें, यानी ताकि $!A \Proves !B$ तभी और सिर्फ तभी हो जब
+$\Prop{X}{!A} \subset \Prop{X}{!B}$ हो? हर $!A$ के लिए हमें $\lfalse \Proves !A$ चाहिए, और यह शर्त पूरी होती है, क्योंकि हर
+$U$ के लिए $\emptyset \subseteq U$ है। $!B \land !C \Proves !B$ है, इसलिए हमें चाहिए कि $\Prop{X}{!B \land !C} \subseteq
+\Prop{X}{!B}$ हो, और इसी तरह $\Prop{X}{!B \land !C} \subseteq \Prop{X}{!C}$ भी। $W \subseteq U$ और $W \subseteq V$, इन
+दोनों को पूरा करने वाला सबसे बड़ा सेट $U \cap V$ है। अब दूसरी तरफ से देखें, तो $!B \Proves !B \lor !C$ और $!C \Proves !B
+\lor !C$ हैं, इसलिए हमें चाहिए कि $\Prop{X}{!B} \subseteq \Prop{X}{!B \lor !C}$ और $\Prop{X}{!C} \subseteq \Prop{X}{!B
+\lor !C}$ हों। सबसे छोटा सेट~$W$, जिसके लिए $U \subseteq W$ और $V \subseteq W$ दोनों हों, $U \cup V$ है।
+
+$\lif$ की परिभाषा थोड़ी टेढ़ी है: $!A \lif !B$ वह सबसे कमज़ोर प्रपोज़िशन बताता है जिसे $!A$ के साथ मिलाएँ, तो $!B$ लॉजिकल नतीजा
+हो। $!A \lif !B$ को $!A$ के साथ मिलाने पर~$!B$ लॉजिकल नतीजा होता है, यह तो $(!A \lif !B) \land !A \Proves !B $ से साफ है।
+इसलिए $\Prop{X}{!A \lif !B}$ को वह सबसे बड़ा ओपन सेट होना चाहिए जिसके लिए $\Prop{X}{!A \lif !B} \cap \Prop{X}{!A} \subset
+\Prop{X}{!B}$ हो, और इसी से हमारी परिभाषा मिलती है।
+
+\end{document}

@@ -1,0 +1,180 @@
+% Part: first-order-logic
+% Chapter: completeness
+% Section: identity
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[hi-bolchal]{fol}{com}{ide}
+\olsection{जब बराबरी भी हो}
+
+\begin{explain}
+पिछले सेक्शन में टर्म मॉडल बनाने का जो तरीका दिया गया, वह फर्स्ट-ऑर्डर लॉजिक की कंप्लीटनेस साबित करने के लिए काफी है, जब तक बात ऐसे
+सेटों~$\Gamma$ की हो जिनमें~$\eq$ नहीं आता। टर्म मॉडल में हर वह $!A \in \Gamma^*$ खरा उतरता है जिसमें~$\eq$ नहीं है (और इसलिए
+हर $!A \in \Gamma$ भी)। लेकिन अगर $\eq$ मौजूद हो, तो यह काम नहीं करता। वजह यह है कि तब $\Gamma^*$ में कोई
+!!{sentence}~$\eq[t][t']$ हो सकता है, जबकि टर्म मॉडल में हर टर्म की वैल्यू खुद वही टर्म है। इसलिए अगर $t$ और $t'$ अलग-अलग टर्म हैं,
+तो टर्म मॉडल में उनकी वैल्यू, यानी एक की $t$ और दूसरे की $t'$, भी अलग-अलग हैं, और इस तरह $\eq[t][t']$ झूठ है। लेकिन हम इसे ठीक कर
+सकते हैं, एक तरीके से जिसे ``फैक्टरिंग'' (factoring) कहते हैं।
+\end{explain}
+
+\begin{defn}
+  मान लीजिए $\Gamma^*$ भाषा~$\Lang L$ के वाक्यों का एक टकराव-मुक्त और !!{complete} सेट है। भाषा~$\Lang L$ के बंद
+  टर्मों के सेट पर रिलेशन $\approx$ हम इस तरह तय करते हैं:
+  \[
+  t \approx t' \text{\quad तभी और सिर्फ तभी जब \quad} \eq[t][t'] \in \Gamma^*
+  \]
+\end{defn}
+
+\begin{prop}
+\ollabel{prop:approx-equiv}
+रिलेशन $\approx$ में ये गुण हैं:
+\begin{enumerate}
+\item $\approx$ रिफ्लेक्सिव है।
+\item $\approx$ सिमेट्रिक है।
+\item  $\approx$ ट्रांज़िटिव है।
+\item अगर $t \approx t'$ है, $f$ एक !!{function} है, और $t_1$, \dots,
+  $t_{i-1}$, $t_{i+1}$, \dots, $t_n$ बंद टर्म हैं, तो
+\[
+\Atom{f}{t_1,\dots, t_{i-1}, t, t_{i+1}, \dots, t_n} \approx
+\Atom{f}{t_1,\dots, t_{i-1}, t', t_{i+1}, \dots, t_n}.
+\]
+\item अगर $t \approx t'$ है, $R$ एक !!{predicate} है, और $t_1$, \dots,
+  $t_{i-1}$, $t_{i+1}$, \dots, $t_n$ बंद टर्म हैं, तो
+\begin{multline*}
+\Atom{R}{t_1,\dots, t_{i-1}, t, t_{i+1}, \dots, t_n} \in \Gamma^* \text{ तभी और सिर्फ तभी जब } \\
+\Atom{R}{t_1,\dots, t_{i-1}, t', t_{i+1}, \dots, t_n} \in \Gamma^*.
+\end{multline*}
+\end{enumerate}
+\end{prop}
+
+\begin{proof}
+$\Gamma^*$ टकराव-मुक्त और !!{complete} है, इसलिए $\eq[t][t'] \in \Gamma^*$ तभी और सिर्फ तभी जब $\Gamma^* \Proves
+\eq[t][t']$। तो इतना दिखाना काफी है:
+\begin{enumerate}
+\item हर बंद टर्म~$t$ के लिए $\Gamma^* \Proves \eq[t][t]$।
+\item अगर $\Gamma^* \Proves \eq[t][t']$, तो $\Gamma^* \Proves \eq[t'][t]$।
+\item अगर $\Gamma^* \Proves \eq[t][t']$ और $\Gamma^* \Proves
+  \eq[t'][t'']$, तो $\Gamma^* \Proves \eq[t][t'']$।
+\item अगर $\Gamma^* \Proves \eq[t][t']$, तो
+\[
+\Gamma^* \Proves
+\eq[\Atom{f}{t_1,\dots,t_{i-1},t,t_{i+1},\dots,t_n}][\Atom{f}{t_1,\dots,t_{i-1},t',t_{i+1},\dots,t_n}]
+\]
+और यह हर $n$ जगहों वाले !![obl]{function}~$f$ और सभी बंद टर्मों $t_1$, \dots, $t_{i-1}$, $t_{i+1}$, \dots,~$t_n$ के लिए
+सही है।
+\item अगर $\Gamma^* \Proves \eq[t][t']$ और
+$\Gamma^* \Proves
+\Atom{R}{t_1,\dots,t_{i-1},t,t_{i+1},\dots,t_n}$, तो
+$\Gamma^* \Proves \Atom{R}{t_1,\dots,t_{i-1},t',t_{i+1},\dots,t_n}$,
+और यह हर $n$ जगहों वाले !![obl]{predicate}~$R$ और सभी बंद टर्मों $t_1$, \dots, $t_{i-1}$, $t_{i+1}$, \dots,~$t_n$ के लिए
+सही है।
+\end{enumerate}
+\end{proof}
+
+\begin{prob}
+\olref[fol][com][ide]{prop:approx-equiv} का सबूत पूरा कीजिए।
+\end{prob}
+
+\begin{defn}
+मान लीजिए $\Gamma^*$ भाषा~$\Lang L$ का एक टकराव-मुक्त और !!{complete} सेट है, $t$ एक बंद टर्म है, और $\approx$ वही है जो पिछली
+परिभाषा में था। तब:
+\[
+\equivrep{t}{\approx} = \Setabs{t'}{t'\in \Trm[L], t \approx t'}
+\]
+और $\equivclass{\Trm[L]}{\approx} = \Setabs{\equivrep{t}{\approx}}{t \in \Trm[L]}$।
+\end{defn}
+
+\begin{defn}
+\ollabel{defn:term-model-factor}
+मान लीजिए $\Struct M = \Struct M(\Gamma^*)$ सेट~$\Gamma^*$ का वही टर्म मॉडल है जो \olref[mod]{defn:termmodel} में है। तब
+$\Struct{\equivclass{M}{\approx}}$ यह !!{structure} है:
+\begin{enumerate}
+\item $\Domain{\equivclass{M}{\approx}} = \equivclass{\Trm[L]}{\approx}$।
+\item $\Assign{c}{\equivclass{M}{\approx}} = \equivrep{c}{\approx}$
+\item $\Assign{f}{\equivclass{M}{\approx}}(\equivrep{t_1}{\approx}, \dots,
+  \equivrep{t_n}{\approx}) = \equivrep{\Atom{f}{t_1,\dots, t_n}}{\approx}$
+\item $\tuple{\equivrep{t_1}{\approx}, \dots, \equivrep{t_n}{\approx}} \in
+  \Assign{R}{\equivclass{M}{\approx}}$ तभी और सिर्फ तभी जब
+  $\Sat{M}{\Atom{R}{t_1,\dots, t_n}}$, यानी तभी और सिर्फ तभी जब $\Atom{R}{t_1,\dots,
+  t_n} \in \Gamma^*$।
+\end{enumerate}
+\end{defn}
+
+\begin{explain}
+ध्यान दीजिए कि $\Assign{f}{\equivclass{M}{\approx}}$ और $\Assign{R}{\equivclass{M}{\approx}}$ को
+$\equivclass{\Trm[L]}{\approx}$ के सदस्यों के लिए तय करते समय हमने उन सदस्यों को $\equivrep{t}{\approx}$ लिखा है, यानी उनके
+\emph{नुमाइंदों} (representatives)~$t \in \equivrep{t}{\approx}$ के ज़रिए उनकी बात की है। हमें पक्का करना होगा कि ये परिभाषाएँ
+इस पर न टिकी हों कि नुमाइंदे कौन-से चुने गए। यानी अगर कोई और नुमाइंदे~$t'$ चुने जाएँ, जिनसे वही इक्विवेलेंस क्लासें बनती हों
+($\equivrep{t}{\approx} = \equivrep{t'}{\approx}$), तो भी परिभाषाओं से वही नतीजा मिलना चाहिए। जैसे, अगर $R$ एक जगह वाला
+!!{predicate} है, तो परिभाषा की आखिरी शर्त कहती है कि $\equivrep{t}{\approx} \in \Assign{R}{\equivclass{M}{\approx}}$ तभी और
+सिर्फ तभी जब $\Sat{M}{\Atom{R}{t}}$। अगर कोई दूसरा टर्म~$t'$ ऐसा हो कि $t \approx t'$, लेकिन $\Sat/{M}{\Atom{R}{t'}}$, तो
+परिभाषा के हिसाब से $\equivrep{t'}{\approx} \notin \Assign{R}{\equivclass{M}{\approx}}$ होना चाहिए। अब $t \approx t'$ हो, तो
+$\equivrep{t}{\approx} = \equivrep{t'}{\approx}$ होता है। लेकिन $\equivrep{t}{\approx} \in
+\Assign{R}{\equivclass{M}{\approx}}$ और $\equivrep{t}{\approx} \notin \Assign{R}{\equivclass{M}{\approx}}$, दोनों तो एक
+साथ हो नहीं सकते। मगर \olref{prop:approx-equiv} इसकी गारंटी देती है कि ऐसा कभी होगा ही नहीं।
+\end{explain}
+
+\begin{prop}
+$\Struct{\equivclass{M}{\approx}}$ साफ-साफ तय है, यानी अगर $t_1$,
+  \dots, $t_n$, $t_1'$, \dots, $t_n'$ बंद टर्म हैं, और $t_i \approx t_i'$ है, तो
+\begin{enumerate}
+\item $\equivrep{\Atom{f}{t_1,\dots, t_n}}{\approx} =
+    \equivrep{\Atom{f}{t_1',\dots, t_n'}}{\approx}$, यानी
+  \[
+  \Atom{f}{t_1,\dots, t_n} \approx \Atom{f}{t_1',\dots, t_n'}
+  \]
+  और
+\item $\Sat{M}{\Atom{R}{t_1,\dots, t_n}}$ तभी और सिर्फ तभी जब
+  $\Sat{M}{\Atom{R}{t_1',\dots, t_n'}}$, यानी
+  \[
+    \Atom{R}{t_1,\dots, t_n} \in \Gamma^* \text{ तभी और सिर्फ तभी जब }
+    \Atom{R}{t_1',\dots, t_n'} \in \Gamma^*.
+  \]
+\end{enumerate}
+\end{prop}
+
+\begin{proof}
+यह \olref{prop:approx-equiv} से निकलता है,~$n$ पर इंडक्शन करके।
+\end{proof}
+
+टर्म मॉडल की तरह यहाँ भी, सच का लेमा साबित करने से पहले हमें यह लेमा चाहिए।
+
+\begin{lem} 
+\ollabel{lem:val-in-termmodel-factored} मान लीजिए $\Struct M = \Struct M
+ (\Gamma^*)$। तब $\Value{t}{\equivclass{M}{\approx}} = \equivrep{t}
+ {\approx}$।
+\end{lem}
+\begin{proof} 
+इसका सबूत वैसा ही है जैसा \olref[mod]{lem:val-in-termmodel} का।
+\end{proof}
+
+\begin{prob}
+\olref[fol][com][ide]{lem:val-in-termmodel-factored} का सबूत पूरा कीजिए।
+\end{prob}
+
+\begin{lem}
+\ollabel{lem:truth}
+हर वाक्य~$!A$ के लिए $\Sat{\equivclass{M}{\approx}}{!A}$ तभी और सिर्फ तभी जब $!A \in \Gamma^*$।
+\end{lem}
+
+\begin{proof}
+$!A$ पर इंडक्शन से, ठीक वैसे ही जैसे \olref[mod]{lem:truth} के सबूत में। अलग से ध्यान सिर्फ उस केस पर देना है जिसमें $!A \ident
+\eq[t][t']$ हो।
+\begin{align*}
+\Sat{\equivclass{M}{\approx}}{\eq[t][t']} & \text{ तभी और सिर्फ तभी जब } \equivrep{t}{\approx} = \equivrep{t'}{\approx}
+\text{ ($\Struct{\equivclass{M}{\approx}}$ की परिभाषा से)}\\
+& \text{ तभी और सिर्फ तभी जब } t \approx t' \text{ ($\equivrep{t}{\approx}$ की परिभाषा से)}\\
+& \text{ तभी और सिर्फ तभी जब } \eq[t][t'] \in \Gamma^* \text{ ($\approx$ की परिभाषा से)।}
+\end{align*}
+\end{proof}
+
+\begin{digress}
+गौर कीजिए कि $\Struct{M(\Gamma^*)}$ तो हमेशा !!{enumerable} और अनंत होता है, लेकिन $\Struct{\equivclass{M}{\approx}}$
+फाइनाइट भी हो सकता है, क्योंकि मुमकिन है कि क्लासों~$\equivrep{t}{\approx}$ की गिनती फाइनाइट ही हो। और ऐसा होना ही चाहिए,
+क्योंकि~$\Gamma$ में ऐसे !!{sentence}s हो सकते हैं जो सिर्फ फाइनाइट !![obl]{structure}s में सच हो सकें। जैसे,
+$\lforall[x][\lforall[y][x = y]]$ एक टकराव-मुक्त !!{sentence} है, लेकिन वह सिर्फ उन !![obl]{structure}s में खरा उतरता है जिनके
+!![obl]{domain} में ठीक एक !!{element} हो।
+\end{digress}
+
+\end{document}

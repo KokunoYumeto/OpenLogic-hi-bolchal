@@ -1,0 +1,53 @@
+% Part: normal-modal-logic
+% Chapter: syntax-and-semantics
+% Section: normal-modal-logics
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[hi-bolchal]{nml}{syn}{nor}
+
+\olsection{नॉर्मल मोडल लॉजिक}
+
+!![obl]{formula}s का जो भी सेट ठीक-ठाक सलीके से पेश आए, उसे मोडल लॉजिक माना जा सकता है। कुछ मोडल लॉजिकों में हमारी खास दिलचस्पी है।
+एक वजह यह है कि उनके मतलब और इस्तेमाल दिलचस्प हैं, लेकिन बड़ी वजह यह है कि उनकी थ्योरी अच्छी तरह समझी जा चुकी है। इन्हें नॉर्मल मोडल लॉजिक
+कहते हैं।
+
+\begin{defn}\ollabel{defn:modal-logic}
+\emph{मोडल लॉजिक}~$\Log L$ बुनियादी मोडल भाषा के !![obl]{formula}s का ऐसा सेट है
+\begin{enumerate}
+\item जिसमें प्रपोज़िशनल लॉजिक की सारी टॉटोलॉजियाँ हों,
+\item जो एक-सा बदलने के तहत बंद हो (closed under uniform substitution), यानी उसके किसी !![obl]{formula} में किसी वेरिएबल की जगह हर बार एक ही !!{formula} रख दें, तो जो बने, वह भी उसी सेट में हो, और
+\item जो मोडस पोनेंस के तहत बंद हो, यानी जब भी $!A$ और $(!A \lif
+  !B) \in \Log L$, तब $!B \in \Log L$ भी।
+\end{enumerate}
+\end{defn}
+
+\begin{ex}
+!![obl]{formula}s के ये सेट इस परिभाषा पर पूरे उतरते हैं और इसलिए मोडल लॉजिक गिने जाते हैं, हालाँकि माना कि बहुत दिलचस्प ये नहीं हैं:
+\begin{enumerate}
+\item सारी टॉटोलॉजियों का सेट
+\item सारे !![obl]{formula}s का सेट (टकराव वाला मोडल लॉजिक)
+\end{enumerate}
+\end{ex}
+
+\begin{defn}\label{defn:normal-modal-logic}
+मोडल लॉजिक~$\Log L$ तभी और सिर्फ तभी \emph{नॉर्मल} (normal) है जब
+\begin{enumerate}
+\item उसमें ये दोनों हों:
+\begin{align}
+\tag{K} \Box(p \lif q) & \lif (\Box p \lif \Box q) \\
+\tag{Dual} \Diamond p & \liff \lnot \Box \lnot p
+\end{align}
+\item और वह लाज़मी बनाने के नियम (necessitation) के तहत बंद हो, यानी जब भी $!A \in
+  \Log L$, तब $\Box !A \in \Log L$ भी।
+\end{enumerate}
+\end{defn}
+
+मोडल लॉजिक तय करने के दो बड़े तरीके हमारे सामने आएँगे। एक तरीका डेरिवेशनों से चलता है: उन !![obl]{formula}s का सेट लीजिए जो कुछ खास
+!!{derivation} सिस्टमों में निकाले जा सकते हैं। दूसरा मॉडलों से चलता है: उन !![obl]{formula}s के सेट लीजिए जो मॉडलों की कुछ खास क्लासों में वैलिड
+हैं। आम प्रपोज़िशनल लॉजिक में (और फर्स्ट-ऑर्डर लॉजिक में भी) यही हाल है। वहाँ भी हम !![obl]{formula}s का एक सेट दो अलग-अलग तरीकों से चुन सकते
+हैं, जैसे उन टॉटोलॉजियों के सेट के तौर पर जो सच-झूठ की वैल्यू के हर असाइनमेंट में सच हैं, और उन सारे !![obl]{formula}s के सेट के तौर पर जो किसी !!{derivation} सिस्टम में निकाले जा सकते हैं। नॉर्मल मोडल लॉजिकों में भी मोडल लॉजिक को इन दोनों तरीकों से बताया जा सकता है: रिलेशनल
+मॉडलों से, और एक्सियमों वाले (हिल्बर्ट के ढंग के) !!{derivation} सिस्टमों से।
+\end{document}

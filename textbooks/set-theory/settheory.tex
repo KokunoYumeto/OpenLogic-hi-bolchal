@@ -1,0 +1,288 @@
+\preto\OLEndChapterHook{\IfFileExists{include/summary-\thechapter}
+        {\section*{सार}\addcontentsline{toc}{section}{सार}
+        \let\emph\textbf\input{include/summary-\thechapter}\let\emph\textit}{}}
+
+\problemsperchapter
+
+\allowdisplaybreaks
+
+\frontmatter
+
+\OLPfrontmatter
+
+\input{include/preface}
+
+\mainmatter
+
+\part{शुरुआत से पहले}
+
+\olchapter{his}{set}{इतिहास और किस्से-कहानियाँ}
+
+सेट थ्योरी फिलॉसफी के लिए क्या मायने रखती है, यह समझना आसान होगा अगर थोड़ा अंदाज़ा हो कि सेट थ्योरी आखिर पैदा ही क्यों हुई। और वह अंदाज़ा पाने के लिए अच्छा रहेगा कि
+हम गणित के इतिहास और उसके किस्से-कहानियों पर थोड़ा-सा सोच लें। तो सेट थ्योरी की बात शुरू करने से भी पहले हम एक बहुत छोटे-से ``इतिहास'' से शुरू
+करेंगे। लेकिन इस शब्द को हम इनवर्टेड कॉमा में रख रहे हैं, क्योंकि यह इतिहास बहुत छोटा है, इसमें बहुत चुन-चुनकर बातें ली गई हैं, और इस पर थोड़ी बहस भी हो सकती है।
+
+\olimport*[history/set-theory]{infinitesimals}
+\olimport*[history/set-theory]{limits}
+\olimport*[history/set-theory]{pathologies}
+\olimport*[history/set-theory]{mythology}
+
+\section{आगे का रास्ता}
+
+पिछले सेक्शन की सीख का एक हिस्सा यह है कि गणित का इतिहास ज़्यादातर जीतने वालों ने लिखा। उन्हें अपना उल्लू सीधा करना था, फिलॉसफी वाला भी और गणित वाला भी। गणित के इतिहास को संजीदगी से पढ़ना सचमुच मुश्किल है (और उतना ही फल भी देता है), और मिनर्वा का उल्लू तो शाम ढले ही उड़ान भरता है।
+
+इस सबके बावजूद, इस पर कोई बहस नहीं कि ``बिगड़ैल'' नतीजों के साथ-साथ गणित के दिलचस्प नए औज़ार बने, और इस पर नए सिरे से सोचा गया कि गणित में पुख्ता होने का पैमाना
+क्या हो। जैसे, उनके लिए कंटीन्यूअम के बारे में (``रियल नंबरों की लाइन'' के बारे में) एक खास ढंग से सोचना पड़ा, और फंक्शनों को ऐसी मैपिंग मानना पड़ा जो एक-एक बिंदु
+पर तय होती है। और आखिर में, इन सारे औज़ारों को पूरा खड़ा करने के लिए सेट थ्योरी को पुख्ता ढंग से खड़ा करना पड़ा। इसमें से कुछ कैसे हुआ, यह बाकी किताब बताएगी।
+
+\Olref[sfr][][]{part} में सेट थ्योरी का एक \emph{सीधा-सादा} रूप होगा, और अभी जिस गणित की बात हुई, उस सारे को खड़ा करने के लिए वह आराम से काफी है। इसमें थोड़ा
+वक्त लगेगा। लेकिन \olref[sfr][][]{part} के खत्म होते-होते हम यह समझ पाएँगे कि रियल नंबरों को कुछ खास सेट कैसे माना जाए, और उनके फंक्शनों को, जगह भरने
+वाले कर्व समेत, \emph{कुछ और} सेट कैसे माना जाए।
+
+लेकिन यह सेट थ्योरी कितनी \emph{सीधी-सादी} है, यह \olref[sth][][]{part} में खुलेगा, जब हमारा सामना सेट थ्योरी के पैराडॉक्सों से होगा, और यह महसूस होगा कि चीज़ों को
+कहीं ज़्यादा सटीक ढंग से कहना ज़रूरी है। तब हमें सेटों को एक्सियमों से खड़ा करना होगा, जिससे हम अपने सारे सीधे-सादे नतीजे फिर से पा सकें, और (उम्मीद है)
+पैराडॉक्सों से बचे भी रहें। (गणित के पुख्तापन का उल्लू भी शाम ढले ही उड़ान भरता है।)
+
+\OLEndChapterHook
+
+\olpart{sfr}{सीधी-सादी सेट थ्योरी}
+
+\section*{\Olref[sfr][][]{part} में क्या है}
+
+\olref[sfr][][]{part} में हम सेटों को सीधे-सादे ढंग से, आम भाषा में देखेंगे। \Olref[sfr][set][]{chap} में बुनियादी बात आएगी, कि सेट ऐसे संग्रह हैं जो अपने सदस्यों
+से पहचाने जाते हैं, और साथ में कुछ बहुत बुनियादी ऑपरेशन। फिर \zcref[range]{sfr:rel::chap,sfr:fun::chap} में बताया जाएगा कि सेट थ्योरी हमें रिलेशनों की, और
+(इसलिए) फंक्शनों की बात कैसे करने देती है।
+
+उसके बाद \zcref[S,range]{sfr:siz::chap,sfr:infinite::chap} में सीधी-सादी सेट थ्योरी की कुछ शुरुआती कामयाबियाँ आएँगी। \olref[sfr][siz][]{chap} में हम देखेंगे कि
+सेटों के साइज़ की तुलना कैसे करें। \olref[sfr][arith][]{chap} में हम देखेंगे कि पूर्णांकों, रैशनल और रियल नंबरों को सेट थ्योरी और बुनियादी अंकगणित से कैसे बनाया जा
+सकता है। \olref[sfr][infinite][]{chap} में हम सोचेंगे कि खुद बुनियादी अंकगणित को सेट थ्योरी के अंदर कैसे चलाया जा सकता है।
+
+दोहरा दें: यह सब \emph{सीधे-सादे} ढंग से होगा। लेकिन \olref[sfr][][]{part} में हम जो कुछ भी करते हैं, वह सब पूरे पुख्ता ढंग से भी किया जा सकता है, उस फॉर्मल सेट
+थ्योरी में जो \olref[sth][][]{part} में आएगी।
+
+\olchapter{sfr}{set}{चलिए, शुरू करते हैं}
+
+\olimport*[sets-functions-relations/sets]{basics}
+\olimport*[sets-functions-relations/sets]{subsets}
+\olimport*[sets-functions-relations/sets]{important-sets}
+\olimport*[sets-functions-relations/sets]{unions-and-intersections}
+\olimport*[sets-functions-relations/sets]{pairs-and-products}
+\olimport*[sets-functions-relations/sets]{russells-paradox}
+
+\OLEndChapterHook
+
+\olchapter{sfr}{rel}{रिलेशन}
+
+\olimport*[sets-functions-relations/relations]{relations-as-sets}
+\olimport*[sets-functions-relations/relations]{reflections}
+\olimport*[sets-functions-relations/relations]{special-properties}
+\olimport*[sets-functions-relations/relations]{equivalence-relations}
+\olimport*[sets-functions-relations/relations]{orders}
+\olimport*[sets-functions-relations/relations]{operations}
+
+\OLEndChapterHook
+
+\olchapter{sfr}{fun}{फंक्शन}
+
+\olimport*[sets-functions-relations/functions]{function-basics}
+\olimport*[sets-functions-relations/functions]{function-kinds}
+\olimport*[sets-functions-relations/functions]{functions-relations}
+\olimport*[sets-functions-relations/functions]{inverses}
+\olimport*[sets-functions-relations/functions]{composition}
+
+\OLEndChapterHook
+
+\olchapter{sfr}{siz}{सेट कितने बड़े हैं}
+
+\olimport*[sets-functions-relations/size-of-sets]{introduction}
+\olimport*[sets-functions-relations/size-of-sets]{enumerability-alt}
+\olimport*[sets-functions-relations/size-of-sets]{zig-zag}
+\olimport*[sets-functions-relations/size-of-sets]{pairing}
+\olimport*[sets-functions-relations/size-of-sets]{non-enumerability-alt}
+\olimport*[sets-functions-relations/size-of-sets]{reduction-alt}
+\olimport*[sets-functions-relations/size-of-sets]{equinumerous-sets}
+\olimport*[sets-functions-relations/size-of-sets]{comparing-size}
+\olimport*[sets-functions-relations/size-of-sets]{schroder-bernstein}
+\olimport*[history/set-theory]{cantor-plane}
+\olimport*[history/set-theory]{hilbert-curve}
+
+\OLEndChapterHook
+
+\olsetchapter{nosection}
+\chapter{सेटों से नंबर बनाना}
+
+\olref[his][set][]{chap} में हमने कुछ इतिहास देखा, यह समझने के लिए कि सेट थ्योरी आखिर है ही \emph{क्यों}। फिर \zcref[range]{sfr:set::chap,sfr:siz::chap} में हम
+सीधी-सादी सेट थ्योरी के कुछ नियमों से गुज़रे। तो अब हम सीधे-सादे ढंग से जानते हैं कि रिलेशन और फंक्शन कैसे बनाएँ, सेटों के साइज़ की तुलना कैसे करें, \emph{और इसी
+तरह की चीज़ें}।
+
+इतना हाथ में आ गया, तो अब हम सेट थ्योरी की कुछ शुरुआती कामयाबियों की तरफ बढ़ सकते हैं: गणित के बड़े-बड़े टुकड़ों को (एक मायने में) सेट थ्योरी और अंकगणित से बना
+देना। इस अध्याय का मकसद यही है।
+
+\olimport*[sets-functions-relations/arithmetization]{arithmetization}
+
+\chapter{अनंत सेट}
+
+पिछले अध्याय में हमने दिखाया कि कई सारी चीज़ें (पूर्णांक, रैशनल नंबर, और रियल नंबर) कैसे बनाई जाएँ, यह मानकर कि थोड़ी सीधी-सादी सेट थ्योरी और नेचुरल नंबर हमारे पास
+हैं। इस अध्याय का सवाल है: क्या \emph{खुद} नेचुरल नंबरों का सेट भी हम सेट थ्योरी से बना सकते हैं?
+
+\olimport*[sets-functions-relations/infinite]{infinite}
+\olresetchapter
+
+\OLEndPartHook
+
+\olpart{sth}{सेट चरण-दर-चरण बनते हैं}
+
+\section*{\Olref[sth][][]{part} में क्या है}
+
+\Olref[sfr][][]{part} में सेटों की बात सीधे-सादे ढंग से, आम भाषा में हुई थी। अब वक्त है कि इसे कसें, और सेटों की एक फॉर्मल थ्योरी दें। \olref[sth][][]{part} का मकसद
+यही है।
+
+हमारी फॉर्मल थ्योरी फर्स्ट-ऑर्डर थ्योरी है, जिसमें दो जगहों वाला बस एक प्रेडिकेट है, $\in$। सदस्य होने का रिलेशन कैसे पेश आता है, इसके लिए हम कई एक्सियम तय करेंगे।
+लेकिन हम इन एक्सियमों को एक-एक करके तभी लाएँगे जब उनकी ज़रूरत पड़े, और जैसे-जैसे वे सामने आएँ, वैसे-वैसे सोचेंगे कि उन्हें सही कैसे ठहराया जाए। नतीजा यह कि हमारे एक्सियम
+आगे के अध्यायों में \emph{जगह-जगह} आएँगे।
+
+फिर भी, हो सकता है पढ़ने वाले के लिए यह काम का हो कि सारे एक्सियमों की लिस्ट एक ही जगह मिल जाए। तो \olref[sth][][]{part} में हम जिन एक्सियमों को देखेंगे, वे
+\emph{सारे} ये रहे। \olref[sfr][][]{part} की तरह यहाँ भी छोटे और बड़े अक्षर सिर्फ इस लिहाज़ से चुने गए हैं कि पढ़ने में आसानी हो:
+
+\begin{defish}
+\emph{सदस्यों से पहचान।}
+\[\forall A \forall B(\forall x(x \in A \liff x \in B) \lif A = B)\]
+\end{defish}
+
+\begin{defish}
+\emph{यूनियन।}
+\[
+\forall A \exists U \forall x(x \in U \liff (\exists b \in A)x \in b),
+\]
+यानी हर सेट~$A$ के लिए $\bigcup A$ होता है।
+\end{defish}
+
+\begin{defish}
+\emph{जोड़ा।}
+\[
+\forall a \forall b \exists P \forall x (x \in P \liff
+(x = a \lor x = b)),
+\]
+यानी किन्हीं भी $a$ और~$b$ के लिए $\{a, b\}$ होता है।
+\end{defish}
+
+\begin{defish}
+\emph{पावर सेट।}
+\[
+\forall A \exists P \forall x(x \in P \liff (\forall z \in x)z \in A),
+\]
+यानी हर सेट~$A$ के लिए $\Pow{A}$ होता है।
+\end{defish}
+
+\begin{defish}
+\emph{अनंत।}
+\begin{multline*}
+\exists I((\exists o \in I)\forall x(x \notin o) \land {}\\
+(\forall x \in I)(\exists s \in I)\forall z(z \in s \liff (z \in x \lor z = x))),
+\end{multline*}
+यानी ऐसा एक सेट है जिसका एक !!{element} $\emptyset$ है, और जो $x \mapsto x \cup \{x\}$ के तहत बंद है।
+\end{defish}
+
+\begin{defish}
+\emph{नींव।}
+\[
+\forall A(\forall x\, x \notin A \lor (\exists b \in A)(\forall x \in A)x \notin b),
+\]
+यानी $A = \emptyset$ या $(\exists b \in A)A\cap b = \emptyset$।
+\end{defish}
+
+\begin{defish}
+\emph{वेल-ऑर्डरिंग।}
+हर सेट $A$ के लिए ऐसा एक रिलेशन है जो $A$ को वेल-ऑर्डर करता है। (इसे फर्स्ट-ऑर्डर लॉजिक में पूरा लिखना इतना तकलीफदेह है कि रहने ही देते हैं।)
+\end{defish}
+
+\begin{defish}
+\emph{छाँटने का साँचा।}
+कोई भी फॉर्मूला $\phi(x)$ लें जिसमें~``$S$'' न हो:
+\[
+\forall A \exists S \forall x(x \in S \liff (\phi(x) \land x \in A)),
+\]
+यानी हर सेट~$A$ के लिए $\Setabs{x \in A}{\phi(x)}$ होता है।
+\end{defish}
+
+\begin{defish}
+\emph{बदलने का साँचा।} कोई भी फॉर्मूला $\phi(x, y)$ लें जिसमें~``$B$'' न हो:
+\[
+\forall A((\forall x \in A)\lexists![y][\phi(x,y)] \lif \exists B \forall y (y \in B \liff (\exists x \in A)\phi(x,y))),
+\]
+यानी हर $A$ के लिए $\Setabs{y}{(\exists x \in A)\phi(x,y)}$ होता है, अगर $\phi$ ``फंक्शन जैसा'' है।
+\end{defish}
+
+दोनों साँचों में फॉर्मूलों के अंदर पैरामीटर हो सकते हैं। असल में पूरे \olref[sth][][]{part} में हम यही मानकर चलते हैं कि किसी भी फॉर्मूले में पैरामीटर हो सकते हैं।
+(फॉर्मूले में पैरामीटर हो सकते हैं, यह कहने का मतलब क्या है, यह याद करना हो, तो \olref[sfr][infinite][induction]{sec} देखिए।)
+
+\begin{description}
+\item[$\Zminus$] में ये हैं: सदस्यों से पहचान, यूनियन, जोड़ा, पावर सेट, अनंत, छाँटने का साँचा।
+\item[$\Z$] में ये हैं: $\Zminus$ और साथ में नींव।
+\item[$\ZFminus$] में ये हैं: $\Z$ और साथ में बदलने का साँचा।
+\item[$\ZF$] में ये हैं: $\ZFminus$ और साथ में नींव।
+\item[$\ZFC$] में ये हैं: $\ZF$ और साथ में वेल-ऑर्डरिंग।
+\end{description}
+
+\olimport*[set-theory/story]{story}
+
+\chapter{थ्योरी $\Z$ की तरफ कदम}
+
+पिछले अध्याय में हमने सेटों की वह तस्वीर देखी जिसमें वे चरण-दर-चरण बनते हैं। इस अध्याय में हम उससे ज़र्मेलो की सेट थ्योरी के, यानी~$\Z$ के, ज़्यादातर एक्सियम
+पाने की कोशिश करेंगे। यह रास्ता \emph{पूरा का पूरा} \citet{Boolos1971}, \citet{Scott1974} और \citet{Shoenfield:AST} से सूझा है।
+
+\olsetchapter{nosection}
+\olimport*[set-theory/z]{z}
+\olresetchapter
+
+\olimport*[set-theory/ordinals]{ordinals}
+
+\olimport*[set-theory/spine]{spine}
+
+\olimport*[set-theory/replacement]{replacement}
+
+\olimport*[set-theory/ord-arithmetic]{ord-arithmetic}
+
+\olimport*[set-theory/cardinals]{cardinals}
+
+\chapter{कार्डिनलों का अंकगणित}
+
+\olref[sth][cardinals][]{chap} में हमने कार्डिनलों की एक थ्योरी खड़ी की। अगला कदम यह है कि कार्डिनलों के अंकगणित की थ्योरी का खाका खींचें। यह अध्याय कुछ बुनियादी
+बातें थोड़े में बताता है, और फिर कुछ मुश्किलों की तरफ इशारा करता है, जो असल में बड़ी दिलचस्प निकलती हैं और फिलॉसफी के लिए उनमें बहुत कुछ है।
+
+\olsetchapter{nosection}
+\olimport*[set-theory/card-arithmetic]{card-arithmetic}
+\olresetchapter
+
+\olimport*[set-theory/choice]{choice}
+
+\stopproblems
+\def\ifproblems#1{}
+
+\appendix
+\part*{परिशिष्ट}\addcontentsline{toc}{part}{परिशिष्ट}
+\def\figurename{चित्र}
+\setlength{\olphotowidth}{.45\textwidth}
+
+\chapter{जीवनियाँ}
+
+\olimport*[history/biographies]{georg-cantor}
+
+\olimport*[history/biographies]{kurt-goedel}
+
+\olimport*[history/biographies]{bertrand-russell}
+
+\olimport*[history/biographies]{alfred-tarski}
+
+\olimport*[history/biographies]{ernst-zermelo}
+
+\backmatter
+
+\clearpage
+
+\photocredits
+
+\bibliographystyle{\olpath/bib/natbib-oup}
+\bibliography{\olpath/bib/open-logic}
+
+\olimport*{\olpath/locale/\ollangid/content/open-logic-about}

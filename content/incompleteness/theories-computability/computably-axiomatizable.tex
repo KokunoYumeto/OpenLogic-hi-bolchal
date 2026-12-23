@@ -1,0 +1,26 @@
+% Part: incompleteness
+% Chapter: theories-computability
+% Section: computably-axiomatizable
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[hi-bolchal]{inc}{tcp}{cax}
+
+\olsection{\printtoken{S}{axiomatizable} थ्योरियाँ}
+
+हम कहते हैं कि थ्योरी $\Th{T}$ \emph{!!{axiomatizable}} है, अगर उसके एक्सियमों का कोई कंप्यूटेबल सेट~$A$ हो। ($A$ थ्योरी $\Th{T}$ के एक्सियमों का सेट है, इसका मतलब है कि $T = \Setabs{!A}{A \Proves !A}$।) नेचुरल नंबरों के लिए जो भी ``ढंग के'' एक्सियम दिए जाएँ, उनमें यह गुण होगा। खास तौर पर, जिस भी थ्योरी के एक्सियमों का सेट फाइनाइट हो, वह !!{axiomatizable} है।
+
+\begin{lem}
+मान लीजिए $\Th{T}$ !!{axiomatizable} है। तब $\Th{T}$ !!{computably enumerable} है।
+\end{lem}
+
+\begin{proof}
+मान लीजिए $A$ थ्योरी $\Th{T}$ के एक्सियमों का एक कंप्यूटेबल सेट है। $!A \in T$ है या नहीं, यह पता करने के लिए बस एक्सियमों से $!A$ का !!a{derivation} खोजते जाइए।
+
+यही बात थोड़ा दूसरे ढंग से: वाक्य $!A$ थ्योरी $\Th{T}$ में तभी और सिर्फ तभी है जब $A$ में एक्सियमों की ऐसी एक फाइनाइट लिस्ट $!B_1$, \dots, $!B_k$ हो जिसके लिए फर्स्ट-ऑर्डर लॉजिक में $(!B_1 \land \dots \land !B_k) \lif !A$ का !!a{derivation} है। लेकिन हमें पहले से पता है कि जिस भी सेट की परिभाषा की शक्ल ``ऐसा कोई \dots{} है कि \dots'' हो, वह !!{c.e.} होता है, बशर्ते दूसरा ``\dots''
+कंप्यूटेबल हो।
+\end{proof}
+
+\end{document}

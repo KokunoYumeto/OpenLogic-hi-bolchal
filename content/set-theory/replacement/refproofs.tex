@@ -1,0 +1,146 @@
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[hi-bolchal]{sth}{replacement}{refproofs}
+\olsection{अलग से: बदलने के साँचे के आसपास के नतीजे}
+
+इस हिस्से में हम झलक के साँचे को $\ZF$ के अंदर साबित करेंगे। हम यह भी साबित करेंगे कि एक मायने में झलक का साँचा बदलने के साँचे के
+बराबर है। और इन सबका एक दिलचस्प नतीजा भी साबित करेंगे, जो इस बारे में है कि झलक का साँचा (या बदलने का साँचा) कितना ताकतवर है।
+\emph{चेतावनी: इस किताब में इससे ऊँचे दर्जे का गणित कहीं नहीं है, और कोई हिस्सा इसके आसपास भी नहीं पहुँचता।}
+
+हम एक लेमा से शुरू करेंगे। बात छोटी रखने के लिए उसमें वेरिएबलों या चीज़ों के सीक्वेंस को ऊपर \emph{लकीर} खींचकर लिखा गया है। यानी
+``$a_{k_1}$, \dots, $a_{k_n}$'' को छोटा करके ``$\overline{a}_k$'' लिखते हैं, और $n$ क्या है, यह आसपास की बात से पता चलता है।
+
+\begin{lem}\ollabel{lemreflection}
+हर एक $1 \leq i \leq k$ के लिए मान लीजिए $\phi_i(\overline{v}_i, x)$ एक फॉर्मूला है। तब हर एक $\alpha$ के लिए कोई ऐसा
+$\beta > \alpha$ है कि सभी $\overline{a}_1, \ldots, \overline{a}_k \in V_\beta$ और हर एक $1 \leq i \leq k$ के लिए:
+\[
+	\exists x\phi_i(\overline{a}_i, x) \rightarrow (\exists x \in V_\beta) \phi_i(\overline{a}_i, x)
+\]
+\end{lem}
+
+\begin{proof}
+हम एक टर्म $\mu$ की परिभाषा ऐसे देते हैं: $\mu(\overline{a}_1, \ldots, \overline{a}_k)$ वह सबसे छोटा चरण $V$ है जिसमें $1
+\leq i \leq k$ वाले ये सारे कंडीशनल सच हों:
+\[
+\exists x\phi_i(\overline{a}_i, x) \rightarrow (\exists x \in V) \phi_i(\overline{a}_i, x)
+\]
+देख सकते हैं कि सभी $\overline{a}_1, \ldots, \overline{a}_k$ के लिए $\mu(\overline{a}_1, \ldots, \overline{a}_k)$
+होता है। अब, बदलने के साँचे और अपनी रिकर्शन वाली थ्योरम से, यह परिभाषा दीजिए:
+\begin{align*}
+	S_0 & = V_{\alpha+1}\\
+	S_{n+1} & = S_n \cup \bigcup
+	\Setabs{\mu(\overline{a}_1, \ldots, \overline{a}_k)}
+	{\overline{a}_1, \ldots, \overline{a}_k \in S_n} \\
+	S &= \bigcup_{m < \omega} S_n.
+\end{align*}
+हर $S_n$, और इसलिए खुद $S$ भी, $V_\alpha$ के बाद का एक चरण है। अब कोई भी $\overline{a}_1$, \dots,~$\overline{a}_k \in S$
+लीजिए; तो कोई ऐसा $n < \omega$ है कि $\overline{a}_1$, \dots, $\overline{a}_k \in S_n$। कोई भी $1 \leq i \leq k$
+लीजिए, और मान लीजिए $\exists x \phi_i(\overline{a}_i,x)$। तो हमने $\mu$ को बनाया ही ऐसे है कि $(\exists x \in
+\mu(\overline{a}_1, \ldots, \overline{a}_k))\phi_i(\overline{a}_i, x)$, तो $(\exists x \in
+S_{n+1})\phi_i(\overline{a}_i, x)$, और इसलिए $(\exists x \in S)\phi_i(\overline{a}_i, x)$। तो $S$ ही हमारा
+$V_\beta$ है।
+\end{proof}
+\noindent
+अब हम \olref[sth][replacement][ref]{reflectionschema} को काफी सीधे ढंग से साबित कर सकते हैं:
+
+\begin{proof}[सबूत]
+कोई भी $\alpha$ लीजिए। हम मान सकते हैं कि $\phi$ में ऑपरेटर सिर्फ $\exists$, $\lnot$ और $\land$ हैं, और इससे कुछ छूटता नहीं
+(क्योंकि बाकी सब कुछ इन्हीं से कहा जा सकता है)। मान लीजिए $\psi_1, \ldots, \psi_k$ में $\phi$ के सारे सब-फॉर्मूले पेचीदगी के
+हिसाब से लिखे हैं, इसलिए $\psi_k = \phi$ है। \olref{lemreflection} से कोई ऐसा $\beta > \alpha$ है कि हर $\overline{a}_i
+\in V_\beta$ और हर एक $1 \leq i \leq k$ के लिए:
+\begin{align}\label{reflectionnicelybehaved}
+	\exists x\psi_i(\overline{a}_i, x) \rightarrow 
+	(\exists x \in V_\beta) \psi_i(\overline{a}_i, x)\tag{*}
+\end{align}
+$\psi_i$ की पेचीदगी पर इंडक्शन से हम दिखाएँगे कि हर $\overline{a}_i \in V_\beta$ के लिए $\psi_i(\overline{a}_i)
+\leftrightarrow \psi_i^{V_\beta}(\overline{a}_i)$ है। 	अगर $\psi_i$ एटॉमिक है, तो यह साफ ही है। इसी बाइकंडीशनल से यह
+भी साबित होता है कि जब $\psi_i$ ऐसे सब-फॉर्मूलों का नेगेशन या ``और'' वाला फॉर्मूला हो जिनमें यह गुण है, तब खुद $\psi_i$ में भी यह गुण
+होता है। तो दिलचस्प केस एक ही है, क्वांटिफायर वाला। कोई भी $\overline{a}_i \in V_\beta$ लीजिए; तब:
+\begin{align*}
+	(\exists x \psi_i(\overline{a}_i, x))^{V_\beta}
+	&\text{ तभी और सिर्फ तभी जब }
+	(\exists x \in V_\beta)\psi_i^{V_\beta}(\overline{a}_i, x)
+	&&\text{परिभाषा से}\\
+	&\text{ तभी और सिर्फ तभी जब }
+	(\exists x \in V_\beta)\psi_i(\overline{a}_i,  x)
+	&&\text{इंडक्शन के असंपशन से}\\
+	&\text{ तभी और सिर्फ तभी जब }
+	\exists x \psi_i(\overline{a}_i, x)
+	&&\text{\eqref{reflectionnicelybehaved} से}
+\end{align*}
+इससे इंडक्शन पूरा हुआ; और $\psi_k = \phi$ है, इसलिए नतीजा मिल गया।
+\end{proof}
+
+हमने झलक के साँचे को $\ZF$ में साबित कर दिया। हमारा सबूत असल में \citet{Montague1961} वाला ही है। अब हम $\Z$ में यह साबित करना
+चाहते हैं कि झलक के साँचे से बदलने का साँचा निकल आता है। यह सबूत \citet{Levy1960} का है, बस कुछ और सीधा करके।
+
+हम $\Z$ में काम कर रहे हैं, इसलिए झलक के साँचे को ठीक वैसे नहीं रख सकते जैसे ऊपर रखा था। आखिर हमने उसे ``$V_\alpha$'' की मदद से
+लिखा था, और $\Z$ में उसकी परिभाषा दी ही नहीं जा सकती (\olref[sth][spine][zf]{sec} देखिए)। तो इसकी जगह हम बदलने के साँचे का एक
+ऐसा रूप रखेंगे जो देखने में कमज़ोर लगता है:
+
+\begin{defish}
+\emph{झलक का कमज़ोर साँचा} (weak-reflection)। हर फॉर्मूले $\phi$ के लिए एक ऐसा ट्रांज़िटिव सेट $S$ है कि $0$, $1$ और $\phi$
+के सारे पैरामीटर $S$ के !!{element}s हैं, और $(\forall \overline{x} \in S)(\phi \liff \phi^S)$।
+\end{defish}
+
+इससे बदलने का साँचा साबित करने के लिए पहले हम \citet[first part of Theorem 2]{Levy1960} का रास्ता लेंगे, और दिखाएँगे कि एक साथ दो
+फॉर्मूलों की ``झलक'' ली जा सकती है:
+
+\begin{lem}[$\Z + \text{झलक के कमज़ोर साँचे}$ में।]\ollabel{lem:reflect}
+फॉर्मूले $\psi, \chi$ कोई भी हों, एक ऐसा ट्रांज़िटिव सेट $S$ है कि $0$ और $1$ (और फॉर्मूलों के सारे पैरामीटर) $S$ के
+!!{element}s हैं, और $(\forall \overline{x} \in S)((\psi \liff \psi^S) \land (\chi \liff \chi^S))$।
+\end{lem}
+
+\begin{proof}
+मान लीजिए $\phi$ यह फॉर्मूला है: $(z = 0 \land \psi) \lor (z = 1 \land \chi)$।
+
+यहाँ हमने छोटा करके लिखा है; पूरा लिखें, तो ``$z = 0$'' की जगह ``$\forall t\, t \notin z$'' आएगा, और ``$z =1$'' की जगह
+``$\forall s(s \in z \liff \forall t\, t \notin s)$''। लेकिन $0, 1 \in S$ है और $S$ ट्रांज़िटिव है, इसलिए ये फॉर्मूले $S$
+के लिए \emph{अटल} (absolute) हैं; यानी हम उनके क्वांटिफायरों को $S$ तक सीमित करें या न करें, वे उसी चीज़ पर लागू
+होंगे।\footnote{ज़्यादा फॉर्मल ढंग से: $\xi$ इनमें से कोई भी फॉर्मूला हो, $\xi(z) \liff \xi^S(z)$।}
+
+झलक के कमज़ोर साँचे से हमें कोई ऐसा ठीक-ठाक $S$ मिलता है कि:
+\begin{align*}
+	(\forall z, \overline{x} \in S)(&\phi \liff \phi^S)\\
+	\text{यानी }(\forall z, \overline{x} \in S)(&((z = 0 \land \psi) \lor (z = 1 \land \chi)) \liff {}\\
+	&\phantom{(}((z = 0 \land \psi) \lor (z = 1 \land \chi))^S)\\
+	\text{यानी }(\forall z, \overline{x} \in S)(&((z = 0 \land \psi) \lor (z = 1 \land \chi))\liff {}\\
+	&\phantom{(}((z = 0 \land \psi^S) \lor (z = 1 \land \chi^S)))\\
+	\text{यानी }(\forall \overline{x} \in S)(&(\psi \liff \psi^S) \land (\chi \liff \chi^S))
+\end{align*}
+दूसरे दावे से तीसरा इसलिए निकलता है कि ``$z = 0$'' और ``$z=1$'' $S$ के लिए अटल हैं; और चौथा दावा इसलिए कि $0 \neq 1$।
+\end{proof}\noindent अब हम बदलने का साँचा पा सकते हैं, बस \citet[Theorem 6]{Levy1960} का सबूत लेकर और उसे कुछ और सीधा करके:
+
+\begin{thm}[$\Z$ + झलक के कमज़ोर साँचे में]\label{thm:replacement}
+फॉर्मूला $\phi(v,w)$ और सेट $A$ कोई भी हों, अगर $(\forall x \in A)\lexists![y][\phi(x,y)]$, तो सेट
+$\Setabs{y}{(\exists x \in A)\phi(x,y)}$ होता है।
+\end{thm}
+
+\begin{proof}
+कोई भी ऐसा $A$ लीजिए जिसके लिए $(\forall x \in A)\lexists![y][\phi(x,y)]$ हो, और इन फॉर्मूलों की परिभाषा ऐसे दीजिए:
+\begin{align*}
+	\psi &\text{ यह है: } (\phi(x, z) \land A = A)\\
+	\chi &\text{ यह है: } \lexists[y][\phi(x, y)]
+\end{align*}
+$A$ फॉर्मूले $\psi$ का एक पैरामीटर है, इसलिए \olref{lem:reflect} से एक ऐसा ट्रांज़िटिव~$S$ है कि $0, 1, A \in S$  (और बाकी
+सारे पैरामीटर भी), और:
+\[
+	(\forall x,z \in S)((\psi \liff \psi^S) \land (\chi \liff \chi^S))
+\]
+तो खास तौर पर:
+\begin{align*}
+	(\forall  x, z \in S)(&\phi(x, z) \liff \phi^S(x, z))\\
+	(\forall x \in S)(&\exists y\phi(x, y) \liff (\exists y \in S)\phi^S(x, y)) 
+\end{align*}
+इन्हें मिलाएँ, और यह देख लें कि $A \subseteq S$ है, क्योंकि $A \in S$ है और $S$ ट्रांज़िटिव है:
+\begin{align*}
+	(\forall x \in A)(&\exists y\phi(x, y) \liff (\exists y \in S)\phi(x, y))
+\end{align*}
+अब $(\forall x \in A)(\lexists![y \in S])\phi(x, y)$, क्योंकि $(\forall x \in A)\lexists![y][\phi(x, y)]$। तो
+छाँटने के साँचे से $\Setabs{y \in S}{(\exists x \in A) \phi(x, y)} = \Setabs{y}{(\exists x \in A) \phi(x,
+y)}$ मिल जाता है।
+\end{proof}
+
+\end{document}

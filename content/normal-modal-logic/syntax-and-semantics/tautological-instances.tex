@@ -1,0 +1,148 @@
+% Part: normal-modal-logic
+% Chapter: syntax-and-semantics
+% Section: tautological-instances
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[hi-bolchal]{nml}{syn}{tau}
+
+\olsection{टॉटोलॉजी के नमूने}
+
+\begin{explain}
+बिना मोडल ऑपरेटर का फॉर्मूला टॉटोलॉजी (tautology) है अगर वह हर !![obl]{valuation} में सच हो। ज़ाहिर है, हर टॉटोलॉजी हर
+मॉडल की हर दुनिया में सच है। लेकिन जिन !![obl]{formula}s में $\Box$ और~$\Diamond$ आते हैं, उनके लिए तो टॉटोलॉजी
+की कोई परिभाषा ही नहीं है। तो क्या, मसलन, $\Box p \lor \lnot \Box p$ वैलिड है? आखिर वह ``तीसरा रास्ता नहीं''
+वाले नियम का ही एक नमूना है। यहाँ \emph{टॉटोलॉजी के नमूने} (tautological instance) काम आते हैं: ऐसे
+!!{formula}s जो किसी (बिना मोडल ऑपरेटर की) टॉटोलॉजी के बदलने से बने नमूने हों। टॉटोलॉजी का हर नमूना वैलिड है, इसमें
+हैरानी की कोई बात नहीं, लेकिन सबूत तो फिर भी चाहिए।
+\end{explain}
+
+\begin{defn}
+  मोडल !!{formula}~$!B$ तभी और सिर्फ तभी \emph{टॉटोलॉजी का नमूना} है जब बिना मोडल ऑपरेटर की कोई ऐसी टॉटोलॉजी~$!A$ हो,
+  जिसके !!{propositional variable}s $p_1$, \dots,~$p_n$ हैं, और ऐसे !!{formula}s $!D_1$, \dots,~$!D_n$ हों, कि
+  $!B \ident \SSubst{!A}{\subst{!D_1}{p_1}, \dots, \subst{!D_n}{p_n}}$।
+\end{defn}
+
+\begin{lem}\ollabel{lem:valid-taut}
+  मान लीजिए $!A$ बिना मोडल ऑपरेटर का !!{formula} है, जिसके !!{propositional variable}s $p_1$, \dots, $p_n$ हैं,
+  और $!D_1$, \dots, $!D_n$ मोडल !!{formula}s हैं। कोई भी !!{valuation} $\pAssign{v}$, कोई भी मॉडल
+  $\mModel{M} = \tuple{W, R, V}$ और कोई भी $w \in W$ लीजिए, जिनके लिए यह सही हो: $\pAssign{v}(p_i) = \True$ तभी और
+  सिर्फ तभी जब $\mSat{M}{!D_i}[w]$। तब $\pSat{v}{!A}$ तभी और सिर्फ तभी जब
+  $\mSat{M}{\SSubst{!A}{\subst{!D_1}{p_1}, \dots, \subst{!D_n}{p_n}}}[w]$।
+\end{lem}
+
+\begin{proof}
+  $!A$ पर इंडक्शन से।
+  \begin{enumerate}
+  \tagitem{prvFalse}{\indcase{!A}{\lfalse}{$\pSat/{v}{\lfalse}$
+      और $\mSat/{M}{\lfalse}[w]$, दोनों सही हैं}।}{}
+  \tagitem{prvTrue}{\indcase{!A}{\ltrue}{$\pSat{v}{\ltrue}$
+      और $\mSat{M}{\ltrue}[w]$, दोनों सही हैं}।}{}
+  \item \indcase{!A}{p_i}{
+    \begin{align*}
+      \pSat{v}{p_i} \Leftrightarrow {} & \pAssign{v}(p_i) = \True \\
+      & \qquad \text{$\pSat{v}{p_i}$ की परिभाषा से}\\
+      \Leftrightarrow {} & \mSat{M}{!D_i}[w] \\
+      &\qquad \text{जैसा हमने माना है}\\
+      \Leftrightarrow {} & \mSat{M}{\SSubst{p_i}{\subst{!D_1}{p_1}, \dots,
+          \subst{!D_n}{p_n}}}[w]\\
+      &\qquad \text{क्योंकि $\SSubst{p_i}{\subst{!D_1}{p_1}, \dots, \subst{!D_n}{p_n}} \ident !D_i$ है}.
+      \end{align*}}
+  \tagitem{prvNot}{\indcase{!A}{\lnot !B}{
+      \begin{align*}
+        \pSat{v}{\lnot !B} \Leftrightarrow {} & \pSat/{v}{!B}\\
+        &\qquad \text{$\pSat{v}{}$ की परिभाषा से};\\
+        \Leftrightarrow {} & \mSat/{M}{\SSubst{!B}{\subst{!D_1}{p_1}, \dots,
+          \subst{!D_n}{p_n}}}[w]\\
+        &\qquad \text{इंडक्शन के असंपशन से}\\
+        \Leftrightarrow {} &
+        \mSat{M}{\SSubst{\lnot !B}{\subst{!D_1}{p_1}, \dots,
+          \subst{!D_n}{p_n}}}[w]\\
+        &\qquad \text{$\pSat{v}{}$ की परिभाषा से}.
+      \end{align*}}}{}
+  \tagitem{prvAnd}{\indcase{!A}{(!B \land !C)}{
+      \begin{align*}
+        \pSat{v}{!B \land !C} \Leftrightarrow {} &
+        \pSat{v}{!B} \text{ और } \pSat{v}{!C}\\
+        &\qquad \text{$\pSat{v}{}$ की परिभाषा से}\\
+        \Leftrightarrow {} &
+        \mSat{M}{\SSubst{!B}{\subst{!D_1}{p_1}, \dots,
+            \subst{!D_n}{p_n}}}[w] \text{ और } \\
+        & \mSat{M}{\SSubst{!C}{\subst{!D_1}{p_1}, \dots,
+          \subst{!D_n}{p_n}}}[w]\\
+        &\qquad \text{इंडक्शन के असंपशन से}\\
+        \Leftrightarrow{} &
+        \mSat{M}{\SSubst{(!B \land !C)}{\subst{!D_1}{p_1}, \dots,
+          \subst{!D_n}{p_n}}}[w]\\
+        &\qquad \text{$\mSat{M}{}[w]$ की परिभाषा से}.
+      \end{align*}}}{}
+  \tagitem{prvOr}{\indcase{!A}{(!B \lor !C)}{
+      \begin{align*}
+        \pSat{v}{!B \lor !C} \Leftrightarrow{} &
+        \pSat{v}{!B} \text{ या } \pSat{v}{!C}\\
+        &\qquad \text{$\pSat{v}{}$ की परिभाषा से};\\
+        \Leftrightarrow{} & \mSat{M}{\SSubst{!B}{\subst{!D_1}{p_1}, \dots,
+            \subst{!D_n}{p_n}}}[w] \text{ या }\\
+        & \mSat{M}{\SSubst{!C}{\subst{!D_1}{p_1}, \dots,
+          \subst{!D_n}{p_n}}}[w]\\
+        &\qquad \text{इंडक्शन के असंपशन से}\\
+        \Leftrightarrow{} &
+        \mSat{M}{\SSubst{(!B \lor !C)}{\subst{!D_1}{p_1}, \dots,
+          \subst{!D_n}{p_n}}}[w]\\
+        &\qquad \text{$\mSat{M}{}[w]$ की परिभाषा से}.
+      \end{align*}}}{}
+  \tagitem{prvIf}{\indcase{!A}{(!B \lif !C)}{
+      \begin{align*}
+        \pSat{v}{!B \lif !C} \Leftrightarrow{} &
+        \pSat/{v}{!B} \text{ या } \pSat{v}{!C}\\
+        &\qquad \text{$\pSat{v}{}$ की परिभाषा से}\\
+        \Leftrightarrow{} &
+        \mSat/{M}{\SSubst{!B}{\subst{!D_1}{p_1}, \dots,
+            \subst{!D_n}{p_n}}}[w] \text{ या }\\
+        & \mSat{M}{\SSubst{!C}{\subst{!D_1}{p_1}, \dots,
+          \subst{!D_n}{p_n}}}[w]\\
+        &\qquad \text{इंडक्शन के असंपशन से}\\
+        \Leftrightarrow{} &
+        \mSat{M}{\SSubst{(!B \lif !C)}{\subst{!D_1}{p_1}, \dots,
+          \subst{!D_n}{p_n}}}[w]\\
+        &\qquad \text{$\mSat{M}{}[w]$ की परिभाषा से}.
+      \end{align*}}}{}
+  \tagitem{prvIff}{\indcase{!A}{(!B \liff !C)}{
+      \begin{align*}
+        \pSat{v}{!B \lif !C} \Leftrightarrow {} &
+        \text{या तो } \pSat{v}{!B} \text{ और } \pSat{v}{!C}\\
+        & \text{या } \pSat/{v}{!B} \text{ और } \pSat/{v}{!C}\\
+        &\qquad \text{$\pSat{v}{}$ की परिभाषा से}\\
+        \Leftrightarrow {} &
+        \text{या तो } \mSat{M}{\SSubst{!B}{\subst{!D_1}{p_1}, \dots,
+            \subst{!D_n}{p_n}}}[w] \text{ और }\\
+        & \qquad \mSat{M}{\SSubst{!C}{\subst{!D_1}{p_1}, \dots,
+          \subst{!D_n}{p_n}}}[w]\\ 
+        &  \text{ या } \mSat/{M}{\SSubst{!B}{\subst{!D_1}{p_1}, \dots,
+            \subst{!D_n}{p_n}}}[w] \text{ और }\\
+        & \qquad \mSat/{M}{\SSubst{!C}{\subst{!D_1}{p_1}, \dots,
+          \subst{!D_n}{p_n}}}[w]\\
+        &\qquad\text{इंडक्शन के असंपशन से}\\
+        \Leftrightarrow {} &
+        \mSat{M}{\SSubst{(!B \liff !C)}{\subst{!D_1}{p_1}, \dots,
+          \subst{!D_n}{p_n}}}[w]\\
+        &\qquad \text{$\mSat{M}{}[w]$ की परिभाषा से}.
+      \end{align*}}}{}
+  \end{enumerate}
+  \end{proof}
+
+\begin{prop}\ollabel{prop:valid-taut}
+  टॉटोलॉजी के सारे नमूने वैलिड हैं।
+\end{prop}
+
+\begin{proof}
+  हम कॉन्ट्रापॉज़िटिव (contrapositive) दिखाते हैं। मान लीजिए $!A$ ऐसा है कि किसी मॉडल $\mModel{M}$ और किसी
+  दुनिया~$w$ के लिए $\mSat/{M}{\SSubst{!A}{\subst{!D_1}{p_1}, \dots, \subst{!D_n}{p_n}}}[w]$। अब ऐसा !!{valuation}
+  $\pAssign{v}$ लीजिए कि $\pAssign{v}(p_i) = \True$ तभी और सिर्फ तभी जब $\mSat{M}{!D_i}[w]$ (और
+  $q \notin \{p_1, \dots, p_n \}$ को $\pAssign{v}$ कोई भी वैल्यू दे दे)। तब \olref{lem:valid-taut} से
+  $\pSat/{v}{!A}$, इसलिए $!A$ टॉटोलॉजी नहीं है।
+\end{proof}
+
+\end{document}

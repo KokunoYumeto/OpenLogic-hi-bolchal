@@ -1,0 +1,101 @@
+% Part: many-valued-logic
+% Chapter: infinite-valued-logics
+% Section: lukasiewicz
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[hi-bolchal]{mvl}{inf}{luk}
+
+\olsection{लुकासिएविच लॉजिक}
+
+\begin{editorial}
+  अनंत वैल्युओं वाले लुकासिएविच लॉजिक पर यह सेक्शन अभी अधूरा है, बस शुरुआत भर हुई है।
+\end{editorial}
+
+\begin{defn}\ollabel{def:lukasiewicz} अनंत वैल्युओं वाला लुकासिएविच लॉजिक~$\LogLuk[\infty]$ इस मैट्रिक्स से बनता है:
+\begin{enumerate}
+  \item प्रपोज़िशनल लॉजिक की आम भाषा $\Lang L_0$, जिसमें
+  $\lnot$, $\land$, $\lor$, $\lif$ हैं।
+  \item सच-झूठ की वैल्युओं का सेट $V_\infty$।
+  \item सच गिनी जाने वाली वैल्यू सिर्फ $1$ है, यानी $V^+ = \{1\}$।
+  \item सच-झूठ के फंक्शन ये हैं:
+  \begin{align*}
+    \tf{\lnot}[\LogLuk](x) & = 1 - x\\
+    \tf{\land}[\LogLuk](x,y) & = \min(x,y)\\
+    \tf{\lor}[\LogLuk](x,y) & = \max(x,y)\\
+    \tf{\lif}[\LogLuk](x,y) & = \min(1,1-(x-y)) = \begin{cases}
+      1 & \text{अगर } x \le y\\
+      1-(x-y) & \text{बाकी हर केस में।}
+    \end{cases}
+    \end{align*}
+\end{enumerate}
+$m$ वैल्युओं वाला लुकासिएविच लॉजिक भी ऐसे ही बनता है, बस उसमें $V = V_m$।
+\end{defn}
+
+\begin{prop}
+  \olref[thr][luk]{def:lukasiewicz} वाला $\LogLuk[3]$ और \olref{def:lukasiewicz} वाला $\LogLuk[3]$ एक ही लॉजिक हैं।
+\end{prop}
+
+\begin{proof}
+  \olref[thr][luk]{def:lukasiewicz} में ऑपरेटरों की जो टेबलें दी हैं, उनकी तुलना उन टेबलों से कीजिए जो
+  \olref{def:lukasiewicz} के समीकरणों से बनती हैं:
+  \begin{center}
+    \begin{tabular}{c|c} 
+      $\tf{\lnot}$ & \\ 
+      \hline  
+      $1$ & $0$ \\ 
+      $1/2$ & $1/2$ \\
+      $0$ & $1$ 
+    \end{tabular}
+    \quad
+    \begin{tabular}{c|ccc} 
+      $\tf{\land}[\LogLuk[3]]$ & $1$ & $1/2$ & $0$ \\ 
+      \hline 
+      $1$ & $1$ & $1/2$ & $0$ \\ 
+      $1/2$ & $1/2$ & $1/2$ & $0$\\ 
+      $0$ & $0$ & $0$ & $0$ 
+    \end{tabular}
+    \\[2ex]
+    \begin{tabular}{c|ccc} 
+      $\tf{\lor}[\LogLuk[3]]$ & $1$ & $1/2$ & $0$ \\ 
+      \hline 
+      $1$ & $1$ & $1$ & $1$ \\ 
+      $1/2$ & $1$ & $1/2$ & $1/2$ \\
+      $0$ & $1$ & $1/2$ & $0$ 
+    \end{tabular}
+    \quad
+    \begin{tabular}{c|ccc} 
+      $\tf{\lif}[\LogLuk[3]]$ & $1$ & $1/2$ & $0$ \\ 
+      \hline 
+      $1$ & $1$ & $1/2$ & $0$ \\ 
+      $1/2$ & $1$ & $1$ & $1/2$  \\ 
+      $0$ & $1$ & $1$ & $1$ 
+    \end{tabular}
+  \end{center}
+\end{proof}
+
+\begin{prop}\ollabel{prop:luk-infty-m}
+  अगर $\Gamma \Entails[\LogLuk[\infty]] !B$, तो हर~$m \ge 2$ के लिए $\Gamma
+  \Entails[\LogLuk[m]] !B$।
+\end{prop}
+
+\begin{proof}
+  इसका सबूत आप खुद दीजिए।
+\end{proof}
+
+\begin{prob}
+  \olref[mvl][inf][luk]{prop:luk-infty-m} साबित कीजिए।
+\end{prob}
+
+और तो और, यह बात उल्टी दिशा में भी सही है।
+
+अनंत वैल्युओं वाला लुकासिएविच लॉजिक सबसे ज़्यादा चलने वाला फज़ी लॉजिक है। फज़ी लॉजिक की किताबों और लेखों में कंडीशनल को
+अक्सर $\lnot !A \lor !B$ रखा जाता है। उससे जो लॉजिक बनता है, वह अनंत वैल्युओं वाला मज़बूत क्लेनी लॉजिक है।
+
+\begin{prob}
+  दिखाइए कि $(p \lif q) \lor (q \lif p)$ लॉजिक~$\LogLuk[\infty]$ की टॉटोलॉजी है।
+\end{prob}
+
+\end{document}

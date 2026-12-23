@@ -1,0 +1,55 @@
+% part: intuitionistic-logic
+% chapter: soundness-completeness
+% section: canonical-model
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[hi-bolchal]{int}{sc}{mod}
+
+\olsection{कैनोनिकल मॉडल}
+
+हमारे मॉडल की दुनियाएँ नेचुरल नंबरों के फाइनाइट सीक्वेंस~$\sigma$ होंगी, यानी $\sigma \in \Nat^*$। ध्यान दीजिए कि $\Nat^*$
+इंडक्शन से इस तरह तय होता है:
+\begin{enumerate}
+\item $\emptyseq \in \Nat^*$।
+\item अगर $\sigma \in \Nat^*$ और $n \in \Nat$, तो $\sigma.n \in
+  \Nat^*$ (यहाँ $\sigma.n$ का मतलब $\sigma \concat \tuple{n}$ है, और $\sigma \concat \sigma'$ वह सीक्वेंस है जो $\sigma$ और $\sigma'$ को सिरे से सिरा जोड़ने पर बनता है)।
+\item $\Nat^*$ में और कुछ नहीं है।
+\end{enumerate}
+इसलिए $\Nat^*$ के सहारे हम इंडक्शन से परिभाषाएँ दे सकते हैं।
+
+मान लीजिए $\tuple{!B_1, !C_1}$, $\tuple{!B_2, !C_2}$, \dots{} !![obl]{formula}s के सारे जोड़ों की एक लिस्ट है।
+!![obl]{formula}s का कोई सेट~$\Delta$ दिया हो, तो $\Delta(\sigma)$ को इंडक्शन से इस तरह तय कीजिए:
+\begin{enumerate}
+\item $\Delta(\emptyseq) = \Delta$
+\item $\Delta(\sigma.n) = {}$
+  \[
+  \begin{cases}
+    (\Delta(\sigma) \cup \{!B_n\})^* &
+    \text{अगर $\Delta(\sigma) \cup \{!B_n\} \Proves/ !C_n$ हो;} \\
+    \Delta(\sigma) & \text{नहीं तो।}
+  \end{cases}
+  \]
+\end{enumerate}
+यहाँ $(\Delta(\sigma) \cup \{!B_n\})^*$ से हमारा मतलब !![obl]{formula}s का वह प्राइम सेट है जो हमें सेट
+$\Delta(\sigma) \cup \{!B_n\}$ और !![obl]{formula}~$!C_n$ पर \olref[lin]{lem:lindenbaum} लगाने से मिलता है। ध्यान दीजिए कि
+इस परिभाषा के हिसाब से, अगर $\Delta(\sigma) \cup \{!B_n\} \Proves/ !C_n$, तो $\Delta(\sigma.n) \Proves !B_n$ और
+$\Delta(\sigma.n) \Proves/ !C_n$। यह भी ध्यान दीजिए कि हर~$n$ के लिए $\Delta(\sigma) \subseteq \Delta(\sigma.n)$ है। अगर
+$\Delta$ प्राइम है, तो हर~$\sigma$ के लिए $\Delta(\sigma)$ भी प्राइम है।
+
+\begin{defn}\ollabel{defn:canonical-model}
+  मान लीजिए $\Delta$ प्राइम है। तब $\Delta$ का \emph{कैनोनिकल मॉडल} $\mModel{M(\Delta)}$ इस तरह तय होता है:
+  \begin{enumerate}
+  \item $W = \Nat^*$, यानी नेचुरल नंबरों के सारे फाइनाइट सीक्वेंसों का सेट।
+  \item $R$ वह पार्शियल ऑर्डर है जिसमें $R\sigma\sigma'$ तभी और सिर्फ तभी होता है जब $\sigma$ सीक्वेंस~$\sigma'$ के शुरू का
+    हिस्सा हो (यानी किसी सीक्वेंस~$\sigma''$ के लिए $\sigma' = \sigma \concat \sigma''$ हो)।
+  \item $V(p) = \Setabs{\sigma}{p \in \Delta(\sigma)}$।
+  \end{enumerate}
+\end{defn}
+
+आसानी से जाँचा जा सकता है कि $R$ वाकई एक पार्शियल ऑर्डर है। और $R$ के साथ आगे बढ़ने पर~$V$ कुछ खोए नहीं, यह शर्त भी पूरी होती है। वजह यह है कि $\Delta(\sigma) \subseteq \Delta(\sigma.n)$ है, और इससे~$\sigma$ पर इंडक्शन से मिलता है कि जब भी
+$R\sigma\sigma'$ हो, तब $\Delta(\sigma) \subseteq \Delta(\sigma')$ होता है।
+
+\end{document}

@@ -1,0 +1,106 @@
+% Part: applied-modal-logic
+% Chapter: epistemic-logic
+% Section: public-announcement-logic-semantics
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[hi-bolchal]{aml}{el}{psm}
+
+\olsection{खुले एलान के लॉजिक की सिमेंटिक्स}
+
+खुले एलान वाले लॉजिकों के रिलेशनल मॉडल वही हैं जो एपिस्टेमिक लॉजिकों में थे। लेकिन खुले एलान के ऑपरेटर की सिमेंटिक्स नई चीज़ है।
+
+\begin{defn}\ollabel{defn:mmodels} \emph{मॉडल~$\mModel M = \tuple{W, R, V}$ में !!{formula}~$!A$ दुनिया~$w$ में सच
+  है}, सिंबलों में $\mSat{M}{!A}[w]$: इसकी परिभाषा इंडक्शन से यह है:
+  \begin{enumerate}
+  \tagitem{prvFalse}{\indcase{!A}{\lfalse}{$\mSat{M}{\lfalse}[w]$ कभी नहीं}।}{}
+  \tagitem{prvTrue}{\indcase{!A}{\ltrue}{$\mSat{M}{\ltrue}[w]$ हमेशा}।}{}
+  \item $\mSat{M}{p}[w]$ तभी और सिर्फ तभी जब $w \in V(p)$।
+  \tagitem{prvNot}{\indcase{!A}{\lnot !B}{$\mSat{M}{\indfrm}[w]$ तभी और सिर्फ तभी जब
+    $\mSat/{M}{!B}[w]$}।}{}
+  \tagitem{prvAnd}{\indcase{!A}{(!B \land !C)}{$\mSat{M}{\indfrm}[w]$ तभी और सिर्फ तभी जब
+    $\mSat{M}{!B}[w]$ और $\mSat{M}{!C}[w]$, दोनों हों}।}{}
+  \tagitem{prvOr}{\indcase{!A}{(!B \lor !C)}{$\mSat{M}{\indfrm}[w]$ तभी और सिर्फ तभी जब
+    $\mSat{M}{!B}[w]$ या $\mSat{M}{!C}[w]$} (या दोनों)।}{}
+  \tagitem{prvIf}{\indcase{!A}{(!B \lif !C)}{$\mSat{M}{\indfrm}[w]$ तभी और सिर्फ तभी जब
+    $\mSat/{M}{!B}[w]$ या $\mSat{M}{!C}[w]$}।}{}
+  \tagitem{prvIff}{\indcase{!A}{(!B \liff !C)}{$\mSat{M}{\indfrm}[w]$ तभी और सिर्फ तभी जब
+    या तो $\mSat{M}{!B}[w]$ और $\mSat{M}{!C}[w]$ दोनों हों, या
+    न $\mSat{M}{!B}[w]$ हो, न $\mSat{M}{!C}[w]$}।}{}
+  \item\ollabel{defn:sub:mmodels-box}
+    \indcase{!A}{\Knows_a !B}{$\mSat{M}{\indfrm}[w]$ तभी और सिर्फ तभी जब
+    $R_a ww'$ वाले हर $w' \in W$ के लिए $\mSat{M}{!B}[w']$ हो।}
+  \item\ollabel{defn:sub:mmodels-pal}
+    \indcase{!A}{[!B] !C}{$\mSat{M}{\indfrm}[w]$ तभी और सिर्फ तभी जब यह सही हो:
+    अगर $\mSat{M}{!B}[w]$, तो $\mSat{M \mid !B}{!C}[w]$।}
+
+
+  यहाँ $\mModel M \mid !B = \tuple{W', R', V'}$ की परिभाषा यह है:
+  \begin{enumerate}
+    \item $W' = \Setabs{ u \in W}{\mSat{M}{!B}[u]}$। यानी $\mModel M \mid !B$ की दुनियाएँ मॉडल~$\mModel M$ की वे दुनियाएँ
+      हैं जिनमें $!B$ सच है।
+    \item $R'_a = R_a \cap (W' \times W')$। यानी हर शख्स का पहुँच का रिलेशन बस उन्हीं दुनियाओं तक रह जाता है
+      जो~$W'$ में बची हैं।
+    \item $V'(p) = \Setabs{ u \in W'}{u \in V(p) }$। इसी तरह, बची हुई दुनियाओं में प्रपोज़िशनल वेरिएबलों की वैल्यू भी वही रहती
+      है। इसके पीछे यह विचार है कि जानकारी की घटनाओं से प्रपोज़िशनल वेरिएबलों की सच-झूठ की वैल्यू नहीं बदलती।
+  \end{enumerate}
+
+  \end{enumerate}
+\end{defn}
+
+तो खुले एलान वाले लॉजिकों की खास बात यह है कि कोई !!{formula}~$\mModel M$ में सच है या नहीं, यह कभी-कभी खुद~$\mModel M$ से नहीं, किसी
+दूसरे मॉडल को देखकर ही तय हो पाता है।
+
+यह भी ध्यान दीजिए कि हमारी सिमेंटिक्स एलान के ऑपरेटर को $\Box$~जैसा ऑपरेटर मानती है। इसलिए अगर किसी दुनिया में
+!![obl]{formula}~$!A$ का सच्चा एलान हो ही नहीं सकता, तो $[!A]!B$ वहाँ अपने आप सही है, ठीक वैसे ही जैसे $\Box$ वाले सारे
+!!{formula}s उन दुनियाओं में सही होते हैं जिनसे आगे कहीं पहुँच नहीं है।
+
+\begin{figure}
+  \begin{center}
+    \begin{tikzpicture}[modal]
+      \node[world] (w1) [label={below left:$p, \lnot q$}]{$w_1$}; 
+      \node[world] (w2) [left=of w1, label={left:$\lnot p, \lnot q$}]{$w_2$}; 
+      \node[world] (w3) [above=of w1, label={right:$p, q$}] {$w_3$};
+      \draw[<->] (w1) to [swap] node {$b$} (w2);
+      \draw[->,loop below] (w1) to node {$a, b$} (w1);
+      \draw[<->] (w1) to [swap] node {$a$} (w3);
+      \draw[->,loop above] (w2) to node {$a, b$} (w2) ;
+      \draw[->,loop above] (w3) to node {$a, b$} (w3) ;
+      
+      \node[world](v1)[right of=w1, xshift=1.25in, label={right:$p, \lnot q$}]{$w'_1$};
+      \node[world](v3)[above of=v1,label={right:$p,q$}]{$w'_3$};
+      \draw[<->] (v1) to node {$a$} (v3);
+      \draw[->,loop below] (v1) to node {$a,b$} (v1);
+      \draw[->,loop above] (v3) to node {$a,b$} (v3) ;
+      
+      \node(m)[below=of w1]{$\mModel M$};
+      \node(m')[below=of v1]{$\mModel M \mid p$}; 
+
+      \draw[-,dotted] (w1) to node {\footnotesize $p$ का एलान}(v1) ;
+     
+    \end{tikzpicture}
+  \end{center}
+  \caption{$p$ के खुले एलान से पहले और उसके बाद।}
+  \ollabel{fig:announcement-example}
+\end{figure}
+
+किसी !![obl]{formula} के खुले एलान को हम यूँ देख सकते हैं कि वह मॉडल को छोटा कर देता है, यानी उसे उन्हीं दुनियाओं तक समेट देता है
+जिनमें वह !!{formula} सच था। \olref{fig:announcement-example} में एक उदाहरण है कि~$p$ के खुले एलान का क्या असर होता है। इस मॉडल में
+एक बात देखने लायक है: एलान से शख्स~$b$ को पता चलता है कि~$p$, जबकि शख्स~$a$ को इससे कोई नई बात पता नहीं चलती (क्योंकि $a$ को पहले से पता
+था कि~$p$ सच है)।
+
+ठीक-ठीक कहें, तो $\mSat{M}{\lnot \Knows_b p}[w_1]$ है, लेकिन $\mSat{M \mid p}{\Knows_b p}[w'_1]$। इससे यह निकलता है कि
+$\mSat{M}{[p] \Knows_b p}[w_1]$। लेकिन एलान के नतीजे के बारे में हम इससे भी मज़बूत बातें कह सकते हैं। असल में
+$\mSat{M}{[p]\CKnows_{\{a,b\}} p}[w_1]$ सही है। दूसरे शब्दों में, $p$ का एलान होने के बाद वह \emph{साझी जानकारी} बन जाता है।
+
+लेकिन मन में सवाल उठ सकता है कि क्या यह हर हाल में सही है, यानी क्या~$!A$ के सच्चे एलान से $!A$ \emph{हमेशा} साझी जानकारी बन
+जाएगा। शायद आपको हैरानी हो, लेकिन जवाब है: नहीं। सच तो यह है कि ऐसे !![obl]{formula}s का सच्चा एलान भी मुमकिन है जो एलान होते ही सच नहीं रह
+जाते। जैसे, सोचिए कि \olref{fig:announcement-example} में दुनिया~$w_1$ पर $p \land \lnot \Knows_b p$ का एलान करने से क्या होगा। असल
+में $\mModel M \mid p$ और $\mModel M \mid (p \land \lnot \Knows_b p)$ एक ही मॉडल हैं। लेकिन, जैसा हम देख चुके हैं,
+$\mSat{M \mid p}{\Knows_b p}[w'_1]$ है। इसलिए
+$\mSat{M \mid (p \land \lnot \Knows_b p)}{\lnot (p \land \lnot \Knows_b p)}[w'_1]$। तो यह ऐसा !!{formula} है जो एलान हो जाने
+के बाद झूठ हो जाता है। 
+
+\end{document}

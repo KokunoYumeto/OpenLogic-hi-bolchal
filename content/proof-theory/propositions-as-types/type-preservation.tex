@@ -1,0 +1,92 @@
+% part: intuitionistic-logic
+% chapter: propositions-as-types
+% section: type-preservation
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[hi-bolchal]{int}{pty}{tpr}
+
+\olsection{टाइप का बने रहना}
+
+रिडक्शन और अदला-बदली वाले जो कन्वर्ज़न हमने देखे, उनकी परिभाषा सीधे सिस्टम \Log{tN2i} और \Log{tN3i} के लिए भी दी जा सकती है।
+सिस्टम \Log{tN3i} में, कॉन्टेक्स्ट~$\Gamma$ के हिसाब से $\lambd$-टर्म~$N$ का टाइप वह !!{formula}~$!A$ है जिसके लिए
+\Log{tN3i} में $\Gamma \Sequent N : !A$ का !!a{proof} हो। $\lambd$-टर्मों के $\beta$-रिडक्शन के नियम !![obl]{proof}s
+के रिडक्शन और अदला-बदली वाले कन्वर्ज़न की हूबहू परछाईं हैं। इसका एक अहम नतीजा यह है: $\beta$-कन्वर्ज़न के बाद भी किसी
+कॉन्टेक्स्ट~$\Gamma$ के हिसाब से $\lambd$-टर्म का टाइप वही रहता है। इस गुण को \emph{टाइप का बने रहना} (type preservation)
+कहते हैं।
+
+\begin{prop}
+अगर $\Gamma$ के हिसाब से $N$ का टाइप~$!A$ है और $N \redone N'$, तो~$\Gamma$ के हिसाब से $N'$ का टाइप भी~$!A$ है।
+\end{prop}
+
+\begin{proof}
+  $N$ पर और $\Gamma \Sequent N : !A$ के !![obl]{proof}~$\delta$ की ऊँचाई पर इंडक्शन से यह बात आसानी से दिखाई जा सकती है:
+  अगर $M$ टर्म~$N$ का सब-टर्म है, तो $\delta$ में ऐसा सब-!!{proof}~$\delta_1$ है जो $\Gamma' \Sequent M : !B$ पर खत्म
+  होता है। अगर $M$ रेडेक्स है, तो~$\delta_1$ पर कोई कन्वर्ज़न लगता है। $\delta_1$ पर यह रिडक्शन लगाने से हमें $\Gamma'
+  \Sequent M' : !B$ का !!a{proof}~$\delta_1'$ मिलता है। \Log{tN3i} के कन्वर्ज़न देखने से पता चलता है कि $M'$ टर्म~$M$ का
+  रिडक्टम है। अब~$\delta$ में $\delta_1$ की जगह $\delta_1'$ रख दें, तो $\Gamma \Sequent N' : !A$ का !!a{proof}~$\delta'$
+  मिलता है, जहाँ $N'$ वह टर्म है जो~$N$ में सब-टर्म~$M$ की जगह~$M'$ रखने से बनता है।
+
+  जैसे,~\Intro{\land} के बाद \Elim{\land} आने पर जो रिडक्शन वाला कन्वर्ज़न लगता है, उसे देखिए:
+  \[
+  \bottomAlignProof
+  \AxiomC{}
+  \Deduce$\Gamma \fCenter N_1 : !B_1$
+  \AxiomC{}
+  \Deduce$\Gamma \fCenter N_2 : !B_2$
+  \RightLabel{\Intro{\land}}
+  \BinaryInf$\Gamma \fCenter \pair{N_1}{N_2} : !B_1 \land !B_2$
+  \RightLabel{\Elim{\land}[i]}
+  \UnaryInf$\Gamma \fCenter \proj{i}{\pair{N_1}{N_2}} : !B_i$
+  \DisplayProof
+  \quad\redone\quad
+  \bottomAlignProof
+  \AxiomC{}
+  \Deduce$\Gamma \fCenter N_i : !B_i$
+  \DisplayProof
+  \]
+  हम देखते हैं कि दाईं तरफ के !![obl]{proof} का, यानी $\delta_1'$ का, प्रूफ टर्म $N_i$ है। और बाईं तरफ के
+  !![obl]{proof}~($\delta_1$) के प्रूफ टर्म $\proj{i}{\pair{N_1}{N_2}}$ पर $\beta$-कन्वर्ज़न लगाने से ठीक यही मिलता है।
+
+  या फिर \Intro{\lif} के बाद \Elim{\lif} का कदम लीजिए, और उन पर लगने वाला रिडक्शन वाला कन्वर्ज़न:
+  \begin{multline*}
+  \bottomAlignProof
+  \AxiomC{$\delta_2$}
+  \Deduce$x: !B_1, \Gamma \fCenter N : !B_2$
+  \RightLabel{\Intro{\lif}}
+  \UnaryInf$\Gamma \fCenter \lambd[\typeof{x}{!B_1}][N] : !B_1 \lif !B_2$
+  \AxiomC{}
+  \RightLabel{$\delta_3$}
+  \Deduce$\Gamma \fCenter M : !B_1$
+  \RightLabel{\Elim{\lif}}
+  \BinaryInf$\Gamma \fCenter (\lambd[\typeof{x}{!B_1}][N] M) : !B_2$
+  \DisplayProof
+  \quad\redone\\
+  \bottomAlignProof
+  \AxiomC{}
+  \RightLabel{$\delta_3$}
+  \Deduce$\Gamma \fCenter M : !B_1$
+  \RightLabel{$\Subst{\delta_2}{\delta_3}{x:!B_1}$}
+  \Deduce$\Gamma \fCenter \Subst{N}{M}{x} : !B_2$
+  \DisplayProof
+  \end{multline*}
+  यहाँ भी दाईं तरफ के !![obl]{proof} का प्रूफ टर्म ठीक वही है जो बाईं तरफ के !![obl]{proof} के प्रूफ टर्म को
+  $\beta$-रिड्यूस करने से मिलता है। ज़ाहिर है, एक बात ध्यान से जाँचनी होगी ($\delta_2$ की ऊँचाई पर इंडक्शन से): अगर
+  हम~$\delta_2$ में $\Gamma' \Sequent x:!B_1$ की शक्ल के सारे एक्सियमों की जगह $\Gamma \Sequent M:!B_1$ का
+  !!{proof}~$\delta_3$ रख दें, तो इससे सचमुच $\Gamma \Sequent \Subst{N}{M}{x} : !B_2$ का !!a{proof}
+  $\Subst{\delta_2}{\delta_3}{x:!B_1}$ मिलता है।
+\end{proof}
+
+!!{proof}s और $\lambd$-टर्मों के इस पक्के मेल का एक और नतीजा है। मान लीजिए $N$ ऐसा $\lambd$-टर्म है जिसका टाइप
+कॉन्टेक्स्ट~$\Gamma$ के हिसाब से $!A$ है, और उसमें कोई रेडेक्स~$M$ आता है (यानी वह नॉर्मल फॉर्म नहीं है)। तब $\Gamma \Sequent N : !A$ का जो \Log{tN3i}-!!{proof}~$\delta$ इस टर्म से मेल खाता है, उसमें एक ऐसा सब-!!{proof} है (जो $\Gamma' \Sequent M: !B$ पर
+खत्म होता है) जिस पर कोई कन्वर्ज़न लगाया जा सकता है। अगर $M$ की जगह उसका रिडक्टम रखने से $N \redone N'$ हो,
+तो~$\delta$ पर उससे मेल खाने वाला रिडक्शन लगाने से $\Gamma \Sequent N' : !A$ का !!a{proof} मिलता है। इसलिए जो भी $\lambd$-टर्म
+नॉर्मल फॉर्म में नहीं है, वह $\beta$-रिड्यूस होकर कोई दूसरा टर्म बनता है। इस गुण को \emph{आगे बढ़ सकना} (progress) कहते हैं।
+
+आगे बढ़ सकना और टाइप का बने रहना, ये दोनों मिलकर पक्का करते हैं कि $\lambd$-टर्मों का $\beta$-रिडक्शन कहीं ``अटकता'' नहीं: अगर
+कोई टर्म ठीक टाइप वाला है और नॉर्मल फॉर्म में नहीं है, तो वह रिड्यूस होकर एक और ठीक टाइप वाला टर्म बनता है (और उस टर्म का टाइप
+भी वही होता है)।
+
+\end{document}

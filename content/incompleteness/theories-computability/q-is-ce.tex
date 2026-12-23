@@ -1,0 +1,40 @@
+% Part: incompleteness
+% Chapter: theories-computability
+% Section: q-is-ce
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[hi-bolchal]{inc}{tcp}{qce}
+
+\olsection{$\Th{Q}$ सबसे मुश्किल \printtoken{S}{c.e.} सेटों में से एक है}
+
+
+\begin{thm}
+$\Th{Q}$ !!{c.e.} है, लेकिन डिसाइडेबल नहीं। इतना ही नहीं, वह सबसे मुश्किल !!{c.e.} सेटों (complete c.e. sets) में से एक है।
+\end{thm}
+
+\begin{proof}
+यह देखना मुश्किल नहीं कि $\Th{Q}$ !!{c.e.} है, क्योंकि वह उन वाक्यों $y$ (के कोडों) का सेट है जिनके लिए $\Th{Q}$ में $y$ का कोई डेरिवेशन $x$ है:
+\[
+Q = \Setabs{y}{\lexists[x][\Prf[\Th{Q}](x,y)]}.
+\]
+लेकिन हमें पता है कि $\Prf[\Th{Q}](x,y)$ कंप्यूटेबल है (असल में तो प्रिमिटिव रिकर्सिव है), और जो भी सेट ऊपर वाली शक्ल में लिखा जा सके, वह c.e.\ है।
+
+वह सबसे मुश्किल c.e.\ सेटों में से एक है, इसका मतलब
+इतना ही है कि $K \leq_m Q$, जहाँ $K = \Setabs{x}{!A_x(x) \downarrow}$। तो चलिए दिखाते हैं कि सेट $K$ सेट $\Th{Q}$ पर रिड्यूसिबल है। क्लेनी का प्रेडिकेट $T(e,x,s)$ प्रिमिटिव रिकर्सिव है, इसलिए वह $\Th{Q}$ में दर्शाया जा सकता है, मान लीजिए $!A_T$ से। तब हर $x$ के लिए
+\begin{align*}
+x \in K & \lif \lexists[s][T(x,x,s)] \\
+& \lif \lexists[s][(\Th{Q} \Proves !A_T(\num x,\num x, \num s))]
+  \\
+& \lif \Th{Q} \Proves \lexists[s][!A_T(\num x, \num x, s)].
+\end{align*}
+अब दूसरी दिशा: अगर $\Th{Q} \Proves \lexists[s][!A_T(\num x, \num x, s)]$, तो किसी नेचुरल नंबर $n$ के लिए फॉर्मूला $!A_T(\num x,
+\num x, \num n)$ सचमुच सच होना ही चाहिए। अब अगर $T(x,x,n)$ झूठ होता, तो $\Th{Q}$ से $\lnot !A_T(\num x, \num x, \num n)$ निकलता, क्योंकि $!A_T$ रिलेशन $T$ को दर्शाता है। लेकिन तब $\Th{Q}$ से एक झूठा फॉर्मूला निकलता है, और यह टकराव है। तो $T(x,x,n)$ सच होना ही चाहिए, और इससे $!A_x(x) \downarrow$ निकलता है।
+
+कुल मिलाकर, हर $x$ के लिए, $x$ सेट $K$ में तभी और सिर्फ तभी है जब $\Th{Q}$ से $\lexists[s][T(\num x,\num x,s)]$ निकलता है। तो फंक्शन $f$, जो $x$ को वाक्य $\lexists[s][T(\num x,
+  \num x, s)]$ (के कोड) पर ले जाता है, $K$ से $\Th{Q}$ तक का एक रिडक्शन है।
+\end{proof}
+
+\end{document}

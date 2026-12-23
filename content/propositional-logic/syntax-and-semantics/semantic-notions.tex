@@ -1,0 +1,89 @@
+% Part: propositional-logic
+% Chapter: syntax-and-semantics
+% Section: semantic-notions
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[hi-bolchal]{pl}{syn}{sem}
+
+\olsection{टॉटोलॉजी, लॉजिकल नतीजा और खरा उतर सकना}
+
+मतलब से जुड़ी ये बातें हम इस तरह तय करते हैं:
+
+\begin{defn}
+\begin{enumerate}
+\item !!{formula}~$!A$ \emph{खरा उतर सकता है} अगर कम से कम एक~$\pAssign{v}$ के लिए $\pSat{v}{!A}$ हो; वह
+  \emph{कहीं खरा नहीं उतर सकता} (unsatisfiable) अगर ऐसा एक भी $\pAssign{v}$ न हो जिसके लिए $\pSat{v}{!A}$ हो;
+\item !!{formula}~$!A$ \emph{टॉटोलॉजी} है अगर हर !![obl]{valuation}~$\pAssign{v}$ के लिए $\pSat{v}{!A}$ हो;
+\item !!{formula}~$!A$ \emph{कभी सच, कभी झूठ} (contingent) है अगर वह खरा उतर सकता है, लेकिन टॉटोलॉजी नहीं है;
+\item अगर $\Gamma$ !![obl]{formula}s का सेट है, तो $\Gamma \Entails !A$ (पढ़िए: ``$\Gamma$ का लॉजिकल नतीजा $!A$
+  है'') तभी और सिर्फ तभी जब हर उस !![obl]{valuation}~$\pAssign{v}$ के लिए $\pSat{v}{!A}$ हो जिसके लिए
+  $\pSat{v}{\Gamma}$ है।
+\item अगर $\Gamma$ !![obl]{formula}s का सेट है, तो $\Gamma$ \emph{खरा उतर सकता है} अगर ऐसा कोई
+  !!{valuation}~$\pAssign{v}$ है जिसके लिए $\pSat{v}{\Gamma}$ हो। नहीं तो $\Gamma$ \emph{कहीं खरा नहीं उतर सकता}।
+\end{enumerate}
+\end{defn}
+
+\begin{prob}
+ नीचे के चारों !![obl]{formula}s में से हर एक के लिए पता कीजिए कि वह (a)~खरा उतर सकता है या नहीं, (b)~टॉटोलॉजी है या
+ नहीं, और (c)~कभी सच, कभी झूठ है या नहीं।
+\begin{enumerate}
+  \item \( ( \Obj p_0 \lif ( \lnot \Obj p_1 \lif \lnot \Obj p_0 ) ) \)।
+  \item \( ( ( \Obj p_0 \land \lnot \Obj p_1 ) \lif ( \lnot \Obj p_0 \land \Obj p_2 )) \liff ( ( \Obj p_2 \lif \Obj p_0 ) \lif ( \Obj p_0 \lif \Obj p_1 )) \)।
+  \item \( ( \Obj p_0 \liff \Obj p_1 ) \lif ( \Obj p_2 \liff \lnot \Obj p_1 ) \)।
+  \item \( (( \Obj p_0 \liff ( \lnot \Obj p_1 \land \Obj p_2 )) \lor ( \Obj p_2 \lif ( \Obj p_0 \liff \Obj p_1 ))) \)।
+\end{enumerate}
+\end{prob}
+
+\begin{prop}
+\ollabel{prop:semanticalfacts}
+\begin{enumerate}
+\item $!A$ तभी और सिर्फ तभी टॉटोलॉजी है जब $\emptyset \Entails !A$;
+\item अगर $\Gamma \Entails !A$ और $\Gamma \Entails !A \lif !B$, तो
+  $\Gamma \Entails !B$;
+\item अगर $\Gamma$ खरा उतर सकता है, तो $\Gamma$ का हर फाइनाइट सबसेट भी खरा उतर सकता है;
+\item \ollabel{def:monotonicity} मोनोटोनिसिटी (monotonicity): अगर $\Gamma \subseteq \Delta$
+  और $\Gamma \Entails !A$, तो $\Delta \Entails !A$ भी;
+\item \ollabel{def:Cut} ट्रांज़िटिव होना: अगर $\Gamma \Entails !A$ और
+  $\Delta \cup \{ !A\} \Entails !B$, तो $\Gamma \cup \Delta \Entails
+  !B$।
+\end{enumerate}
+\end{prop}
+
+\begin{proof}
+इसका सबूत आप खुद दीजिए।
+\end{proof}
+
+\begin{prob}
+\olref[pl][syn][sem]{prop:semanticalfacts} साबित कीजिए।
+\end{prob}
+
+\begin{prop}\ollabel{prop:entails-unsat}
+  $\Gamma \Entails !A$ तभी और सिर्फ तभी जब $\Gamma \cup \{\lnot !A\}$
+  कहीं खरा नहीं उतर सकता।
+\end{prop}
+
+\begin{proof}
+यह सवाल भी आपके लिए है।
+\end{proof}
+
+\begin{prob}
+\olref[pl][syn][sem]{prop:entails-unsat} साबित कीजिए।
+\end{prob}
+
+\begin{thm}[सिमेंटिक डिडक्शन थ्योरम]
+  \ollabel{thm:sem-deduction} $\Gamma \Entails !A \lif !B$ तभी और सिर्फ
+  तभी जब $\Gamma \cup \{!A\} \Entails !B$।
+\end{thm}
+
+\begin{proof}
+यह सवाल भी आपके लिए है।
+\end{proof}
+
+\begin{prob}
+\olref[pl][syn][sem]{thm:sem-deduction} साबित कीजिए।
+\end{prob}
+
+\end{document}

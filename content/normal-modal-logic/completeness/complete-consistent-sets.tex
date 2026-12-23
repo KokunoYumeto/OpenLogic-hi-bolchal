@@ -1,0 +1,115 @@
+% Part: normal-modal-logic
+% Chapter: completeness
+% Section: complete-consistent-sets
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[hi-bolchal]{nml}{com}{ccs}
+
+\olsection{कंप्लीट $\Sigma$-टकराव-मुक्त सेट}
+
+मान लीजिए $\Sigma$ मोडल !![obl]{formula}s का एक सेट है। इन्हें आप किसी नॉर्मल मोडल लॉजिक के एक्सियम समझिए, या वे
+बातें जिनसे वह लॉजिक तय होता है। सेट $\Gamma$ तभी और सिर्फ तभी $\Sigma$-टकराव-मुक्त है जब
+$\Gamma \Proves/[\Sigma] \lfalse$ हो, यानी जब $\Sigma$ से~$!A_1 \lif (!A_2 \lif \cdots (!A_n \lif
+\lfalse)\dots)$ का कोई !!{derivation} न हो, जहाँ हर $!A_i \in \Gamma$ है। हम एक ``कैनोनिकल'' मॉडल बनाएँगे, जिसकी हर
+दुनिया एक खास तरह का $\Sigma$-टकराव-मुक्त सेट होगी: ऐसा सेट जो सिर्फ $\Sigma$-टकराव-मुक्त ही नहीं, मैक्सिमल (maximal)
+भी है, इस मायने में कि वह हर मोडल !![obl]{formula} की सच-झूठ की वैल्यू तय कर देता है। हर $!A$ के लिए या तो
+$!A \in \Gamma$, या $\lnot !A \in \Gamma$:
+
+\begin{defn}
+  सेट $\Gamma$ तभी और सिर्फ तभी \emph{कंप्लीट $\Sigma$-टकराव-मुक्त} है जब वह $\Sigma$-टकराव-मुक्त हो, और हर~$!A$ के
+  लिए या तो $!A \in \Gamma$ हो, या $\lnot !A \in \Gamma$।
+\end{defn}
+
+कंप्लीट $\Sigma$-टकराव-मुक्त सेटों $\Gamma$ के कई गुण हमारे काम आते हैं। एक तो यह कि वे डिडक्शन के तहत बंद होते हैं,
+यानी अगर $\Gamma \Proves[\Sigma] !A$, तो $!A \in \Gamma$। खास तौर पर इसका मतलब यह है कि हर
+!![obl]{formula}~$!A \in \Sigma$ का हर नमूना भी~$\Gamma$ में है। इसके अलावा, क्या-क्या $\Gamma$ में है, यह ठीक उन्हीं
+शर्तों पर चलता है जिन पर प्रपोज़िशनल ऑपरेटरों वाले फॉर्मूले सच होते हैं। जब हम ``कैनोनिकल मॉडल'' की परिभाषा देंगे, तब यह
+बात बहुत काम आएगी।
+
+\begin{prop}\ollabel{prop:ccs-properties}
+  मान लीजिए $\Gamma$ कंप्लीट $\Sigma$-टकराव-मुक्त है। तब:
+  \begin{enumerate}
+  \item \ollabel{prop:ccs-closed}
+    $\Gamma$ सिस्टम~$\Sigma$ में डिडक्शन के तहत बंद है।
+  \item \ollabel{prop:ccs-sigma}
+    $\Sigma \subseteq \Gamma$।
+  \tagitem{prvFalse}{\ollabel{prop:ccs-lfalse}
+    $\lfalse \notin \Gamma$}{}
+  \tagitem{prvTrue}{\ollabel{prop:ccs-ltrue}
+    $\ltrue \in \Gamma$}{}
+  \item \ollabel{prop:ccs-lnot}
+    $\lnot!A \in \Gamma$ तभी और सिर्फ तभी जब $!A \notin
+    \Gamma$।
+  \tagitem{prvAnd}{\ollabel{prop:ccs-land}
+    $!A \land !B \in \Gamma$ तभी और सिर्फ तभी जब $!A \in \Gamma$ और $!B \in \Gamma$, दोनों हों}{}
+  \tagitem{prvOr}{\ollabel{prop:ccs-lor}
+    $!A \lor !B \in \Gamma$ तभी और सिर्फ तभी जब $!A \in \Gamma$ या $!B \in \Gamma$}{}
+  \tagitem{prvIf}{\ollabel{prop:ccs-lif}
+    $!A \lif !B \in \Gamma$ तभी और सिर्फ तभी जब $!A \notin \Gamma$ या $!B \in \Gamma$}{}
+  \tagitem{prvIff}{\ollabel{prop:ccs-liff}
+    $!A \liff !B \in \Gamma$ तभी और सिर्फ तभी जब या तो $!A \in \Gamma$ और $!B \in
+    \Gamma$ हों, या $!A \notin \Gamma$ और $!B \notin \Gamma$}{}
+  \end{enumerate}
+\end{prop}
+
+\begin{proof}
+  \begin{enumerate}
+  \item मान लीजिए $\Gamma \Proves[\Sigma] !A$ है, लेकिन $!A \notin \Gamma$। $\Gamma$ कंप्लीट
+    $\Sigma$-टकराव-मुक्त है, इसलिए $\lnot!A \in \Gamma$। लेकिन तब $\Gamma$ टकराव वाला हो जाता है, क्योंकि
+    $!A, \lnot !A \Proves[\Sigma] \lfalse$।
+
+  \item अगर $!A \in \Sigma$, तो $\Gamma \Proves[\Sigma] !A$, और $\Gamma$ डिडक्शन के तहत बंद है, इसलिए
+    $!A \in \Gamma$, यानी केस~\olref{prop:ccs-closed} से।
+
+  \tagitem{prvFalse}{अगर $\lfalse \in \Gamma$, तो $\Gamma
+    \Proves[\Sigma] \lfalse$, और तब $\Gamma$ एक $\Sigma$-टकराव-मुक्त सेट नहीं रहता।}{}
+
+  \tagitem{prvTrue}{$\Gamma \Proves[\Sigma] \ltrue$ है, और $\Gamma$ डिडक्शन के तहत बंद है, इसलिए $\ltrue \in
+    \Gamma$, यानी केस~\olref{prop:ccs-closed} से।}{}
+
+\item अगर $\lnot!A \in \Gamma$, तो टकराव-मुक्त होने की वजह से $!A \notin \Gamma$; और अगर $!A \notin \Gamma$, तो
+    $\lnot !A \in \Gamma$, क्योंकि $\Gamma$ कंप्लीट $\Sigma$-टकराव-मुक्त है।
+
+  \tagitem{prvAnd}{\iftag{probAnd}{यह सवाल आपके लिए है।}{मान लीजिए $!A \land !B \in
+      \Gamma$। $(!A \land !B) \lif !A$ टॉटोलॉजी का नमूना है, और $\Gamma$ डिडक्शन के तहत बंद है, इसलिए
+      $!A \in \Gamma$, यानी केस~\olref{prop:ccs-closed} से। इसी तरह $!B \in \Gamma$ भी मिलता है। दूसरी
+      तरफ, मान लीजिए $!A \in \Gamma$ और $!B \in \Gamma$, दोनों हैं। तब डिडक्शन के तहत बंद होने से
+      $(!A \land !B) \in \Gamma$, क्योंकि $!A \lif (!B \lif (!A \land !B))$ टॉटोलॉजी का नमूना है।}}{}
+
+  \tagitem{prvOr}{\iftag{probOr}{यह सवाल आपके लिए है।}{मान लीजिए $!A \lor !B \in
+      \Gamma$ है, लेकिन $!A \notin \Gamma$ और $!B \notin \Gamma$। $\Gamma$ कंप्लीट $\Sigma$-टकराव-मुक्त है,
+      इसलिए $\lnot!A \in \Gamma$ और $\lnot !B \in \Gamma$। तब $\lnot(!A \lor !B) \in \Gamma$, क्योंकि
+      $\lnot !A \lif (\lnot !B \lif \lnot (!A \lor !B))$ टॉटोलॉजी का नमूना है। इसका मतलब हुआ कि $\Gamma$ एक
+      $\Sigma$-टकराव-मुक्त सेट नहीं है, और यह टकराव है।}}{}
+
+  \tagitem{prvIf}{\iftag{probIf}{यह सवाल आपके लिए है।}{मान लीजिए $!A \lif !B \in
+      \Gamma$ और $!A \in \Gamma$; तब $\Gamma \Proves[\Sigma] !B$, और डिडक्शन के तहत बंद होने से
+      $!B \in \Gamma$। अब दूसरी दिशा: अगर $!A \lif !B \notin \Gamma$, तो $\lnot (!A \lif !B) \in \Gamma$,
+      क्योंकि $\Gamma$ कंप्लीट $\Sigma$-टकराव-मुक्त है। $\lnot(!A \lif !B) \lif !A$ टॉटोलॉजी का नमूना है,
+      इसलिए डिडक्शन के तहत बंद होने से $!A \in \Gamma$। और $\lnot(!A \lif !B) \lif \lnot !B$ भी टॉटोलॉजी
+      का नमूना है, इसलिए $\lnot !B \in \Gamma$। तब $!B \notin \Gamma$, क्योंकि $\Gamma$ एक
+      $\Sigma$-टकराव-मुक्त सेट है।}}{}
+
+  \tagitem{prvIff}{\iftag{probIff}{यह सवाल आपके लिए है।}{मान लीजिए $!A \liff !B \in
+      \Gamma$। अगर $!A \in \Gamma$, तो $!B \in \Gamma$, क्योंकि
+      $(!A \liff !B) \lif (!A \lif !B)$ टॉटोलॉजी का नमूना है। इसी तरह, अगर $!B \in \Gamma$, तो
+      $!A \in \Gamma$। इसलिए या तो $!A \in \Gamma$ और $!B \in \Gamma$, दोनों हैं, या न $!A \in \Gamma$
+      है, न $!B \in \Gamma$।
+
+      अब दूसरी दिशा: मान लीजिए $!A \lif !B \notin \Gamma$। $\Gamma$ कंप्लीट $\Sigma$-टकराव-मुक्त है, इसलिए
+      $\lnot (!A \liff !B) \in \Gamma$। $\lnot(!A \liff !B) \lif (!A \lif \lnot !B)$ टॉटोलॉजी का नमूना है,
+      इसलिए अगर $!A \in \Gamma$, तो $\lnot !B \in \Gamma$, और $\Gamma$ एक $\Sigma$-टकराव-मुक्त सेट है, इसलिए
+      $!B \notin \Gamma$। इसी तरह, अगर $!B \in \Gamma$, तो $!A \notin \Gamma$। इसलिए न तो यह हो सकता है कि
+      $!A \in \Gamma$ और $!B \in \Gamma$ दोनों हों, न यह कि $!A \notin \Gamma$ और $!B \notin \Gamma$ दोनों
+      हों।}}{}
+  \end{enumerate}
+\end{proof}
+
+\begin{probtag}{probAnd,probOr,probIf,probIff}
+  \olref[nml][com][ccs]{prop:ccs-properties} का सबूत पूरा कीजिए।
+\end{probtag}
+
+\end{document}

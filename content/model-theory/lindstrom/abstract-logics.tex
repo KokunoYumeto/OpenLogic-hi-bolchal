@@ -1,0 +1,113 @@
+% Part: model-theory
+% Chapter: lindstrom
+% Section: abstract-logics
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[hi-bolchal]{mod}{lin}{alg}
+\olsection{एब्स्ट्रैक्ट लॉजिक}
+
+\begin{defn}
+\emph{एब्स्ट्रैक्ट लॉजिक} (abstract logic) एक जोड़ी $\tuple{L, \models_L}$ है, जिसमें $L$ एक फंक्शन है जो हर
+!![obl]{language}~$\Lang{L}$ को !![obl]{sentence}s का एक सेट $L(\Lang{L})$ देता है, और $\models_L$ एक रिलेशन है जो
+!![obl]{language}~$\Lang{L}$ के !![obl]{structure}s और $L(\Lang{L})$ के !![obl]{element}s के बीच है। खास तौर पर,
+$\tuple{F, \models}$ हमारा जाना-पहचाना फर्स्ट-ऑर्डर लॉजिक है: $F$ वह फंक्शन है जो !![obl]{language}~$\Lang{L}$ को
+$\Lang{L}$ के कॉन्स्टेंटों से बने फर्स्ट-ऑर्डर !![obl]{sentence}s का सेट देता है, और $\models$ फर्स्ट-ऑर्डर लॉजिक का खरे उतरने
+वाला रिलेशन है।
+\end{defn}
+
+ध्यान दीजिए कि किसी !![obl]{language} का !!{structure} हम यहाँ भी वही समझ रहे हैं जो फर्स्ट-ऑर्डर लॉजिक में। लेकिन हम यह मानकर
+नहीं चल रहे कि !!{sentence}s भाषा $\Lang{L}$ के बुनियादी सिंबलों से उसी जाने-पहचाने ढंग से बने हैं, और न यह कि रिलेशन
+$\models_L$ की परिभाषा वैसी ही रिकर्सिव है जैसी फर्स्ट-ऑर्डर लॉजिक में। परिभाषा पूरी तरह व्यापक है, और इसी तरह रखी गई है कि उसमें,
+मसलन, वह केस भी आ जाए जिसमें
+$\tuple{L,\models_L}$ के !![obl]{sentence}s में ``और'' या ``या'' की अनंत लंबी लड़ियाँ हों, या $\lexists$ और $\lforall$ के अलावा
+दूसरे क्वांटिफायर हों (जैसे ``अनंत~$x$ ऐसे हैं कि \dots''), या शायद शुरू में ही क्वांटिफायरों की अनंत लंबी कतार हो। $L(\Lang{L})$
+के ``!!{sentence}s'' फर्स्ट-ऑर्डर लॉजिक के आम !!{sentence}s ही हों, यह ज़रूरी नहीं। यह बात याद रहे, इसलिए इस अध्याय में उनके लिए
+हम !!{variable}s $!E$, $!F$,~\dots\ लेंगे, और $!A$, $!B$,~\dots\ को आम फर्स्ट-ऑर्डर !![obl]{formula}s के लिए रखेंगे।
+
+\begin{defn}
+$\Mod(L){!E}$ का मतलब है $\Setabs{\Struct{M}}{\Struct{M} \models_L !E}$, यानी ऐसे सारे स्ट्रक्चरों का समूह। अगर !!{language}
+भी साफ बतानी हो, तो हम $\Mod[L](L){!E}$ लिखते हैं। भाषा $\Lang{L}$ के दो !!{structure}s $\Struct{M}$ और $\Struct{N}$ लॉजिक
+$\tuple{L, \models_L}$ \emph{में हूबहू वही वाक्य सच करने वाले} हैं, और इसे $\Struct{M} \elemequiv[L] \Struct{N}$ लिखते हैं,
+अगर $L(\Lang{L})$ के जो !!{sentence}s एक में सच हों, हूबहू वही दूसरे में भी सच हों।
+\end{defn}
+
+\begin{defn}
+!![obl]{language} $\Lang{L}$ का एब्स्ट्रैक्ट लॉजिक $\tuple{L,\models_L}$ \emph{नॉर्मल} (normal) है, अगर उसमें ये गुण हों:
+\begin{enumerate}
+\item (\emph{$L$-मोनोटोनिसिटी}) !![obl]{language}s $\Lang{L}$ और
+  $\Lang{L'}$ के लिए, अगर $\Lang{L} \subseteq \Lang{L'}$, तो
+  $L(\Lang{L}) \subseteq L(\Lang{L'})$।
+\item (\emph{एक्सपैंशन वाला गुण}) हर $!E \in L(\Lang{L})$ के लिए
+  $\Lang{L}$ का एक ऐसा \emph{फाइनाइट} सबसेट $\Lang{L'}$ है कि
+  $\Struct{M} \models_L !E$ होगा या नहीं, यह सिर्फ इस पर टिका है कि $\Lang{L'}$ के लिए $\Struct{M}$ का
+  रिडक्ट क्या है। यानी अगर $\Struct{M}$ और $\Struct{N}$ का $\Lang{L'}$ के लिए रिडक्ट एक ही है, तो
+  $\Struct{M} \models_L !E$ तभी और सिर्फ तभी जब $\Struct{N} \models_L !E$।
+\item (\emph{आइसोमॉर्फिज़्म वाला गुण}) अगर $\Struct{M} \models_L !E$
+  और $\Struct{M} \simeq \Struct{N}$ हैं, तो $\Struct{N} \models_L
+  !E$ भी है।
+\item (\emph{नाम बदलने वाला गुण}) नाम बदलने से रिलेशन $\models_L$ पर कोई असर नहीं
+  पड़ता। मान लीजिए !!{language} $\Lang{L}'$ ऐसे बनी है कि $\Lang{L}$ के
+  हर सिंबल $P$ की जगह उतनी ही जगहों वाला एक सिंबल $P'$ रखा गया, और हर कॉन्स्टेंट $c$ की जगह एक अलग
+  कॉन्स्टेंट $c'$। तब हर !![obl]{structure}~$\Struct{M}$ और हर !![obl]{sentence}~$!E$ के लिए
+  $\Struct{M} \models_L !E$ तभी और सिर्फ तभी जब $\Struct{M}' \models_L !E'$। यहाँ $\Struct{M}'$ वह
+  $\Lang{L}'$-!!{structure} है जो $\Lang{L}$ से मेल खाता है, और $!E' \in L(\Lang{L}')$।
+\item (\emph{बूलियन गुण}) एब्स्ट्रैक्ट लॉजिक $\tuple{L,
+  \models_L}$ बूलियन ऑपरेटरों के तहत बंद है, इस मायने में:
+  हर $!E \in L(\Lang{L})$ के लिए ऐसा~$!F \in
+  L(\Lang{L})$ है कि $\Struct{M} \models_L !F$ तभी और सिर्फ तभी होता है जब
+  $\Struct{M} \not\models_L !E$ हो, और हर $!E$ और $!F$ के लिए
+  ऐसा $!G$ है कि $\Mod(L){!G} = \Mod(L){!E} \cap
+  \Mod(L){!F}$। एटॉमिक !![obl]{formula}s और बाकी
+  ऑपरेटरों के लिए भी यही बात।
+\item (\emph{क्वांटिफायर वाला गुण}) $\Lang{L}$ के हर कॉन्स्टेंट $c$ और
+  हर $!E \in L(\Lang{L})$ के लिए ऐसा $!F \in L(\Lang{L})$ है
+  कि
+  \[
+  \Mod[L'](L){!F} = \Setabs{\Struct{M}}{\Expan{M}{a} \in
+  \Mod[L](L){!E} \text{, किसी } a \in \Domain{M} \text{ के लिए}},
+  \]
+  यहाँ $\Lang{L'} = \Lang{L} \setminus \{c\}$ है, और $\Expan{M}{a}$
+  भाषा $\Lang{L}$ के लिए $\Struct{M}$ का वह एक्सपैंशन है जिसमें~$c$ का मतलब $a$
+  है।
+\item (\emph{एक हिस्से तक सीमित करने वाला गुण}) कोई !!{sentence} $!E \in
+  L(\Lang{L})$ दिया हो, और ऐसे सिंबल $R$, $c_1$, \dots, $c_n$ जो $\Lang{L}$ में न हों। तब
+  ऐसा एक !!{sentence} $!F \in L(\Lang{L} \cup \{R,c_1,\ldots,c_n\})$ है,
+  जिसे $!E$ का $\Atom{R}{x, c_1, \dots c_n}$ तक \emph{सीमित रूप} (relativization) कहते हैं, कि
+  हर !![obl]{structure}~$\Struct{M}$ के लिए:
+  \[
+  \Expan{M}{X, b_1, \ldots, b_n} \models_L !F \text{ तभी और सिर्फ तभी जब } \Struct{N} \models_L !E,
+  \]
+  यहाँ $\Struct{N}$ स्ट्रक्चर $\Struct{M}$ का वह सब-स्ट्रक्चर है जिसका !!{domain}
+  $\Domain{N} = \Setabs{a\in \Domain{M}}{\Assign{R}{M}(a, b_1, \dots, b_n)}$ है
+  (\olref[bas][sub]{rem:substructure} देखिए), और $\Expan{M}{X, b_1, \ldots,
+    b_n}$ स्ट्रक्चर $\Struct{M}$ का वह एक्सपैंशन है जिसमें $R$, $c_1$,
+  \dots, $c_n$ के मतलब, इसी क्रम में, $X$, $b_1,$ \dots, $b_n$ हैं ($X
+  \subseteq M^{n+1}$ के साथ)।
+\end{enumerate}
+\end{defn}
+ 
+\begin{defn}
+दो एब्स्ट्रैक्ट लॉजिक $\tuple{L_1, \models_{L_1}}$ और $\tuple{L_2, \models_{L_2}}$ दिए हों। हम कहते हैं कि दूसरा \emph{कम से
+कम उतना कह सकता है} (at least as expressive) जितना पहला, और $\tuple{L_1, \models_{L_1}} \leq \tuple{L_2, \models_{L_2}}$
+लिखते हैं, अगर हर !![obl]{language} $\Lang{L}$ और हर !![obl]{sentence} $!E \in L_1(\Lang{L})$ के
+लिए ऐसा एक !!{sentence} $!F \in L_2(\Lang{L})$ हो कि $\Mod[L](L_1){!E} = \Mod[L](L_2){!F}$। लॉजिक
+$\tuple{L_1, \models_{L_1}}$ और $\tuple{L_2, \models_{L_2}}$ \emph{इक्विवेलेंट} हैं, अगर $\tuple{L_1,
+\models_{L_1}} \leq \tuple{L_2, \models_{L_2}}$ और $\tuple{L_2, \models_{L_2}} \leq \tuple{L_1, \models_{L_1}}$
+दोनों सही हों।
+\end{defn}
+
+\begin{rem}
+  फर्स्ट-ऑर्डर लॉजिक, यानी एब्स्ट्रैक्ट लॉजिक $\tuple{F, \models}$, नॉर्मल है। असल में, फर्स्ट-ऑर्डर लॉजिक के लिए
+  ऊपर के ज़्यादातर गुण सीधे-सीधे मिल जाते हैं। हम बस दो बातें कह दें। एक्सपैंशन वाला गुण आखिर में एक्सटेंशनैलिटी
+  (extensionality) ही है। और !![obl]{sentence} $!E$ का $\Atom{R}{x, c_1, \dots, c_n}$ तक सीमित रूप ऐसे मिलता है कि
+  हर !![obl]{subformula} $\lforall[x][!F]$ की जगह $\lforall[x][(\Atom{R}{x, c_1, \dots, c_n} \lif \ !F)]$
+  रख दीजिए। इसके अलावा, अगर $\tuple{L, \models_L}$ नॉर्मल है, तो $\tuple{F, \models} \leq \tuple{L,
+  \models_{L}}$ है, और यह फर्स्ट-ऑर्डर !![obl]{formula}s पर इंडक्शन से दिखाया जा सकता है। इसलिए हम मान सकते हैं कि हर
+  फर्स्ट-ऑर्डर !!{sentence} हर नॉर्मल लॉजिक में है, और इससे कुछ हाथ से नहीं जाता।
+\end{rem}
+
+\end{document}
+

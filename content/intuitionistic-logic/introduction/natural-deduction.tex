@@ -1,0 +1,237 @@
+% part: intuitionistic-logic
+% chapter: introduction
+% section: natural-deduction
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[hi-bolchal]{int}{int}{ntd}
+
+\olsection{इंट्यूशनिस्टिक नेचुरल डिडक्शन}
+
+नेचुरल डिडक्शन में से $\FalseCl$ वाले नियम हटा दें, तो जो बचता है वह इंट्यूशनिस्टिक लॉजिक का एक स्टैंडर्ड !!{derivation}
+सिस्टम है। नियम हम यहाँ दोहरा रहे हैं, और BHK वाले मतलब से यह भी बता रहे हैं कि उनके पीछे सोच क्या है। हर नियम को हम यूँ समझ
+सकते हैं कि वह हमें यह कहने देता है: अगर आधारों के कंस्ट्रक्शन हैं, तो निष्कर्ष का भी है।
+
+नेचुरल डिडक्शन के !![obl]{derivation}s में चालू असंपशन होते हैं। इसलिए, मान लीजिए, अगर !!{undischarged} असंपशनों~$\Gamma$ से
+$!A$ का कोई !!{derivation} है, तो उसे हमें ऐसा फंक्शन समझना चाहिए जो सारे $!B \in \Gamma$ के कंस्ट्रक्शनों को~$!A$ के
+कंस्ट्रक्शन में बदल देता है। अगर~$!A$ का ऐसा !!{derivation} है जिसमें एक भी !!{undischarged} असंपशन नहीं, तो BHK वाले मतलब
+के हिसाब से~$!A$ का कंस्ट्रक्शन है। लेकिन यहाँ बात करते समय, जहाँ ज़रूरत न हो, वहाँ हम~$\Gamma$ का ज़िक्र नहीं करेंगे।
+
+अकेला असंपशन~$!A$ अपने आप में !!{undischarged} असंपशन~$!A$ से~$!A$ का !!{derivation} है। यह BHK वाले मतलब से मेल खाता है:
+कंस्ट्रक्शनों पर जो मिले वही लौटा देने वाला फंक्शन~$!A$ के हर कंस्ट्रक्शन को~$!A$ के कंस्ट्रक्शन में बदल देता है।
+
+\subsection{``और'' वाला फॉर्मूला}
+
+\begin{defish}
+\AxiomC{$!A$}
+\AxiomC{$!B$}
+\RightLabel{\Intro{\land}}
+\BinaryInfC{$!A \land !B$}
+\DisplayProof
+\hfill
+\begin{tabular}{l}
+\AxiomC{$!A \land !B$}
+\RightLabel{\Elim{\land}}
+\UnaryInfC{$!A$}
+\DisplayProof
+\\[3ex]
+\AxiomC{$!A \land !B$}
+\RightLabel{\Elim{\land}}
+\UnaryInfC{$!B$}
+\DisplayProof
+\end{tabular}
+\end{defish}
+
+मान लीजिए हमारे पास $!A_1$ का कंस्ट्रक्शन $N_1$ है और $!A_2$ का कंस्ट्रक्शन $N_2$। तब हमारे पास $!A_1 \land !A_2$ का भी
+कंस्ट्रक्शन है, यानी जोड़ा $\tuple{N_1, N_2}$।
+
+BHK वाले मतलब में $!A_1 \land !A_1$ का कंस्ट्रक्शन एक जोड़ा $\tuple{N_1, N_2}$ है। तो मान लीजिए ऐसा जोड़ा हमारे पास है। तब
+हमारे पास दोनों हिस्सों के कंस्ट्रक्शन भी हैं: $N_1$ फॉर्मूले~$!A_1$ का कंस्ट्रक्शन है और $N_2$ फॉर्मूले $!A_2$ का।
+
+\subsection{कंडीशनल}
+
+\begin{defish}
+  \AxiomC{$\Discharge{!A}{u}$}
+  \DeduceC{$!B$}
+  \DischargeRule{$\Intro{\lif}$}{u}
+  \UnaryInfC{$!A \lif !B$}
+  \DisplayProof
+\hfill
+  \AxiomC{$!A \lif !B$}
+  \AxiomC{$!A$}
+  \RightLabel{$\Elim{\lif}$}
+  \BinaryInfC{$!B$}
+  \DisplayProof
+\end{defish}
+
+अगर हमारे पास !!{undischarged} असंपशन~$!A$ से~$!B$ का !!{derivation} है, तो ऐसा कोई फंक्शन~$f$ है जो~$!A$ के कंस्ट्रक्शनों
+को~$!B$ के कंस्ट्रक्शनों में बदल देता है। यही फंक्शन $!A \lif !B$ का भी कंस्ट्रक्शन है। तो अगर~$!A$ का कंस्ट्रक्शन मिलने पर
+$\Intro\lif$ के आधार का कंस्ट्रक्शन मिल जाता है, तो निष्कर्ष $!A \lif !B$ का कंस्ट्रक्शन है।
+
+दूसरी तरफ, मान लीजिए $!A$ का कंस्ट्रक्शन~$N$ है और $!A \lif !B$ का कंस्ट्रक्शन $f$। $!A \lif !B$ का कंस्ट्रक्शन ऐसा फंक्शन है
+जो $!A$ के कंस्ट्रक्शनों को~$!B$ के कंस्ट्रक्शनों में बदल देता है। इसलिए $f(N)$ फॉर्मूले~$!B$ का कंस्ट्रक्शन है, यानी
+$\Elim\lif$ के निष्कर्ष का कंस्ट्रक्शन है।
+
+\subsection{``या'' वाला फॉर्मूला}
+
+\begin{defish}
+\begin{tabular}{l}
+\AxiomC{$!A$}
+\RightLabel{\Intro{\lor}}
+\UnaryInfC{$!A \lor !B$}
+\DisplayProof
+\\[3ex]
+\AxiomC{$!B$}
+\RightLabel{\Intro{\lor}}
+\UnaryInfC{$!A \lor !B$}
+\DisplayProof
+\end{tabular}
+\hfill
+\AxiomC{$!A \lor !B$}
+\AxiomC{$\Discharge{!A}{n}$}
+\DeduceC{$!C$}
+\AxiomC{$\Discharge{!B}{n}$}
+\DeduceC{$!C$}
+\DischargeRule{\Elim{\lor}}{n}
+\TrinaryInfC{$!C$}
+\DisplayProof
+\end{defish}
+
+अगर हमारे पास~$!A_i$ का कंस्ट्रक्शन~$N_i$ है, तो उसे हम~$!A_1 \lor !A_2$ के कंस्ट्रक्शन~$\tuple{i, N_i}$ में बदल सकते हैं।
+दूसरी तरफ, मान लीजिए हमारे पास~$!A_1 \lor !A_2$ का कंस्ट्रक्शन है, यानी एक जोड़ा $\tuple{i, N_i}$, जहाँ $N_i$
+फॉर्मूले~$!A_i$ का कंस्ट्रक्शन है। और मान लीजिए हमारे पास दो फंक्शन $f_1$, $f_2$ भी हैं, जो इसी क्रम में $!A_1$, $!A_2$ के
+कंस्ट्रक्शनों को~$!C$ के कंस्ट्रक्शनों में बदल देते हैं। तब $f_i(N_i)$ फॉर्मूले~$!C$ का कंस्ट्रक्शन है, और $!C$ ही
+तो~$\Elim\lor$ का निष्कर्ष है।
+
+\subsection{झूठ}
+
+\begin{defish}
+  \AxiomC{$\lfalse$}
+  \RightLabel{\FalseInt}
+  \UnaryInfC{$!A$}
+  \DisplayProof
+\end{defish}
+
+अगर हमारे पास !!{undischarged} असंपशनों~$!B_1$, \dots, $!B_n$ से~$\lfalse$ का !!{derivation} है, तो ऐसा कोई
+फंक्शन~$f(M_1, \dots, M_n)$ है जो $!B_1$, \dots, $!B_n$ के कंस्ट्रक्शनों को~$\lfalse$ के कंस्ट्रक्शन में बदल देता है।
+$\lfalse$ का तो कोई कंस्ट्रक्शन है ही नहीं, इसलिए ऐसा भी नहीं हो सकता कि $!B_1$, \dots, $!B_n$ सबके कंस्ट्रक्शन हों। तो $f$
+में यह गुण भी है: \emph{अगर} $M_1$, \dots, $M_n$ इसी क्रम में $!B_1$, \dots, $!B_n$ के कंस्ट्रक्शन हैं, \emph{तो}
+$f(M_1, \dots, M_n)$ फॉर्मूले~$!A$ का कंस्ट्रक्शन है।
+
+\subsection{$\lnot$ के नियम}
+
+$\lnot !A$ की परिभाषा $!A \lif \lfalse$ है, इसलिए कायदे से हमें~$\lnot$ के लिए नियम चाहिए ही नहीं। लेकिन अगर होते, तो वे ऐसे
+दिखते:
+
+\begin{defish}
+\AxiomC{$\Discharge{!A}{n}$}
+\noLine
+\DeduceC{$\lfalse$}
+\DischargeRule{\Intro{\lnot}}{n}
+\UnaryInfC{$\lnot !A$}
+\DisplayProof
+\hfill
+\AxiomC{$\lnot !A$}
+\AxiomC{$!A$}
+\RightLabel{\Elim{\lnot}}
+\BinaryInfC{$\lfalse$}
+\DisplayProof
+\end{defish}
+
+
+\subsection{\usetoken{P}{derivation} के उदाहरण}
+
+\begin{enumerate}
+\item $\Proves !A \lif (\lnot !A \lif \lfalse)$, यानी $\Proves !A
+  \lif ((!A \lif \lfalse) \lif \lfalse)$
+  \begin{prooftree}
+    \AxiomC{$\Discharge{!A}{2}$}
+    \AxiomC{$\Discharge{!A \lif \lfalse}{1}$}
+    \RightLabel{\Elim\lif}
+    \BinaryInfC{$\lfalse$}
+    \DischargeRule{\Intro\lif}{1}
+    \UnaryInfC{$(!A \lif \lfalse)\lif \lfalse$}
+    \DischargeRule{\Intro\lif}{2}
+    \UnaryInfC{$!A \lif (!A \lif \lfalse) \lif \lfalse$}
+  \end{prooftree}
+
+\item $\Proves ((!A \land !B) \lif !C) \lif (!A \lif (!B \lif !C))$
+  \begin{prooftree}
+    \AxiomC{$\Discharge{(!A \land !B) \lif !C}{3}$}
+    \AxiomC{$\Discharge{!A}{2}$}
+    \AxiomC{$\Discharge{!B}{1}$}
+    \RightLabel{\Intro\land}
+    \BinaryInfC{$!A \land !B$}
+    \RightLabel{\Elim\lif}
+    \BinaryInfC{$!C$}
+    \DischargeRule{\Intro\lif}{1}
+    \UnaryInfC{$!B \lif !C$}
+    \DischargeRule{\Intro\lif}{2}
+    \UnaryInfC{$!A \lif (!B \lif !C)$}
+    \DischargeRule{\Intro\lif}{3}
+    \UnaryInfC{$((!A \land !B) \lif !C) \lif (!A \lif (!B \lif !C))$}
+  \end{prooftree}
+
+\item $\Proves \lnot(!A \land \lnot !A)$, यानी $\Proves (!A \land (!A
+  \lif \lfalse))\lif \lfalse$
+  \begin{prooftree}
+    \AxiomC{$\Discharge{!A \land (!A \lif \lfalse)}{1}$}
+    \RightLabel{\Elim\land}
+    \UnaryInfC{$!A \lif \lfalse$}
+    \AxiomC{$\Discharge{!A \land (!A \lif \lfalse)}{1}$}
+    \RightLabel{\Elim\land}
+    \UnaryInfC{$!A$}
+    \RightLabel{\Elim\lif}
+    \BinaryInfC{$\lfalse$}
+    \DischargeRule{\Intro\lif}{1}
+    \UnaryInfC{$(!A \land (!A \lif \lfalse))\lif \lfalse$}
+  \end{prooftree}
+
+\item $\Proves \lnot\lnot(!A \lor \lnot !A)$, यानी $\Proves ((!A \lor
+  (!A \lif \lfalse))\lif \lfalse)\lif \lfalse$
+  \begin{prooftree}\hskip-3em
+    \AxiomC{$\Discharge{(!A \lor (!A \lif \lfalse))\lif \lfalse}{2}$}
+    \AxiomC{$\Discharge{(!A \lor (!A \lif \lfalse))\lif \lfalse}{2}$}
+    \AxiomC{$\Discharge{!A}{1}$}
+    \RightLabel{\Intro\lor}
+    \UnaryInfC{$!A \lor (!A \lif \lfalse)$}
+    \RightLabel{\Elim\lif}
+    \BinaryInfC{$\lfalse$}
+    \DischargeRule{\Intro\lif}{1}
+    \UnaryInfC{$!A \lif \lfalse$}
+    \RightLabel{\Intro\lor}
+    \UnaryInfC{$!A \lor (!A \lif \lfalse)$}
+    \RightLabel{\Elim\lif}
+    \insertBetweenHyps{\hskip -4em}
+    \BinaryInfC{$\lfalse$}
+    \DischargeRule{\Intro\lif}{2}
+    \UnaryInfC{$((!A \lor (!A \lif \lfalse))\lif \lfalse)\lif \lfalse$}
+  \end{prooftree}
+\end{enumerate}
+
+\begin{prop}
+  अगर इंट्यूशनिस्टिक लॉजिक के नेचुरल डिडक्शन में $\Gamma \Proves !A$ है, तो क्लासिकल लॉजिक में भी $\Gamma \Proves !A$ है। खास
+  तौर पर, अगर $!A$ इंट्यूशनिस्टिक थ्योरम है, तो वह क्लासिकल थ्योरम भी है।
+\end{prop}
+
+\begin{proof}
+  यहाँ नेचुरल डिडक्शन का हर नियम क्लासिकल नेचुरल डिडक्शन का भी नियम है, इसलिए इंट्यूशनिस्टिक लॉजिक का हर !!{derivation}
+  क्लासिकल लॉजिक का भी !!{derivation} है।
+\end{proof}
+
+\begin{prob}
+  इन !![obl]{formula}s के इंट्यूशनिस्टिक लॉजिक में !!{derivation}s दीजिए:
+  \begin{enumerate}
+    \item $(\lnot !A \lor !B) \lif (!A \lif !B)$
+    \item $\lnot\lnot\lnot !A \lif \lnot !A$
+    \item $\lnot\lnot (!A \land !B) \liff (\lnot\lnot !A\land \lnot \lnot !B)$
+    \item $\lnot (!A \lor !B) \liff (\lnot !A \land \lnot !B)$
+    \item $(\lnot !A \lor \lnot !B) \lif \lnot (!A \land !B)$
+    \item $\lnot\lnot ( !A \land !B) \lif  (\lnot\lnot !A \lor
+    \lnot\lnot !B)$
+  \end{enumerate}
+\end{prob}
+
+\end{document}

@@ -1,0 +1,182 @@
+% Part: turing-machines
+% Chapter: machines-computations
+% Section: unary-numbers
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[hi-bolchal]{tur}{mac}{una}
+\olsection{नंबर लिखने के लिए लकीरें}
+
+\begin{explain}
+ट्यूरिंग मशीनें अपने टेप पर लिखे सिंबलों के सीक्वेंसों पर काम करती हैं। मशीन की वर्णमाला कैसी है, इस पर टिका है कि ये सीक्वेंस कौन-कौन से इनपुट और आउटपुट दिखा सकते हैं। ज़ाहिर है, सबसे ज़्यादा दिलचस्पी हमें उन ट्यूरिंग मशीनों में है जो \emph{अंकगणित} के फंक्शनों का, यानी नेचुरल नंबरों के फंक्शनों का, हिसाब लगाती हैं। पॉज़िटिव पूर्णांकों को दिखाने का एक
+सीधा तरीका यह है कि उन्हें एक ही सिंबल~$\TMstroke$ के सीक्वेंसों में बदल दें, यानी लकीरों से लिखें (unary representation)। $n \in \Nat$ हो, तो $\TMstroke^n$ का मतलब यह रखिए: अगर $n = 0$ है, तो खाली सीक्वेंस, और नहीं तो वह सीक्वेंस जिसमें ठीक $n$ बार $\TMstroke$ है।
+\end{explain}
+
+\begin{defn}[हिसाब लगाना]
+ट्यूरिंग मशीन~$M$ फंक्शन $f\colon \Nat^k \to \Nat$ का \emph{हिसाब} तभी और सिर्फ तभी \emph{लगाती है} (computes) जब $M$ इनपुट
+\[
+\TMstroke^{n_1} \TMblank \TMstroke^{n_2} \TMblank \dots \TMblank \TMstroke^{n_k}
+\]
+पर आउटपुट $\TMstroke^{f(n_1, \dots, n_k)}$ देकर रुक जाए।
+\end{defn}
+
+\begin{prob}
+  एक परिभाषा दीजिए जो बताए कि ट्यूरिंग मशीन~$M$ फंक्शन $f\colon \Nat^k \to \Nat^m$ का हिसाब कब लगाती है।
+\end{prob}
+
+\begin{ex}\ollabel{ex:adder}
+\emph{जोड़:} चलिए, एक मशीन बनाते हैं जो फंक्शन $f(n,m) = n + m$ का हिसाब लगाए। इसके लिए ऐसी मशीन चाहिए जो शुरू करे, तो टेप पर $\TMstroke$ की दो कतारें हों, जिनकी लंबाई $n$ और~$m$ हो, और रुके, तो एक ही कतार हो, जिसमें कुल $n+m$~बार $\TMstroke$ हो। इनपुट में~$\TMstroke$ की दोनों कतारों के बीच एक~$\TMblank$ है। तो एक तरीका यह है: जिस
+खाने में $\TMblank$ है, उसमें एक लकीर लिख दें, और आखिरी~$\TMstroke$ मिटा दें।
+\begin{figure}
+\[
+\begin{tikzpicture}[->,>=stealth',shorten >=1pt,auto,node distance=2.8cm,
+                    semithick]
+  \tikzstyle{every state}=[fill=none,draw=black,text=black]
+
+  \node[initial,state]         (A)              {$q_0$};
+  \node[state]         (B) [right of=A] {$q_1$};
+  \node[state]         (C) [right of=B] {$q_2$};
+
+  \path (A) edge node {\TMtrans{\TMblank}{\TMstroke}{\TMstay}} (B)
+           edge [loop above] node {\TMtrans{\TMstroke}{\TMstroke}{\TMright}} (B)
+        (B) edge [loop above] node {\TMtrans{\TMstroke}{\TMstroke}{\TMright}} (B)
+            edge node {\TMtrans{\TMblank}{\TMblank}{\TMleft}} (C)
+        (C) edge [loop above] node {\TMtrans{\TMstroke}{\TMblank}{\TMstay}} (C);
+\end{tikzpicture}
+\]
+\caption{$f(x,y) = x+y$ का हिसाब लगाने वाली मशीन}
+\ollabel{fig:adder}
+\end{figure}
+\end{ex}
+
+\begin{prob}
+इनपुट~$\tuple{3,2}$ के लिए \olref[tur][mac][una]{ex:adder} वाली मशीन की पूरी हालतों को एक-एक करके लिखते जाइए। अगर मशीन $0+0$ का हिसाब लगाए, तो क्या होता है?
+\end{prob}
+
+\begin{explain}
+\olref[rep]{ex:doubler} में हमने ऐसी ट्यूरिंग मशीन का उदाहरण दिया था जो इनपुट में~$\TMstroke$ का एक सीक्वेंस लेती है, और रुकती है, तो टेप पर उससे दोगुने~$\TMstroke$ होते हैं: दोगुना करने वाली मशीन। लेकिन उसके आउटपुट में~$\TMstroke$ की दोगुनी कतार की बाईं तरफ कुछ $\TMblank$ रह जाते हैं। इसलिए वह असल में फंक्शन $f(x) = 2x$ का हिसाब नहीं लगाती, हालाँकि आपने शायद मान लिया होगा कि लगाती है। इसे ठीक करने के हम दो तरीके बताएँगे।
+\end{explain}
+
+\begin{ex}
+\olref{fig:doubler-disc} वाली मशीन फंक्शन $f(x) = 2x$ का हिसाब लगाती है। \olref[rep]{ex:doubler} वाली मशीन इनपुट मिटाती है और इनपुट के हर $\TMstroke$ के लिए दूर दाईं तरफ दो $\TMstroke$ लिखती है। नई मशीन इसकी जगह इनपुट के हर~$\TMstroke$ के लिए दाईं तरफ एक ही~$\TMstroke$ जोड़ती है। उसे ध्यान रखना पड़ता है कि इनपुट कहाँ खत्म होता है,
+इसलिए वह इनपुट और जोड़ी हुई लकीरों के बीच एक~$\TMblank$ छोड़ देती है, और बिल्कुल आखिर में उसे~$\TMstroke$ से भर देती है। और हमें ``याद'' भी रखना है कि इनपुट में हम कहाँ तक पहुँचे हैं, इसलिए इनपुट वाली कतार के एक~$\TMstroke$ की जगह हम कुछ देर के लिए~$\TMblank$ रख देते हैं।
+  \begin{figure}
+\[
+\begin{tikzpicture}[->,>=stealth',shorten >=1pt,auto,node distance=2.8cm,
+                    semithick]
+  \tikzstyle{every state}=[fill=none,draw=black,text=black]
+
+  \node[initial,state] (0)              {$q_0$};
+  \node[state]         (1) [above of=0] {$q_1$};
+  \node[state]         (2) [above of=1] {$q_2$};
+  \node[state]         (3) [right of=2] {$q_3$};
+  \node[state]         (4) [below of=3] {$q_4$};
+  \node[state]         (5) [below of=4] {$q_5$};
+  \node[state]         (6) [above right of=4] {$q_6$};
+  \node[state]         (7) [below of=6] {$q_7$};
+  \node[state]         (8) [below of=7] {$q_8$};
+
+  \path (0) edge node {\TMtrans{\TMstroke}{\TMblank}{\TMright}} (1)
+    (1) edge [loop left] node {\TMtrans{\TMstroke}{\TMstroke}{\TMright}} (1)
+      edge node {\TMtrans{\TMblank}{\TMblank}{\TMright}} (2)
+    (2) edge [loop above] node {\TMtrans{\TMstroke}{\TMstroke}{\TMright}} (2)
+        edge node {\TMtrans{\TMblank}{\TMstroke}{\TMleft}} (3)
+    (3) edge [loop above] node {\TMtrans{\TMstroke}{\TMstroke}{\TMleft}} (3)
+        edge node[left] {\TMtrans{\TMblank}{\TMblank}{\TMleft}} (4)
+    (4) edge        node[left] {\TMtrans{\TMstroke}{\TMstroke}{\TMleft}} (5)
+    (5) edge [loop below] node {\TMtrans{\TMstroke}{\TMstroke}{\TMleft}} (5)
+        edge              node {\TMtrans{\TMblank}{\TMstroke}{\TMright}} (0)
+    (4) edge      node[sloped] {\TMtrans{\TMblank}{\TMstroke}{\TMright}} (6)
+    (6) edge              node {\TMtrans{\TMblank}{\TMstroke}{\TMright}} (7)
+    (7) edge [loop right] node {\TMtrans{\TMstroke}{\TMstroke}{\TMright}} (7)
+        edge              node {\TMtrans{\TMblank}{\TMblank}{\TMleft}} (8)
+    (8) edge [loop right] node {\TMtrans{\TMstroke}{\TMblank}{\TMstay}} (8);
+    \end{tikzpicture}
+\]
+\caption{$f(x) = 2x$ का हिसाब लगाने वाली मशीन}
+\ollabel{fig:doubler-disc}
+\end{figure}
+\end{ex}
+
+\begin{ex}\ollabel{ex:mover}
+$f(x) = 2x$ का हिसाब लगाने का दूसरा रास्ता यह है कि दोगुना करने वाली पुरानी मशीन वैसी ही रहे, लेकिन आखिर में कुछ स्टेट और निर्देश जोड़ दिए जाएँ, जो लकीरों की दोगुनी कतार को खिसकाकर टेप की सबसे बाईं तरफ ले आएँ। \olref{fig:mover} वाली मशीन बस यही आखिरी काम करती है। उसे ऐसे टेप पर चलाइए जिसमें पहले~$\TMblank$ की एक कतार हो और फिर~$\TMstroke$
+की एक कतार (और हेड~$\TMblank$ वाली कतार में कहीं भी हो)। वह $\TMstroke$ को एक-एक करके मिटाती है और टेप के शुरू में लिखती जाती है। काम कब पूरा हुआ, यह पता चल सके, इसके लिए वह पहले $\TMstroke$ की कतार के आखिर में एक निशान लगाती है, सिंबल~$\TMendtape$, जिसे आखिर में मिटा दिया जाता है। स्टेटों के नंबर हमने~$q_6$ से शुरू किए हैं, ताकि उन्हें दोगुना
+करने वाली मशीन में जोड़ा जा सके। आपको बस एक निर्देश और चाहिए होगा: $\delta(q_0, \TMblank) = \tuple{q_6,\TMblank,\TMstay}$, यानी~$q_0$ से~$q_6$ तक एक तीर, जिस पर~$\TMtrans{\TMblank}{\TMblank}{\TMstay}$ लिखा हो। (इसमें एक बारीक गड़बड़ है: इस तरह बनी मशीन इनपुट~$x=0$ पर काम नहीं करती। इसे हम सवालों के लिए छोड़ते हैं।)
+\begin{figure}
+\[
+  \begin{tikzpicture}[->,>=stealth',shorten >=1pt,auto,node distance=2.8cm,
+                      semithick]
+    \tikzstyle{every state}=[fill=none,draw=black,text=black]
+    \node[initial,state] (6)              {$q_6$};
+    \node[state]         (7) [right of=6] {$q_7$};
+    \node[state]         (8) [right of=7] {$q_8$};
+    \node[state]         (9) [below of=8] {$q_9$};
+    \node[state]         (10) [left of=9] {$q_{10}$};
+    \node[state]         (11) [left of=10]  {$q_{11}$};
+    \node[state]         (12) [below of=11]  {$q_{12}$};
+    \node[state]         (13) [right of=12] {$q_{13}$};
+    \node[state]         (14) [right of=13] {$q_{14}$};
+    \path
+    (6)  edge node {\TMtrans{\TMblank}{\TMblank}{\TMright}} (7)
+    (7)  edge [loop above] node {\TMtrans{\TMblank}{\TMblank}{\TMright}} (7)
+         edge node {\TMtrans{\TMstroke}{\TMstroke}{\TMright}} (8)
+    (8)  edge [loop above] node {\TMtrans{\TMstroke}{\TMstroke}{\TMright}} (8)
+         edge node {\TMtrans{\TMblank}{\TMendtape}{\TMleft}} (9)
+    (9)  edge [loop right] node {\TMtrans{\TMstroke}{\TMstroke}{\TMleft}} (9)
+         edge node {\TMtrans{\TMblank}{\TMblank}{\TMright}} (10)
+    (10) edge node[above] {\TMtrans{\TMstroke}{\TMblank}{\TMleft}} (11)
+    (11) edge [loop above] node {\TMtrans{\TMblank}{\TMblank}{\TMleft}} (11)
+         edge node[left] {\begin{tabular}{@{}l@{}}
+          \TMtrans{\TMendtape}{\TMendtape}{\TMright}\\
+          \TMtrans{\TMstroke}{\TMstroke}{\TMright}
+         \end{tabular}} (12)
+    (12) edge node[] {\TMtrans{\TMblank}{\TMstroke}{\TMright}} (13)
+    (13) edge [loop below] node {\TMtrans{\TMblank}{\TMblank}{\TMright}} (13)
+         edge node[sloped] {\TMtrans{\TMstroke}{\TMblank}{\TMleft}} (11)
+    (13) edge node {\TMtrans{\TMendtape}{\TMblank}{\TMstay}} (14);
+  \end{tikzpicture}
+  \]
+  \caption{$\TMstroke$ की कतार को बाईं तरफ खिसकाना}
+  \ollabel{fig:mover}
+\end{figure}
+\end{ex}
+
+\begin{prob}
+\olref[tur][mac][una]{ex:mover} में हमने एक ऐसी मशीन बताई जो दो मशीनों को मिलाकर बनी है: \olref[tur][mac][rep]{ex:doubler} वाली दोगुना करने वाली मशीन, और \olref[tur][mac][una]{fig:mover} वाली खिसकाने वाली मशीन। अगर इस मिली-जुली मशीन को इनपुट~$x=0$ पर, यानी खाली टेप पर, चलाएँ, तो क्या होता है? मशीन को आप कैसे ठीक करेंगे कि ऐसे में वह
+आउटपुट~$2x=0$ देकर रुक जाए? (एक स्टेट और एक तीर जोड़ने से काम बन जाना चाहिए।)
+\end{prob}
+
+\begin{prob}
+\emph{घटाना:} एक ट्यूरिंग मशीन बनाइए जिसे इनपुट में लकीरों की दो स्ट्रिंग मिलें, जिनमें से कोई खाली न हो और जिनकी लंबाई $n$ और~$m$ हो, जहाँ $n > m$, और जो फंक्शन $f(n,m) = n - m$ का हिसाब लगाए।
+\end{prob}
+
+\begin{prob}
+\emph{बराबर हैं या नहीं:} इस फंक्शन का हिसाब लगाने वाली एक ट्यूरिंग मशीन बनाइए:
+\[
+\fn{equality}(n,m) = 
+\begin{cases}
+  \text{1} & \text{अगर~$n = m$} \\
+  \text{0} & \text{अगर~$n \neq m$}
+\end{cases}
+\]
+जहाँ~$n$ और~$m \in \PosInt$।
+\end{prob}
+
+\begin{prob}
+फंक्शन $\min(x,y)$ का हिसाब लगाने वाली एक ट्यूरिंग मशीन बनाइए, जहाँ $x$ और $y$ पॉज़िटिव पूर्णांक हैं, जो टेप पर $\TMstroke$ की स्ट्रिंगों से लिखे हैं और जिनके बीच एक $\TMblank$ है। मशीन की वर्णमाला में आप और सिंबल भी रख सकते हैं।
+
+फंक्शन $\min$ अपने इनपुट में से सबसे छोटी वैल्यू चुनता है। यानी $\min(3,5)=3$, $\min(20,16)=16$ और $\min(4,4)=4$, और इसी तरह आगे।
+\end{prob}
+
+\begin{defn}
+  ट्यूरिंग मशीन~$M$ पार्शियल फंक्शन $f\colon \Nat^k \pto \Nat$ का हिसाब तभी और सिर्फ तभी लगाती है जब ये दोनों बातें सही हों:
+  \begin{enumerate}
+    \item अगर $f(n_1, \dots, n_k) = m$, तो $M$ इनपुट $\TMstroke^{n_1}\concat\TMblank\concat
+    \dots \concat\TMblank\concat\TMstroke^{n_k}$ पर आउटपुट $\TMstroke^{m}$ देकर रुक जाती है।
+    \item अगर $f(n_1, \dots, n_k)$ की कोई वैल्यू नहीं है, तो $M$ या तो रुकती ही नहीं, या ऐसा आउटपुट देकर रुकती है जो~$\TMstroke$ की एक ही कतार नहीं है।
+  \end{enumerate}
+\end{defn}
+
+\end{document}

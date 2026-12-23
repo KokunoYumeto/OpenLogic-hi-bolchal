@@ -1,0 +1,36 @@
+% Part: computability
+% Chapter: recursive-functions
+% Section: pr-functions-computable
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[hi-bolchal]{cmp}{rec}{cmp}
+\olsection{प्रिमिटिव रिकर्सिव फंक्शन कंप्यूटेबल होते हैं}
+
+मान लीजिए कोई फंक्शन $h$ प्रिमिटिव रिकर्शन से ऐसे बना है
+\begin{eqnarray*}
+h(\vec x, 0)     & = & f(\vec x) \\
+h(\vec x, y + 1) & = & g(\vec x, y, h(\vec x, y))
+\end{eqnarray*}
+और मान लीजिए फंक्शन $f$ और $g$ कंप्यूटेबल हैं। ($x_0$, \dots, $x_{k-1}$ को छोटे में हम $\vec x$ लिखते हैं।) तब
+ज़ाहिर है कि $h(\vec x, 0)$ का हिसाब लग सकता है, क्योंकि वह बस $f(\vec x)$ है, और $f$ को हमने कंप्यूटेबल माना
+है। अब $h(\vec x, 1)$ का भी हिसाब लग सकता है, क्योंकि $1 = 0 + 1$ है, और इसलिए $h(\vec x, 1)$ बस यह है:
+\begin{align*}
+ h(\vec x, 1) & = g(\vec x, 0, h(\vec x, 0)) =  g(\vec x, 0, f(\vec x)).
+\intertext{इसी तरह हम आगे चल सकते हैं और निकाल सकते हैं:}
+h(\vec x, 2) & = g(\vec x, 1, h(\vec x, 1)) = g(\vec x, 1, g(\vec x, 0, f(\vec x)))\\
+h(\vec x, 3) & = g(\vec x, 2, h(\vec x, 2)) = g(\vec x, 2, g(\vec x, 1, g(\vec x, 0, f(\vec x))))\\
+h(\vec x, 4) & = g(\vec x, 3, h(\vec x, 3)) = g(\vec x, 3, g(\vec x, 2, g(\vec x, 1, g(\vec x, 0, f(\vec x)))))\\
+& \vdots
+\end{align*}
+तो आम तौर पर $h(\vec x, y)$ निकालने के लिए एक के बाद एक $h(\vec x, 0)$, $h(\vec x, 1)$, \dots\ निकालते जाइए, जब तक आप $h(\vec x, y)$ तक न पहुँच जाएँ।
+
+इस तरह, अगर फंक्शन $f$ और $g$ कंप्यूटेबल हैं, तो प्रिमिटिव रिकर्सिव परिभाषा से बना नया फंक्शन भी कंप्यूटेबल होता है।
+और फंक्शनों के कंपोज़िशन से भी कंप्यूटेबल फंक्शन ही मिलता है, अगर फंक्शन $f$ और सारे $g_i$ कंप्यूटेबल हों।
+
+बुनियादी फंक्शन $\Zero$, $\Succ$ और $\Proj{n}{i}$ कंप्यूटेबल हैं, और कंप्यूटेबल फंक्शनों पर कंपोज़िशन और प्रिमिटिव
+रिकर्शन करने से कंप्यूटेबल फंक्शन ही मिलते हैं। इसका मतलब है कि हर प्रिमिटिव रिकर्सिव फंक्शन कंप्यूटेबल है।
+
+\end{document}

@@ -1,0 +1,90 @@
+% Part: model-theory
+% Chapter: lindstrom
+% Section: lindstrom-proof
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[hi-bolchal]{mod}{lin}{prf}
+
+\olsection{लिंडस्ट्रॉम की थ्योरम का सबूत}
+
+\begin{lem}
+\ollabel{lem:lindstrom}
+मान लीजिए $!E \in L(\Lang{L})$ है और $\Lang{L}$ फाइनाइट है। यह भी मान लीजिए कि ऐसा एक $n \in \Nat$ है कि किन्हीं भी दो
+!![obl]{structure}s $\Struct{M}$ और~$\Struct{N}$ के लिए, अगर $\Struct{M} \equiv_n \Struct{N}$ और $\Struct{M}
+\models_L !E$ हैं, तो $\Struct{N} \models_L !E$ भी है। तब $!E$ किसी फर्स्ट-ऑर्डर !![obl]{sentence} के साथ इक्विवेलेंट है,
+यानी ऐसा एक फर्स्ट-ऑर्डर $!D$ है कि $\Mod(L){!E} = \Mod(L){!D}$।
+\end{lem}
+
+\begin{proof} 
+मान लीजिए $n$ ऐसा है कि जो भी दो !!{structure}s $\Struct{M}$ और $\Struct{N}$ आपस में $n$-इक्विवेलेंट हों, वे इस पर एकमत हैं
+कि~$!E$ सच है या झूठ। \olref[bas][pis]{prop:qr-finite} याद कीजिए: किसी फाइनाइट !![obl]{language} में जिन फर्स्ट-ऑर्डर
+!![obl]{sentence}s की क्वांटिफायर रैंक~$n$ से ज़्यादा नहीं है, उनकी गिनती फाइनाइट ही है, बशर्ते लॉजिक में इक्विवेलेंट वाक्यों को एक
+ही गिना जाए। अब कोई भी एक !!{structure}~$\Struct{M}$ लीजिए, और उन सारे फर्स्ट-ऑर्डर !![obl]{sentence}s~$!E$ को ``और'' से
+जोड़ दीजिए जो~$\Struct{M}$ में सच हैं और जिनके लिए $\QuantRank{!E} \le n$ है। जो वाक्य बना, उसे $!D_{\Struct{M}}$ कहिए (जोड़े
+गए वाक्यों की गिनती फाइनाइट है)। तब $\Struct{N} \models !D_{\Struct{M}}$ तभी और सिर्फ तभी जब
+$\Struct{N} \equiv_n \Struct{M}$। अब $!D = \textstyle\bigvee \Setabs{!D_{\Struct{M}}}{\Struct{M} \models_L !E}$
+रखिए। ``या'' से जुड़े इन वाक्यों की गिनती भी फाइनाइट है (यहाँ भी इक्विवेलेंट वाक्यों को एक ही गिना गया है)।
+
+इससे $\Mod(L){!E} = \Mod(L){!D}$ मिल जाता है। देखिए कैसे: अगर $\Struct{N} \models_L !D$ है, तो किसी $\Struct{M} \models_L
+!E$ के लिए $\Struct{N} \models !D_{\Struct{M}}$ है, और इसलिए $\Struct{N} \models_L !E$ भी (लेमा में हमने यही माना
+है)। अब दूसरी तरफ से: अगर $\Struct{N} \models_L !E$ है, तो $!D$ में ``या'' से जुड़े वाक्यों में एक $!D_\Struct{N}$ है। और
+$\Struct{N} \models !D_\Struct{N}$ है, इसलिए $\Struct{N} \models_L !D$ भी है।
+\end{proof}
+
+\begin{thm}[लिंडस्ट्रॉम की थ्योरम]
+  \ollabel{thm:lindstrom} मान लीजिए $\tuple{L, \models_L}$ में कॉम्पैक्टनेस वाला गुण और लोवेनहाइम--स्कोलेम गुण, दोनों हैं।
+  तब $\tuple{L, \models_L} \le \tuple{F, \models}$ है (यानी $\tuple{L, \models_L}$ फर्स्ट-ऑर्डर लॉजिक के साथ
+  इक्विवेलेंट है)।
+\end{thm}
+
+\begin{proof}
+\olref{lem:lindstrom} से इतना दिखाना काफी है: हर $!E \in L(\Lang{L})$ के लिए, जहाँ $\Lang{L}$ फाइनाइट है, ऐसा $n \in
+\Nat$ है कि किन्हीं भी दो !![obl]{structure}s $\Struct{M}$ और~$\Struct{N}$ के लिए, अगर $\Struct{M} \equiv_n
+\Struct{N}$ है, तो वाक्य~$!E$ पर $\Struct{M}$ और $\Struct{N}$ एकमत हैं। इतना काफी इसलिए है कि तब $!E$ किसी फर्स्ट-ऑर्डर !![obl]{sentence} के
+साथ इक्विवेलेंट है, और इससे $\tuple{L, \models_L} \le \tuple{F, \models}$ मिल जाता है। हम एक फाइनाइट !![obl]{language}
+में काम कर रहे हैं जिसमें सिर्फ रिलेशन हैं। इसलिए \olref[bas][pis]{thm:b-n-f} से हम ``$\Struct{M} \equiv_n \Struct{N}$''
+की जगह उससे जुड़ी अल्जेब्रा वाली बात रख सकते हैं: $I_n(\emptyset,\emptyset)$।
+
+कोई वाक्य $!E$ दिया हो। अब उल्टा मानकर चलते हैं: मान लीजिए हर $n$ के लिए ऐसे !!{structure}s $\Struct{M}_n$ और $\Struct{N}_n$
+हैं कि $I_n(\emptyset, \emptyset)$ तो है, लेकिन $\Struct{M}_n \models_L !E$ है जबकि $\Struct{N}_n \not\models_L
+!E$ (या इसका उल्टा)। आइसोमॉर्फिज़्म वाले गुण से हम मान सकते हैं कि भाषा के हर कॉन्स्टेंट का मतलब सारे $\Struct{M}_n$ में एक ही चीज़
+है। और भाषा में एटॉमिक !![obl]{sentence}s की गिनती फाइनाइट है, इसलिए हम यह भी मान सकते हैं कि उन सबमें हूबहू वही एटॉमिक
+!!{sentence}s खरे उतरते हैं (न उतरते हों, तो $\Struct{M}_n$ के सीक्वेंस में से कुछ को छाँटकर ऐसा सब-सीक्वेंस ले सकते हैं)। मान लीजिए $\Struct{M}$ सारे
+$\Struct{M}_n$ का यूनियन है, यानी वह अकेला सबसे छोटा !!{structure} जिसमें हर $\Struct{M}_n$ एक सब-स्ट्रक्चर है। जैसे
+\olref[lsp]{thm:abstract-p-isom} के सबूत में किया था, मान लीजिए $\Struct{M}^*$ स्ट्रक्चर $\Struct{M}$ का वह एक्सटेंशन है जिसका
+!!{domain} $\Domain{M} \cup \Domain{M}^{<\omega}$ है, और जिसकी बढ़ी हुई !![obl]{language} में सिरे से सिरा जोड़ने वाले
+प्रेडिकेट $P$ और~$Q$ भी हैं।
+
+इसी तरह $\Struct{N}_n$, $\Struct{N}$ और $\Struct{N}^*$ भी तय कीजिए। अब एक और !!{structure} लीजिए, और उसे भी
+$\Struct{M}$ कहिए। उसके !![obl]{domain} में $\Struct{M}^*$ और $\Struct{N}^*$ के !!{domain}s हैं, और उनके साथ नेचुरल
+नंबर~$\Nat$ भी, अपने जाने-पहचाने ऑर्डर~$\le$ के साथ। उसकी !![obl]{language} में कुछ प्रेडिकेट और हैं। कुछ !![obl]{domain}s $\Domain{M}$, $\Domain{N}$,
+$\Domain{M}^{<\omega}$ और $\Domain{N}^{<\omega}$ को बताते हैं, और कुछ $\Struct{M}_n$ और $\Struct{N}_n$ के डोमेनों का
+कोड हैं, इस मायने में:
+\begin{align*}
+  \Domain{M_n} & = \Setabs{a \in \Domain{M}}{R(a, n)}; & 
+  \Domain{N_n} & = \Setabs{a \in \Domain{N}}{S(a,n)}; \\
+  \Domain{M}^{<\omega}_n & = \Setabs{a \in \Domain{M}^{<\omega}}{R(a,n)}; &
+  \Domain{N}^{<\omega}_n & = \Setabs{a \in \Domain{N}^{<\omega}}{S(a,n)}. 
+\end{align*}
+!!^{structure}~$\Struct{M}$ में तीन जगहों वाला एक रिलेशन $J$ भी है, ऐसा कि $J(n, \mathbf{a}, \mathbf{b})$ तभी और सिर्फ तभी
+सही है जब $I_n(\mathbf{a}, \mathbf{b})$ हो।
+
+अब !![obl]{language}~$\Lang{L}$ में $R$, $S$, $J$ वगैरह जोड़ लें, तो उसमें एक ऐसा !!{sentence}~$!D$ है जो ये बातें कहता है:
+$\le$ एक ऐसा लीनियर ऑर्डर है जिसमें सदस्य एक-एक करके आते हैं (discrete), जिसमें पहला सदस्य है लेकिन आखिरी कोई नहीं; $\Struct{M}_n
+\models !E$ है और $\Struct{N}_n \not\models !E$ भी; और इस ऑर्डर के हर $n$ के लिए $J(n, \mathbf{a}, \mathbf{b})$ तभी
+और सिर्फ तभी सही है जब $I_n(\mathbf{a}, \mathbf{b})$ हो।
+
+कॉम्पैक्टनेस वाले गुण से हमें $!D$ का एक ऐसा मॉडल $\Struct{M}^*$ मिल जाता है जिसके ऑर्डर में एक नॉन-स्टैंडर्ड सदस्य~$n^*$ है। तब खास
+तौर पर $\Struct{M^*}$ में ऐसे सब-!!{structure}s $\Struct{M_{n^*}}$ और $\Struct{N_{n^*}}$ होंगे कि
+$\Struct{M_{n^*}} \models_L !E$ है, जबकि $\Struct{N_{n^*}} \not\models_L !E$। लेकिन अब हम $\Domain{M_{n^*}}$ और
+$\Domain{N_{n^*}}$ से लिए गए $k$-टपलों की जोड़ियों का एक सेट $\mathcal{I}$ इस तरह तय कर सकते हैं: $\tuple{\mathbf{a},
+\mathbf{b}} \in \mathcal{I}$ तभी और सिर्फ तभी जब $J(n^*-k, \mathbf{a}, \mathbf{b})$ हो, जहाँ $k$ सीक्वेंस $\mathbf{a}$ और
+$\mathbf{b}$ की लंबाई है। $n^*$ नॉन-स्टैंडर्ड है, इसलिए हर स्टैंडर्ड $k$ के लिए $n^* - k >0$ है, और सेट $\mathcal{I}$ इस बात का
+गवाह है कि $\Struct{M_{n^*}} \simeq_p \Struct{N_{n^*}}$। लेकिन \olref[lsp]{thm:abstract-p-isom} से $\Struct{M_{n^*}}$
+और $\Struct{N_{n^*}}$ आपस में $L$-इक्विवेलेंट हैं, यानी $L$ में हूबहू वही वाक्य सच करते हैं। और यह टकराव है।
+\end{proof}
+
+\end{document}

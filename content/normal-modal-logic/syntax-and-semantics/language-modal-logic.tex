@@ -1,0 +1,97 @@
+% Part: normal-modal-logic
+% Chapter: syntax-and-semantics
+% Section: language-modal-logic
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[hi-bolchal]{nml}{syn}{lan}
+
+\olsection{बुनियादी मोडल लॉजिक की भाषा}
+
+\begin{defn}
+मोडल लॉजिक की बुनियादी भाषा में ये चीज़ें हैं:
+\begin{enumerate}
+  \tagitem{prvFalse}{!!{falsity} का प्रपोज़िशनल कॉन्स्टेंट~$\lfalse$।}{}
+  \tagitem{prvTrue}{!!{truth} का प्रपोज़िशनल कॉन्स्टेंट~$\ltrue$।}{}
+  \item !![obl]{propositional variable}s का एक !!{denumerable} सेट: $\Obj
+    p_0$, $\Obj p_1$, $\Obj p_2$, \dots
+  \item प्रपोज़िशनल लॉजिक के ऑपरेटर: \startycommalist
+  \iftag{prvNot}{\ycomma $\lnot$ (नेगेशन)}{}
+  \iftag{prvAnd}{\ycomma $\land$ (और)}{}
+  \iftag{prvOr}{\ycomma $\lor$ (या)}{}
+  \iftag{prvIf}{\ycomma $\lif$ (!!{conditional})}{}
+  \iftag{prvIff}{\ycomma $\liff$ (!!{biconditional})}{}।
+  \tagitem{prvBox}{मोडल ऑपरेटर $\Box$।}{}
+  \tagitem{prvDiamond}{मोडल ऑपरेटर $\Diamond$।}{}
+\end{enumerate}
+\end{defn}
+
+\begin{defn}
+बुनियादी मोडल भाषा के \emph{!!{formula}s} इंडक्शन से इस तरह तय होते हैं:
+\begin{enumerate}
+\tagitem{prvFalse}{$\lfalse$ एक एटॉमिक !!{formula} है।}{}
+
+\tagitem{prvTrue}{$\ltrue$ एक एटॉमिक !!{formula} है।}{}
+
+\item हर !!{propositional variable} $\Obj p_i$ एक (एटॉमिक) !!{formula} है।
+
+\tagitem{prvNot}{अगर $!A$ !!{formula} है, तो $\lnot !A$ भी !!{formula} है।}{}
+
+\tagitem{prvAnd}{अगर $!A$ और $!B$ !!{formula}s हैं, तो $(!A \land !B)$ भी
+  !!{formula} है।}{}
+
+\tagitem{prvOr}{अगर $!A$ और $!B$ !!{formula}s हैं, तो $(!A \lor !B)$ भी
+  !!{formula} है।}{}
+
+\tagitem{prvIf}{अगर $!A$ और $!B$ !!{formula}s हैं, तो $(!A \lif !B)$ भी
+  !!{formula} है।}{}
+
+\tagitem{prvIff}{अगर $!A$ और $!B$ !!{formula}s हैं, तो $(!A \liff !B)$ भी
+  !!{formula} है।}{}
+
+\tagitem{prvBox}{अगर $!A$ !!{formula} है, तो $\Box !A$ भी !!{formula} है।}{}
+
+\tagitem{prvDiamond}{अगर $!A$ !!{formula} है, तो $\Diamond !A$ भी !!{formula} है।}{}
+
+\tagitem{limitClause}{इनके सिवा कुछ भी !!{formula} नहीं है।}{}
+\end{enumerate}
+\end{defn}
+
+\begin{tagblock}{defNot,defOr,defAnd,defIf,defIff,defTrue,defFalse,defBox,defDiamond}
+\begin{defn}
+परिभाषा से बने ऑपरेटरों वाले फॉर्मूलों को इस तरह समझिए:
+
+\begin{tagenumerate}{defTrue,defFalse,defNot,defOr,defAnd,defIf,defIff,defBox,defDiamond}
+
+\tagitem{defTrue}{\iftag{prvFalse}{$\lnot\lfalse$}{किसी एक तय एटॉमिक !![obl]{formula}~$!A$ के
+    लिए $(!A \lor \lnot !A)$} को छोटे में $\ltrue$ लिखते हैं।}{}
+
+\tagitem{defFalse}{\iftag{prvTrue}{$\lnot\ltrue$}{किसी एक तय एटॉमिक !![obl]{formula}~$!A$ के
+    लिए $(!A \land \lnot !A)$} को छोटे में $\lfalse$ लिखते हैं।}{}
+
+\tagitem{defNot}{$!A \lif \lfalse$ को छोटे में $\lnot !A$ लिखते हैं।}{}
+
+\tagitem{defOr}{\iftag{prvAnd}{$\lnot(\lnot !A \land \lnot !B)$}{$\lnot !A \lif
+    !B$} को छोटे में $!A \lor !B$ लिखते हैं।}{}
+
+\tagitem{defAnd}{\iftag{prvOr}{$\lnot(\lnot !A \lor \lnot !B)$}{$\lnot (!A \lif
+    \lnot !B)$} को छोटे में $!A \land !B$ लिखते हैं।}{}
+
+\tagitem{defIf}{\iftag{prvOr}{$(\lnot !A \lor !B)$}{$\lnot (!A \land \lnot !B)$} को छोटे
+  में $!A \lif !B$ लिखते हैं।}{}
+
+\tagitem{defIff}{$(!A \lif !B) \land (!B \lif !A)$ को छोटे में $!A \liff !B$ लिखते हैं।}{}
+
+\tagitem{defBox}{$\lnot\Diamond\lnot !A$ को छोटे में $\Box !A$ लिखते हैं।}{}
+
+\tagitem{defDiamond}{$\lnot\Box\lnot !A$ को छोटे में $\Diamond !A$ लिखते हैं।}{}
+\end{tagenumerate}
+\end{defn}
+\end{tagblock}
+
+अगर किसी !![obl]{formula}~$!A$ में न $\Box$ आता हो, न $\Diamond$, तो हम कहते हैं कि वह \emph{बिना मोडल ऑपरेटर
+का} (modal-free) है।
+
+\end{document}

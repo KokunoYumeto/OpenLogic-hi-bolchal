@@ -1,0 +1,119 @@
+% Part: proof-theory
+% Chapter: natural-deduction
+% Section: sequents
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[hi-bolchal]{pt}{nat}{seq}
+
+\olsection{सीक्वेंटों वाला नेचुरल डिडक्शन: \Log{N2c} और~\Log{N2i}}
+
+\Log{G1c} या \Log{G1i} का !!^a{proof}~$\delta$ दिखाता है कि उसका आखिरी !!{formula}~$!A$ उसके चालू असंपशनों से निकलता है। अगर $\Gamma$ उन !![obl]{formula}s~$!B$ का सेट है जिनके लिए $!B^x$ इस !![obl]{proof}~$\delta$ में चालू असंपशन के तौर पर आता है, तो इसे हम
+$\delta \Proves \Gamma \Sequent !A$ लिख सकते हैं। इससे सूझता है कि नेचुरल डिडक्शन का सिस्टम सीक्वेंटों के लिए भी बनाया जा सकता है। ऐसे सिस्टम में हर सीक्वेंट अपने साथ यह जानकारी लेकर चलता है कि दाईं तरफ वाला !!{formula} किन चालू असंपशनों पर
+टिका है, यानी उस सीक्वेंट पर खत्म होने वाले सब-!!{proof} में कौन-से असंपशन चालू हैं। यही सीक्वेंटों वाला नेचुरल डिडक्शन है, या ``सीक्वेंट के ढंग का'' नेचुरल डिडक्शन, और इससे जो सिस्टम मिलते हैं, उन्हें हम \Log{N2c} और~\Log{N2i} कहते हैं।
+
+\Log{N1} और \Log{N2} का मेल और साफ दिखे, इसके लिए बाईं तरफ के सेटों~$\Gamma$ में हम लेबल वाले !!{formula}s~$x:!B$ (labelled formula) रखते हैं। \Log{N1} के नियम सिर्फ आधारों के !![obl]{formula}s पर काम करते हैं, यानी ठीक ऊपर के सब-!![obl]{proof}s के
+आखिरी !![obl]{formula}s पर। इसलिए \Log{N2} के नियम भी सीक्वेंट के सिर्फ दाएँ हिस्से पर काम करते हैं। इस तरह सीक्वेंटों की बाईं तरफ के लेबल वाले फॉर्मूलों को हम बस कॉन्टेक्स्ट कह सकते हैं।
+
+\Log{N2} के !![obl]{proof}s में सबसे ऊपर असंपशन नहीं होते, बल्कि इस शक्ल के एक्सियम होते हैं:
+\[x:!A \Sequent !A.\]
+नियम ठीक \Log{N1} के नियमों से मेल खाते हैं, और \olref{tab:N2} में दिए हैं।
+
+\subfile{rules-N2}
+
+\Intro{\lif}, \Intro{\lnot}, \Elim{\lor} और \Elim{\lexists} नियम असंपशन निपटा सकते हैं, लेकिन ज़रूरी नहीं कि निपटाएँ ही। यह छूट हमें यहाँ भी देनी है (जैसे हम \Log{N1c} और \Log{N1i} में देते हैं)। इसलिए \Log{N2c} और~\Log{N2i} में इन्हीं नियमों को हम
+तब भी सही ढंग से लगा हुआ मानते हैं जब निपटाए जाने वाले !!{formula}s $!A$, $!B$ और $!A(a)$ उस आधार के कॉन्टेक्स्ट में हों ही नहीं जहाँ उन्हें निपटना था।
+
+\begin{prop}
+अगर !!{proof}~$\delta$ सिस्टम~\Log{N1c} या \Log{N1i} में है और~$!A$ का है, तो~\Log{N2c} (\Log{N2i}) में $\Gamma \Sequent !A$ का !!a{proof}~$\delta'$ है, और यहाँ $\Gamma$ उन सारे~$x:!B$ का सेट है जिनके लिए~$\delta$ का एक चालू असंपशन $!B^x$ है।
+\end{prop}
+
+\begin{proof}
+  $n=\pheight{\delta}$ पर इंडक्शन से। अगर $n=0$ है, तो $\delta$ बस एक चालू असंपशन~$!A^x$ है। तब $\Gamma = \{x:!A\}$ है, और सीक्वेंट $\Gamma
+  \Sequent !A$ सिस्टम \Log{N2c} या~\Log{N2i} का एक्सियम है।
+
+  अगर $n>0$ है, तो हम~$\delta$ के आखिरी कदम के हिसाब से केस बाँटते हैं। हम बस एक केस देखते हैं; बाकी आपके लिए हैं।
+
+  मान लीजिए आखिरी कदम $\Intro{\lif}$ है। तब $\delta$ इस तरह खत्म होता है:
+  \[
+  \AxiomC{$\Discharge{!B}{x}$}
+  \RightLabel{$\delta_1$}
+  \DeduceC{$!C$}
+  \DischargeRule{\Intro{\lif}}{x}
+  \UnaryInfC{$!B \lif !C$}
+  \DisplayProof
+  \]
+  इंडक्शन के असंपशन से~\Log{N2c} (\Log{N2i}) में $\Gamma' \Sequent !C$ का !!a{proof}~$\delta_1'$ है, और यहाँ $\Gamma'$ में लेबल वाले वे असंपशन हैं जो~$\delta_1$ में चालू हैं। अब दो बातें हो सकती हैं। अगर~$\delta_1$ का एक चालू असंपशन $!B^x$ है, तो वह
+  \Intro{\lif} वाले कदम पर निपट जाता है, और~$\delta$ के चालू असंपशन $\Gamma =
+  \Gamma' \setminus \{x:!B\}$ हैं। दूसरे शब्दों में, !!{proof}~$\delta_1'$ सीक्वेंट~$x:!B, \Gamma \Sequent !C$ का है, और $\delta'$ हम यह ले सकते हैं:
+  \[
+  \AxiomC{}
+  \RightLabel{$\delta_1'$}
+  \Deduce$x:!B, \Gamma \fCenter !C$
+  \RightLabel{\Intro{\lif}}
+  \UnaryInf$\Gamma \fCenter !B \lif !C$
+  \DisplayProof
+  \]
+  अगर~$\delta_1$ का ऐसा कोई चालू असंपशन $!B^x$ नहीं है, तो \Intro{\lif} कोई असंपशन नहीं निपटाता, और $\delta$ और $\delta_1$ के चालू असंपशन एक ही हैं।~\Log{N2c} और~\Log{N2i} में यह ज़रूरी नहीं कि \Intro{\lif} के आधार में कॉन्टेक्स्ट वाला फॉर्मूला $x:!B$ हो
+  ही। इसलिए $\delta'$ हम यह ले सकते हैं:
+  \[
+  \AxiomC{}
+  \RightLabel{$\delta_1'$}
+  \Deduce$\Gamma \fCenter !C$
+  \RightLabel{\Intro{\lif}}
+  \UnaryInf$\Gamma \fCenter !B \lif !C$
+  \DisplayProof
+  \]
+
+  जिन केसों में $\delta$ किसी और नियम पर खत्म होता है, वे इसी तरह के हैं।
+\end{proof}
+
+\begin{prop}
+अगर !!{proof}~$\delta$ सिस्टम \Log{N2c} या \Log{N2i} में है और $\Gamma
+\Sequent !A$ का है, तो \Log{N1c} (\Log{N1i}) में एक !!a{proof}~$\delta'$ है जिसका आखिरी !!{formula}~$!A$ है, और जिसमें हर $x:!B \in \Gamma$ के लिए चालू असंपशन $!B^x$ है।
+\end{prop}
+
+\begin{proof}
+  यहाँ भी हम~$\delta$ की !!{height}~$n$ पर इंडक्शन से चलते हैं। अगर $n=0$ है, तो $\delta$ एक्सियम $x:!A \Sequent !A$ है। तब !!{proof}~$\delta'$ असंपशन~$!A^x$ है।
+
+  अगर $n>0$ है, तो हम~$\delta$ के आखिरी कदम के हिसाब से केस बाँटते हैं। जैसे, अगर वह कदम~$\Intro{\lif}$ है, तो $\delta$~इन दो में से किसी एक तरह खत्म होता है:
+  \[
+  \bottomAlignProof
+  \AxiomC{}
+  \RightLabel{$\delta_1$}
+  \Deduce$x:!B, \Gamma \fCenter !C$
+  \RightLabel{\Intro{\lif}}
+  \UnaryInf$\Gamma \fCenter !B \lif !C$
+  \DisplayProof
+  \quad\text{ या }\quad
+  \bottomAlignProof
+  \AxiomC{}
+  \RightLabel{$\delta_1$}
+  \Deduce$\Gamma \fCenter !C$
+  \RightLabel{\Intro{\lif}}
+  \UnaryInf$\Gamma \fCenter !B \lif !C$
+  \DisplayProof
+  \]
+  इंडक्शन के असंपशन से~\Log{N1c} (\Log{N1i}) में~$!C$ का !!a{proof} है। पहले केस में~$\delta'$ का एक चालू असंपशन $!B^x$ है; दूसरे केस में नहीं है। तो !!{proof}~$\delta'$ पहले केस में हम इनमें से पहला ले सकते हैं, और दूसरे केस में दूसरा:
+  \[
+  \bottomAlignProof
+  \AxiomC{$\Discharge{!B}{x}$}
+  \RightLabel{$\delta_1$}
+  \DeduceC{$!C$}
+  \DischargeRule{\Intro{\lif}}{x}
+  \UnaryInfC{$!B \lif !C$}
+  \DisplayProof
+  \quad\text{ या }\quad
+  \bottomAlignProof
+  \AxiomC{}
+  \RightLabel{$\delta_1$}
+  \DeduceC{$!C$}
+  \RightLabel{\Intro{\lif}}
+  \UnaryInfC{$!B \lif !C$}
+  \DisplayProof
+  \]
+\end{proof}
+
+\end{document}

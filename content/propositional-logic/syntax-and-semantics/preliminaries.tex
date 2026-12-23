@@ -1,0 +1,108 @@
+% Part: propositional-logic
+% Chapter: syntax-and-semantics
+% Section: preliminaries
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[hi-bolchal]{pl}{syn}{pre}
+
+\olsection{फॉर्मूलों के बारे में शुरुआती बातें}
+
+\begin{thm}[\emph{!![obl]{formula}s पर इंडक्शन का नियम}]
+  \ollabel{thm:induction}
+  मान लीजिए कोई गुण~$P$ सारे एटॉमिक !![obl]{formula}s में है, और उसके बारे में यह भी सही है:
+  \begin{enumerate}
+    \tagitem{prvNot}{जब भी वह~$!A$ में हो, तब $\lnot !A$ में भी होता है;}{}
+    \tagitem{prvAnd}{जब भी वह $!A$ और~$!B$ दोनों में हो, तब $(!A \land !B)$ में भी होता है;}{}
+    \tagitem{prvOr}{जब भी वह $!A$ और~$!B$ दोनों में हो, तब $(!A \lor !B)$ में भी होता है;}{}
+    \tagitem{prvIf}{जब भी वह $!A$ और~$!B$ दोनों में हो, तब $(!A \lif !B)$ में भी होता है;}{}
+    \tagitem{prvIff}{जब भी वह $!A$ और~$!B$ दोनों में हो, तब $(!A \liff !B)$ में भी होता है।}{}
+  \end{enumerate}
+  तब गुण $P$ सारे !![obl]{formula}s में है।
+\end{thm}
+
+\begin{proof}
+  मान लीजिए $S$ उन सारे !![obl]{formula}s का संग्रह है जिनमें गुण~$P$ है। ज़ाहिर है, $S \subseteq \Frm[L_0]$।
+  संग्रह~$S$ \olref[fml]{defn:formulas} की सारी शर्तें पूरी करता है: उसमें सारे एटॉमिक !!{formula}s हैं, और वह
+  !![obl]{operator}s के तहत बंद (closed) है। $\Frm[L_0]$ ऐसा सबसे छोटा सेट है, इसलिए $\Frm[L_0] \subseteq S$।
+  तो $\Frm[L_0] = S$, और हर फॉर्मूले में गुण~$P$ है।
+\end{proof}
+
+\begin{prop}\ollabel{prop:balanced}
+   $\Frm[L_0]$ का हर !!{formula} \emph{संतुलित} (balanced) है, यानी उसमें जितने बाएँ ब्रैकेट हैं, उतने ही दाएँ
+   ब्रैकेट भी हैं।
+\end{prop}
+
+\begin{prob}
+\olref[pl][syn][pre]{prop:balanced} साबित कीजिए।
+\end{prob}
+
+\begin{prop} \ollabel{prop:noinit}
+!![obl]{formula} के शुरू का कोई भी प्रॉपर हिस्सा (proper initial segment), यानी जो पूरे से छोटा हो, !!{formula} नहीं
+होता।
+\end{prop}
+
+\begin{prob}
+  \olref[pl][syn][pre]{prop:noinit} साबित कीजिए।
+\end{prob}
+
+\begin{prop}[एक ही तरह से पढ़ा जाना]
+$ \Frm[L_0]$ के हर !![obl]{formula}~$!A$ को इनमें से ठीक एक शक्ल में पढ़ा जा सकता है (parsing):
+\begin{enumerate}
+\tagitem{prvFalse}{$\lfalse$।}{}
+
+\tagitem{prvTrue}{$\ltrue$।}{}
+
+\item $\Obj p_n$, किसी $\Obj p_n \in  \PVar$ के लिए।
+
+\tagitem{prvNot}{$\lnot !B$, किसी !![obl]{formula}~$!B$ के लिए।}{}
+
+\tagitem{prvAnd}{$(!B \land !C)$, किन्हीं !![obl]{formula}s $!B$ और~$!C$ के लिए।}{}
+
+\tagitem{prvOr}{$(!B \lor !C)$, किन्हीं !![obl]{formula}s $!B$ और~$!C$ के लिए।}{}
+
+\tagitem{prvIf}{$(!B \lif !C)$, किन्हीं !![obl]{formula}s $!B$ और~$!C$ के लिए।}{}
+
+\tagitem{prvIff}{$(!B \liff !C)$, किन्हीं !![obl]{formula}s $!B$ और~$!C$ के लिए।}{}
+\end{enumerate}
+इतना ही नहीं, इस शक्ल में भी उसे पढ़ने का तरीका \emph{एक ही} है।
+\end{prop}
+
+\begin{proof}
+$!A$ पर इंडक्शन से। उदाहरण के लिए, मान लीजिए कि $!A$ को दो अलग तरह से पढ़ा जा सकता है: $(!B \lif !C)$ और $(!B' \lif
+!C')$। तब $!B$ और $!B'$ को एक ही होना पड़ेगा (वरना उनमें से एक, दूसरे के शुरू का प्रॉपर हिस्सा होता)। तो अगर $!A$
+को पढ़ने के दोनों तरीके अलग हैं, तो इसकी वजह यही हो सकती है कि $!C$ और $!C'$ सिंबलों के एक ही सीक्वेंस को पढ़ने के
+अलग-अलग तरीके हैं। लेकिन इंडक्शन के असंपशन (induction hypothesis) से यह हो नहीं सकता।
+\end{proof}
+
+
+\begin{defn}[हर जगह एक-सा बदलना]
+मान लीजिए $!A$ और $!B$ !!{formula}s हैं, और $\Obj p_i$ एक !!{propositional
+variable}। $!A$ में $\Obj p_i$ जहाँ-जहाँ आता है, वहाँ हर जगह उसे हटाकर $!B$ रख दें (uniform substitution), तो जो
+मिलता है उसे $\Subst{!A}{!B}{\Obj p_i}$ लिखते हैं। इसी तरह, $\Obj p_1$, \dots,~$\Obj p_n$ की जगह एक साथ !!{formula}s
+$!B_1$, \dots,~$!B_n$ रखने पर जो मिलता है, उसे
+$\SSubst{!A}{\subst{!B_1}{\Obj p_1},\dots,\subst{!B_n}{\Obj p_n}}$ लिखते हैं।
+\end{defn}
+
+\begin{prob} नीचे पाँच !!{formula}s दिए हैं। हर !![obl]{formula} के लिए पता कीजिए कि उसे
+ \( \Subst{!A}{!B}{\Obj p_i} \) की शक्ल में लिखा जा सकता है या नहीं, जब \( !A \) यह हो: (i) \( \Obj p_0 \);
+ (ii) \( ( \lnot \Obj p_0 \land \Obj
+ p_1) \); और (iii) \( ( ( \lnot \Obj p_0 \lif \Obj p_1 ) \land \Obj
+ p_2 ) \)। हर केस में बताइए कि किसकी जगह क्या रखा गया है।
+  \begin{enumerate}
+    \item \( \Obj p_1 \)
+    \item \( ( \lnot \Obj p_0 \land \Obj p_0 ) \)
+    \item \( ( ( \Obj p_0 \lor \Obj p_1 ) \land \Obj p_2 )  \)
+    \item \( \lnot ( ( \Obj p_0 \lif \Obj p_1 ) \land \Obj p_2 ) \)
+    \item \( (( \lnot ( \Obj p_0 \lif \Obj p_1 ) \lif ( \Obj p_0 \lor \Obj p_1 )) \land \lnot ( \Obj p_0 \land \Obj p_1 )) \)
+  \end{enumerate}
+\end{prob}
+
+\begin{prob}
+$\Subst{!A}{!B}{p}$ की ऐसी परिभाषा इंडक्शन से दीजिए जो गणित के हिसाब से पुख्ता हो।
+\end{prob}
+
+\end{document}
+

@@ -1,0 +1,148 @@
+% Part: propositional-logic
+% Chapter: syntax-and-semantics
+% Section: formulas
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[hi-bolchal]{pl}{syn}{fml}
+
+\olsection{प्रपोज़िशनल लॉजिक के फॉर्मूले}
+
+प्रपोज़िशनल लॉजिक के !!{formula}s \emph{!![obl]{propositional
+    variable}s}\iftag{prvFalse}{\iftag{prvTrue}{,}{ और} प्रपोज़िशनल
+  कॉन्स्टेंट~$\lfalse$}{}\iftag{prvTrue}{\iftag{prvFalse}{
+    और}{ और} प्रपोज़िशनल कॉन्स्टेंट~$\ltrue$}{} से बनते हैं, और इन्हें आपस में जोड़ने का काम \emph{लॉजिक के
+  ऑपरेटर} (logical connective) करते हैं।
+
+\begin{enumerate}
+\item !![obl]{propositional variable}s $\Obj p_0$, $\Obj p_1$, \dots\ का एक !!{denumerable} सेट~$\PVar$
+\tagitem{prvFalse}{!!{falsity} का प्रपोज़िशनल कॉन्स्टेंट~$\lfalse$।}{}
+\tagitem{prvTrue}{!!{truth} का प्रपोज़िशनल कॉन्स्टेंट~$\ltrue$।}{}
+\item लॉजिक के ऑपरेटर:
+  \startycommalist
+  \iftag{prvNot}{\ycomma $\lnot$ (नेगेशन, negation)}{}
+  \iftag{prvAnd}{\ycomma $\land$ (और, conjunction)}{}
+  \iftag{prvOr}{\ycomma $\lor$ (या, disjunction)}{}
+  \iftag{prvIf}{\ycomma $\lif$ (!!{conditional}, conditional)}{}
+  \iftag{prvIff}{\ycomma $\liff$ (!!{biconditional}, biconditional)}{}
+\item विराम के निशान: (, ) और कॉमा।
+\end{enumerate}
+
+प्रपोज़िशनल लॉजिक की इस भाषा को हम $\Lang L_0$ लिखते हैं।
+
+\iftag{defNot,defOr,defAnd,defIf,defIff,defTrue,defFalse,defEx,defAll}{
+ऊपर जो बुनियादी (primitive) ऑपरेटर बताए गए, उनके अलावा हम ये सिंबल भी इस्तेमाल करते हैं, जो
+\emph{परिभाषा से} (defined) बने हैं:
+\startycommalist
+  \iftag{defNot}{\ycomma $\lnot$ (नेगेशन, negation)}{}
+  \iftag{defAnd}{\ycomma $\land$ (और, conjunction)}{}
+  \iftag{defOr}{\ycomma $\lor$ (या, disjunction)}{}
+  \iftag{defIf}{\ycomma $\lif$ (!!{conditional}, conditional)}{}
+  \iftag{defIff}{\ycomma $\liff$ (!!{biconditional}, biconditional)}{}
+  \iftag{defFalse}{\ycomma $\lfalse$ (!!{falsity})}{}
+  \iftag{defTrue}{\ycomma $\ltrue$ (!!{truth})}{}।}{}
+
+\begin{tagblock}{defNot,defOr,defAnd,defIf,defIff,defTrue,defFalse}
+\begin{explain}
+परिभाषा से बना सिंबल कायदे से भाषा का हिस्सा नहीं होता। उसे हम बस छोटे में लिखने के लिए ले आते हैं: सिर्फ
+बुनियादी सिंबलों से लिखने पर जो फॉर्मूले काफी लंबे हो जाते, वे इससे छोटे में लिखे जा सकते हैं। यह फायदा तो ज़ाहिर
+है। लेकिन इससे बड़ा फायदा यह है कि सबूत छोटे हो जाते हैं। जो सिंबल बुनियादी हो, उसे सबूतों में अलग से देखना पड़ता
+है। यानी जितने ज़्यादा बुनियादी सिंबल, उतने ही लंबे हमारे सबूत।
+\end{explain}
+\end{tagblock}
+
+
+\begin{intro}
+हो सकता है कि आप इन चीज़ों को दूसरे नामों और दूसरे सिंबलों से जानते हों। लॉजिक की किताबों में (और पढ़ाने वालों के
+यहाँ) ``नेगेशन'' के लिए आम तौर पर $\sim$, $\neg$ या~!\ चलता है, और ``और'' यानी ``कंजंक्शन'' के लिए $\wedge$,
+$\cdot$ या $\&$। ``कंडीशनल'' या ``इम्प्लिकेशन'' के लिए $\rightarrow$, $\Rightarrow$ और $\supset$ आम
+हैं। \iftag{prvIff,defIff}{``बाइकंडीशनल'', ``बाइ-इम्प्लिकेशन'' या ``(मटीरियल) इक्विवेलेंस'' के सिंबल
+  $\leftrightarrow$, $\Leftrightarrow$ और $\equiv$ हैं।}{}
+\iftag{prvFalse,defFalse}{सिंबल $\lfalse$ को कोई ``फॉल्सिटी'' कहता है, कोई ``फाल्सम'', कोई ``एब्सर्डिटी''
+  और कोई ``बॉटम''।}{}
+\iftag{prvTrue,defTrue}{सिंबल $\ltrue$ को कोई ``ट्रुथ'' कहता है, कोई ``वेरम'' और कोई ``टॉप''।}{}
+\end{intro}
+
+\begin{defn}[फॉर्मूला]
+\ollabel{defn:formulas}
+प्रपोज़िशनल लॉजिक के \emph{!![obl]{formula}s} (सूत्र, formula) का सेट~$\Frm[L_0]$ इंडक्शन से इस तरह तय होता है:
+\begin{enumerate}
+\tagitem{prvFalse}{$\lfalse$ एक एटॉमिक !!{formula} है।}{}
+
+\tagitem{prvTrue}{$\ltrue$ एक एटॉमिक !!{formula} है।}{}
+
+\item हर !!{propositional variable}~$\Obj p_i$ एक एटॉमिक !!{formula} है।
+
+\tagitem{prvNot}{अगर $!A$ !!{formula} है, तो $\lnot !A$ भी !!{formula} है।}{}
+
+\tagitem{prvAnd}{अगर $!A$ और $!B$ !!{formula}s हैं, तो $(!A \land !B)$ भी !!{formula} है।}{}
+
+\tagitem{prvOr}{अगर $!A$ और $!B$ !!{formula}s हैं, तो $(!A \lor !B)$ भी !!{formula} है।}{}
+
+\tagitem{prvIf}{अगर $!A$ और $!B$ !!{formula}s हैं, तो $(!A \lif !B)$ भी !!{formula} है।}{}
+
+\tagitem{prvIff}{अगर $!A$ और $!B$ !!{formula}s हैं, तो $(!A \liff !B)$ भी !!{formula} है।}{}
+
+\tagitem{limitClause}{इनके सिवा कुछ भी !!{formula} नहीं है।}{}
+\end{enumerate}
+\end{defn}
+
+\begin{explain}
+!![obl]{formula}s की यह परिभाषा एक \emph{इंडक्शन वाली परिभाषा} (inductive definition) है। असल में हम
+!![obl]{formula}s का सेट अनंत चरणों (stage) में बनाते हैं। पहले चरण में हम सारे एटॉमिक फॉर्मूलों को फॉर्मूला ठहरा
+देते हैं। परिभाषा के शुरू के केस यही कहते हैं, यानी \iftag{prvTrue}{$\ltrue$, }{}
+\iftag{prvFalse}{$\lfalse$, }{}
+$\Obj p_i$ वाले केस। तो ``एटॉमिक !!{formula}'' (atomic formula) का मतलब हुआ: इस शक्ल का कोई भी !!{formula}।
+
+परिभाषा के बाकी केस इस बात के नियम हैं कि जो !!{formula}s बन चुके हैं, उनसे नए !!{formula}s कैसे बनें। दूसरे चरण में
+इन नियमों से हम एटॉमिक !![obl]{formula}s से !!{formula}s बनाते हैं। तीसरे चरण में हम एटॉमिक फॉर्मूलों से और दूसरे चरण
+में मिले फॉर्मूलों से नए फॉर्मूले बनाते हैं, और इसी तरह आगे। जो कुछ ऐसे किसी चरण में कभी न कभी बन जाए, वही
+!!{formula} है, और कुछ नहीं।
+\end{explain}
+
+जब $!B$ और $!C$ को किसी दो जगहों वाले ऑपरेटर~$\ast$ से जोड़कर फॉर्मूला $(!B \ast !C)$ बने, तो उसे लिखते समय हम
+अक्सर सबसे बाहर वाले दोनों ब्रैकेट छोड़ देंगे और बस~$!B \ast !C$ लिखेंगे।
+
+\begin{tagblock}{defNot,defOr,defAnd,defIf,defIff,defTrue,defFalse}
+\begin{defn}
+परिभाषा से बने ऑपरेटरों वाले फॉर्मूलों को इस तरह समझिए:
+
+\begin{tagenumerate}{defTrue,defFalse,defNot,defOr,defAnd,defIf,defIff}
+
+\tagitem{defTrue}{\iftag{prvFalse}{$\lnot\lfalse$}{किसी एक तय एटॉमिक !![obl]{formula}~$!A$ के लिए
+    $(!A \lor \lnot !A)$} को छोटे में $\ltrue$ लिखते हैं।}{}
+
+\tagitem{defFalse}{\iftag{prvTrue}{$\lnot\ltrue$}{किसी एक तय एटॉमिक !![obl]{formula}~$!A$ के लिए
+    $(!A \land \lnot !A)$} को छोटे में $\lfalse$ लिखते हैं।}{}
+
+\tagitem{defNot}{$!A \lif \lfalse$ को छोटे में $\lnot !A$ लिखते हैं।}{}
+
+\tagitem{defOr}{\iftag{prvAnd}{$\lnot(\lnot !A \land \lnot !B)$}{$\lnot !A \lif
+    !B$} को छोटे में $!A \lor !B$ लिखते हैं।}{}
+
+\tagitem{defAnd}{\iftag{prvOr}{$\lnot(\lnot !A \lor \lnot !B)$}{$\lnot (!A \lif
+    \lnot !B)$} को छोटे में $!A \land !B$ लिखते हैं।}{}
+
+\tagitem{defIf}{\iftag{prvOr}{$(\lnot !A \lor !B)$}{$\lnot (!A \land \lnot !B)$} को छोटे में
+  $!A \lif !B$ लिखते हैं।}{}
+
+\tagitem{defIff}{$(!A \lif !B) \land (!B
+  \lif !A)$ को छोटे में $!A \liff !B$ लिखते हैं।}{}
+\end{tagenumerate}
+\end{defn}
+\end{tagblock}
+
+\begin{defn}[हूबहू एक होना]
+सिंबल $\ident$ यह कहता है कि सिंबलों की दो स्ट्रिंग हूबहू एक हैं (syntactic identity)। यानी $!A \ident !B$ तभी
+और सिर्फ तभी जब $!A$ और $!B$ सिंबलों की बराबर लंबाई वाली स्ट्रिंग हों, और दोनों में हर जगह पर एक ही सिंबल हो।
+\end{defn}
+
+सिंबल $\ident$ के आसपास ऐसी स्ट्रिंग भी आ सकती हैं जो सिरे से सिरा जोड़कर (concatenation) बनी हों। जैसे, $!A
+\ident (!B \lor !C)$ का मतलब है: सिंबलों की स्ट्रिंग~$!A$ वही स्ट्रिंग है जो इन चीज़ों को इसी क्रम में सिरे से
+सिरा जोड़ने पर बनती है: खुलने वाला ब्रैकेट, स्ट्रिंग $!B$, सिंबल $\lor$, स्ट्रिंग~$!C$, और बंद होने वाला ब्रैकेट।
+अगर ऐसा है, तो हमें पता है कि $!A$ का पहला सिंबल खुलने वाला ब्रैकेट है, कि $!A$ के अंदर (दूसरे सिंबल से शुरू होकर)
+स्ट्रिंग $!B$ आती है, कि उसके ठीक बाद $\lor$ आता है, वगैरह।
+
+\end{document}

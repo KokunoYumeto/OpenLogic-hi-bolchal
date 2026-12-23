@@ -1,0 +1,389 @@
+% हिंदी अनुवाद के स्थायी पाठ
+
+\setlocalecaption{hindi}{photocredits}{तस्वीरों के स्रोत}
+\setlocalecaption{hindi}{history}{इतिहास की कुछ बातें}
+\setlocalecaption{hindi}{reading}{आगे पढ़ने के लिए}
+\setlocalecaption{hindi}{appendix}{परिशिष्ट}
+\setlocalecaption{hindi}{appendices}{परिशिष्ट}
+
+\setlocalecaption{hindi}{theorem}{थ्योरम}
+\setlocalecaption{hindi}{example}{उदाहरण}
+\setlocalecaption{hindi}{definition}{परिभाषा}
+\setlocalecaption{hindi}{lemma}{लेमा}
+\setlocalecaption{hindi}{proposition}{प्रपोज़िशन}
+\setlocalecaption{hindi}{corollary}{कोरोलरी}
+\setlocalecaption{hindi}{problem}{सवाल}
+\setlocalecaption{hindi}{problems}{सवाल}
+\setlocalecaption{hindi}{remark}{टिप्पणी}
+\setlocalecaption{hindi}{axiom}{एक्सियम}
+\setlocalecaption{hindi}{note}{नोट}
+\setlocalecaption{hindi}{case}{केस}
+\setlocalecaption{hindi}{convention}{तय तरीका}
+
+\setlocalecaption{hindi}{OLP}{ओपन लॉजिक प्रोजेक्ट}
+\setlocalecaption{hindi}{OLT}{ओपन लॉजिक टेक्स्ट}
+\setlocalecaption{hindi}{OLTlink}{https://github.com/OpenLogicProject/OpenLogic}
+\setlocalecaption{hindi}{license}{क्रिएटिव कॉमन्स एट्रिब्यूशन 4.0 इंटरनेशनल लाइसेंस}
+\setlocalecaption{hindi}{instigator}{शुरुआत करने वाले}
+\setlocalecaption{hindi}{editorialboard}{संपादक मंडल}
+\setlocalecaption{hindi}{contributors}{योगदान देने वाले}
+\setlocalecaption{hindi}{proof}{सबूत}
+\setlocalecaption{hindi}{figure}{चित्र}
+\setlocalecaption{hindi}{table}{टेबल}
+
+% babel sets the fixed texts of a language that it loads from its locale files
+% inside a language switch. The address of the source has to stay without it.
+\babelensure[exclude=\OLTlinkname]{hindi}
+
+% Names for cross-references. The texts use \zcref and \zcpageref.
+\ifdefined\zcsetup
+% sty/open-logic.sty loads zref-clever.
+% Examples, lemmas, propositions, corollaries and definitions share the theorem
+% counter, and exercises restart in every chapter. Without this line, lists of
+% references to several chapters come out in the wrong order.
+\zcsetup{counterresetby={ex=chapter,lem=chapter,prop=chapter,cor=chapter,defn=chapter,probd=chapter}}
+% In an appendix, a section keeps the name of a section, and a paragraph that of a paragraph.
+\AddToHook{cmd/appendix/after}{\zcsetup{countertype={section=section,subsection=section,subsubsection=section,paragraph=paragraph,subparagraph=paragraph}}}
+\zcDeclareLanguage[gender={m,f},variants={direct,oblique,vocative}]{hindi}
+\zcsetup{cap=false,lang=hindi}
+% A range in the text (\zcref[range]) stays a range when it has only two members (Pedro Lima's settings, 20 Dec 2026).
+\zcsetup{rangetopair=false}
+\zcLanguageSetup{hindi}{
+  namesep={\nobreakspace},
+  pairsep={ और },
+  listsep={, },
+  lastsep={ और },
+  tpairsep={ और },
+  tlistsep={, },
+  tlastsep={ और },
+  rangesep={--},
+  type=appendix,
+    gender=m,
+    variant=direct,
+    name-sg={परिशिष्ट},
+    name-pl={परिशिष्ट},
+    Name-sg={परिशिष्ट},
+    Name-pl={परिशिष्ट},
+  type=axiom,
+    gender=m,
+    variant=direct,
+    name-sg={एक्सियम},
+    name-pl={एक्सियम},
+    Name-sg={एक्सियम},
+    Name-pl={एक्सियम},
+  type=case,
+    gender=m,
+    variant=direct,
+    name-sg={केस},
+    name-pl={केस},
+    Name-sg={केस},
+    Name-pl={केस},
+  type=chapter,
+    gender=m,
+    variant=direct,
+    name-sg={अध्याय},
+    name-pl={अध्याय},
+    Name-sg={अध्याय},
+    Name-pl={अध्याय},
+  type=conv,
+    gender=m,
+    variant=direct,
+    name-sg={तय तरीका},
+    name-pl={तय तरीके},
+    Name-sg={तय तरीका},
+    Name-pl={तय तरीके},
+  type=corollary,
+    gender=f,
+    variant=direct,
+    name-sg={कोरोलरी},
+    name-pl={कोरोलरी},
+    Name-sg={कोरोलरी},
+    Name-pl={कोरोलरी},
+  type=definition,
+    gender=f,
+    variant=direct,
+    name-sg={परिभाषा},
+    name-pl={परिभाषाएँ},
+    Name-sg={परिभाषा},
+    Name-pl={परिभाषाएँ},
+  type=equation,
+    gender=m,
+    variant=direct,
+    name-sg={समीकरण},
+    name-pl={समीकरण},
+    Name-sg={समीकरण},
+    Name-pl={समीकरण},
+    refbounds-first-sg={,(,),},
+    refbounds={(,,,)},
+  type=example,
+    gender=m,
+    variant=direct,
+    name-sg={उदाहरण},
+    name-pl={उदाहरण},
+    Name-sg={उदाहरण},
+    Name-pl={उदाहरण},
+  type=figure,
+    gender=m,
+    variant=direct,
+    name-sg={चित्र},
+    name-pl={चित्र},
+    Name-sg={चित्र},
+    Name-pl={चित्र},
+  type=lemma,
+    gender=m,
+    variant=direct,
+    name-sg={लेमा},
+    name-pl={लेमा},
+    Name-sg={लेमा},
+    Name-pl={लेमा},
+  type=note,
+    gender=m,
+    variant=direct,
+    name-sg={नोट},
+    name-pl={नोट},
+    Name-sg={नोट},
+    Name-pl={नोट},
+  type=page,
+    gender=m,
+    variant=direct,
+    name-sg={पेज},
+    name-pl={पेज},
+    Name-sg={पेज},
+    Name-pl={पेज},
+  type=part,
+    gender=m,
+    variant=direct,
+    name-sg={भाग},
+    name-pl={भाग},
+    Name-sg={भाग},
+    Name-pl={भाग},
+  type=problem,
+    gender=m,
+    variant=direct,
+    name-sg={सवाल},
+    name-pl={सवाल},
+    Name-sg={सवाल},
+    Name-pl={सवाल},
+  type=proposition,
+    gender=m,
+    variant=direct,
+    name-sg={प्रपोज़िशन},
+    name-pl={प्रपोज़िशन},
+    Name-sg={प्रपोज़िशन},
+    Name-pl={प्रपोज़िशन},
+  type=remark,
+    gender=f,
+    variant=direct,
+    name-sg={टिप्पणी},
+    name-pl={टिप्पणियाँ},
+    Name-sg={टिप्पणी},
+    Name-pl={टिप्पणियाँ},
+  type=section,
+    gender=m,
+    variant=direct,
+    name-sg={सेक्शन},
+    name-pl={सेक्शन},
+    Name-sg={सेक्शन},
+    Name-pl={सेक्शन},
+  type=table,
+    gender=f,
+    variant=direct,
+    name-sg={टेबल},
+    name-pl={टेबल},
+    Name-sg={टेबल},
+    Name-pl={टेबल},
+  type=theorem,
+    gender=f,
+    variant=direct,
+    name-sg={थ्योरम},
+    name-pl={थ्योरम},
+    Name-sg={थ्योरम},
+    Name-pl={थ्योरम},
+}
+% keep the names declared here for the types that the style files set up without a name
+\AddToHook{begindocument/end}[olp-locale-reference-names]{%
+ \zcRefTypeSetup{equation}{name-sg,name-pl,Name-sg,Name-pl}%
+ \zcRefTypeSetup{axiom}{name-sg,name-pl,Name-sg,Name-pl}%
+ \zcRefTypeSetup{case}{name-sg,name-pl,Name-sg,Name-pl}%
+ \zcRefTypeSetup{conv}{name-sg,name-pl,Name-sg,Name-pl}%
+ \zcRefTypeSetup{note}{name-sg,name-pl,Name-sg,Name-pl}%
+}
+\else
+% sty/open-logic.sty loads cleveref: pass \zcref on to it.
+\makeatletter
+\DeclareRobustCommand*\zcref[2][]{%
+  \def\olzcreftype{#1}\def\olzcrefS{S}\def\olzcrefrange{range}%
+  \ifx\olzcreftype\olzcrefS \Cref{#2}%
+  \else\ifx\olzcreftype\olzcrefrange \olzcrefranges#2\@nil
+  \else \cref{#2}\fi\fi}
+\def\olzcrefranges#1,#2\@nil{\crefrange{#1}{#2}}
+\DeclareRobustCommand*\zcpageref[1]{\cpageref{#1}}
+\makeatother
+\newcommand*\olreferencenames{%
+  \Crefname{axiom}{एक्सियम}{एक्सियम}%
+  \Crefname{case}{केस}{केस}%
+  \Crefname{chapter}{अध्याय}{अध्याय}%
+  \Crefname{conv}{तय तरीका}{तय तरीके}%
+  \Crefname{cor}{कोरोलरी}{कोरोलरी}%
+  \Crefname{defn}{परिभाषा}{परिभाषाएँ}%
+  \Crefname{equation}{समीकरण}{समीकरण}%
+  \Crefname{ex}{उदाहरण}{उदाहरण}%
+  \Crefname{figure}{चित्र}{चित्र}%
+  \Crefname{lem}{लेमा}{लेमा}%
+  \Crefname{note}{नोट}{नोट}%
+  \Crefname{page}{पेज}{पेज}%
+  \Crefname{part}{भाग}{भाग}%
+  \Crefname{prob}{सवाल}{सवाल}%
+  \Crefname{probd}{सवाल}{सवाल}%
+  \Crefname{prop}{प्रपोज़िशन}{प्रपोज़िशन}%
+  \Crefname{rem}{टिप्पणी}{टिप्पणियाँ}%
+  \Crefname{section}{सेक्शन}{सेक्शन}%
+  \Crefname{table}{टेबल}{टेबल}%
+  \Crefname{thm}{थ्योरम}{थ्योरम}%
+  \crefname{axiom}{एक्सियम}{एक्सियम}%
+  \crefname{case}{केस}{केस}%
+  \crefname{chapter}{अध्याय}{अध्याय}%
+  \crefname{conv}{तय तरीका}{तय तरीके}%
+  \crefname{cor}{कोरोलरी}{कोरोलरी}%
+  \crefname{defn}{परिभाषा}{परिभाषाएँ}%
+  \crefname{equation}{समीकरण}{समीकरण}%
+  \crefname{ex}{उदाहरण}{उदाहरण}%
+  \crefname{figure}{चित्र}{चित्र}%
+  \crefname{lem}{लेमा}{लेमा}%
+  \crefname{note}{नोट}{नोट}%
+  \crefname{page}{पेज}{पेज}%
+  \crefname{part}{भाग}{भाग}%
+  \crefname{prob}{सवाल}{सवाल}%
+  \crefname{probd}{सवाल}{सवाल}%
+  \crefname{prop}{प्रपोज़िशन}{प्रपोज़िशन}%
+  \crefname{rem}{टिप्पणी}{टिप्पणियाँ}%
+  \crefname{section}{सेक्शन}{सेक्शन}%
+  \crefname{table}{टेबल}{टेबल}%
+  \crefname{thm}{थ्योरम}{थ्योरम}%
+  \def\crefpairconjunction{ और }%
+  \def\crefmiddleconjunction{, }%
+  \def\creflastconjunction{ और }%
+  \def\crefpairgroupconjunction{ और }%
+  \def\crefmiddlegroupconjunction{, }%
+  \def\creflastgroupconjunction{ और }%
+  \def\crefrangeconjunction{--}%
+  \crefname{appendix}{परिशिष्ट}{परिशिष्ट}\Crefname{appendix}{परिशिष्ट}{परिशिष्ट}%
+  \crefname{subappendix}{परिशिष्ट}{परिशिष्ट}\Crefname{subappendix}{परिशिष्ट}{परिशिष्ट}%
+}
+% here, so that cleveref prepares its formats for lists, and again after babel
+% has switched the language
+\olreferencenames
+\AddToHook{begindocument/end}{\olreferencenames}
+\fi
+
+% लाइसेंस, आवरण और आरंभिक पृष्ठों के पाठ
+\renewcommand*{\ollicensetext}[3]
+  {\textit{#1}, लेखक: #2. इसे #3 के तहत कोई भी ले सकता है।}
+\renewcommand*{\olshortlicensetext}[1]
+  {\textit{\href{\OLTlinkname}{\jobname}}
+  \ifgitinfo\ 
+  लेखक: #1 /
+  \href{http://creativecommons.org/licenses/by/4.0/}{CC--BY}.}
+\renewcommand*{\oluselicensetext}
+  {यह किताब
+  \href{http://openlogicproject.org/}{\OLPname} के
+  \textit{\href{\OLTlinkname}{\OLTname}} से बनी है।
+  \href{http://creativecommons.org/licenses/by/4.0/}{\licensename}
+  इसकी इजाज़त देता है।}
+\renewcommand*{\olshortuselicensetext}[2]
+  {\textit{#1}, लेखक: #2,
+  \href{http://openlogicproject.org/}{OLP} से बनी /
+  \href{http://creativecommons.org/licenses/by/4.0/}{CC--BY}.}
+
+\renewcommand*{\olremixedby}{चुनकर जोड़ने वाले: \OLPauthor}
+\renewcommand*{\olacknowledgements}
+  {ओपन लॉजिक प्रोजेक्ट इन सबका शुक्रिया अदा करता है, जिन्होंने खुले दिल से मदद की:
+  कैलगरी यूनिवर्सिटी का टेलर इंस्टिट्यूट फॉर टीचिंग ऐंड लर्निंग; अल्बर्टा ओपन एजुकेशनल रिसोर्सेज़
+  (ABOER) इनिशिएटिव, जो अल्बर्टा सरकार के पैसे से चल पाया; और कनाडा की नैचुरल साइंसेज़ ऐंड
+  इंजीनियरिंग रिसर्च काउंसिल (NSERC)।}
+\renewcommand*{\olillustrations}
+  {कवर की तस्वीरें मैथ्यू लीडबीटर ने बनाई हैं। क्रिएटिव कॉमन्स
+  एट्रिब्यूशन--नॉनकमर्शियल 4.0 इंटरनेशनल लाइसेंस इनके इस्तेमाल की इजाज़त देता है।}
+\renewcommand*{\olcolophon}
+  {यह किताब \LaTeX{} से बनाई गई है। हिंदी के अक्षर नोटो सेरिफ देवनागरी फॉन्ट में हैं।}
+\renewcommand*{\olbookrevision}
+  {\emph{\OLPbooktitle} का यह वर्ज़न बोलचाल की हिंदी वाले अनुवाद के रिवीज़न \gitAbbrevHash{}
+  (\gitAuthorDate) से बना है। मुफ्त डाउनलोड:\\[.5ex]
+  \url{\OLPsourcelink}}
+
+% The words of the bibliography, for biblatex (it has no file for this
+% language: British English is the base)
+\DeclareLanguageMapping{hindi}{british}
+\DefineBibliographyStrings{hindi}{%
+  bibliography = {जिन किताबों और लेखों का ज़िक्र है},
+  and = {और},
+  andothers = {व अन्य},
+  andmore = {व अन्य},
+  editor = {संपा.},
+  editors = {संपा.},
+  byeditor = {संपा.},
+  edition = {संस्करण},
+  volume = {खंड},
+  jourvol = {खंड},
+  number = {सं.},
+  chapter = {\chaptername},
+  page = {पृ.},
+  pages = {पृ.},
+  phdthesis = {पीएच.डी. थीसिस},
+  mathesis = {एम.ए. थीसिस},
+  techreport = {टेक्निकल रिपोर्ट},
+  nodate = {ति.न.},
+  correctedreprint = {सुधारकर दोबारा छपी},
+  audiorecording = {ऑडियो रिकॉर्डिंग},
+  audiobooks = {पब्लिक डोमेन की ऑडियो किताबें},
+  interview = {इंटरव्यू},
+  motionpicture = {फ़िल्म},
+  podcast = {पॉडकास्ट ऑडियो},
+  videointerview = {वीडियो इंटरव्यू},
+  videolecture = {वीडियो लेक्चर},
+  englishtranslationin = {अंग्रेज़ी अनुवाद:},
+  translationin = {अनुवाद:},
+  reprintedtranslatedin = {दोबारा छपी, अनुवाद के साथ:},
+  correctedreprintof = {सुधारकर दोबारा छपी:},}
+
+\DefineBibliographyExtras{hindi}{%
+  \let\finalandcomma=\empty
+  \protected\def\mkbibordinal#1{\ifcase#1\or 1ला\or 2रा\or 3रा\or 4था\else #1वाँ\fi}%
+}
+% accents as commands, so that they stand right in the fonts of this edition
+\ExecuteBibliographyOptions{texencoding=ascii}
+% no word for "In:"
+\renewbibmacro*{in:}{}
+
+% Works that have been translated into this language: the translation is printed
+% together with the original (bib/open-logic-hi.bib)
+\DeclareSourcemap{\maps[datatype=bibtex]{%
+  \map{
+    \step[fieldsource=entrykey, match=\regexp{\A(Hume1740)\Z}, final]
+    \step[fieldset=related, fieldvalue={$1-hi}]
+    \step[fieldset=relatedtype, fieldvalue={translationas}]}
+  \map{\step[fieldsource=publisher, match=\regexp{\AAllen\s+and\s+Unwin\Z}, replace=\regexp{{Allen\x20and\x20Unwin}}]}
+}}
+\DefineBibliographyStrings{hindi}{%
+  translationas = {हिन्दी अनुवाद:},
+  bytranslator = {अनु.}}
+% With texencoding=ascii (above, for the accents) biber writes the letters of
+% this script as \x{0915}. In the list of works they become letters again.
+\ExplSyntaxOn
+\cs_new:Npn\olpbibletter#1{\char_generate:nn{\int_from_hex:n{#1}}{11}}
+\ExplSyntaxOff
+\AtBeginBibliography{\let\x\olpbibletter}
+
+% The imprint of the textbooks is longer here than in English, because it names
+% the models that made the translation. All of it is set in the size of the
+% licence at its foot, so that it stays on one page.
+
+\makeatletter
+\newcommand{\olp@imprint}[1]{{\fontsize{8.5pt}{11pt}\selectfont#1\par}}
+\AtBeginDocument{%
+  \@for\olp@part:=olacknowledgements,olillustrations,olcolophon,olbookrevision\do{%
+    \expandafter\let\csname olp@full@\olp@part\expandafter\endcsname
+      \csname\olp@part\endcsname
+    \expandafter\edef\csname\olp@part\endcsname{\noexpand\olp@imprint{%
+      \expandafter\noexpand\csname olp@full@\olp@part\endcsname}}}}
+\makeatother

@@ -1,0 +1,40 @@
+% part: intuitionistic-logic
+% chapter: soundness-completeness
+% section: completeness-thm
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[hi-bolchal]{int}{sc}{cpl}
+
+\olsection{कंप्लीटनेस थ्योरम}
+
+\begin{thm}\ollabel{thm:completeness}
+  अगर $\Gamma \Entails !A$, तो $\Gamma \Proves !A$।
+\end{thm}
+
+\begin{proof}
+  हम कॉन्ट्रापॉज़िटिव साबित करते हैं: मान लीजिए $\Gamma \Proves/ !A$। तब \olref[lin]{lem:lindenbaum} से ऐसा कोई प्राइम
+  सेट~$\Gamma^* \supseteq \Gamma$ है कि $\Gamma^* \Proves/ !A$। अब $\Gamma^*$ का कैनोनिकल मॉडल~$\mModel{M(\Gamma^*)}$ लीजिए,
+  जैसा वह \olref[mod]{defn:canonical-model} में तय हुआ है। हर $!B \in \Gamma$ के लिए $\Gamma^* \Proves !B$ है। ध्यान दीजिए कि
+  $\Gamma^*(\emptyseq) = \Gamma^*$ है। सच के लेमा (\olref[tru]{lem:truth}) से हर $!B \in \Gamma$ के लिए
+  $\mSat{M(\Gamma^*)}{!B}[\emptyseq]$ है, और $\mSat/{M(\Gamma^*)}{!A}[\emptyseq]$। इससे दिखता है कि $\Gamma \Entails/ !A$।
+\end{proof}
+
+\begin{prob}
+  दिखाइए कि अगर $!A$ में सिर्फ !!{propositional variable}s, $\lor$ और~$\land$ आते हैं, तो $\Entails/ !A$। इसके सहारे इस नतीजे पर
+  पहुँचिए कि इंट्यूशनिस्टिक लॉजिक में $\lif$ की परिभाषा $\lor$ और~$\land$ से नहीं दी जा सकती।
+\end{prob}
+
+\begin{prob}
+  कंप्लीटनेस थ्योरम के सहारे साबित कीजिए कि अगर $\Proves !A \lor !B$, तो $\Proves !A$ या $\Proves !B$। (इशारा: मान लीजिए
+  $\mSat/{M_1}{!A}$ और $\mSat/{M_2}{!B}$, और एक ऐसा नया मॉडल $\mModel{M}$ बनाइए कि $\mSat/{M}{!A \lor !B}$।)
+\end{prob}
+
+\begin{prob}
+  दिखाइए कि अगर $\mModel{M}$ ऐसा रिलेशनल मॉडल है जिसका ऑर्डर लीनियर है, तो
+  $\mSat{M}{(!A \lif !B)\lor(!B \lif !A)}$।
+\end{prob}
+
+\end{document}

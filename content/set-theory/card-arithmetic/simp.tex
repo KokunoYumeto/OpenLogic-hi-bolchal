@@ -1,0 +1,123 @@
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[hi-bolchal]{sth}{card-arithmetic}{simp}
+
+\olsection{जोड़ और गुणा को आसान बनाना}
+
+पता चलता है कि अनंत के पार कार्डिनलों का जोड़ और गुणा \emph{बेहद} आसान है। इसकी वजह यह है कि कार्डिनल (कुछ खास) ऑर्डिनल हैं, इसलिए
+वेल-ऑर्डर्ड हैं, और इसलिए उन्हें एक खास ढंग से तरतीब दी जा सकती है। लेकिन यह दिखाना उतना आसान \emph{नहीं} है। शुरुआत के
+लिए हमें एक थोड़ी शरारती परिभाषा चाहिए:
+
+\begin{defn}
+ऑर्डिनलों के क्रम वाले जोड़ों (pairs) पर हम एक \emph{कैनोनिकल ऑर्डर} (canonical, यानी एक ही, सबके लिए तय) $\canonord$ की परिभाषा ऐसे देते हैं: $\tuple{\alpha_1,
+\alpha_2} \canonord \tuple{\beta_1, \beta_2}$ तभी और सिर्फ तभी जब इनमें से कोई एक बात हो:
+\begin{enumerate}
+	\item $\max(\alpha_1, \alpha_2) < \max(\beta_1, \beta_2)$; या
+	\item $\max(\alpha_1, \alpha_2) = \max(\beta_1, \beta_2)$ और $\alpha_1 < \beta_1$; या
+	\item $\max(\alpha_1, \alpha_2) = \max(\beta_1, \beta_2)$ और $\alpha_1 = \beta_1$ और $\alpha_2 <
+	\beta_2$
+\end{enumerate}
+\end{defn}
+
+\begin{lem}
+हर ऑर्डिनल $\alpha$ के लिए $\tuple{\alpha \times \alpha, \canonord}$ एक वेल-ऑर्डरिंग है।
+\end{lem}
+
+\begin{proof}
+ज़ाहिर है कि $\alpha \times \alpha$ पर $\canonord$ कनेक्टेड है। क्योंकि मान लीजिए $\tuple{\alpha_1, \alpha_2}$ और
+$\tuple{\beta_1, \beta_2}$ में से कोई भी $\canonord$ के हिसाब से दूसरे से छोटा नहीं है। तब $\max(\alpha_1, \alpha_2)
+= \max(\beta_1, \beta_2)$ और $\alpha_1 = \beta_1$ और $\alpha_2 = \beta_2$, इसलिए $\tuple{\alpha_1, \alpha_2}
+= \tuple{\beta_1,  \beta_2}$।
+
+वेल-ऑर्डरिंग दिखाने के लिए मान लीजिए $X \subseteq \alpha\times\alpha$ खाली नहीं है। $\alpha$ ऑर्डिनल है, इसलिए
+$\Setabs{\max(\gamma_1, \gamma_2)}{\tuple{\gamma_1, \gamma_2} \in X}$ का कोई सबसे छोटा सदस्य है; उसे $\delta$
+कहिए। अब $\Setabs{\tuple{\gamma_1,\gamma_2} \in X}{\max(\gamma_1, \gamma_2) = \delta}$ से वे सारे जोड़े हटा
+दीजिए जिनका पहला सदस्य सबसे छोटा नहीं है; जो बचें, उनमें जिस जोड़े का दूसरा सदस्य सबसे छोटा है, वही $\canonord$ के हिसाब से $X$
+का सबसे छोटा सदस्य है।
+\end{proof}
+\noindent
+अब एक नन्ही-सी, सीधी-सी बात:
+
+\begin{prop}\ollabel{simplecardproduct}
+अगर $\cardeq{\alpha}{\beta}$, तो $\cardeq{\alpha \times \alpha}{\beta \times \beta}$।
+\end{prop}
+
+\begin{proof}
+बस $f \colon \alpha \to \beta$ से मैपिंग $\tuple{\gamma_1, \gamma_2} \mapsto \tuple{f(\gamma_1),
+f(\gamma_2)}$ बना लीजिए।
+\end{proof}
+\noindent
+और अब हम इस सबको काम पर लगाएँगे, और एक बेहद अहम लेमा साबित करेंगे:
+\begin{lem}\ollabel{alphatimesalpha}
+हर अनंत ऑर्डिनल $\alpha$ के लिए $\cardeq{\alpha}{\alpha \times \alpha}$।
+\end{lem}
+
+\begin{proof}
+उल्टा मानकर चलते हैं: मान लीजिए $\alpha$ वह सबसे छोटा अनंत ऑर्डिनल है जिसके लिए यह झूठ है।
+\olref[sfr][siz][zigzag]{natsquaredenumerable} दिखाता है कि $\cardeq{\omega}{\omega\times\omega}$, इसलिए
+$\omega \in \alpha$। इतना ही नहीं, $\alpha$ एक कार्डिनल है। इसके लिए भी उल्टा मानकर चलते हैं: मान लीजिए ऐसा नहीं है; तब
+$\card{\alpha} \in \alpha$, इसलिए $\alpha$ को हमने जैसे चुना है, उससे $\cardeq{\card{\alpha}}{\card{\alpha}
+\times \card{\alpha}}$; और परिभाषा से $\cardeq{\card{\alpha}}{\alpha}$; इसलिए \olref{simplecardproduct} से
+$\cardeq{\alpha}{\alpha\times\alpha}$।
+
+अब हर एक $\tuple{\gamma_1, \gamma_2} \in \alpha \times \alpha$ के लिए यह हिस्सा देखिए:
+\begin{align*}
+	\text{Seg}(\gamma_1, \gamma_2) &= \Setabs{\tuple{\delta_1, \delta_2} \in \alpha \times \alpha}{\tuple{\delta_1, \delta_2} \canonord \tuple{\gamma_1, \gamma_2}}
+\end{align*}
+$\gamma = \max(\gamma_1, \gamma_2)$ रखें, तो ध्यान दीजिए कि $\tuple{\gamma_1, \gamma_2} \canonord
+\tuple{\gamma+1, \gamma + 1}$। तो जब $\gamma$ अनंत हो, तब देखिए:
+\begin{align*}
+	\text{Seg}(\gamma_1, \gamma_2) & 
+	\precsim ((\gamma \ordplus 1)\ordtimes (\gamma \ordplus 1))\\
+	&\approx (\gamma \ordtimes \gamma)
+	\text{, \olref[ord-arithmetic][using-addition]{ordinfinitycharacter} और \olref{simplecardproduct} से}\\
+	&\approx \gamma \text{, इंडक्शन के असंपशन से}\\
+	& \prec \alpha\text{, क्योंकि $\alpha$ कार्डिनल है}
+\end{align*}
+तो $\ordtype{\alpha\times \alpha, \canonord} \leq \alpha$, और इसलिए $\cardle{\alpha \times
+\alpha}{\alpha}$। और $\cardle{\alpha}{\alpha \times \alpha}$ तो ज़ाहिर ही है, इसलिए श्रोडर--बर्नस्टीन से नतीजा
+मिल जाता है।
+\end{proof}
+
+आखिरकार हम उस नतीजे पर पहुँचे जो सब कुछ आसान कर देता है:
+
+\begin{thm}\ollabel{cardplustimesmax}
+अगर $\cardfont{a}, \cardfont{b}$ ऐसे कार्डिनल हैं जो~$0$ नहीं हैं, और उनमें से कम से कम एक अनंत है, तो:
+\[
+	\cardfont{a}
+\cardtimes \cardfont{b} = \cardfont{a} \cardplus \cardfont{b} =
+\text{max}(\cardfont{a}, \cardfont{b}).
+\]
+\end{thm}
+
+\begin{proof}
+कोई एक केस देखना काफी है, तो मान लीजिए $\cardfont{a} = \max(\cardfont{a}, \cardfont{b})$ (दूसरे में बस नाम बदलेंगे)। तब
+$\cardfont{a}$ अनंत है और $1 \leq \cardfont{b} \leq \cardfont{a}$। तो \olref[opps]{cardopsmonotone} और
+\olref{alphatimesalpha} से:
+\begin{align*}
+	\cardfont{a} &\leq \cardfont{a} \cardplus \cardfont{b} \leq
+	\cardfont{a} \cardplus \cardfont{a} \leq \cardfont{a} \cardtimes
+	\cardfont{a} = \cardfont{a}\\
+	\cardfont{a} &= \cardfont{a} \cardtimes 1 \leq \cardfont{a} \cardtimes \cardfont{b} \leq
+	\cardfont{a} \cardtimes \cardfont{a} = \cardfont{a}
+\end{align*}
+\end{proof}\noindent इसी तरह, अगर $\cardfont{a}$ अनंत है, और हम $\cardfont{a}$ जितने सेटों का यूनियन लें, जिनमें से हर
+एक का साइज़ $\leq\cardfont{a}$ हो, तो यूनियन का साइज़ भी $\leq\cardfont{a}$ है:
+
+\begin{prop}\ollabel{kappaunionkappasize}
+मान लीजिए $\cardfont{a}$ एक अनंत कार्डिनल है। हर एक ऑर्डिनल $\beta \in \cardfont{a}$ के लिए मान लीजिए $X_\beta$ ऐसा सेट है
+कि $\card{X_\beta} \leq \cardfont{a}$। तब $\card{\bigcup_{\beta \in \cardfont{a}} X_\beta} \leq
+\cardfont{a}$।
+\end{prop}
+
+\begin{proof}
+हर एक $\beta \in \cardfont{a}$ के लिए एक !!{injection} $f_\beta \colon X_\beta \to \cardfont{a}$ चुन
+लीजिए।\footnote{ये ``चुने'' कैसे जाते हैं? \olref[sth][choice][countablechoice]{sec} देखिए।} एक !!{injection} $g
+\colon \bigcup_{\beta \in \cardfont{a}} X_\beta \to \cardfont{a} \times \cardfont{a}$ की परिभाषा ऐसे दीजिए: $g(v) = \tuple{\beta, f_\beta(v)}$, जहाँ $v \in X_\beta$ है और किसी भी $\gamma \in \beta$ के लिए $v
+\notin X_\gamma$। अब \olref{cardplustimesmax} से $\bigcup_{\beta \in \cardfont{a}} X_\beta \preceq
+\cardfont{a} \times \cardfont{a} \approx \cardfont{a}$।
+\end{proof}
+
+\end{document}

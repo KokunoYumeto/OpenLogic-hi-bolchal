@@ -1,0 +1,119 @@
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[hi-bolchal]{sth}{spine}{recursion}
+\olsection{अनंत के पार रिकर्शन की थ्योरमें}
+
+लेकिन सबसे पहले हमें यह पक्का करना है कि \olref[valpha]{defValphas} परिभाषा के तौर पर टिकती है। असल में हमें यह साबित करना है कि
+(अनंत के पार) रिकर्शन से परिभाषा देने की हर कोशिश कामयाब होगी। इस हिस्से का मकसद यही है।
+
+\emph{चेतावनी: यहाँ बात पेचीदा है}। लेकिन पूरी कहानी का सबक काफी सीधा है: अनंत के पार इंडक्शन और बदलने का साँचा, दोनों मिलकर इसकी
+गारंटी देते हैं कि अनंत के पार रिकर्शन (और उसके कई रूप) ठीक हैं।\footnote{याद दिला दें: हर फॉर्मूले और हर टर्म में पैरामीटर हो सकते
+हैं (जब तक साफ-साफ कुछ और न कहा गया हो)।}
+
+\begin{defn}
+	मान लीजिए $\tau(x)$ एक टर्म है; $f$ एक फंक्शन है; और $\alpha$ एक ऑर्डिनल है। हम कहते हैं कि $f$ टर्म $\tau$ का
+	\emph{$\alpha$-अप्रॉक्सिमेशन} (approximation) है तभी और सिर्फ तभी जब $\dom{f} = \alpha$ और $(\forall \beta \in
+	\alpha)f(\beta) = \tau(\funrestrictionto{f}{\beta})$, दोनों हों।
+\end{defn}
+
+\begin{lem}[हद वाला रिकर्शन]\ollabel{transrecursionfun}
+टर्म $\tau(x)$ और ऑर्डिनल $\alpha$ कोई भी हों, $\tau$ का एक $\alpha$-अप्रॉक्सिमेशन होता है, और एक ही होता है।
+\end{lem}
+\begin{proof}
+हम दिखाएँगे कि हर $\gamma \leq \alpha$ के लिए एक $\gamma$-अप्रॉक्सिमेशन होता है, और एक ही होता है।
+
+पहले हम साबित करते हैं कि वह एक ही है। मान लीजिए $g$ कोई $\gamma$-अप्रॉक्सिमेशन है, और $h$ कोई $\delta$-अप्रॉक्सिमेशन। उनके
+इनपुट पर अनंत के पार इंडक्शन से पता चलता है कि हर $\beta \in \dom{g} \cap \dom{h} = \gamma \cap \delta =
+\min(\gamma, \delta)$ के लिए $g(\beta) = h(\beta)$ है। तो हमारे अप्रॉक्सिमेशन (अगर वे हैं) एक ही हैं, और हर वैल्यू पर आपस में
+मिलते हैं।
+
+वे होते हैं, यह साबित करने के लिए अब हम ऑर्डिनलों $\delta \leq \alpha$ पर अनंत के पार सीधा इंडक्शन
+(\olref[ordinals][opps]{simpletransrecursion}) करते हैं।
+
+खाली फंक्शन $\emptyset$-अप्रॉक्सिमेशन है, यह तो साफ ही है।
+
+अगर $g$ एक $\gamma$-अप्रॉक्सिमेशन है, तो $g \cup \{\tuple{\gamma, \tau(g)}\}$ एक
+$\ordsucc{\gamma}$-अप्रॉक्सिमेशन है।
+
+अगर $\gamma$ लिमिट ऑर्डिनल है, और हर $\delta < \gamma$ के लिए $g_\delta$ एक $\delta$-अप्रॉक्सिमेशन है, तो मान लीजिए $g =
+\bigcup_{\delta \in \gamma} g_\delta$। यह एक फंक्शन है, क्योंकि हमारे अलग-अलग $g_\delta$ हर वैल्यू पर आपस में मिलते हैं।
+और अगर $\delta \in \gamma$, तो $g(\delta) = g_{\ordsucc{\delta}}(\delta) =
+\tau(\funrestrictionto{g_{\ordsucc{\delta}}}{\delta}) = \tau(\funrestrictionto{g}{\delta})$।
+
+इसके साथ अनंत के पार इंडक्शन वाला सबूत पूरा हुआ।
+\end{proof}
+
+अगर हम फंक्शन की जगह एक \emph{टर्म} की परिभाषा देने की छूट ले लें, तो पिछले नतीजे से $\alpha$ वाली हद हटाई जा सकती है। अगले नतीजे में
+और उसके सबूत में, जब $\sigma$ कोई टर्म हो, तब $\funrestrictionto{\sigma}{\alpha} = \Setabs{\tuple{\beta,
+\sigma(\beta)}}{\beta \in \alpha}$ मान लीजिए।
+
+\begin{thm}[बिना हद का रिकर्शन]\ollabel{transrecursionschema}
+टर्म $\tau(x)$ कोई भी हो, हम साफ-साफ एक ऐसे टर्म $\sigma(x)$ की परिभाषा दे सकते हैं कि हर ऑर्डिनल~$\alpha$ के लिए
+$\sigma(\alpha) = \tau(\funrestrictionto{\sigma}{\alpha})$ हो।
+\end{thm}
+
+\begin{proof}
+हर एक $\alpha$ के लिए, \olref{transrecursionfun} से,~$\tau$ का एक ही $\alpha$-अप्रॉक्सिमेशन है; उसे $f_\alpha$ कहिए।
+$\sigma(\alpha)$ की परिभाषा $f_{\ordsucc{\alpha}}(\alpha)$ रखिए। अब:
+	\begin{align*}
+		\sigma(\alpha) &= 
+		f_{\ordsucc{\alpha}}(\alpha) \\&= 
+		\tau(\funrestrictionto{f_{\ordsucc{\alpha}}}{\alpha}) \\&= 
+		\tau(\Setabs{\tuple{\beta, f_{\ordsucc{\alpha}}(\beta)}}{\beta \in \alpha}) \\&= 
+		\tau(\Setabs{\tuple{\beta, f_{\ordsucc{\beta}}(\beta)}}{\beta \in \alpha})\\&=
+		\tau(\funrestrictionto{\sigma}{\alpha})
+	\end{align*}
+यहाँ ध्यान दीजिए कि हर $\beta < \alpha$ के लिए $f_{\ordsucc{\beta}}(\beta) =
+f_{\ordsucc{\alpha}}(\beta)$ है, जैसा \olref{transrecursionfun} में था।
+\end{proof}
+\noindent
+ध्यान दीजिए कि \olref{transrecursionschema} एक \emph{साँचा} है। असली बात यह है कि हम यह उम्मीद नहीं कर सकते कि $\sigma$ से
+कोई फंक्शन तय होगा, यानी एक खास तरह का \emph{सेट}। क्योंकि तब $\dom{\sigma}$ सारे ऑर्डिनलों का सेट होता, और यह बुराली-फोर्ती के
+पैराडॉक्स (\olref[ordinals][basic]{buraliforti}) से टकराता।
+
+लेकिन यह दिखाना अभी बाकी है कि \olref{transrecursionschema} से इन सारे $V_\alpha$ की हमारी परिभाषा सही ठहरती है। हो सकता है,
+यह तुरंत नज़र न आए; लेकिन अनंत के पार रिकर्शन के एक आखिरी, सीधे रूप से यह साफ हो जाएगा।
+
+\begin{thm}[सीधा रिकर्शन]\ollabel{simplerecursionschema}
+टर्म $\tau(x)$ और $\theta(x)$, और सेट $A$, कोई भी हों, हम साफ-साफ एक ऐसे टर्म $\sigma(x)$ की परिभाषा दे सकते हैं कि:
+\begin{align*}
+	\sigma(\emptyset) &= A\\
+	\sigma(\ordsucc{\alpha}) &= \tau(\sigma(\alpha)) &&
+		\text{हर ऑर्डिनल }\alpha\text{ के लिए}\\
+	\sigma(\alpha) &= \theta(\ran{\funrestrictionto{\sigma}{\alpha}})&&
+	\text{जब }\alpha\text{ लिमिट ऑर्डिनल हो}
+\end{align*}
+\end{thm}
+
+\begin{proof}
+हम शुरुआत एक टर्म $\xi(x)$ से करते हैं, जिसकी परिभाषा यह है:
+\[
+	\xi(x) = 
+	\begin{cases}
+			A &\text{अगर $x$ ऐसा फंक्शन न हो जिसका}\\
+			&\hspace{1em}\text{डोमेन ऑर्डिनल है; नहीं तो:}\\
+			\tau(x(\alpha)) & \text{अगर $\dom{x} = \ordsucc{\alpha}$ हो}\\
+			\theta(\ran{x}) & \text{अगर $\dom{x}$ लिमिट ऑर्डिनल हो}
+	\end{cases}
+\]
+\olref{transrecursionschema} से ऐसा एक टर्म $\sigma(x)$ है कि हर ऑर्डिनल $\alpha$ के लिए $\sigma(\alpha) =
+\xi(\funrestrictionto{\sigma}{\alpha})$ है; इतना ही नहीं, $\funrestrictionto{\sigma}{\alpha}$ एक फंक्शन है जिसका
+डोमेन $\alpha$ है। $\sigma$ में वे गुण हैं जो हमें चाहिए, यह हम अनंत के पार सीधे इंडक्शन
+(\olref[ordinals][opps]{simpletransrecursion}) से दिखाते हैं।
+
+पहले, $\sigma(\emptyset) = \xi(\emptyset) = A$।
+
+फिर, $\sigma(\ordsucc{\alpha}) = \xi(\funrestrictionto{\sigma}{\ordsucc{\alpha}}) =
+\tau(\funrestrictionto{\sigma}{\ordsucc{\alpha}}(\alpha)) = \tau(\sigma(\alpha))$।
+
+आखिर में, जब $\alpha$ लिमिट ऑर्डिनल हो, तब $\sigma(\alpha) = \xi(\funrestrictionto{\sigma}{\alpha}) =
+\theta(\ran{\funrestrictionto{\sigma}{\alpha}})$।
+\end{proof}
+\noindent
+अब \olref[valpha]{defValphas} को सही ठहराने के लिए बस $A = \emptyset$, $\tau(x) = \Pow{x}$ और $\theta(x) = \bigcup
+x$ ले लीजिए। लीजिए, आखिरकार इन सारे $V_\alpha$ की परिभाषा सही ठहर गई!{}
+
+
+\end{document}

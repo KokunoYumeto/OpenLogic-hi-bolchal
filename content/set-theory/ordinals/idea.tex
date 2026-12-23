@@ -1,0 +1,60 @@
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[hi-bolchal]{sth}{ordinals}{idea}
+\olsection{ऑर्डिनल का मोटा-मोटा खयाल}
+
+नेचुरल नंबरों को उनके आम क्रम में देखिए:
+\begin{center}
+	\begin{tikzpicture}
+	\foreach \x/\xtext in {0, 1, 2, 3, 4, 5}
+	{
+		\node (\x a) at (\x, 1) {\small{$\x$}};
+		\node (\x a) at (\x.5, 1) {\small{$<$}};
+	}
+	\node (ldots) at (6, 1) {\small{$\ldots$}};
+	\end{tikzpicture}
+\end{center}
+गणित वालों की बोली में इसे $\omega$-सीक्वेंस कहते हैं। असल में सेटों की सीढ़ी के चरण भी हमने शुरू में जैसे बनाए, उनमें यही क्रम झलकता
+है। लेकिन अब मान लीजिए कि हम $0$ को उठाकर इस सीक्वेंस के आखिर में रख देते हैं, ताकि वह बाकी सारे नंबरों के बाद आए:
+\begin{center}
+	\begin{tikzpicture}
+	\foreach \x/\xtext in {1, 2, 3, 4, 5}
+	{
+		\node (\x a) at (\x, 1) {\small{$\x$}};
+		\node (\x a) at (\x.5, 1) {\small{$<$}};
+	}
+	\node (ldots) at (6, 1) {\small{$\ldots$}};
+	\node (bea) at (6.5, 1) {\small{$<$}};
+	\node (noa) at (7, 1) {\small{$0$}};
+	\end{tikzpicture}
+\end{center}
+चीज़ें यहाँ वही हैं, लेकिन उनका क्रम जड़ से अलग है: हमारे पहले क्रम में आखिरी सदस्य कोई नहीं था; नए क्रम में है। असल में हमारे नए क्रम में पहले चीज़ों का एक $\omega$-सीक्वेंस है ($1, 2, 3, 4, 5, \ldots$), और उसके बाद एक चीज़ और। यह एक
+$\omega+1$-सीक्वेंस होगा।
+
+बस इन्हीं चीज़ों से हम और भी तरह के क्रम बना सकते हैं। जैसे, सारे सम नंबर (अपने आम क्रम में) देखिए, और उनके बाद सारे विषम नंबर
+(अपने आम क्रम में):
+\begin{center}
+	\begin{tikzpicture}
+	\node(a1) at (1,1) {\small{$0$}};
+	\node(a2) at (1.5,1) {\small{$<$}};
+	\node(a3) at (2,1) {\small{$2$}};
+	\node(a4) at (2.5,1) {\small{$<$}};
+	\node(a5) at (3,1) {\small{$4$}};
+	\node(a6) at (3.5,1) {\small{$<$}};
+	\node(dots) at (4,1) {\small{$\ldots$}};
+	\node(aaoe) at (4.5,1) {\small{$<$}};
+	\node(b1) at (5,1) {\small{$1$}};
+	\node(b2) at (5.5,1) {\small{$<$}};
+	\node(b3) at (6,1) {\small{$3$}};
+	\node(b4) at (6.5,1) {\small{$<$}};
+	\node(b5) at (7,1) {\small{$\ldots$}};
+	\end{tikzpicture}
+\end{center}
+यह एक $\omega$-सीक्वेंस है जिसके पीछे एक और $\omega$-सीक्वेंस लगा है; यानी एक $\omega+\omega$-सीक्वेंस।
+
+देखिए, हम ऐसे चलते ही रह सकते हैं। लेकिन हम चाहते यह हैं कि \emph{क्रमों} की इस सारी बातचीत को समझने का कोई एक तरीका मिले, जो हर
+जगह चले। 
+
+\end{document}

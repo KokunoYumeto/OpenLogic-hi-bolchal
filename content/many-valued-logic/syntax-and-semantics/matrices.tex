@@ -1,0 +1,72 @@
+% Part: many-valued-logic
+% Chapter: syntax-and-semantics
+% Section: matrices
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[hi-bolchal]{mvl}{syn}{mat}
+
+\olsection{मैट्रिक्स}
+
+कई वैल्युओं वाला लॉजिक चार चीज़ों से तय होता है: उसकी भाषा, उसकी वैल्युओं का सेट~$V$, इस सेट का वह सबसेट जिसमें सच गिनी जाने वाली वैल्यू हैं, और हर ऑपरेटर के लिए सच-झूठ का एक फंक्शन। इन सबको मिलाकर \emph{मैट्रिक्स} कहते हैं।
+
+\begin{defn}[मैट्रिक्स]
+\ollabel{defn:matrix}
+लॉजिक~$\Log L$ के \emph{मैट्रिक्स} (matrix) में ये चीज़ें होती हैं:
+\begin{enumerate}
+\item ऑपरेटरों का एक सेट, जिससे भाषा~$\Lang L$ बनती है;
+\item सच-झूठ की वैल्युओं का एक सेट $V \neq \emptyset$;
+\item सच गिनी जाने वाली वैल्युओं का एक सेट $V^+ \subseteq V$;
+\item $\Lang L$ में $n$ जगहों वाले हर ऑपरेटर $\star$ के लिए सच-झूठ का एक फंक्शन~$\tf{\star} : V^n \to V$। अगर $n =
+0$, तो $\tf{\star}$ बस~$V$ का एक सदस्य है।
+\end{enumerate}
+\end{defn}
+
+\begin{ex}
+क्लासिकल लॉजिक~\LogCL{} के मैट्रिक्स में ये चीज़ें हैं:
+\begin{enumerate}
+  \item प्रपोज़िशनल लॉजिक की आम भाषा $\Lang L_0$, जिसमें
+  $\lfalse$, $\lnot$, $\land$, $\lor$, $\lif$ हैं।
+  \item सच-झूठ की वैल्युओं का सेट $V = \{\True, \False\}$।
+  \item सच गिनी जाने वाली वैल्यू सिर्फ $\True$ है, यानी $V^+ = \{\True\}$।
+  \item $\lfalse$ के लिए $\tf{\lfalse} = \False$। बाकी फंक्शन सच-झूठ की जानी-पहचानी टेबलों से मिलते हैं
+  (\olref{fig:tf-CL} देखिए)।
+\end{enumerate}
+\begin{figure}
+  \begin{center}
+      \begin{tabular}{c|c} 
+        $\tf{\lnot}$ & \\ 
+        \hline  
+        $\True$ & $\False$ \\ 
+        $\False$ & $\True$ 
+      \end{tabular}
+      \quad
+      \begin{tabular}{c|cc} 
+        $\tf{\land}$ & $\True$ & $\False$ \\ 
+        \hline 
+        $\True$ & $\True$ & $\False$ \\ 
+        $\False$ & $\False$ & $\False$ 
+      \end{tabular}
+      \quad
+      \begin{tabular}{c|cc} 
+        $\tf{\lor}$ & $\True$ & $\False$ \\ 
+        \hline 
+        $\True$ & $\True$ & $\True$ \\ 
+        $\False$ & $\True$ & $\False$ 
+      \end{tabular}
+      \quad
+      \begin{tabular}{c|cc} 
+        $\tf{\lif}$ & $\True$ & $\False$ \\ 
+        \hline 
+        $\True$ & $\True$ & $\False$ \\ 
+        $\False$ & $\True$ & $\True$ 
+      \end{tabular}
+    \end{center}
+    \caption{क्लासिकल लॉजिक~$\LogCL$ के लिए सच-झूठ के फंक्शन।}
+    \ollabel{fig:tf-CL}
+  \end{figure}
+  \end{ex}
+
+\end{document}

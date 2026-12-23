@@ -1,0 +1,98 @@
+% Part:sets-functions-relations
+% Chapter: size-of-sets
+% Section: pairing-alt
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[hi-bolchal]{sfr}{siz}{pai-alt}
+
+\olsection{एक और पेयरिंग फंक्शन}
+
+\begin{explain}
+$\Nat^2$ की और लिस्टें भी हैं, जिनका उल्टा फंक्शन ढूँढना ज़्यादा आसान है। उनमें से एक यह रही। लिस्ट को जाली में
+देखने की जगह, पॉज़िटिव पूर्णांकों की लिस्ट से शुरू कीजिए और सोचिए कि हर नंबर के नीचे एक जगह है, जो (शुरू में) खाली
+है। अब इन जगहों में एक-एक करके जोड़े $\tuple{n,m}$ भरते जाइए। शुरुआत उन जोड़ों से कीजिए जिनमें पहली जगह पर~$0$
+है (यानी $\tuple{0,m}$ वाले जोड़ों से)। पहले जोड़े को (यानी $\tuple{0,0}$ को) पहली खाली जगह में रखिए, फिर एक
+खाली जगह छोड़िए, दूसरे जोड़े को (यानी $\tuple{0,1}$ को) अगली खाली जगह में रखिए, फिर एक छोड़िए, और इसी तरह आगे। अब
+हमारी (अधूरी) लिस्ट की शुरुआत ऐसी दिखती है:
+\[\small
+\begin{array}{@{}c c c c c c c c c c c@{}}
+\mathbf 1 & \mathbf 2 & \mathbf 3 & \mathbf 4 & \mathbf 5 & \mathbf 6 & \mathbf 7 & \mathbf 8 & \mathbf 9 & \mathbf{10} & \dots \\ \\
+\tuple{0,0} &  & \tuple{0,1} &  & \tuple{0,2} &  & \tuple{0,3} & & \tuple{0,4} &  & \dots \\
+\end{array}
+\]
+जो जगहें अब भी खाली हैं, उनके लिए यही काम $\tuple{1,m}$ वाले जोड़ों से दोहराइए, और फिर से हर दूसरी खाली जगह छोड़ते
+चलिए:
+\[\small
+\begin{array}{@{}c c c c c c c c c c c@{}}
+\mathbf 1 & \mathbf 2 & \mathbf 3 & \mathbf 4 & \mathbf 5 & \mathbf 6 & \mathbf 7 & \mathbf 8 & \mathbf 9 & \mathbf{10} & \dots \\ \\
+\tuple{0,0} & \tuple{1,0} & \tuple{0,1} &  & \tuple{0,2} & \tuple{1,1} & 
+\tuple{0,3} & & \tuple{0,4} &  \tuple{1,2} & \dots \\
+\end{array}
+\]
+$\tuple{2,m}$, $\tuple{3,m}$, वगैरह वाले जोड़े भी इसी तरह भर दीजिए। तो हमारी पूरी भरी हुई लिस्ट ऐसे शुरू होती है:
+\[\small
+\begin{array}{@{}cc c c c c c c c c c@{}}
+\mathbf 1 & \mathbf 2 & \mathbf 3 & \mathbf 4 & \mathbf 5 & \mathbf 6 & \mathbf 7 & \mathbf 8 & \mathbf 9 & \mathbf{10} & \dots \\ \\
+\tuple{0,0} & \tuple{1,0} & \tuple{0,1} & \tuple{2,0}  & \tuple{0,2} & 
+\tuple{1,1} & \tuple{0,3} & \tuple{3,0}  & \tuple{0,4} &  \tuple{1,2} & \dots \\
+\end{array}
+\]
+पहले वाली जाली के खानों पर इस लिस्ट के हिसाब से नंबर लिखें, तो कोई साफ-सुथरी ज़िग-ज़ैग लाइन नहीं मिलती, बल्कि यह तरतीब मिलती है:
+\[
+\begin{array}{ c | c | c | c | c | c | c | c }
+& \mathbf 0 & \mathbf 1 & \mathbf 2 & \mathbf 3 & \mathbf 4 & \mathbf 5 & \dots \\
+\hline
+\mathbf 0 & 1 & 3 & 5 & 7 & 9 & 11 & \dots \\
+\hline
+\mathbf 1 & 2 & 6 & 10 & 14 & 18 & \dots & \dots \\
+\hline
+\mathbf 2 & 4 & 12 & 20 & 28 & \dots & \dots & \dots \\
+\hline
+\mathbf 3 & 8 & 24 & 40 & \dots & \dots & \dots & \dots \\
+\hline
+\mathbf 4 & 16 & 48 & \dots & \dots & \dots & \dots & \dots \\
+\hline
+\mathbf 5 & 32 & \dots & \dots & \dots & \dots & \dots & \dots \\
+\hline
+\vdots & \vdots & \vdots & \vdots & \vdots & \vdots & \vdots & \ddots\\
+\end{array}
+\]
+देख सकते हैं कि लाइन~$0$ के जोड़े हमारी लिस्ट की विषम जगहों पर हैं, यानी जोड़ा $\tuple{0,m}$ जगह $2m+1$ पर है।
+दूसरी लाइन के जोड़े, यानी $\tuple{1,m}$, उन जगहों पर हैं जिनका नंबर किसी विषम नंबर का दोगुना है, ठीक-ठीक कहें तो
+$2 \cdot (2m+1)$। तीसरी लाइन के जोड़े, यानी $\tuple{2,m}$, उन जगहों पर हैं जिनका नंबर किसी विषम नंबर का चार गुना
+है, यानी $4 \cdot (2m+1)$; और इसी तरह आगे। हर लाइन में $(2m+1)$ को जिस नंबर से गुणा करते हैं, यानी $1$, $2$,
+$4$, $8$, \dots, वे ठीक~$2$ की पावर हैं: $1= 2^0$, $2 = 2^1$, $4 = 2^2$, $8 = 2^3$, \dots\@ असल में पावर हर बार वही नंबर है जो उस जोड़े का पहला सदस्य है। तो जोड़े $\tuple{n,m}$ के लिए गुणा $2^n$ से होता है। इससे हमें
+हर जोड़े के लिए एक फॉर्मूला मिल जाता है: $2^n \cdot (2m+1)$। लेकिन यह जोड़ों को \emph{पॉज़िटिव} पूर्णांकों पर ले
+जाता है, यानी $\tuple{0,0}$ की जगह~$1$ है। अगर हमें जगह~$0$ से शुरू करना हो, तो नतीजे में से~$1$ घटाना होगा। इससे
+हमें यह मिलता है:
+\end{explain}
+
+\begin{ex}
+फंक्शन $h\colon \Nat^2 \to \Nat$, जिसमें
+\[
+h(n,m) = 2^n (2m+1) - 1
+\]
+है, नेचुरल नंबरों के जोड़ों के सेट~$\Nat^2$ का पेयरिंग फंक्शन है।
+\end{ex}
+
+\begin{explain}
+इस हिसाब से, $\Nat^2$ की हमारी दूसरी लिस्ट में जोड़े $\tuple{0,0}$ का कोड $h(0,0) = 2^0(2\cdot 0+1) - 1 = 0$
+है; $\tuple{1,2}$ का कोड $2^{1} \cdot (2 \cdot 2 + 1) - 1 = 2 \cdot 5 - 1 = 9$ है; और $\tuple{2,6}$ का कोड
+$2^{2} \cdot (2 \cdot 6 + 1) - 1 = 51$ है।
+\end{explain}
+
+कभी-कभी इतना ही काफी होता है कि नेचुरल नंबरों के जोड़े, यानी~$\Nat^2$, कोड में बदल जाएँ, और यह ज़रूरी नहीं होता कि
+यह बदलना ऑनटू भी हो। ऐसे कोडों के उल्टे फंक्शन सिर्फ पार्शियल फंक्शन होते हैं।
+
+\begin{ex}
+फंक्शन $j\colon \Nat^2 \to \Nat^+$, जिसमें
+\[
+j(n,m) = 2^n3^m
+\]
+है, $\Nat^2 \to \Nat$ का एक !!{injective} फंक्शन है।
+\end{ex}
+
+\end{document}

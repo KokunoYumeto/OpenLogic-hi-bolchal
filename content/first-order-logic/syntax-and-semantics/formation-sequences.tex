@@ -1,0 +1,225 @@
+% Part: first-order-logic
+% Chapter: syntax-and-semantics
+% Section: formation-sequences
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[hi-bolchal]{fol}{syn}{fseq}
+
+\olsection{टर्म और फॉर्मूले के बनने का सीक्वेंस}
+
+!![obl]{formula}s को इंडक्शन वाली परिभाषा से तय करना, और उसी से मेल खाता यह तरीका कि !![obl]{formula}s के गुण भी
+इंडक्शन से साबित किए जाएँ: यह सुंदर भी है और इसमें मेहनत भी कम लगती है। लेकिन कभी-कभी !![obl]{formula}s का बनना नीचे
+से ऊपर की ओर, कदम-दर-कदम देखना भी काम आता है। यहाँ हम यही करेंगे, और इसके लिए \emph{बनने का सीक्वेंस} लेंगे। हमें
+दिखाना है कि टर्म और !!{formula}s इस तरह भी तय किए जा सकते हैं, उनकी इंडक्शन वाली परिभाषाओं का सहारा लिए बिना। इसलिए
+पहले हम यह तय करते हैं कि किसी भाषा~$\Lang L$ के सिंबलों से बनी ``स्ट्रिंग'' हम किसे कहेंगे।
+
+\begin{defn}[स्ट्रिंग]
+\ollabel{defn:string}
+मान लीजिए $\Lang L$ एक फर्स्ट-ऑर्डर भाषा है। भाषा~$\Lang L$ के सिंबलों के किसी भी फाइनाइट सीक्वेंस को \emph{$\Lang
+L$-स्ट्रिंग} (string) कहते हैं। जहाँ बात से ही साफ हो कि भाषा~$\Lang L$ कौन-सी है, वहाँ हम $\Lang L$-स्ट्रिंग को
+अक्सर बस \emph{स्ट्रिंग} कहेंगे।
+\end{defn}
+
+\begin{ex}
+फर्स्ट-ऑर्डर भाषा $\Lang L$ कोई भी हो, सारे $\Lang L$-!!{formula}s $\Lang L$-स्ट्रिंग हैं, लेकिन हर $\Lang
+L$-स्ट्रिंग $\Lang L$-!!{formula} नहीं है। जैसे,
+\[)(\Obj v_0\lif\lexists\]
+एक $\Lang L$-स्ट्रिंग है, लेकिन $\Lang L$-!!{formula} नहीं।
+\end{ex}
+
+\begin{defn}[टर्म के बनने का सीक्वेंस]
+\ollabel{defn:fseq-trm}
+$\Lang L$-स्ट्रिंगों का एक फाइनाइट सीक्वेंस $\tuple{t_0,\dotsc,t_n}$ लीजिए। यह टर्म $t$ के \emph{बनने का सीक्वेंस} है,
+अगर $t \ident t_n$ हो, और हर $i \leq n$ के लिए या तो $t_i$ कोई !!{variable} या !!{constant} हो, या भाषा~$\Lang L$
+में $k$ जगहों वाला कोई !!{function}~$f$ हो और ऐसे $m_0,\dotsc,m_k < i$ हों कि $t_i \ident
+f(t_{m_0},\dotsc,t_{m_k})$। जहाँ फर्क करना ज़रूरी हो, वहाँ हम इसे \emph{टर्म के बनने का सीक्वेंस} (term formation
+sequence) कहेंगे।
+\end{defn}
+
+\begin{ex}
+यह सीक्वेंस
+\[
+    \tuple{\Obj c_0, \Obj v_0, \Atom{\Obj f^2_0}{\Obj c_0, \Obj v_0}, \Atom{\Obj f^1_0}{\Atom{\Obj f^2_0}{\Obj c_0, \Obj v_0}}}
+\]
+टर्म $\Atom{\Obj f^1_0}{\Atom{\Obj
+f^2_0}{\Obj c_0, \Obj v_0}}$ के बनने का सीक्वेंस है, और यह भी:
+\[
+    \tuple{\Obj v_0, \Obj c_0, \Atom{\Obj f^2_0}{\Obj c_0, \Obj v_0}, \Atom{\Obj f^1_0}{\Atom{\Obj f^2_0}{\Obj c_0, \Obj v_0}}}.
+\]
+\end{ex}
+
+\begin{defn}[फॉर्मूले के बनने का सीक्वेंस]
+\ollabel{defn:fseq-frm}
+$\Lang L$-स्ट्रिंगों का एक फाइनाइट सीक्वेंस $\tuple{!A_0,\dotsc,!A_n}$ लीजिए। यह~$!A$ के \emph{बनने का सीक्वेंस} है,
+अगर $!A \ident !A_n$ हो, और हर $i \leq n$ के लिए या तो $!A_i$ एटॉमिक !!{formula} हो, या ऐसे $j,k < i$ और ऐसा
+!!{variable}~$x$ हों जिनके लिए इनमें से कोई एक बात सही हो:
+\begin{enumerate}
+    \tagitem{prvNot}{$!A_i \ident \lnot !A_j$।}{}
+    \tagitem{prvAnd}{$!A_i \ident (!A_j \land !A_k)$।}{}
+    \tagitem{prvOr}{$!A_i \ident (!A_j \lor !A_k)$।}{}
+    \tagitem{prvIf}{$!A_i \ident (!A_j \lif !A_k)$।}{}
+    \tagitem{prvIff}{$!A_i \ident (!A_j \liff !A_k)$।}{}
+    \tagitem{prvAll}{$!A_i \ident \lforall[x][!A_j]$।}{}
+    \tagitem{prvEx}{$!A_i \ident \lexists[x][!A_j]$।}{}
+\end{enumerate}
+जहाँ फर्क करना ज़रूरी हो, वहाँ हम इसे \emph{फॉर्मूले के बनने का सीक्वेंस} (formula formation sequence) कहेंगे।
+\end{defn}
+
+\begin{ex}
+यह सीक्वेंस
+\[
+\tuple{
+    \Atom{\Obj A^1_0}{\Obj v_0},
+    \Atom{\Obj A^1_1}{\Obj c_1},
+    (\Atom{\Obj A^1_1}{\Obj c_1} \land \Atom{\Obj A^1_0}{\Obj v_0}),
+    \lexists[\Obj v_0][(\Atom{\Obj A^1_1}{\Obj c_1} \land \Atom{\Obj A^1_0}{\Obj v_0})]
+}
+\]
+फॉर्मूले $\lexists[\Obj v_0][(\Atom{\Obj A^1_1}{\Obj
+c_1} \land \Atom{\Obj A^1_0}{\Obj v_0})]$ के बनने का सीक्वेंस है, और यह भी:
+\begin{multline*}
+\tuple{
+    \Atom{\Obj A^1_0}{\Obj v_0},
+    \Atom{\Obj A^1_1}{\Obj c_1},
+    (\Atom{\Obj A^1_1}{\Obj c_1} \land \Atom{\Obj A^1_0}{\Obj v_0}),
+    \Atom{\Obj A^1_1}{\Obj c_1},\\
+    \lforall[\Obj v_1][\Atom{\Obj A^1_0}{\Obj v_0}],
+    \lexists[\Obj v_0][(\Atom{\Obj A^1_1}{\Obj c_1} \land \Atom{\Obj A^1_0}{\Obj v_0})]
+}.
+\end{multline*}
+दूसरे उदाहरण से दिखता है कि बनने के सीक्वेंस में ``कचरा'' भी हो सकता है: ऐसे !!{formula}s जो फालतू हैं या जिनकी बनाने में कोई ज़रूरत नहीं पड़ती।
+\end{ex}
+
+\begin{prop}\ollabel{prop:formed}
+$\Frm[L]$ के हर !![obl]{formula}~$!A$ के बनने का कोई सीक्वेंस होता है।
+\end{prop}
+
+\begin{proof}
+मान लीजिए $!A$ एटॉमिक है। तब सीक्वेंस $\tuple{!A}$ ही~$!A$ के बनने का सीक्वेंस है।
+अब मान लीजिए कि $!B$ के बनने का सीक्वेंस $\tuple{!B_0,\dotsc,!B_n}$ है, और~$!C$ के बनने का सीक्वेंस
+$\tuple{!C_0,\dotsc,!C_m}$।
+\begin{enumerate}
+  \tagitem{prvNot}{अगर $!A \ident \lnot !B$,
+      तो~$!A$ के बनने का सीक्वेंस यह है: $\tuple{!B_0,\dotsc,!B_n,\lnot !B_n}$।}{}
+  \tagitem{prvAnd}{अगर $!A \ident (!B \land !C)$,
+      तो~$!A$ के बनने का सीक्वेंस यह है: $\tuple{!B_0,\dotsc,!B_n,!C_0,\dotsc,!C_m,(!B_n \land !C_m)}$।}{}
+  \tagitem{prvOr}{अगर $!A \ident (!B \lor !C)$,
+      तो~$!A$ के बनने का सीक्वेंस यह है: $\tuple{!B_0,\dotsc,!B_n,!C_0,\dotsc,!C_m,(!B_n \lor !C_m)}$।}{}
+  \tagitem{prvIf}{अगर $!A \ident (!B \lif !C)$,
+      तो~$!A$ के बनने का सीक्वेंस यह है: $\tuple{!B_0,\dotsc,!B_n,!C_0,\dotsc,!C_m,(!B_n \lif !C_m)}$।}{}
+  \tagitem{prvIff}{अगर $!A \ident (!B \liff !C)$,
+      तो~$!A$ के बनने का सीक्वेंस यह है: $\tuple{!B_0,\dotsc,!B_n,!C_0,\dotsc,!C_m,(!B_n \liff !C_m)}$।}{}
+  \tagitem{prvAll}{अगर $!A \ident \lforall[x][!B]$,
+      तो~$!A$ के बनने का सीक्वेंस यह है: $\tuple{!B_0,\dotsc,!B_n,\lforall[x][!B_n]}$।}{}
+  \tagitem{prvEx}{अगर $!A \ident \lexists[x][!B]$,
+      तो~$!A$ के बनने का सीक्वेंस यह है: $\tuple{!B_0,\dotsc,!B_n,\lexists[x][!B_n]}$।}{}
+\end{enumerate}
+इसलिए !![obl]{formula}s पर इंडक्शन के नियम से हर !![obl]{formula} के बनने का कोई सीक्वेंस होता है।
+\end{proof}
+
+यही बात हम उल्टी दिशा में भी साबित कर सकते हैं। यह ज़रूरी है, क्योंकि इससे पता चलता है कि फॉर्मूलों को तय करने के हमारे दोनों
+तरीके बराबर के हैं: दोनों से बिल्कुल एक ही फॉर्मूले मिलते हैं। इसका यह मतलब भी है कि फॉर्मूलों के बारे में थ्योरम हम बनने के
+सीक्वेंस की लंबाई पर सीधे-सादे इंडक्शन से साबित कर सकते हैं।
+
+\begin{lem}
+\ollabel{lem:fseq-init}
+मान लीजिए कि $\tuple{!A_0,\dotsc,!A_n}$ फॉर्मूले~$!A_n$ के बनने का सीक्वेंस है, और $k \leq n$। तब
+$\tuple{!A_0,\dotsc,!A_k}$ फॉर्मूले~$!A_k$ के बनने का सीक्वेंस है।
+\end{lem}
+
+\begin{proof}
+यह सवाल आपके लिए है।
+\end{proof}
+
+\begin{prob}
+\olref[fol][syn][fseq]{lem:fseq-init} साबित कीजिए।
+\end{prob}
+
+\begin{thm}
+\ollabel{thm:fseq-frm-equiv}
+$\Frm[L]$ ऐसी सारी $\Lang L$-स्ट्रिंगों~$!A$ का सेट है कि~$!A$ के लिए फॉर्मूले के बनने का कोई सीक्वेंस मौजूद हो।
+\end{thm}
+
+\begin{proof}
+मान लीजिए $F$ उन सारी स्ट्रिंगों का सेट है जो भाषा~$\Lang L$ के सिंबलों से बनी हों और जिनके बनने का कोई सीक्वेंस
+हो। \olref[fol][syn][fseq]{prop:formed} में हम देख चुके हैं कि $\Frm[L] \subseteq F$। तो अब दूसरी दिशा साबित करते हैं।
+
+मान लीजिए $!A$ के बनने का सीक्वेंस $\tuple{!A_0,\dotsc,!A_n}$ है। हम~$n$ पर स्ट्रॉन्ग इंडक्शन से साबित करेंगे कि $!A
+\in \Frm[L]$। हमारा इंडक्शन का असंपशन यह है: सिंबलों की जिस स्ट्रिंग के बनने का कोई सीक्वेंस हो और उसकी लंबाई $m <
+n$ हो, वह स्ट्रिंग $\Frm[L]$ में है। बनने के सीक्वेंस की परिभाषा से, या तो $!A \ident !A_n$ एटॉमिक है, या ऐसे $j,k
+< n$ होने ही चाहिए जिनके लिए इनमें से कोई एक बात सही हो:
+\begin{enumerate}
+    \tagitem{prvNot}{$!A \ident \lnot !A_j$।}{}
+    \tagitem{prvAnd}{$!A \ident (!A_j \land !A_k)$।}{}
+    \tagitem{prvOr}{$!A \ident (!A_j \lor !A_k)$।}{}
+    \tagitem{prvIf}{$!A \ident (!A_j \lif !A_k)$।}{}
+    \tagitem{prvIff}{$!A \ident (!A_j \liff !A_k)$।}{}
+    \tagitem{prvAll}{$!A \ident \lforall[x][!A_j]$।}{}
+    \tagitem{prvEx}{$!A \ident \lexists[x][!A_j]$।}{}
+\end{enumerate}
+अब एक-एक केस देखते हैं। अगर $!A$ एटॉमिक है, तो $!A_n \in \Frm[L_0]$। अब इसकी जगह मान लीजिए कि
+$!A \equiv (!A_j \land !A_k)$। \olref[fol][syn][fseq]{lem:fseq-init} से, $!A_j$ के बनने का सीक्वेंस
+$\tuple{!A_0,\dotsc,!A_j}$ है और~$!A_k$ के बनने का सीक्वेंस $\tuple{!A_0,\dotsc,!A_k}$। ये दोनों~$!A$ के बनने के
+सीक्वेंस के शुरू के प्रॉपर हिस्से हैं, इसलिए दोनों की लंबाई~$n$ से छोटी है। इसलिए इंडक्शन के असंपशन से $!A_j$
+और~$!A_k$ दोनों~$\Frm[L_0]$ में हैं, और !![obl]{formula} की परिभाषा से $(!A_j \land !A_k)$ भी उसमें है। बाकी
+केसों में भी यही दलील चलती है।
+\end{proof}
+
+टर्मों के बनने के सीक्वेंसों में भी वैसे ही गुण होते हैं जैसे !![obl]{formula}s वालों में।
+
+\begin{prop}
+\ollabel{prop:fseq-trm-equiv}
+$\Trm[L]$ ऐसी सारी $\Lang L$-स्ट्रिंगों $t$ का सेट है कि~$t$ के लिए टर्म के बनने का कोई सीक्वेंस मौजूद हो।
+\end{prop}
+
+\begin{proof}
+इसका सबूत आप खुद दीजिए।
+\end{proof}
+
+\begin{prob}
+\olref[fol][syn][fseq]{prop:fseq-trm-equiv} साबित कीजिए।
+इशारा: वैसी ही तरकीब लगाइए जैसी \olref[fol][syn][fseq]{thm:fseq-frm-equiv} के सबूत में लगी थी।
+\end{prob}
+
+बनने के सीक्वेंस में दो तरह का ``कचरा'' आ सकता है: ऐसी चीज़ें जो दोबारा आ गईं, और ऐसी चीज़ें जिनका !![obl]{formula} या
+टर्म के बनने से कोई लेना-देना नहीं। दोनों से हम छुटकारा पा सकते हैं, अगर हम बनने के सबसे छोटे सीक्वेंस लें।
+
+\begin{defn}[बनने का सबसे छोटा सीक्वेंस]
+\ollabel{defn:minimal-fseq}
+फॉर्मूले~$!A$ के बनने का सीक्वेंस $\tuple{!A_0, \ldots, !A_n}$ तब~$!A$ के \emph{बनने का सबसे छोटा सीक्वेंस} (minimal
+formation sequence) कहलाता है जब यह बात सही हो: अगर~$!A$ के बनने का कोई भी दूसरा सीक्वेंस~$s$ लें, तो~$s$ की लंबाई~$n+1$ से बड़ी या उसके
+बराबर हो।
+
+इसी तरह, टर्म~$t$ के बनने का सीक्वेंस $\tuple{t_0, \ldots, t_n}$ तब~$t$ के \emph{बनने का सबसे छोटा सीक्वेंस} कहलाता है
+जब यह बात सही हो: अगर~$t$ के बनने का कोई भी दूसरा सीक्वेंस~$s$ लें, तो~$s$ की लंबाई~$n+1$ से बड़ी या उसके बराबर हो।
+\end{defn}
+
+ध्यान दीजिए कि किसी फॉर्मूले या टर्म के बनने के सबसे छोटे सीक्वेंस एक से ज़्यादा भी हो सकते हैं, लेकिन उन सबमें स्ट्रिंगें हूबहू एक ही होंगी।
+
+\begin{prop}
+\ollabel{prop:subformula-equivs}
+ये सारी बातें एक साथ सच या एक साथ झूठ हैं:
+\begin{enumerate}
+    \item $!B$ फॉर्मूले~$!A$ का सब-!!{formula} है।
+    \item $!B$ फॉर्मूले~$!A$ के बनने के हर सीक्वेंस में आता है।
+    \item $!B$ फॉर्मूले~$!A$ के बनने के किसी सबसे छोटे सीक्वेंस में आता है।
+\end{enumerate}
+\end{prop}
+
+\begin{proof}
+इसका सबूत आप पर छोड़ते हैं।
+\end{proof}
+
+\begin{prob}
+\olref[fol][syn][fseq]{prop:subformula-equivs} साबित कीजिए।
+\end{prob}
+
+\begin{history}
+बनने के सीक्वेंस पहली बार रेमंड स्मलियन अपनी किताब \emph{First-Order Logic} \citep{Smullyan1968} में लाए थे। इनके
+कुछ और गुण \citet{Zuckerman1973} ने साबित किए।
+\end{history}
+
+\end{document}

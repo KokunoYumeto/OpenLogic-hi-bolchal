@@ -1,0 +1,91 @@
+% Part: first-order-logic
+% Chapter: natural-deduction
+% Section: derivations
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\iftag{FOL}
+      {\olfileid[hi-bolchal]{fol}{ntd}{der}}
+      {\olfileid[hi-bolchal]{pl}{ntd}{der}}
+
+\olsection{डेरिवेशन कैसे बनते हैं}
+
+\begin{explain}
+असंपशन क्या है, यह हम बता चुके हैं, और नतीजा निकालने के नियम भी दे चुके हैं। नेचुरल डिडक्शन के !!{derivation}s इन्हीं से इंडक्शन से
+बनते हैं: हर !!{derivation} या तो अपने आप में एक असंपशन है, या उसमें एक, दो या तीन !!{derivation}s हैं और उनके बाद एक नियम सही
+ढंग से लगा है।
+\end{explain}
+
+\begin{defn}[!!^{derivation}]
+असंपशनों~$\Gamma$ से !![obl]{sentence}~$!A$ का \emph{!!{derivation}} !![obl]{sentence}s का ऐसा फाइनाइट पेड़ है जो ये शर्तें
+पूरी करे:
+\begin{enumerate}
+\item पेड़ के सबसे ऊपर के !!{sentence}s या तो $\Gamma$ में हैं, या पेड़ में लगे किसी नियम से निपट चुके हैं।
+\item पेड़ का सबसे नीचे का !!{sentence}~$!A$ है।
+\item पेड़ में सबसे नीचे के वाक्य~$!A$ को छोड़कर हर !!{sentence} नतीजा निकालने के किसी नियम का आधार है, जो सही ढंग से लगा है और
+  जिसका निष्कर्ष पेड़ में ठीक उस !![obl]{sentence} के नीचे है।
+\end{enumerate}
+तब हम कहते हैं कि $!A$ इस !![obl]{derivation} का \emph{निष्कर्ष} है और $\Gamma$ उसके !!{undischarged} असंपशन।
+
+अगर~$\Gamma$ से $!A$ का कोई !!{derivation} हो, तो हम कहते हैं कि $!A$ सेट~$\Gamma$ से \emph{!!{derivable}} है। सिंबलों में: $\Gamma
+\Proves !A$। अगर~$!A$ का कोई ऐसा !!{derivation} हो जिसमें हर असंपशन निपट चुका हो, तो हम~$\Proves !A$ लिखते हैं।
+\end{defn}
+
+\begin{ex}
+हर असंपशन अपने आप में एक !!{derivation} है। जैसे, अकेला $!A$ एक !!{derivation} है, और अकेला $!B$ भी। इनसे हम एक नया
+!!{derivation} बना सकते हैं, जैसे $\Intro{\land}$ नियम लगाकर:
+\begin{prooftree}
+\AxiomC{$!A$}
+\AxiomC{$!B$}
+\RightLabel{\Intro{\land}}
+\BinaryInfC{$!A \land !B$}
+\end{prooftree}
+ये नियम किसी खास !![obl]{sentence} के लिए नहीं होते: इनमें $!A$ और~$!B$ की जगह हम कोई भी !!{sentence}s रख सकते हैं, जैसे $!C$ और~$!D$। तब निष्कर्ष $!C \land
+!D$ होगा, और इसलिए
+\begin{prooftree}
+\AxiomC{$!C$}
+\AxiomC{$!D$}
+\RightLabel{\Intro{\land}}
+\BinaryInfC{$!C \land !D$}
+\end{prooftree}
+एक सही !!{derivation} है। ज़ाहिर है, हम असंपशनों की अदला-बदली भी कर सकते हैं, ताकि~$!A$ का काम $!D$ करे और~$!B$ का $!C$। इस
+तरह
+\begin{prooftree}
+\AxiomC{$!D$}
+\AxiomC{$!C$}
+\RightLabel{\Intro{\land}}
+\BinaryInfC{$!D \land !C$}
+\end{prooftree}
+भी एक सही !!{derivation} है।
+
+अब हम एक और नियम लगा सकते हैं, जैसे $\Intro{\lif}$। वह हमें निष्कर्ष में एक कंडीशनल लाने देता है, और ऐसा कोई भी असंपशन
+निपटाने देता है जो हूबहू उस कंडीशनल का पहला हिस्सा हो। तो ये दोनों सही !!{derivation}s होंगे:
+\begin{prooftree}
+\AxiomC{$\Discharge{!C}{1}$}
+\AxiomC{$!D$}
+\RightLabel{\Intro{\land}}
+\BinaryInfC{$!C \land !D$}
+\DischargeRule{\Intro{\lif}}{1}
+\UnaryInfC{$!C \lif (!C \land !D)$}
+\DisplayProof\bottomAlignProof
+\AxiomC{$!C$}
+\AxiomC{$\Discharge{!D}{1}$}
+\RightLabel{\Intro{\land}}
+\BinaryInfC{$!C \land !D$}
+\DischargeRule{\Intro{\lif}}{1}
+\UnaryInfC{$!D \lif (!C \land !D)$}
+\end{prooftree}
+पहला दिखाता है कि $!D \Proves !C \lif (!C \land !D)$, और दूसरा दिखाता है कि $!C \Proves !D \lif (!C \land !D)$।
+
+याद रखिए कि असंपशन निपटाने की इजाज़त है, मजबूरी नहीं: हमें असंपशन निपटाने ही पड़ें, ऐसा नहीं है। खास तौर पर, नियम हम तब भी लगा सकते
+हैं जब वे असंपशन !![obl]{derivation} में हों ही नहीं। जैसे, यह जायज़ है, हालाँकि यहाँ निपटाने के लिए कोई असंपशन~$!A$ है ही नहीं:
+\begin{prooftree}
+  \AxiomC{$!B$}
+  \DischargeRule{\Intro{\lif}}{1}
+  \UnaryInfC{$!A \lif !B$}
+\end{prooftree}
+\end{ex}
+
+\end{document}

@@ -1,0 +1,43 @@
+% Part: model-theory
+% Chapter: basics
+% Section: substructures
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[hi-bolchal]{mod}{bas}{sub}
+\olsection{सब-स्ट्रक्चर}
+
+ऐसा हो सकता है कि किसी !![obl]{structure}~$\Struct{M}$ का !!{domain} किसी दूसरे~$\Struct{M'}$ के डोमेन का सबसेट हो। लेकिन
+ज़ाहिर है, $\Struct{M}$ को $\Struct{M'}$ का ``हिस्सा'' हमें तभी मानना चाहिए जब सिर्फ इतना न हो कि $\Domain{M} \subseteq
+\Domain{M'}$, बल्कि $\Struct{M}$ और $\Struct{M'}$ इस पर ``एकमत'' भी हों कि भाषा के सिंबलों का मतलब क्या है, कम से कम साझा
+हिस्से~$\Domain{M}$ पर।
+
+\begin{defn}
+\ollabel{defn:substructure}
+मान लीजिए $\Struct M$ और $\Struct M'$ एक ही भाषा~$\Lang L$ के !!{structure}s हैं। हम कहते हैं कि $\Struct M$ स्ट्रक्चर $\Struct
+M'$ का \emph{सब-स्ट्रक्चर} (substructure) है और $\Struct M'$ स्ट्रक्चर $\Struct M$ का \emph{एक्सटेंशन}, और $\Struct M
+\substruct \Struct M'$ लिखते हैं, तभी और सिर्फ तभी जब
+\begin{enumerate}
+\item $\Domain{M} \subseteq \Domain{M'}$,
+\item हर कॉन्स्टेंट $c \in \Lang L$ के लिए $\Assign{c}{M} =
+    \Assign{c}{M'}$;
+\item हर $n$ जगहों वाले !![obl]{function} $f \in \Lang L$ के लिए, और सभी
+  $a_1$, \dots, $a_n \in \Domain{M}$ के लिए,
+  $\Assign{f}{M}(a_1, \dots, a_n) = \Assign{f}{M'}(a_1, \dots, a_n)$।
+\item हर $n$ जगहों वाले !![obl]{predicate} $R \in \Lang L$ के लिए, और सभी $a_1$, \dots, $a_n
+  \in \Domain{M}$ के लिए, $\langle
+  a_1, \dots, a_n\rangle \in \Assign{R}{M}$ तभी और सिर्फ तभी जब $\langle a_1, \dots,
+  a_n\rangle \in \Assign{R}{M'}$।
+\end{enumerate}
+\end{defn}
+
+\begin{rem}
+\ollabel{rem:substructure}
+अगर भाषा में न कोई कॉन्स्टेंट है, न कोई !!{function}, तो हर $N \subseteq \Domain{M}$ से $\Struct M$ का एक
+सब-स्ट्रक्चर~$\Struct{N}$ तय हो जाता है, जिसका !!{domain}~$\Domain{N} = N$ है: बस $\Assign{R}{N} = \Assign{R}{M} \cap N^n$
+रख दीजिए।
+\end{rem}
+
+\end{document}

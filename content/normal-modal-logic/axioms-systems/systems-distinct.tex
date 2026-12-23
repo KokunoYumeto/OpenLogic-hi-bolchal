@@ -1,0 +1,138 @@
+% Part: normal-modal-logic
+% Chapter: axioms-systems
+% Section: systems-distinct
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[hi-bolchal]{nml}{prf}{dis}
+
+\olsection{कैसे दिखाएँ कि दो सिस्टम अलग हैं}
+
+\olref[prs]{sec} में हमने देखा कि यह कैसे साबित किया जाए कि मोडल लॉजिक के दो सिस्टम असल में एक ही सिस्टम हैं।
+\olref[snd]{thm:soundness} की मदद से हम यह भी दिखा सकते हैं कि दो मोडल सिस्टम $\Sigma$ और $\Sigma'$ अलग हैं। इसके
+लिए ऐसा !!{formula}~$!A$ ढूँढना होता है कि $\Sigma' \Proves !A$ हो, लेकिन सिस्टम~$\Sigma$ का कम से कम एक मॉडल ऐसा हो जिसमें
+$!A$ सच न हो।
+
+\begin{prop}
+  $\Log{KD} \subsetneq \Log{KT}$
+\end{prop}
+
+\begin{proof} सिमेंटिक्स की तरफ यह बात है कि सारे रिफ्लेक्सिव रिलेशन सीरियल हैं; सिंटैक्स की तरफ उसी से मेल खाती बात यह
+  प्रपोज़िशन है। $\Log{KD} \subseteq \Log{KT}$ दिखाने के लिए हमें देखना है कि अगर $\Log{KD} \Proves !B$, तो
+  $\Log{KT} \Proves !B$। और यह $\Log{KT} \Proves \Log{D}$ से मिलता है, जो
+  \olref[prs]{prop:S5facts}\olref[prs]{prop:S5facts-KT-D} में दिखाया जा चुका है। अब यह दिखाना है कि दोनों बराबर
+  नहीं हैं। साउंडनेस (\olref[snd]{thm:soundness}) की वजह से इसके लिए \Log{KD} का एक ऐसा मॉडल दे देना काफी है जिसमें
+  \Ax{T}, यानी $\Box p \lif p$, सच न हो (यह आसान है, और सवाल के तौर पर आपके लिए छोड़ा गया है)। तब साउंडनेस से
+  $\Log{KD} \Proves/ \Box p \lif p$।
+\end{proof}
+
+\begin{prop}
+  $\Log{KB} \neq \Log{K4}$।
+\end{prop}
+
+\begin{proof}
+  हम एक ऐसा सिमेट्रिक मॉडल बनाते हैं जिसमें \Ax{4} का एक नमूना सच नहीं है। ज़ाहिर है, वह नमूना \Log{K4} में तो
+  !!{derivable} है, लेकिन तब \Log{KB} में नहीं; इससे $\Log{K4} \nsubseteq \Log{KB}$ मिल जाएगा।
+  \olref{fig:Bnot4} का सिमेट्रिक मॉडल $\mModel{M}$ देखिए। मॉडल सिमेट्रिक है, इसलिए \Ax{K} और~\Ax{B}
+  दोनों~$\mModel{M}$ में सच हैं (पहला \olref[syn][sch]{prop:Kvalid} से, दूसरा \olref[frd][acc]{thm:soundschemas}
+  से)। लेकिन $\mSat/{M}{\Box p \lif \Box\Box p}[w_1]$।
+\end{proof}
+
+\begin{figure}[htpb]
+  \centering
+  \begin{tikzpicture}[modal]
+    \node[world] (w1) [label=above:\mFalse{p},
+    label={below:$\mSat{{}}{\Box p}$\\ $\mSat/{{}}{\Box\Box p}$}] {$w_1$}; 
+    \node[world] (w2) [label=above:\mTrue{p},
+      label=below:$\mSat/{{}}{\Box p}$, right=of w1]{$w_2$}; 
+    \draw[->, bend left] (w1) to (w2); 
+    \draw[->, bend left] (w2) to (w1); 
+  \end{tikzpicture}
+  \caption{एक सिमेट्रिक मॉडल जिसमें \Ax{4} का एक नमूना झूठ है।}
+  \ollabel{fig:Bnot4}
+\end{figure}
+
+\begin{thm}\ollabel{thm:KTBnot45}
+  $\Log{KTB} \Proves/ \Log{4}$ और $\Log{KTB} \Proves/ \Log{5}$।
+\end{thm}
+
+\begin{proof}
+  \olref[frd][acc]{thm:soundschemas} से हम जानते हैं कि \Ax{T} और \Ax{B} के सारे नमूने हर रिफ्लेक्सिव और सिमेट्रिक
+  मॉडल में सच हैं (\Ax{T} के इसलिए कि मॉडल रिफ्लेक्सिव है, \Ax{B} के इसलिए कि वह सिमेट्रिक है)। तो साउंडनेस की वजह से
+  इतना काफी है कि हम एक ऐसा रिफ्लेक्सिव और सिमेट्रिक मॉडल ढूँढ लें जिसकी किसी दुनिया में~\Ax{4} का कोई एक नमूना झूठ हो,
+  और ऐसा ही~\Ax{5} के लिए भी। दोनों दावों के लिए हम एक ही मॉडल लेते हैं। \olref{fig:KTBnot45} का सिमेट्रिक और
+  रिफ्लेक्सिव मॉडल देखिए। उसमें $\mSat/{M}{\Box p \to \Box \Box p}[w_1]$ है, इसलिए \Ax{4} दुनिया $w_1$ में सच नहीं
+  है। इसी तरह $\mSat/{M}{\Diamond \lnot p \lif \Box \Diamond \lnot p}[w_2]$ है, इसलिए~\Ax{5} का $!A = \lnot p$
+  वाला नमूना दुनिया~$w_2$ में सच नहीं है।
+\end{proof}
+
+\begin{figure}[htpb]
+  \centering
+  \begin{tikzpicture}[modal]
+    \node[world] (w1) [label={right:\mTrue{p}},
+      label={below: $\mSat{{}}{\Box p}$\\
+        $\mSat/{{}}{\Box\Box p}$\\
+        $\mSat/{{}}{\Diamond\lnot p}$}] {$w_1$};
+    \draw[reflexive above] (w1) to (w1);
+    \node[world] (w2) [label={right:\mTrue{p}}, label={below:
+        $\mSat{{}}{\Diamond\lnot p}$\\
+        $\mSat/{{}}{\Box\Diamond\lnot p}$}, right=of w1] {$w_2$} ;
+    \draw[reflexive above] (w2) to (w2);
+    \node[world] (w3) [label={right:\mFalse{p}},right=of w2] {$w_3$};
+    \draw[reflexive above] (w3) to (w3);
+    \draw[->, bend left] (w1) to (w2);  
+    \draw[->, bend left] (w2) to (w3);  
+    \draw[->, bend left] (w3) to (w2);  
+    \draw[->, bend left] (w2) to (w1);  
+  \end{tikzpicture}
+  \caption{\olref{thm:KTBnot45} वाला मॉडल।}
+  \ollabel{fig:KTBnot45}
+\end{figure}
+
+\begin{thm}\ollabel{thm:KD5not4}
+  $\Log{KD5} \neq \Log{KT4} = \Log{S4}$।
+\end{thm}
+
+\begin{proof}
+  \olref[frd][acc]{thm:soundschemas} से हम जानते हैं कि \Ax{D} और~\Ax{5} के सारे नमूने उन सारे मॉडलों में सच हैं जो
+  सीरियल भी हों और यूक्लिडियन भी। तो इतना काफी है कि हम ऐसा एक सीरियल और यूक्लिडियन मॉडल ढूँढ लें जिसकी किसी दुनिया में~\Ax{4} का कोई एक नमूना झूठ हो। \olref{fig:KD5not4} का मॉडल देखिए, और गौर कीजिए कि
+  $\mSat/{M}{\Box p \lif \Box\Box p}[w_1]$।
+\end{proof}
+
+\begin{figure}[t]
+  \centering
+  \begin{tikzpicture}[modal]
+    \node[world] (w2) [label=north west:\mTrue{p}]{$w_2$} ;
+    \draw[reflexive left] (w2) to (w2);
+    \node[world] (w1) [label=right:\mFalse{p},
+      label=below:{$\mSat{{}}{\Box p}, \mSat/{{}}{\Box\Box p}$},
+      below right=of w2]{$w_1$};
+    \node[world] (w3) [label=north east:\mTrue{p}, above right=of w1]{$w_3$} ;
+    \draw[reflexive right] (w3) to (w3);
+    \node[world] (w4) [label=right:\mFalse{p},above right=of w2]{$w_4$};
+    \draw[reflexive above] (w4) to (w4);
+    \draw[->] (w1) to (w2);  
+    \draw[->] (w1) to (w3);  
+    \draw[->, bend left=15] (w2) to (w3);
+    \draw[->, bend left=15] (w3) to (w2);  
+    \draw[->, bend left=15] (w2) to (w4);
+    \draw[->, bend left=15] (w4) to (w2);  
+    \draw[->, bend left=15] (w3) to (w4);
+    \draw[->, bend left=15] (w4) to (w3);  
+  \end{tikzpicture}
+  \caption{\olref{thm:KD5not4} वाला मॉडल।}
+  \ollabel{fig:KD5not4}
+\end{figure}
+
+\begin{prob}
+  $3$ दुनियाओं वाले किसी मॉडल की मदद से \olref[nml][prf][dis]{thm:KD5not4} का एक और सबूत दीजिए।
+\end{prob}
+
+\begin{prob}
+  ऐसा एक ही रिफ्लेक्सिव और ट्रांज़िटिव मॉडल दीजिए जो ये दोनों बातें दिखा दे: $\Log{KT4} \Proves/ \Ax{B}$ और
+  $\Log{KT4} \Proves/ \Ax{5}$।
+\end{prob}
+
+\end{document}

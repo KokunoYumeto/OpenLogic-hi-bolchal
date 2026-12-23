@@ -1,0 +1,50 @@
+% Part: first-order-logic 
+% Chapter: axiomatic-deduction 
+% Section: deduction-theorem-quantifiers
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[hi-bolchal]{fol}{axd}{ddq}
+
+\olsection{क्वांटिफायरों के साथ डिडक्शन थ्योरम}
+
+\begin{thm}[डिडक्शन थ्योरम]
+\ollabel{thm:deduction-thm-q} अगर $\Gamma \cup \{!A\} \Proves !B$, तो $\Gamma \Proves !A \lif !B$।
+\end{thm}
+
+\begin{proof}
+यहाँ भी हम $\Gamma \cup \{!A\}$ से $!B$ के !![obl]{derivation} की लंबाई पर इंडक्शन करते हैं।
+
+पहले कदम का सबूत हूबहू वही है जो~\olref[ded]{thm:deduction-thm} के सबूत में था।
+
+अगले कदम के लिए फिर मान लीजिए कि $\Gamma \cup \{!A\}$ से $!B$ का !!{derivation} ऐसी लाइन~$!B$ पर खत्म होता है जो नतीजा निकालने
+के किसी नियम से जायज़ है। अगर वह नियम मोडस पोनेंस है, तो हम वैसे ही चलते हैं जैसे \olref[ded]{thm:deduction-thm} के सबूत में।
+अगर वह नियम \QR{} है, तो हमें पता है कि $!B \ident !C \lif \lforall[x][!D(x)]$, और !![obl]{derivation} में इससे पहले $!C \lif
+!D(a)$ की शक्ल का एक !!{formula} आ चुका है, जहाँ $a$ न~$!C$ में आता है, न $!A$ में, न $\Gamma$ में। तो
+\begin{align*}
+  \Gamma \cup \{!A\} & \Proves !C \lif !D(a),\\
+  \intertext{है, और इस पर इंडक्शन का असंपशन लागू होता है, यानी}
+    \Gamma & \Proves !A \lif (!C \lif !D(a)).\\
+  \intertext{अब}
+  & \Proves (!A \lif (!C \lif !D(a))) \lif ((!A \land !C) \lif !D(a))\\
+  \intertext{और मोडस पोनेंस से हमें यह मिलता है:}
+  \Gamma & \Proves (!A \land !C) \lif !D(a).\\
+  \intertext{आइगनवेरिएबल की शर्त अब भी पूरी होती है, इसलिए हम इस !![obl]{derivation} में \QR{} से जायज़ एक और लाइन जोड़ सकते हैं, और हमें यह मिलता है:}
+    \Gamma & \Proves (!A \land !C) \lif \lforall[x][!D(x)].\\
+    \intertext{यह भी सही है कि}
+    & \Proves ((!A \land !C) \lif \lforall[x][!D(x)]) \lif (!A \lif (!C \lif \lforall[x][!D(x)])),\\
+    \intertext{इसलिए मोडस पोनेंस से}
+    \Gamma & \Proves !A \lif (!C \lif \lforall[x][!D(x)]),
+\end{align*}
+यानी $\Gamma \Proves !A \lif !B$।
+
+एक केस बचा: जब $!B$ नियम \QR{} से जायज़ हो, लेकिन उसकी शक्ल $\lexists[x][!D(x)] \lif !C$ हो। यह हम आपके लिए छोड़ते हैं।
+\end{proof}
+
+\begin{prob}
+  \olref[fol][axd][ddq]{thm:deduction-thm-q} का सबूत पूरा कीजिए।
+\end{prob}
+
+\end{document}

@@ -1,0 +1,39 @@
+% Part: lambda-calculus
+% Chapter: syntax
+% Section: abbreviated-syntax
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[hi-bolchal]{lam}{syn}{abb}
+\olsection{टर्मों को छोटे में लिखना}
+
+\olref[trm]{defn:term} वाले टर्म लिखने में कभी-कभी भारी पड़ते हैं, इसलिए लिखने का कोई छोटा तरीका रखना काम की बात
+है। ज़ाहिर है, यह ध्यान रखना होगा कि छोटे में लिखे टर्म भी एक ही तरह से पढ़े जा सकें। एक तरीका जो बहुत चलता है, और
+जिसके टर्मों को \emph{छोटे रूप वाले टर्म} (abbreviated terms) कहते हैं, यह है।
+
+\begin{enumerate}
+\item जहाँ ब्रैकेट न लिखे हों, वहाँ एप्लिकेशन बाएँ से दाएँ चलता है। जैसे, अगर $M$, $N$, $P$ और~$Q$ टर्म हैं, तो
+  $(((MN)P)Q)$ को छोटे में $MNPQ$ लिखते हैं।
+\item इसी तरह, जहाँ ब्रैकेट न लिखे हों, वहाँ लैम्ब्डा एब्स्ट्रैक्शन का दायरा जितना बड़ा हो सके, उतना बड़ा लिया
+  जाता है। जैसे, $\lambd[x][MNP]$ को $(\lambd[x][MNP])$ पढ़ते हैं।
+\item एक ही लैम्ब्डा से कई वेरिएबलों का एब्स्ट्रैक्शन किया जा सकता है। जैसे, $\lambd[x][\lambd[y][\lambd[z][M]]]$
+  को छोटे में $\lambd[xyz][M]$ लिखते हैं।
+\end{enumerate}
+
+जैसे,
+\[
+\lambd[xy][xxyx \lambd[z][xz]]
+\]
+को पूरा लिखें, तो यह होगा:
+\[
+(\lambd[x][(\lambd[y][((((xx)y)x)(\lambd[z][(xz)]))])]).
+\]
+
+\begin{prob}
+छोटे रूप वाले टर्म $\lambd[g][(\lambd[x][g (x x)])
+  \lambd[x][g (x x)]]$ को पूरा लिखिए।
+\end{prob}
+
+\end{document}

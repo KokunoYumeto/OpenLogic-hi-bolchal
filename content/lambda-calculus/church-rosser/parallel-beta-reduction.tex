@@ -1,0 +1,131 @@
+% Part: lambda-calculus
+% Chapter: church-rosser
+% Section: parallel-beta-reduction
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[hi-bolchal]{lam}{cr}{pb}
+
+\olsection{पैरेलल $\beta$-रिडक्शन}
+
+अब हम \emph{पैरेलल $\beta$-रिडक्शन} (parallel reduction) की परिभाषा देते हैं, और साबित करते हैं कि उसमें चर्च--रॉसर गुण
+है।
+
+\begin{defn}[पैरेलल $\beta$-रिडक्शन, $\bredpar$] \ollabel{defn:bredpar}
+  टर्मों का पैरेलल रिडक्शन ($\bredpar$) कदम-दर-कदम इस तरह तय होता है:
+  \begin{enumerate}
+    \item \ollabel{defn:bredpar1} $x \bredpar x$।
+    \item \ollabel{defn:bredpar2} अगर $N \xrightarrow{\beta} N'$, तो $\lambd[x][N] \bredpar
+      \lambd[x][N']$।
+    \item \ollabel{defn:bredpar3} अगर $P \bredpar P'$ और $Q \bredpar Q'$, तो $PQ \bredpar
+      P'Q'$।
+    \item \ollabel{defn:bredpar4} अगर $N \bredpar N'$ और $Q \bredpar Q'$, तो
+      $(\lambd[x][N])Q \bredpar \Subst{N'}{Q'}{x}$।
+  \end{enumerate}
+\end{defn}
+
+पैरेलल $\beta$-रिडक्शन में हम किसी टर्म के कितने भी रेडेक्सों को एक ही कदम में निपटा सकते हैं। $\beta$-रिडक्शन से यह
+इस बात में अलग है कि इसमें सिर्फ वे रेडेक्स कॉन्ट्रैक्ट किए जा सकते हैं जो शुरू वाले टर्म में मौजूद हों, वे नहीं जो
+पैरेलल $\beta$-रिडक्शन के दौरान पैदा हुए हों। जैसे, टर्म $(\lambd[f][fx])(\lambd[y][y])$ पैरेलल $\beta$-रिड्यूस होकर
+या तो खुद वही रह सकता है या $(\lambd[y][y])x$ बन सकता है, लेकिन इससे आगे~$x$ तक नहीं जा सकता, हालाँकि
+$\beta$-रिड्यूस होकर वह~$x$ बन जाता है। वजह यह है कि यह रेडेक्स पैरेलल $\beta$-रिडक्शन के एक कदम के बाद ही पैदा होता
+है। हाँ, पैरेलल $\beta$-रिडक्शन का दूसरा कदम चलें, तो~$x$ मिल जाता है।
+
+\begin{thm}\ollabel{thm:refl}
+  $M \bredpar M$।
+\end{thm}
+
+\begin{proof}
+  इसका सबूत आप खुद दीजिए।
+\end{proof}
+
+\begin{prob}
+  \olref[lam][cr][pb]{thm:refl} साबित कीजिए।
+\end{prob}
+
+\begin{defn}[पूरा $\beta$-डेवलपमेंट]\ollabel{defn:bcd}
+  $M$ का \emph{पूरा $\beta$-डेवलपमेंट} (complete development)~$\bcd{M}$ कदम-दर-कदम इस तरह बनता है:
+  \begin{align}
+    \bcd{x} &= x \ollabel{defn:bcd1} \\
+    \bcd{(\lambd[x][N])} &= \lambd[x][\bcd{N}] \ollabel{defn:bcd2}\\
+    \bcd{(PQ)} &= \bcd{P}\bcd{Q} && \text{अगर $P$ कोई $\lambd$-एब्स्ट्रैक्शन न हो} 
+    \ollabel{defn:bcd3} \\
+    \bcd{((\lambd[x][N])Q)} &= \Subst{\bcd{N}}{\bcd{Q}}{x} \ollabel{defn:bcd4}
+  \end{align}
+\end{defn}
+
+किसी टर्म का पूरा $\beta$-डेवलपमेंट, जैसा कि नाम से ही पता चलता है, ``पूरा पैरेलल रिडक्शन'' है। पैरेलल $\beta$-रिडक्शन
+में तो हम चाहें तो किसी रेडेक्स को छोड़ भी सकते हैं, लेकिन पूरे डेवलपमेंट में कोई चारा नहीं, सारे के सारे रेडेक्स
+कॉन्ट्रैक्ट करने ही होंगे। इस तरह $(\lambd[f][fx])(\lambd[y][y])$ का पूरा डेवलपमेंट $(\lambd[y][y])x$ है, वह खुद
+नहीं।
+
+\begin{editorial}
+  इस परिभाषा में एक दिक्कत है: हमने अभी यह नहीं बताया कि ($\lambd$-)टर्मों पर रिकर्सिव तरीके से फंक्शन कैसे बनाए जाते
+  हैं। यह आगे ठीक किया जाएगा।
+\end{editorial}
+
+\begin{lem}\ollabel{lem:comp}
+  अगर $M \bredpar M'$ और $R \bredpar R'$, तो $\Subst{M}{R}{y}
+  \bredpar \Subst{M'}{R'}{y}$।
+\end{lem}
+
+\begin{proof}
+  $M \bredpar M'$ के !![obl]{derivation} पर इंडक्शन से।
+  \begin{enumerate}
+    \item आखिरी कदम \olref{defn:bredpar1} है: यह आप खुद कीजिए।
+    \item आखिरी कदम \olref{defn:bredpar2} है: तब $M$ टर्म $\lambd[x][N]$ है और $M'$ टर्म $\lambd[x][N']$, और $N
+      \bredpar N'$। हमें साबित करना है कि $\Subst{(\lambd[x][N])}{R}{y} \bredpar \Subst{(\lambd[x][N'])}{R'}{y}$,
+      यानी $\lambd[x][\Subst{N}{R}{y}] \bredpar \lambd[x][\Subst{N'}{R}{y}]$। यह \olref{defn:bredpar2} और इंडक्शन के असंपशन से तुरंत निकलता है।
+    \item आखिरी कदम \olref{defn:bredpar3} है: यह भी आपके लिए है।
+    \item आखिरी कदम \olref{defn:bredpar4} है: $M$ टर्म $(\lambd[x][N])Q$ है और $M'$ टर्म $\Subst{N'}{Q'}{x}$। हमें
+      साबित करना है कि $\Subst{((\lambd[x][N])Q)}{R}{y} \bredpar \Subst{\Subst{N'}{Q'}{x}}{R'}{y}$, यानी
+      $(\lambd[x][\Subst{N}{R}{y}])\Subst{Q}{R}{y} \bredpar \Subst{\Subst{N'}{R'}{y}}{\Subst{Q'}{R'}{y}}{x}$। यह \olref{defn:bredpar4} और इंडक्शन के असंपशन से निकलता है।
+  \end{enumerate}
+\end{proof}
+
+\begin{prob}
+  \olref[lam][cr][pb]{lem:comp} का सबूत पूरा कीजिए।
+\end{prob}
+
+\begin{lem}\ollabel{lem:cont}
+  अगर $M \bredpar M'$, तो $M' \bredpar \bcd{M}$।
+\end{lem}
+\begin{proof}
+  $M \bredpar M'$ के !![obl]{derivation} पर इंडक्शन से।
+  \begin{enumerate}
+    \item आखिरी नियम \olref{defn:bredpar1} है: यह आप खुद कीजिए।
+    \item आखिरी नियम \olref{defn:bredpar2} है: $M$ टर्म $\lambd[x][N]$ है और $M'$ टर्म $\lambd[x][N']$, और $N \bredpar
+      N'$। हमें दिखाना है कि $\lambd[x][N'] \bredpar \bcd{(\lambd[x][N])}$। \olref{defn:bcd2} के हिसाब से इसका मतलब है: $\lambd[x][N'] \bredpar \lambd[x][\bcd{N}]$। यह \olref{defn:bredpar2} और इंडक्शन के असंपशन से निकलता है।
+    \item आखिरी नियम \olref{defn:bredpar3} है: $M$ टर्म $PQ$ है और $M'$ टर्म $P'Q'$, जहाँ $P$, $Q$, $P'$ और $Q'$ ऐसे
+      टर्म हैं कि $P \bredpar P'$ और $Q \bredpar Q'$। इंडक्शन के असंपशन से $P' \bredpar \bcd{P}$ और $Q' \bredpar
+      \bcd{Q}$।
+      \begin{enumerate}
+        \item अगर $P$ किसी $x$ और $N$ के लिए $\lambd[x][N]$ है, तो $P'$ किसी ऐसे $N'$ के लिए $\lambd[x][N']$ ही होगा
+          जिसके लिए $N \bredpar N'$। इंडक्शन के असंपशन से $N' \bredpar \bcd{N}$ और $Q' \bredpar \bcd{Q}$। तब
+          \olref{defn:bredpar4} से $(\lambd[x][N'])Q' \bredpar \Subst{\bcd{N}}{\bcd{Q}}{x}$।
+        \item अगर $P$ कोई $\lambd$-एब्स्ट्रैक्शन नहीं है, तो \olref{defn:bredpar3} से $P'Q' \bredpar \bcd{P}\bcd{Q}$, और
+          \olref{defn:bcd3} से दाईं तरफ का टर्म $\bcd{PQ}$ है।
+      \end{enumerate}
+    \item आखिरी नियम \olref{defn:bredpar4} है: $M$ टर्म $(\lambd[x][N])Q$ है और $M'$ टर्म $\Subst{N'}{Q'}{x}$, जहाँ
+      $x$, $N$, $Q$, $N'$ और~$Q'$ ऐसे हैं कि $N \bredpar N'$ और $Q \bredpar Q'$। इंडक्शन के असंपशन से हम जानते हैं कि
+      $N' \bredpar \bcd{N}$ और $Q' \bredpar \bcd{Q}$। \olref{lem:comp} से हमें $\Subst{N'}{Q'}{x} \bredpar
+      \Subst{\bcd{N}}{\bcd{Q}}{x}$ मिलता है, और इसकी दाईं तरफ ठीक $\bcd{((\lambd[x][N])Q)}$ ही है।
+  \end{enumerate}
+\end{proof}
+
+\begin{prob}
+  \olref[lam][cr][pb]{lem:cont} का सबूत पूरा कीजिए।
+\end{prob}
+
+\begin{thm}\ollabel{thm:cr}
+  $\bredpar$ में चर्च--रॉसर गुण है।
+\end{thm}
+
+\begin{proof}
+  यह \olref{lem:cont} से तुरंत निकलता है।
+\end{proof}
+
+\end{document}
+

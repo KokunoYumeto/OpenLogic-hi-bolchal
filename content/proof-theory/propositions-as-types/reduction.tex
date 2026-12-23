@@ -1,0 +1,177 @@
+% part: intuitionistic-logic
+% chapter: propositions-as-types
+% section: reduction
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[hi-bolchal]{int}{pty}{red}
+
+\olsection{रिडक्शन}
+
+नेचुरल डिडक्शन के !![obl]{derivation}s में !![obl]{introduction}s नियम के बाद !!{elimination} नियम आए, तो यह एक चक्कर है जिसे
+``रिड्यूस'' किया जा सकता है। जैसे, $\Intro{\land}$ और उसके बाद आने वाला $\Elim{\land}$ एक-दूसरे को ``काट देते'' हैं। वजह यह
+है कि $\Elim{\land}$ का निष्कर्ष हमेशा उसी ``और'' वाले फॉर्मूले का एक हिस्सा होता है जिसे \Intro{\land} बनाता है, और
+$\Intro{\land}$ के आधार उसके दोनों हिस्से ही हैं। तो अगर हमें दोनों में से किसी हिस्से का !!{derivation} चाहिए, तो सीधे उसी
+!!{derivation} से काम चल जाता है; पहले ``और'' वाला फॉर्मूला लाने और फिर उसे हटाने की ज़रूरत नहीं। यानी:
+\begin{gather*}
+  \bottomAlignProof
+  \AxiomC{}
+  \RightLabel{$\delta_1$}
+  \DeduceC{$!A_1$}
+  \AxiomC{}
+  \RightLabel{$\delta_2$}
+  \DeduceC{$!A_2$}
+  \RightLabel{$\Intro{\land}$}
+  \BinaryInfC{$!A_1 \land !A_2$}
+  \RightLabel{$\Elim{\land}_i$}
+  \UnaryInfC{$!A_i$}
+  \DisplayProof\bottomAlignProof
+  \quad
+  \redone
+  \quad
+  \AxiomC{}
+  \RightLabel{$\delta_i$}
+  \DeduceC{$!A_i$}
+  \DisplayProof
+\end{gather*}
+
+इस तरह सरल करने से इन !![obl]{derivation}s के प्रूफ टर्मों के बीच भी रिडक्शन का ऐसा ही एक रिलेशन सूझता है। अगर $N_1$
+!![obl]{derivation}~$\delta_1$ का प्रूफ टर्म है और $N_2$ !![obl]{derivation}~$\delta_2$ का, तो हम कह सकते हैं कि बाईं तरफ वाले का प्रूफ टर्म (एक कदम में)
+रिड्यूस होकर दाईं तरफ वाले का प्रूफ टर्म बनता है:
+\[
+  \proj{i}{\pair{N_1}{N_2}} \redone[\beta] N_i
+\]
+टाइप वाले लैम्ब्डा कैलकुलस में यह प्रोडक्ट टाइप के लिए \emph{बीटा रिडक्शन} (beta reduction) का नियम है।
+
+नेचुरल डिडक्शन में \Intro{\land} और उसके बाद \Elim{\land} जैसे कदमों की जोड़ी को, यानी जिस जोड़ी पर रिडक्शन लग सकता हो,
+\emph{कट} कहते हैं। टाइप वाले लैम्ब्डा कैलकुलस में $\redone$ के बाईं तरफ का टर्म \emph{रेडेक्स} (redex) कहलाता है। और जो टर्म
+दाईं तरफ है, उसे \emph{रिडक्टम} (reductum) कहते हैं। बिना टाइप वाले लैम्ब्डा कैलकुलस में सिर्फ $(\lambd[x][N])Q$ को रेडेक्स
+मानते हैं। टाइप वाले में सिंटैक्स बढ़ाकर उसमें वे टर्म भी ले लिए जाते हैं जिनमें $\pair{N}{M}$, $\proj{i}{N}$,
+$\inj{i}{!A}{N}$, $\dcase{N}{x_1}{M_1}{x_2}{M_2}$ और $\abort{!A}{N}$ आते हैं, और उनके अपने-अपने रेडेक्स भी होते हैं।
+
+इसी तरह ``या'' वाले फॉर्मूले के लिए भी रिडक्शन है:
+\begin{gather*}
+  \bottomAlignProof
+  \AxiomC{}
+  \RightLabel{$\delta$}
+  \DeduceC{$!A_i$}
+  \RightLabel{$\Intro{\lor}$}
+  \UnaryInfC{$!A_1 \lor !A_2$}
+  \AxiomC{$\Discharge{!A_1}{x_1}$}
+  \RightLabel{$\delta_1$}
+  \DeduceC{$!C$}
+  \AxiomC{$\Discharge{!A_2}{x_2}$}
+  \RightLabel{$\delta_2$}
+  \DeduceC{$!C$}
+  \DischargeRule{$\Elim{\lor}$}{x_1,x_2}
+  \TrinaryInfC{$!C$}
+  \DisplayProof\bottomAlignProof
+  \quad
+  \redone
+  \quad
+  \AxiomC{}
+  \RightLabel{$\delta$}
+  \DeduceC{$!A_i$}
+  \RightLabel{$\delta_i$}
+  \DeduceC{$!C$}
+  \DisplayProof
+\end{gather*}
+प्रूफ टर्मों पर इससे मेल खाने वाला रिडक्शन यह है:
+\begin{gather*}
+  \dcase{\inj[!A_i]{i}{M}}{x_1}{N_1}{x_2}{N_2} \redone \Subst{N_i}{M}{x_i}
+\end{gather*}
+यहाँ $M$ !![obl]{derivation}~$\delta$ का प्रूफ टर्म है, और $N_i$ !![obl]{derivation}~$\delta_i$ का। जोड़ वाले टाइपों के लिए बीटा रिडक्शन का नियम यही है। यहाँ
+$\Subst{M}{N_i}{x}$ का मतलब है: $M$ में वेरिएबल~$x$ की हर खुली जगह पर~$N_i$ रख दीजिए।
+
+फंक्शन टाइप का रिडक्शन उस चक्कर को हटाने से मेल खाता है जिसमें $\Intro\lif$ के बाद $\Elim\lif$ आता है।
+\begin{gather*}
+  \bottomAlignProof
+  \AxiomC{$\Discharge{!A}{x}$}
+  \RightLabel{$\delta$}
+  \DeduceC{$!B$}
+  \DischargeRule{$\Intro{\lif}$}{x}
+  \UnaryInfC{$!A \lif !B$}
+  \AxiomC{}
+  \RightLabel{$\delta'$}
+  \DeduceC{$!A$}
+  \RightLabel{$\Elim{\lif}$}
+  \BinaryInfC{$!B$}
+  \DisplayProof\bottomAlignProof
+  \quad
+  \redone
+  \quad
+  \AxiomC{}
+  \RightLabel{$\delta'$}
+  \DeduceC{$!A$}
+  \RightLabel{$\delta$}
+  \DeduceC{$!B$}
+  \DisplayProof
+\end{gather*}
+प्रूफ टर्मों के लिए यह वही आम बीटा रिडक्शन है:
+\begin{gather*}
+  (\lambd[\typeof{x}{!A}][N]M)
+  \redone \Subst{N}{M}{x}
+\end{gather*}
+
+!![obl]{proof}s पर रिडक्शन वाले कन्वर्ज़न के अलावा हम अदला-बदली वाले कन्वर्ज़न भी देख सकते हैं। ये उन !![obl]{proof}s पर (या
+सब-!![obl]{proof}s पर) लगते हैं जिनके आखिर में \Elim{\lor} हो और उसके बाद एक और !!{elimination} नियम, जैसे:
+\begin{multline*}
+  \bottomAlignProof
+  \AxiomC{}
+  \RightLabel{$\delta$}
+  \DeduceC{$!A_i$}
+  \RightLabel{$\Intro{\lor}$}
+  \UnaryInfC{$!A_1 \lor !A_2$}
+  \AxiomC{$\Discharge{!A_1}{x_1}$}
+  \RightLabel{$\delta_1$}
+  \DeduceC{$!C_1 \land !C_2$}
+  \AxiomC{$\Discharge{!A_2}{x_2}$}
+  \RightLabel{$\delta_2$}
+  \DeduceC{$!C_1 \land !C_2$}
+  \DischargeRule{$\Elim{\lor}$}{x_1,x_2}
+  \TrinaryInfC{$!C_1 \land !C_2$}
+  \RightLabel{\Elim{\land}[i]}
+  \UnaryInfC{$!C_i$}
+  \DisplayProof\bottomAlignProof
+  \quad
+  \redone
+  \\
+  \AxiomC{}
+  \RightLabel{$\delta$}
+  \DeduceC{$!A_i$}
+  \RightLabel{$\Intro{\lor}$}
+  \UnaryInfC{$!A_1 \lor !A_2$}
+  \AxiomC{$\Discharge{!A_1}{x_1}$}
+  \RightLabel{$\delta_1$}
+  \DeduceC{$!C_1 \land !C_2$}
+  \RightLabel{\Elim{\land}[i]}
+  \UnaryInfC{$!C_i$}
+  \AxiomC{$\Discharge{!A_2}{x_2}$}
+  \RightLabel{$\delta_2$}
+  \DeduceC{$!C_1 \land !C_2$}
+  \RightLabel{\Elim{\land}[i]}
+  \UnaryInfC{$!C_i$}
+  \DischargeRule{$\Elim{\lor}$}{x_1,x_2}
+  \TrinaryInfC{$!C_i$}
+  \DisplayProof
+\end{multline*}
+अगर $\delta$ का प्रूफ टर्म $M$ है, $\delta_1$ का $N_1$ और $\delta_2$ का $N_2$, तो प्रूफ टर्मों के लिए, यानी $\lambd$
+टर्मों के लिए, इससे मेल खाने वाला रिडक्शन का नियम यह है:
+\[
+  \proj{i}{\dcase{M}{x_1}{N_1}{x_2}{N_2}} \redone 
+\dcase{M}{x_1}{\proj{i}{N_1}}{x_2}{\proj{i}{N_2}}
+\]
+
+ज़ाहिर है, चक्कर हम सिर्फ !![obl]{proof}s के आखिर से ही नहीं, उनके बीच में से भी हटा सकते हैं: जो सब-!!{proof} चक्कर पर खत्म
+होता है, उस पर रिडक्शन वाला कन्वर्ज़न लगा दीजिए। इसी तरह $\beta$-रिडक्शन $\lambd$-टर्मों के सब-टर्मों पर भी लगता है। अगर $N$
+टर्म~$M$ का सब-टर्म है और $N \redone N'$, तो हम~$M$ में सब-टर्म $N$ की जगह $N'$ रख सकते हैं, और इससे $M'$ मिलता है। तब भी हम $M
+\redone M'$ लिखते हैं। अगर $M = M_1 \redone M_2 \redone M_2 \redone \dots \redone M_k = M'$ जैसा कोई सीक्वेंस हो (इसमें
+$k=1$ भी आता है, यानी $M = M'$), तो हम $M \red M'$ लिखते हैं।
+
+जिस !![obl]{proof} के किसी भी सब-!!{proof} पर कोई कन्वर्ज़न न लगाया जा सके, उसे \emph{नॉर्मल} कहते हैं। इसी तरह, जिस
+$\lambd$-टर्म पर (उसके किसी भी सब-टर्म पर) कोई कन्वर्ज़न न लगाया जा सके, उसे भी \emph{नॉर्मल} कहते हैं। नॉर्मल $\lambd$-टर्म
+को \emph{नॉर्मल फॉर्म} भी कहते हैं।
+
+\end{document}

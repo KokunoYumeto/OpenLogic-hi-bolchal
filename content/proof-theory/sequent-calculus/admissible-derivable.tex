@@ -1,0 +1,204 @@
+% Part: proof-theory
+% Chapter: sequent-calculus
+% Section: admissible-derivable
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[hi-bolchal]{pt}{seq}{adm}
+
+\olsection{जायज़ नियम, और निकाले जा सकने वाले नियम}
+
+प्रूफ थ्योरी के बहुत-से नतीजे इस बारे में हैं, या इस बात के सहारे चलते हैं, कि किसी खास नियम से जो कुछ निकाला जा सकता है, वह सब उस
+नियम के बिना भी निकाला जा सकता है या नहीं। कट हटाने की थ्योरम इसका सबसे मशहूर उदाहरण है। वह दिखाती है कि किसी सीक्वेंट सिस्टम के नियमों
+और~\Cut{} से जो भी सीक्वेंट निकाला जा सकता है, वह~\Cut{} के बिना भी निकाला जा सकता है। इस तरह का गुण इतने काम का है कि इसका अपना एक नाम
+है।
+
+\begin{defn}
+नियम~$R$ किसी सीक्वेंट सिस्टम में \emph{जायज़} (admissible) है अगर हर वह सीक्वेंट, जो उस सिस्टम में नियम~$R$ जोड़कर निकाला जा सकता है,
+$R$ के बिना भी निकाला जा सके।
+\end{defn}
+
+\begin{ex}\ollabel{ex:land-deriv}
+नियम $\LeftR{\land}$ की शक्ल \Log{G1c} और \Log{G3c} में अलग-अलग है। \Log{G1c} में इस नियम के दो रूप हैं। एक के आधार में मुख्य
+!![obl]{formula}~$!A \land !B$ का बायाँ हिस्सा $!A$ है, और दूसरे के आधार में दायाँ हिस्सा~$!B$:
+\[
+\Axiom$ !A, \Gamma \fCenter \Delta$
+\RightLabel{$\LeftR{\land}_1$}
+\UnaryInf$ !A \land !B, \Gamma \fCenter \Delta$
+\DisplayProof
+\qquad
+\Axiom$!B, \Gamma \fCenter \Delta$
+\RightLabel{$\LeftR{\land}_2$}
+\UnaryInf$!A \land !B, \Gamma \fCenter \Delta$
+\DisplayProof
+\]
+इसके उलट \Log{G3c} में एक ही नियम है:
+\[
+\Axiom$ !A, !B, \Gamma \fCenter \Delta$
+\RightLabel{$\LeftR{\land}_3$}
+\UnaryInf$ !A \land !B, \Gamma \fCenter \Delta$
+\DisplayProof
+\]
+अब हम पूछ सकते हैं: ``\Log{G3c} का नियम $\LeftR{\land}_3$ क्या \Log{G1c} में जायज़ है?'' हाँ, है: $\LeftR{\land}_3$ से लगे हर कदम की
+हम सिर्फ~\Log{G1c} के नियमों से सीधे नकल कर सकते हैं। $\LeftR{\land}_1$ और $\LeftR{\land}_2$ के अलावा हमें स्ट्रक्चरल
+नियम~$\LeftR{\Contraction}$ भी चाहिए होगा:
+\[
+\Axiom$!A, !B, \Gamma \fCenter \Delta$
+\RightLabel{$\LeftR{\land}_1$}
+\UnaryInf$!A \land !B, !B, \Gamma \fCenter \Delta$
+\RightLabel{$\LeftR{\land}_2$}
+\UnaryInf$!A \land !B, !A \land !B, \Gamma \fCenter \Delta$
+\RightLabel{\LeftR{\Contraction}}
+\UnaryInf$!A \land !B, \Gamma \fCenter \Delta$
+\DisplayProof
+\]
+\end{ex}
+
+एक नियम से लगे कदमों की दूसरे नियमों से नकल करना यह दिखाने का एक तरीका है कि नियम जायज़ है। लेकिन यही एक तरीका नहीं है, और कुछ नियम जायज़
+तो हैं, पर उनकी ऐसी नकल नहीं हो सकती। जिन नियमों की हो सकती है, उनके बारे में हम कहते हैं कि वे \emph{निकाले जा सकते हैं} (derivable)।
+
+\begin{defn}
+नियम~$R$,
+\[
+\AxiomC{$S_1$}
+\AxiomC{$\dots$}
+\AxiomC{$S_n$}
+\RightLabel{$R$}
+\TrinaryInfC{$S$}
+\DisplayProof
+\]
+किसी सिस्टम में \emph{निकाला जा सकता है} अगर सीक्वेंट~$S$ का एक ऐसा साँचे वाला !!{proof} हो जिसमें उस सिस्टम के नियम और एक्सियम लगे हों,
+और उनके साथ $S_1$, \dots,~$S_n$ की शक्ल के अतिरिक्त शुरुआती सीक्वेंट भी।
+\end{defn}
+
+\olref{ex:land-deriv} में दिया !!{proof} दिखाता है कि $\LeftR{\land}_3$ ऐसा नियम है जो~\Log{G1c} में निकाला जा सकता है। वजह यह है कि वह
+!!{proof} $\LeftR{\land}_3$ के निष्कर्ष का साँचे वाला !!{proof} है, जो $\LeftR{\land}_3$ के आधारों को शुरुआती सीक्वेंट मानकर चलता है और
+जिसमें सिर्फ \Log{G1c} के नियम लगे हैं। (\Log{G1c} का कोई एक्सियम उसमें काम नहीं आया।)
+
+\begin{prop}\ollabel{prop:lor-G3-adm}
+\Log{G3c} के नियम $\LeftR{\land}$ और $\RightR{\lor}$ सिस्टम~\Log{G1c} में निकाले जा सकते हैं।
+\end{prop}
+
+\begin{proof}
+  $\LeftR{\land}$ का सबूत \olref{ex:land-deriv} में दिया है। $\RightR{\lor}$ का सबूत आप खुद दीजिए।
+\end{proof}
+
+\begin{prob}
+दिखाइए कि \Log{G3c} का नियम $\RightR{\lor}$ सिस्टम~\Log{G1c} में निकाला जा सकता है।
+\end{prob}
+
+\begin{prob}
+मान लीजिए $\liff$ परिभाषा से बना !!{operator} है: $(!A \lif !B) \land (!B \lif !A)$ को छोटे में $!A \liff !B$ लिखते हैं। दिखाइए कि ये नियम
+\begin{enumerate}
+\item \Axiom$\Gamma, !A, !B \fCenter \Delta$
+\Axiom$\Gamma \fCenter \Delta, !A, !B$
+\RightLabel{\LeftR{\liff}}
+\BinaryInf$\Gamma \fCenter \Delta, !A \liff !B$
+\DisplayProof
+\item
+\Axiom$!A, \Gamma \fCenter \Delta, !B$
+\Axiom$!B, \Gamma \fCenter \Delta, !A$
+\RightLabel{\RightR{\liff}}
+\BinaryInf$\Gamma \fCenter \Delta, !A \liff !B$
+\DisplayProof
+\end{enumerate}
+(a)~\Log{G1c} में और (b)~\Log{G3c} में निकाले जा सकते हैं।
+\end{prob}
+
+
+\begin{ex}\ollabel{ex:weak-adm}
+\Log{G1c} का नियम $\RightR{\Weakening}$,
+\[
+\Axiom$ \Gamma \fCenter \Delta$
+\RightLabel{\RightR{\Weakening}}
+\UnaryInf$ \Gamma \fCenter \Delta, !A$
+\DisplayProof
+\]
+\Log{G3c} में जायज़ है। सबूत की तरकीब सीधी-सी है: मान लीजिए~\Log{G3c} में आधार $\Gamma \Sequent \Delta$ का !!a{proof}~$\pi$ है।~$\pi$
+के हर सीक्वेंट के दाएँ हिस्से में !!{formula}~$!A$ जोड़ दीजिए। एक्सियम तब भी एक्सियम रहते हैं, और सही कदम तब भी सही कदम रहते हैं। नए
+!![obl]{proof} का आखिरी !!{formula} $\Gamma \Sequent \Delta, !A$ है।
+
+लेकिन नियम $\RightR{\Weakening}$ सिस्टम~\Log{G3c} में निकाला नहीं जा सकता। मान लीजिए निकाला जा सकता, यानी मान लीजिए $\Gamma \Sequent \Delta, !A$
+का ऐसा !!a{proof} मिल सकता जिसमें सिर्फ~\Log{G3c} के एक्सियम और नियम लगे हों, और साथ में शायद अतिरिक्त शुरुआती सीक्वेंट~$\Gamma \Sequent \Delta$
+भी। $\RightR{\Weakening}$ निकाला जा सके, इसके लिए ज़रूरी है कि यह !!{proof} पूरी तरह एक साँचा हो। अगर ऐसा होता, तो $\Gamma$ और~$\Delta$ को मिटाकर हम
+उसे~$\Sequent !A$ के !![obl]{proof} में बदल सकते। इससे अतिरिक्त शुरुआती सीक्वेंट~$\Gamma \Sequent \Delta$ खाली सीक्वेंट~$\quad \Sequent \quad$ बन
+जाते। अब खाली सीक्वेंट में कोई !!{formula} होता ही नहीं, लेकिन~\Log{G3c} के हर नियम के आधारों में कम से कम एक एक्टिव !!{formula} होना ही चाहिए। इसलिए
+साँचे वाले इस !![obl]{proof} में खाली सीक्वेंट किसी भी कदम का आधार नहीं हो सकता। तो यह !!{proof} साँचा सिर्फ तभी हो सकता है जब वह अतिरिक्त
+सीक्वेंट $\Gamma \Sequent \Delta$ को असल में शुरुआती सीक्वेंट के तौर पर इस्तेमाल ही न करे। दूसरे शब्दों में, वह $\Gamma \Sequent \Delta, !A$
+का साँचे वाला ऐसा डेरिवेशन होता जिसमें सिर्फ~\Log{G3c} के एक्सियम और नियम लगे हों, और तब हम दिखा चुके होते कि इस शक्ल के हर सीक्वेंट
+का~\Log{G3c} में !!a{proof} है। लेकिन यह हो नहीं सकता, क्योंकि \Log{G3c} भरोसेमंद है और उससे सिर्फ वही सीक्वेंट निकल सकते हैं जो हर
+!![obl]{structure} में सच हों। $\Gamma = \Delta = \emptyset$ और $!A \ident \lfalse$ लें, तो \Log{G3c} से, मसलन, सीक्वेंट $\quad
+\Sequent \lfalse$ भी निकलना चाहिए, और वह निकलता नहीं।
+\end{ex}
+
+वीकनिंग~\Log{G3c} में जायज़ नियम है, इसका अब इंडक्शन से एक सुंदर-सा सबूत देते हैं। असल में, जैसा ऊपर की मोटी दलील से भी दिखता है, इससे थोड़ी मज़बूत
+बात सही है:~$\pi$ के हर सीक्वेंट की दाईं तरफ $!A$ जोड़ने से !![obl]{proof} की बनावट नहीं बदलती, और खास तौर पर उसकी ऊँचाई नहीं बढ़ती। यह
+बात अहम है, इसलिए इसकी अपनी एक परिभाषा बनती है।
+
+\begin{defn}
+नियम~$R$,
+\[
+\AxiomC{$S_1$}
+\AxiomC{$\dots$}
+\AxiomC{$S_n$}
+\RightLabel{$R$}
+\TrinaryInfC{$S$}
+\DisplayProof
+\]
+किसी सिस्टम में \emph{!!{hp} जायज़} (height-preserving admissible, छोटे में hp-admissible) है अगर यह सही हो: जब भी $i = 1$, \dots,~$n$ के लिए
+$\Proves[h_i] S_i$ हो, तब $\Proves_m S$ भी होता है, और यहाँ $m = \max(h_1, \dots, h_n)$ है।
+\end{defn}
+
+ध्यान दीजिए कि किसी नियम के !!{hp} जायज़ होने के लिए इतना काफी है: जब भी आधारों~$S_i$ के ऐसे !!{proof}s~$\pi_i$ हों जिनकी !!{height}~$h_i =
+\pheight{\pi_i}$ है, तब निष्कर्ष का भी !!a{proof}~$\pi$ हो जिसकी !!{height}~$\pheight{\pi}$ इन~$h_i$ में से सबसे बड़ी से ज़्यादा न हो। खास तौर पर, अगर आधार एक ही
+है,~$S_1$, तो इतना काफी है कि $\pheight{\pi} \le \pheight{\pi_1}$ हो। $\RightR{\Weakening}$ और $\LeftR{\Weakening}$ के
+मामले में तो असल में $\pheight{\pi} = \pheight{\pi_1}$ होता है, लेकिन यह ज़रूरी नहीं है।
+
+\begin{prop}\ollabel{prop:weak-G3c-adm}
+\Log{G1c} के नियम $\RightR{\Weakening}$ और $\LeftR{\Weakening}$ सिस्टम~\Log{G3c} में !!{hp} जायज़ हैं।
+\end{prop}
+
+\begin{proof}
+  हमें यह दिखाना है: अगर $\Log{G3c} \Proves \Gamma \Sequent \Delta$ हो, और उसके !![obl]{proof}~$\pi$ की !!{height}~$\pheight{\pi} = n$ हो, तो
+  $\Gamma \Sequent \Delta, !A$ का एक ऐसा \Log{G3c}-!!{proof} $\pi'$ है जिसके लिए $\pheight{\pi'} = n$। इसे हम~$n$ पर इंडक्शन से साबित करते
+  हैं। अगर $n=0$ है, तो $\pi$ बस एक्सियम $\Gamma \Sequent \Delta$ है (यानी कोई एटॉमिक $!C$ ऐसा है जो $\Gamma$ में भी आता है और~$\Delta$ में भी), और तब
+  $\Gamma \Sequent \Delta, !A$ भी एक्सियम है। अगर $n = \pheight{\pi} >0$ है, तो !![obl]{proof}~$\pi$ का एक आखिरी कदम है। उसमें कौन-सा नियम लगा है,
+  इस हिसाब से हम केस बाँटते हैं। यहाँ हम बस एक उदाहरण देते हैं: मान लीजिए आखिरी कदम $\RightR{\land}$ था। तब $\Delta = \Delta', !B \land !C$ है,
+  और आखिरी कदम के ठीक ऊपर के सब-!![obl]{proof}s में से $\pi_1$ का आखिरी सीक्वेंट $\Gamma \Sequent \Delta', !B$ है और~$\pi_2$ का $\Gamma \Sequent
+  \Delta', !C$। दूसरे शब्दों में, $\pi$ ऐसा दिखता है:
+  \[
+  \AxiomC{}
+  \RightLabel{$\pi_1$}
+  \Deduce$\Gamma \fCenter \Delta', !B$
+  \AxiomC{}
+  \RightLabel{$\pi_2$}
+  \Deduce$\Gamma \fCenter \Delta', !C$
+  \RightLabel{\RightR{\land}}
+  \BinaryInf$\Gamma \fCenter \Delta', !B \land !C$
+  \DisplayProof
+  \]
+  साथ ही, $n = \max(\pheight{\pi_1}, \pheight{\pi_2}) + 1$ है। इसलिए $\pheight{\pi_1} < n$ और $\pheight{\pi_2} < n$, और इंडक्शन का असंपशन लागू
+  होता है: $\Gamma \Sequent \Delta', !B, !A$ और $\Gamma \Sequent \Delta', !C, !A$ के !!{proof}s $\pi_1'$ और~$\pi_2'$ मौजूद हैं। इन
+  पर $\RightR{\land}$ नियम लगाकर हमें $\Gamma \Sequent \Delta', !B \land !C, !A$ का !!a{proof}~$\pi'$ मिलता है:
+  \[
+  \AxiomC{}
+  \RightLabel{$\pi_1'$}
+  \Deduce$\Gamma \fCenter \Delta', !B, !A$
+  \AxiomC{}
+  \RightLabel{$\pi_2'$}
+  \Deduce$\Gamma \fCenter \Delta', !C, !A$
+  \RightLabel{\RightR{\land}}
+  \BinaryInf$\Gamma \fCenter \Delta', !B \land !C, !A$
+  \DisplayProof
+  \]
+  और $\pheight{\pi'} = \max(\pheight{\pi_1'}, \pheight{\pi_2'}) + 1 = \max(\pheight{\pi_1}, \pheight{\pi_2}) + 1 = \pheight{\pi}$ है।
+\end{proof}
+
+\olref{prop:weak-G3c-adm} बेहद काम की है। इसे बार-बार लगाने के लिए हम लिखने का एक तरीका तय कर लेते हैं: अगर !!{proof}~$\pi$ सीक्वेंट~$\Gamma \Sequent \Delta$ का
+है, तो $\pi[\Pi \Sequent \Lambda]$ वह !!{proof} है जो जायज़ नियम वीकनिंग को बार-बार लगाने से मिलता है: बाईं तरफ~$\Pi$ के
+सारे !![obl]{formula}s के लिए, और दाईं तरफ~$\Lambda$ के सारे !![obl]{formula}s के लिए। यह $\Gamma, \Pi \Sequent \Delta, \Lambda$ का
+!!a{proof} है।
+
+\end{document}

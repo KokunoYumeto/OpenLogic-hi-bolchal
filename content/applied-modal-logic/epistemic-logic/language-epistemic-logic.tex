@@ -1,0 +1,76 @@
+% Part: applied-modal-logic
+% Chapter: epistemic-logic
+% Section: language-epistemic-logic
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[hi-bolchal]{aml}{el}{lan}
+
+\olsection{एपिस्टेमिक लॉजिक की भाषा}
+
+\begin{defn}
+मान लीजिए $G$ ऐसे सिंबलों का सेट है जो लोगों के लिए आते हैं। कई लोगों वाले एपिस्टेमिक लॉजिक की बुनियादी भाषा में ये चीज़ें हैं:
+\begin{enumerate}
+  \tagitem{prvFalse}{!!{falsity} का प्रपोज़िशनल कॉन्स्टेंट~$\lfalse$।}{}
+  \tagitem{prvTrue}{!!{truth} का प्रपोज़िशनल कॉन्स्टेंट~$\ltrue$।}{}
+  \item !![obl]{propositional variable}s का एक !!{denumerable} सेट: $\Obj
+    p_0$, $\Obj p_1$, $\Obj p_2$, \dots
+  \item प्रपोज़िशनल लॉजिक के ऑपरेटर: \startycommalist
+  \iftag{prvNot}{\ycomma $\lnot$ (नेगेशन)}{}
+  \iftag{prvAnd}{\ycomma $\land$ (और)}{}
+  \iftag{prvOr}{\ycomma $\lor$ (या)}{}
+  \iftag{prvIf}{\ycomma $\lif$ (!!{conditional})}{}
+  \iftag{prvIff}{\ycomma $\liff$ (!!{biconditional})}{}।
+  \item जानकारी का ऑपरेटर $\Knows_a$, जहाँ $a \in G$।
+\end{enumerate}
+\end{defn}
+
+अगर हमें अपने सिस्टम में सिर्फ एक शख्स की जानकारी से मतलब हो, तो सेट~$G$ का और अलग-अलग लोगों का ज़िक्र छोड़ा जा सकता
+है। तब हमारे पास बस बुनियादी ऑपरेटर~$\Knows$ होता है।
+
+\begin{defn}
+एपिस्टेमिक भाषा के \emph{!!{formula}s} इंडक्शन से इस तरह तय होते हैं:
+\begin{enumerate}
+\tagitem{prvFalse}{$\lfalse$ एक एटॉमिक !!{formula} है।}{}
+
+\tagitem{prvTrue}{$\ltrue$ एक एटॉमिक !!{formula} है।}{}
+
+\item हर प्रपोज़िशनल वेरिएबल $\Obj p_i$ एक (एटॉमिक) !!{formula} है।
+
+\tagitem{prvNot}{अगर $!A$ !!{formula} है, तो $\lnot !A$ भी !!{formula} है।}{}
+
+\tagitem{prvAnd}{अगर $!A$ और $!B$ !!{formula}s हैं, तो $(!A \land !B)$ भी
+  !!{formula} है।}{}
+
+\tagitem{prvOr}{अगर $!A$ और $!B$ !!{formula}s हैं, तो $(!A \lor !B)$ भी
+  !!{formula} है।}{}
+
+\tagitem{prvIf}{अगर $!A$ और $!B$ !!{formula}s हैं, तो $(!A \lif !B)$ भी
+  !!{formula} है।}{}
+
+\tagitem{prvIff}{अगर $!A$ और $!B$ !!{formula}s हैं, तो $(!A \liff !B)$ भी
+  !!{formula} है।}{}
+
+\item अगर $!A$ !!{formula} है और $a \in G$, तो $\Knows_a !A$ भी !!{formula} है।
+
+\tagitem{limitClause}{इनके सिवा कुछ भी !!{formula} नहीं है।}{}
+\end{enumerate}
+\end{defn}
+
+अगर किसी !![obl]{formula}~$!A$ में $\Knows_a$ न आता हो, तो हम कहते हैं कि वह \emph{बिना मोडल ऑपरेटर का} है।
+
+\begin{defn}
+  ऑपरेटर $\Knows$ एक-एक शख्स की जानकारी का सिंबल है; $\EKnows$ पूरे ग्रुप की जानकारी (group knowledge) का, और इसे अक्सर
+  ``सब जानते हैं'' पढ़ा जाता है। जब $G' \subseteq G$ हो, तब $\EKnows_{G'} !A$ को हम इसका छोटा रूप तय करते हैं:
+  \[\bigwedge_{b \in G'} \Knows_b !A.\]
+\end{defn}
+
+जानकारी का एक और भी मज़बूत मतलब तय किया जा सकता है: लोगों के किसी ग्रुप~$G$ की \emph{साझी जानकारी} (common knowledge)।
+जब कोई बात किसी ग्रुप की साझी जानकारी हो, तब उस ग्रुप में हर किसी को वह पता है, हर किसी को पता है कि बाकी सबको भी वह पता है, हर किसी को यह भी
+पता है कि बाकी सबको यह पता है \dots, और यह सिलसिला कहीं रुकता नहीं, चाहे उस ग्रुप में से आप किसी को भी और किसी भी क्रम में लें। यह ग्रुप की जानकारी से कहीं ज़्यादा मज़बूत शर्त है। ऐसे रिलेशनल मॉडल आसानी से
+बनाए जा सकते हैं जिनमें कोई !!{formula} ग्रुप की जानकारी तो हो, लेकिन साझी जानकारी न हो। ``यह~$G$ की साझी जानकारी है कि~$!A$'',
+इसके लिए हम सिंबल $\CKnows_G !A$ लिखेंगे।
+
+\end{document}

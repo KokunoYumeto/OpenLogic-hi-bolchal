@@ -1,0 +1,114 @@
+% Part: first-order-logic
+% Chapter: axiomatic-deduction
+% Section: soundness
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\iftag{FOL}
+      {\olfileid[hi-bolchal]{fol}{axd}{sou}}
+      {\olfileid[hi-bolchal]{pl}{axd}{sou}}
+      
+\olsection{साउंडनेस: सिस्टम भरोसेमंद है}
+
+\begin{explain}
+कोई !!{derivation} सिस्टम, जैसे एक्सियमों वाला सिस्टम, \emph{भरोसेमंद} है अगर उससे ऐसी कोई चीज़ न निकल सके जो असल में सही न हो।
+तो साउंडनेस एक तरह से इस बात की गारंटी है कि !!{derivation} सिस्टम हमें धोखा नहीं देगा। डेरिवेशनों से तय होने वाले किस गुण को हम
+देख रहे हैं, उसके हिसाब से हम इस तरह की बातें जानना चाहेंगे:
+\begin{enumerate}
+\item जो भी~$!A$ निकाला जा सकता है, वह वैलिड है;
+\item अगर $!A$ कुछ दूसरे फॉर्मूलों के सेट~$\Gamma$ से निकाला जा सकता है, तो वह उनका लॉजिकल
+  नतीजा भी है;
+\item अगर !![obl]{formula}s का कोई सेट~$\Gamma$ टकराव वाला है, तो वह कहीं खरा नहीं उतर सकता।
+\end{enumerate}
+ये !!{derivation} सिस्टम के अहम गुण हैं। इनमें से एक भी सही न हो, तो !!{derivation} सिस्टम में खोट है: उससे ज़रूरत से ज़्यादा
+निकल आएगा। इसलिए यह साबित करना बेहद ज़रूरी है कि !!{derivation} सिस्टम भरोसेमंद है।
+\end{explain}
+
+\begin{prop}
+  अगर $!A$ एक्सियम है, तो
+  \iftag{FOL}
+    {हर !![obl]{structure}~$\Struct{M}$ और हर असाइनमेंट~$s$ के लिए $\Sat{M}{!A}[s]$।}
+    {हर !![obl]{valuation}~$\pAssign{v}$ के लिए $\pSat{v}{!A}$।}
+\end{prop}
+
+\begin{proof}
+\iftag{FOL}{हमें जाँचना है कि सारे एक्सियम वैलिड हैं। मिसाल के तौर पर \olref[qua]{ax:q1} का केस देखिए: मान लीजिए
+  फॉर्मूले $!A$ में टर्म $t$ वेरिएबल $x$ के लिए !!{free for} है, और मान लीजिए
+  $\Sat{M}{\lforall[x][!A]}[s]$। तब खरा उतरने की परिभाषा से हर
+  $\varAssign{s'}{s}{x}$ के लिए $\Sat{M}{!A}[s']$ भी है, और खास तौर पर तब भी जब
+  $s'(x) = \Value{t}{M}[s]$ हो। \olref[syn][ext]{prop:ext-formulas} से
+  $\Sat{M}{\Subst{!A}{t}{x}}[s]$। इससे साबित होता है कि
+  $\Sat{M}{(\lforall[x][!A] \lif \Subst{!A}{t}{x})}[s]$।}{हर एक्सियम की सच-झूठ की
+  टेबल बनाकर जाँच लीजिए कि वह टॉटोलॉजी है।}
+\end{proof}
+
+\begin{thm}[साउंडनेस]
+\ollabel{thm:soundness}
+अगर $\Gamma \Proves !A$, तो $\Gamma \Entails !A$।
+\end{thm}
+
+\begin{proof}
+$\Gamma$ से $!A$ के !![obl]{derivation} की लंबाई पर इंडक्शन से। अगर उसमें एक भी लाइन ऐसी नहीं जो नतीजा निकालने के नियम से जायज़
+हो, तो !![obl]{derivation} का हर !!{formula} या तो किसी एक्सियम का नमूना है या~$\Gamma$ में है। पिछली प्रपोज़िशन से सारे एक्सियम
+\iftag{FOL}{वैलिड}{टॉटोलॉजी} हैं, इसलिए अगर $!A$ एक्सियम है, तो $\Gamma \Entails !A$। और अगर $!A \in \Gamma$ है, तो बिना
+कुछ किए ही $\Gamma \Entails !A$।
+
+अगर~$!A$ के !![obl]{derivation} की आखिरी लाइन मोडस पोनेंस से जायज़ है, तो !![obl]{derivation} में $!B$ और $!B \lif !A$ जैसे
+दो !!{formula}s हैं। !![obl]{derivation} का जो हिस्सा इन !![obl]{formula}s पर खत्म होता है, उस पर इंडक्शन का असंपशन लागू होता
+है (क्योंकि उसमें नियम से जायज़ लाइनें कम से कम एक कम हैं)। तो इंडक्शन के असंपशन से $\Gamma \Entails !B$ और $\Gamma \Entails
+!B \lif !A$। तब
+\iftag{FOL}
+      {\olref[syn][sem]{thm:sem-deduction}}
+      {\olref[pl][syn][sem]{thm:sem-deduction}}
+से $\Gamma \Entails !A$।
+
+\iftag{FOL}{अब मान लीजिए आखिरी लाइन \QR\ से जायज़ है। तब उस लाइन की शक्ल $!C \lif \lforall[x][!B(x)]$ है, और उससे पहले एक
+लाइन $!C \lif !B(c)$ है, जहाँ $c$ न $\Gamma$ में है, न $!C$ में, न $\lforall[x][!B(x)]$ में। इंडक्शन के असंपशन से $\Gamma
+\Entails !C \lif !B(c)$। \olref[syn][sem]{thm:sem-deduction} से $\Gamma \cup \{!C\} \Entails !B(c)$।
+
+कोई ऐसा स्ट्रक्चर~$\Struct{M}$ लीजिए कि $\Sat{M}{\Gamma \cup \{!C\}}$ हो। हमें दिखाना है कि $\Sat{M}{\lforall[x][!B(x)]}$।
+$\lforall[x][!B(x)]$ एक !!{sentence} है, इसलिए इसका मतलब यह दिखाना है कि हर वेरिएबल असाइनमेंट~$s$ के लिए $\Sat{M}{!B(x)}[s]$
+(\olref[syn][ass]{prop:sat-quant})। $\Gamma \cup \{!C\}$ में सब के सब वाक्य ही हैं, इसलिए \olref[syn][ass]{defn:sat} और
+\olref[syn][ass]{defn:satisfaction} से हर $!D \in \Gamma$ के लिए $\Sat{M}{!D}[s]$। अब मान लीजिए $\Struct{M'}$ हूबहू
+$\Struct{M}$ जैसा है, बस उसमें $\Assign{c}{M'} = s(x)$ है। $c$ न~$\Gamma$ में आता है, न~$!C$ में, इसलिए
+\olref[syn][ext]{cor:extensionality-sent} से $\Sat{M'}{\Gamma \cup \{!C\}}$। और $\Gamma \cup \{!C\} \Entails !B(c)$ है,
+इसलिए $\Sat{M'}{!B(c)}$। $!B(c)$ एक !!{sentence} है, इसलिए \olref[syn][ass]{prop:sentence-sat-true} से
+$\Sat{M'}{!B(c)}[s]$। \olref[syn][ext]{prop:ext-formulas} से $\Sat{M'}{!B(x)}[s]$ तभी और सिर्फ तभी जब $\Sat{M'}{!B(c)}[s]$
+(याद कीजिए कि $!B(c)$ बस $\Subst{!B(x)}{c}{x}$ ही है)। तो $\Sat{M'}{!B(x)}[s]$। फॉर्मूले~$!B(x)$ में $c$ नहीं आता, इसलिए
+\olref[syn][ext]{prop:extensionality} से $\Sat{M}{!B(x)}[s]$। लेकिन $s$ तो कोई भी वेरिएबल असाइनमेंट हो सकता था, इसलिए
+$\Sat{M}{\lforall[x][!B(x)]}$। इस तरह $\Gamma \cup \{!C\} \Entails \lforall[x][!B(x)]$। और
+\olref[syn][sem]{thm:sem-deduction} से $\Gamma \Entails !C \lif \lforall[x][!B(x)]$।
+
+एक केस बचा: जब $!A$ नियम \QR{} से जायज़ हो, लेकिन उसकी शक्ल $\lexists[x][!B(x)] \lif !C$ हो। यह हम आपके लिए छोड़ते हैं।}{}
+\end{proof}
+
+\tagprob{FOL}
+\begin{prob}
+  \olref[fol][axd][sou]{thm:soundness} का सबूत पूरा कीजिए।
+\end{prob}
+\tagendprob
+
+\begin{cor}
+\ollabel{cor:weak-soundness}
+अगर $\Proves !A$, तो $!A$ \iftag{FOL}{वैलिड}{टॉटोलॉजी} है।
+\end{cor}
+
+\begin{cor}
+\ollabel{cor:consistency-soundness}
+अगर $\Gamma$ खरा उतर सकता है, तो वह टकराव-मुक्त है।
+\end{cor}
+
+\begin{proof}
+हम इसका कॉन्ट्रापॉज़िटिव साबित करते हैं। मान लीजिए $\Gamma$ टकराव-मुक्त नहीं है। तब $\Gamma \Proves \lfalse$, यानी~$\Gamma$
+से $\lfalse$ का एक !!{derivation} है। \olref{thm:soundness} से, अगर $\Gamma$ किसी
+\iftag{FOL}{!![obl]{structure}~$\Struct{M}$ में}{!![obl]{valuation}~$\pAssign{v}$ पर} खरा उतरे, तो
+वहाँ~$\lfalse$ को भी खरा उतरना पड़ेगा। लेकिन
+\iftag{FOL}{हर !![obl]{structure}~$\Struct{M}$ के लिए $\Sat/{M}{\lfalse}$}{हर !![obl]{valuation}~$\pAssign{v}$ के लिए
+$\pSat/{v}{\lfalse}$} है। इसलिए $\Gamma$ किसी भी \iftag{FOL}{$\Struct{M}$ में}{$\pAssign{v}$ पर} खरा नहीं उतर सकता, यानी
+$\Gamma$ कहीं खरा नहीं उतर सकता।
+\end{proof}
+
+
+\end{document}

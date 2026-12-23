@@ -1,0 +1,41 @@
+% Part: applied-modal-logic
+% Chapter: temporal-logic
+% Section: extra-operators
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[hi-bolchal]{aml}{tl}{ext}
+
+\olsection{टेम्पोरल लॉजिक के कुछ और ऑपरेटर}
+
+बीते और आने वाले वक्त के ऑपरेटर एक-एक फॉर्मूले पर लगते हैं। इनके अलावा टेम्पोरल लॉजिकों में कभी-कभी दो फॉर्मूलों पर लगने
+वाले ऑपरेटर $\Since $ और~$\Until$ भी होते हैं, जो ``जब से'' (since) और ``जब तक'' (until) के सिंबल हैं। इसके लिए टेम्पोरल
+लॉजिक की भाषा में $\Since $ और~$\Until$ जोड़े जाते हैं, और टेम्पोरल !![obl]{formula} की परिभाषा में यह शर्त:
+
+\begin{itemize}
+\item[] अगर $!A$ और $!B$ !!{formula}s हैं, तो $(\Since  !A !B)$ और
+  $(\Until !A !B)$ भी !!{formula}s हैं।
+\end{itemize}
+
+इन ऑपरेटरों की सिमेंटिक्स तब यह है:
+
+\begin{defn}\ollabel{defn:since-until}
+  \emph{मॉडल~$\mModel M$ में !!{formula}~$!A$ पल~$t$ पर सच है}:
+  \begin{enumerate}
+  \item\ollabel{defn:sub:mmodels-since} \indcase{!A}{\Since  !B
+    !C}{$\mSat{M}{\indfrm}[t]$ तभी और सिर्फ तभी जब $t' \prec t$ वाले कम से कम एक $t' \in
+    T$ के लिए $\mSat{M}{!B}[t']$ हो, और $t' \prec s \prec t$ वाले हर $s$ के लिए
+    $\mSat{M}{!C}[s]$ हो।}
+   \item\ollabel{defn:sub:mmodels-until} \indcase{!A}{\Until !B
+    !C}{$\mSat{M}{\indfrm}[t]$ तभी और सिर्फ तभी जब $t \prec t'$ वाले कम से कम एक $t' \in
+    T$ के लिए $\mSat{M}{!B}[t']$ हो, और $t \prec s \prec t'$ वाले हर $s$ के लिए
+    $\mSat{M}{!C}[s]$ हो।}
+  \end{enumerate}
+\end{defn}
+
+सीधे शब्दों में $\Since  !B !C$ को ऐसे पढ़िए: ``जब से $!B$ सच था, तब से $!C$~सच रहा है।'' और $\Until !B !C$ को ऐसे:
+``जब तक $!B$ सच न हो जाए, तब तक $!C$~सच रहेगा।''
+
+\end{document}

@@ -1,0 +1,61 @@
+% Part: sets-functions-relations
+% Chapter: relations
+% Section: operations
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[hi-bolchal]{sfr}{rel}{ops}
+\olsection{रिलेशनों से नए रिलेशन बनाना}
+
+रिलेशनों को बदलना या आपस में जोड़ना अक्सर काम आता है। \olref[sfr][rel][ord]{prop:stricttopartial} में हमने
+रिलेशनों का \emph{यूनियन} लिया था। यह और कुछ नहीं, उन दो रिलेशनों का यूनियन ही है जब हम उन्हें जोड़ों के सेट
+मानते हैं। इसी तरह \olref[sfr][rel][ord]{prop:partialtostrict} में हमने रिलेशनों का अंतर लिया था। रिलेशनों पर
+कुछ और ऑपरेशन भी किए जा सकते हैं। वे ये रहे।
+
+\begin{defn}\ollabel{relationoperations}
+मान लीजिए $R$ और $S$ रिलेशन हैं, और $A$ कोई भी सेट है।
+
+$R$ का \emph{उल्टा रिलेशन} (inverse) $R^{-1} = \Setabs{\tuple{y, x}}{\tuple{x, y} \in R}$ है।
+
+$R$ और $S$ को \emph{आगे-पीछे जोड़ने} (relative product) से रिलेशन $(R \mid S) = \{\tuple{x, z} : \exists
+y(Rxy \land Syz)\}$ बनता है।
+
+$R$ को $A$ \emph{तक सीमित} (restriction) कर दें, तो $\funrestrictionto{R}{A}= R \cap A^2$ बनता है।
+
+$R$ को $A$ पर \emph{लगाएँ} (application), तो $\funimage{R}{A} = \{y : (\exists x \in A)Rxy\}$ मिलता है।
+\end{defn}
+
+\begin{ex}
+मान लीजिए $S \subseteq \Int^2$ सेट~$\Int$ पर ``ठीक अगला'' वाला रिलेशन है, यानी $S = \Setabs{\tuple{x, y}
+\in \Int^2}{x + 1 = y}$। तो $Sxy$ तभी और सिर्फ तभी जब $x + 1 = y$।
+
+$S^{-1}$ सेट $\Int$ पर ``ठीक पिछला'' वाला रिलेशन है, यानी $\Setabs{\tuple{x,y}\in\Int^2}{x -1 =y}$।
+
+$S\mid S$ यह है: $ \Setabs{\tuple{x,y}\in\Int^2}{x + 2 =y}$।
+
+$\funrestrictionto{S}{\Nat}$ सेट~$\Nat$ पर ``ठीक अगला'' वाला रिलेशन है।
+
+$\funimage{S}{\{1,2,3\}}$ का मतलब है $\{2, 3, 4\}$।
+\end{ex}
+
+\begin{defn}[ट्रांज़िटिव क्लोज़र]मान लीजिए $R \subseteq A^2$ दो जगहों वाला रिलेशन है।
+
+$R$ का \emph{ट्रांज़िटिव क्लोज़र} (transitive closure) $R^+ = \bigcup_{0 < n \in \Nat} R^n$ है। यहाँ परिभाषा
+रिकर्सिव है: $R^1 = R$ और $R^{n+1} = R^n \mid R$।
+
+$R$ का \emph{रिफ्लेक्सिव ट्रांज़िटिव क्लोज़र} (reflexive transitive closure) $R^* = R^+ \cup \Id{A}$ है।
+\end{defn}
+
+\begin{ex}
+``ठीक अगला'' वाला रिलेशन $S \subseteq \Int^2$ लीजिए। $S^2xy$ तभी और सिर्फ तभी जब $x + 2 = y$, $S^3xy$ तभी और
+सिर्फ तभी जब $x + 3 = y$, वगैरह। तो $S^+xy$ तभी और सिर्फ तभी जब किसी $n \geq 1$ के लिए $x + n = y$ हो। दूसरे
+शब्दों में, $S^+xy$ तभी और सिर्फ तभी जब $x < y$, और $S^*xy$ तभी और सिर्फ तभी जब $x \le y$।
+\end{ex}
+
+\begin{prob}
+दिखाइए कि $R$ का ट्रांज़िटिव क्लोज़र सचमुच ट्रांज़िटिव है।
+\end{prob}
+
+\end{document}

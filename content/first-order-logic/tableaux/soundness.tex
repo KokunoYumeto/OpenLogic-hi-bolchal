@@ -1,0 +1,174 @@
+% Part: first-order-logic
+% Chapter: tableaux
+% Section: soundness.tex
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\iftag{FOL}
+      {\olfileid[hi-bolchal]{fol}{tab}{sou}}
+      {\olfileid[hi-bolchal]{pl}{tab}{sou}}
+      
+\olsection{साउंडनेस: सिस्टम भरोसेमंद है}
+
+\begin{explain}
+कोई !!{derivation} सिस्टम, जैसे टैब्लो, \emph{भरोसेमंद} है अगर उससे ऐसी कोई चीज़ न निकल सके जो असल में सही न हो। तो साउंडनेस एक तरह से इस बात की गारंटी है कि !!{derivation} सिस्टम
+हमें धोखा नहीं देगा। डेरिवेशनों से तय होने वाली किस बात को हम देख रहे हैं, उसके हिसाब से हम इस तरह की बातें
+पक्के तौर पर जानना चाहेंगे:
+\begin{enumerate}
+\item जो भी~$!A$ निकाला जा सकता है, वह \iftag{FOL}{वैलिड}{टॉटोलॉजी} है;
+\item अगर कोई !!{sentence} कुछ दूसरे !![obl]{sentence}s से निकाला जा सकता है, तो वह
+  उनका लॉजिकल नतीजा भी है;
+\item अगर !![obl]{sentence}s का कोई सेट टकराव वाला है, तो वह कहीं खरा नहीं उतर सकता।
+\end{enumerate}
+ये !!{derivation} सिस्टम के अहम गुण हैं। इनमें से एक भी सही न हो, तो !!{derivation} सिस्टम में खोट है: उससे ज़रूरत से ज़्यादा
+निकल आएगा। इसलिए यह साबित करना बेहद ज़रूरी है कि !!{derivation} सिस्टम भरोसेमंद है।
+
+डेरिवेशनों से तय होने वाली इन सारी बातों की परिभाषा किसी न किसी तरह के बंद !![obl]{tableau}s से दी गई है। इसलिए ऊपर की (1)--(3)
+साबित करने के लिए हमें यह साबित करना होगा कि बंद !![obl]{tableau}s में मतलब के हिसाब से कौन-सा गुण होता है। पहले हम तय करेंगे कि
+!![obl]{signed formula} का किसी स्ट्रक्चर में खरा उतरना क्या है। फिर हम दिखाएँगे कि अगर कोई !!{tableau} बंद है, तो ऐसा कोई
+स्ट्रक्चर नहीं जिसमें उसके सारे असंपशन खरे उतरें। तब (1)--(3) इस नतीजे से सीधे-सीधे निकल आएँगी।
+\end{explain}
+
+\begin{defn}
+!!{signed formula} $\sFmla{\True}{!A}$ किसी \iftag{FOL}{!![obl]{structure} में}{!![obl]{valuation} पर}, यानी $\iftag{FOL}{\Struct{M}}{\pAssign{v}}$ के हिसाब से, तभी और सिर्फ तभी \emph{खरा
+उतरता है} जब $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!A}$ हो। और वहीं $\sFmla{\False}{!A}$ तभी और सिर्फ तभी खरा उतरता है जब $\iftag{FOL}{\Sat/{M}}{\pSat/{v}}{!A}$ हो। !![obl]{signed formula}s
+का सेट~$\Gamma$ भी $\iftag{FOL}{\Struct{M}}{\pAssign{v}}$ के हिसाब से तभी और सिर्फ तभी खरा उतरता है जब हर $\sFmla{S}{!A} \in \Gamma$ खरा उतरे। $\Gamma$~\emph{खरा उतर
+सकता है}, अगर ऐसा कोई \iftag{FOL}{!!{structure} हो जिसमें}{!!{valuation} हो जिस पर} वह खरा उतरे; और अगर नहीं, तो वह
+\emph{कहीं खरा नहीं उतर सकता}।
+\end{defn}
+
+\begin{thm}[साउंडनेस]
+  \ollabel{thm:tableau-soundness}
+  अगर $\Gamma$ का कोई बंद !!{tableau} है, तो $\Gamma$ कहीं खरा नहीं उतर सकता।
+\end{thm}
+
+\begin{proof}
+!![obl]{tableau} की शाखा के बारे में हम तभी और सिर्फ तभी कहेंगे कि वह खरी उतर सकती है जब उस पर आए !![obl]{signed formula}s का सेट
+खरा उतर सकता हो। और !![obl]{tableau} के बारे में हम कहेंगे कि वह खरा उतर सकता है, अगर उसमें कम से कम एक ऐसी शाखा हो जो खरी उतर
+सके।
+
+हम यह दिखाते हैं: जो !!{tableau} खरा उतर सकता है, उसे नतीजा निकालने के किसी नियम से आगे बढ़ाएँ, तो हमेशा ऐसा ही !!{tableau}
+मिलता है जो खरा उतर सकता है। इससे थ्योरम साबित हो जाएगी। वजह यह है: हर बंद !!{tableau} उस !![obl]{tableau} पर नियम लगाते-लगाते
+बनता है जिसमें सिर्फ~$\Gamma$ के असंपशन हों। तो अगर $\Gamma$ खरा उतर सकता, तो उसका हर !!{tableau} खरा उतर सकता। लेकिन साफ है कि बंद !!{tableau} खरा नहीं उतर सकता: उसकी हर शाखा में $\sFmla{\True}{!A}$ और $\sFmla{\False}{!A}$ दोनों हैं, और ऐसा
+कोई स्ट्रक्चर नहीं हो सकता जिसमें~$!A$ खरा उतरे भी और न भी उतरे।
+
+मान लीजिए हमारे पास ऐसा !!{tableau} है जो खरा उतर सकता है, यानी जिसमें कम से कम एक शाखा खरी उतर सकती है। नतीजा निकालने का नियम
+लगाने पर या तो किसी शाखा में !!{signed formula}s जुड़ते हैं, या कोई शाखा दो में बँट जाती है। अगर !![obl]{tableau} में खरी उतर
+सकने वाली कोई ऐसी शाखा है जिसे यह नियम आगे नहीं बढ़ाता, तो आगे बढ़ाए गए !![obl]{tableau} में भी वह शाखा वैसी ही रहती है और खरी
+उतर सकती है, इसलिए आगे बढ़ाया गया टैब्लो खरा उतर सकता है। तो हमें सिर्फ वह केस देखना है जिसमें नियम ऐसी शाखा पर लगे जो खरी उतर सकती
+है।
+
+मान लीजिए $\Gamma$ उस शाखा के !![obl]{signed formula}s का सेट है, और $\sFmla{S}{!A} \in \Gamma$ वह !!{signed formula} है
+जिस पर नियम लगा है। अगर नियम से शाखा नहीं बँटती, तो हमें दिखाना है कि आगे बढ़ी हुई शाखा, यानी $\Gamma$ और साथ में नियम के निष्कर्ष,
+अब भी खरी उतर सकती है। अगर नियम से शाखा बँटती है, तो हमें दिखाना है कि बनने वाली दो शाखाओं में से कम से कम एक खरी उतर सकती है।
+  
+पहले उन नियमों को देखते हैं जिनसे शाखा नहीं बँटती।
+\begin{enumerate}
+\item शाखा को $\sFmla{\True}{\lnot !B} \in \Gamma$ पर $\TRule{\True}{\lnot}$ लगाकर आगे
+  बढ़ाया गया है। तब आगे बढ़ी हुई शाखा में ये !!{signed formula}s हैं: $\Gamma \cup
+  \{\sFmla{\False}{!B}\}$। मान लीजिए $\iftag{FOL}{\Sat{M}}{\pSat{v}}{\Gamma}$। तब खास तौर पर $\iftag{FOL}{\Sat{M}}{\pSat{v}}{\lnot !B}$ है। इस तरह
+  $\iftag{FOL}{\Sat/{M}}{\pSat/{v}}{!B}$, यानी $\iftag{FOL}{\Struct{M}}{\pAssign{v}}$ के हिसाब से $\sFmla{\False}{!B}$ खरा उतरता है।
+\item शाखा को $\sFmla{\False}{\lnot !B} \in \Gamma$ पर $\TRule{\False}{\lnot}$ लगाकर आगे
+  बढ़ाया गया है: यह सवाल आपके लिए है।
+\item शाखा को $\sFmla{\True}{!B \land !C} \in \Gamma$ पर $\TRule{\True}{\land}$ लगाकर आगे
+  बढ़ाया गया है। इससे शाखा पर निशान वाले दो नए !!{formula}s आते हैं: $\sFmla{\True}{!B}$ और
+  $\sFmla{\True}{!C}$। मान लीजिए $\iftag{FOL}{\Sat{M}}{\pSat{v}}{\Gamma}$, और इसलिए खास तौर पर $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!B \land !C}$। तब
+  $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!B}$ और $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!C}$ दोनों हैं। मतलब यह कि $\sFmla{\True}{!B}$ और $\sFmla{\True}{!C}$ दोनों
+  $\iftag{FOL}{\Struct{M}}{\pAssign{v}}$ के हिसाब से खरे उतरते हैं।
+\item शाखा को $\sFmla{\False}{!B \lor !C} \in \Gamma$ पर $\TRule{\False}{\lor}$ लगाकर आगे
+  बढ़ाया गया है: यह सवाल आपके लिए है।
+\item शाखा को $\sFmla{\False}{!B \lif !C} \in \Gamma$ पर $\TRule{\False}{\lif}$ लगाकर आगे
+  बढ़ाया गया है। इससे शाखा पर निशान वाले दो नए !!{formula}s आते हैं: $\sFmla{\True}{!B}$ और
+  $\sFmla{\False}{!C}$। मान लीजिए $\iftag{FOL}{\Sat{M}}{\pSat{v}}{\Gamma}$, और इसलिए खास तौर पर $\iftag{FOL}{\Sat/{M}}{\pSat/{v}}{!B \lif !C}$। तब
+  $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!B}$ है और $\iftag{FOL}{\Sat/{M}}{\pSat/{v}}{!C}$। मतलब यह कि $\sFmla{\True}{!B}$ और $\sFmla{\False}{!C}$ दोनों $\iftag{FOL}{\Struct{M}}{\pAssign{v}}$ के हिसाब से
+  खरे उतरते हैं।
+
+\iftag{FOL}{
+\item शाखा को $\sFmla{\True}{\lforall[x][!B(x)]} \in \Gamma$ पर $\TRule{\True}{\lforall}$
+  लगाकर आगे बढ़ाया गया है। इससे शाखा पर निशान वाला एक नया !!{formula}~$\sFmla{\True}{!A(t)}$ आता है।
+  मान लीजिए $\Sat{M}{\Gamma}$, और इसलिए खास तौर पर $\Sat{M}{\lforall[x][!A(x)]}$।
+  \olref[syn][sem]{prop:quant-terms} से $\Sat{M}{!A(t)}$। इसलिए $\sFmla{\True}{!A(t)}$
+  स्ट्रक्चर $\Struct{M}$ में खरा उतरता है।
+
+\item शाखा को $\sFmla{\False}{\lforall[x][!B(x)]} \in \Gamma$ पर $\TRule{\False}{\lforall}$
+  लगाकर आगे बढ़ाया गया है। इससे निशान वाला एक नया !!{formula}~$\sFmla{\False}{!A(a)}$ आता है, जहाँ $a$
+  ऐसा !!{constant} है जो~$\Gamma$ में नहीं आता। $\Gamma$ खरा उतर सकता है, इसलिए ऐसा कोई
+  $\Struct{M}$ है कि $\Sat{M}{\Gamma}$, और खास तौर पर $\Sat/{M}{\lforall[x][!B(x)]}$। हमें
+  दिखाना है कि $\Gamma \cup \{\sFmla{\False}{!A(a)}\}$ खरा उतर सकता है। इसके लिए हम इस काम का एक स्ट्रक्चर~$\Struct{M'}$ इस तरह तय करते हैं।
+
+  \olref[syn][ass]{prop:sat-quant} से $\Sat/{M}{\lforall[x][!B(x)]}$ तभी और सिर्फ तभी जब कम
+  से कम एक $s$ के लिए $\Sat/{M}{!B(x)}[s]$ हो। अब मान लीजिए $\Struct{M'}$ हूबहू $\Struct{M}$
+  जैसा है, बस उसमें $\Assign{a}{M'} = s(x)$ है। $a$ सेट~$\Gamma$ में कहीं नहीं आता, इसलिए
+  \olref[syn][ext]{cor:extensionality-sent} से हर $\sFmla{\True}{!C} \in \Gamma$ के लिए
+  $\Sat{M'}{!C}$ है, और हर $\sFmla{\False}{!C} \in \Gamma$ के लिए $\Sat/{M'}{!C}$।
+
+  \olref[syn][ext]{prop:extensionality} से $\Sat/{M'}{!A(x)}[s]$।
+  \olref[syn][ext]{prop:ext-formulas} से $\Sat/{M'}{!A(a)}[s]$। $!A(a)$ !!{sentence} है,
+  इसलिए \olref[syn][ass]{prop:sentence-sat-true} से $\Sat/{M'}{!A(a)}$, यानी
+  $\sFmla{\False}{!A(a)}$ स्ट्रक्चर $\Struct{M'}$ में खरा उतरता है।
+\item शाखा को $\sFmla{\True}{\lexists[x][!B(x)]} \in \Gamma$ पर $\TRule{\True}{\lexists}$
+  लगाकर आगे बढ़ाया गया है: यह सवाल आपके लिए है।
+\item शाखा को $\sFmla{\False}{\lexists[x][!B(x)]} \in \Gamma$ पर $\TRule{\False}{\lexists}$
+  लगाकर आगे बढ़ाया गया है: यह सवाल आपके लिए है।}{}
+\end{enumerate}
+अब उन नियमों को देखते हैं जिनसे शाखा बँट जाती है।
+\begin{enumerate}
+\item शाखा को $\sFmla{\False}{!B \land !C} \in \Gamma$ पर $\TRule{\False}{\land}$ लगाकर आगे
+  बढ़ाया गया है। इससे दो शाखाएँ बनती हैं: बाईं $\sFmla{\False}{!B}$ से होकर आगे जाती है, और दाईं
+  $\sFmla{\False}{!C}$ से होकर। मान लीजिए $\iftag{FOL}{\Sat{M}}{\pSat{v}}{\Gamma}$, और इसलिए खास तौर पर $\iftag{FOL}{\Sat/{M}}{\pSat/{v}}{!B \land !C}$। तब
+  $\iftag{FOL}{\Sat/{M}}{\pSat/{v}}{!B}$ है या $\iftag{FOL}{\Sat/{M}}{\pSat/{v}}{!C}$। पहले केस में $\iftag{FOL}{\Struct{M}}{\pAssign{v}}$ के हिसाब से $\sFmla{\False}{!B}$ खरा उतरता है, यानी बाईं शाखा के
+  फॉर्मूले $\iftag{FOL}{\Struct{M}}{\pAssign{v}}$ के हिसाब से खरे उतरते हैं। दूसरे केस में $\iftag{FOL}{\Struct{M}}{\pAssign{v}}$ के हिसाब से $\sFmla{\False}{!C}$ खरा उतरता है, यानी दाईं शाखा के
+  फॉर्मूले $\iftag{FOL}{\Struct{M}}{\pAssign{v}}$ के हिसाब से खरे उतरते हैं।
+\item शाखा को $\sFmla{\True}{!B \lor !C} \in \Gamma$ पर $\TRule{\True}{\lor}$ लगाकर आगे
+  बढ़ाया गया है: यह सवाल आपके लिए है।
+\item शाखा को $\sFmla{\True}{!B \lif !C} \in \Gamma$ पर $\TRule{\True}{\lif}$ लगाकर आगे
+  बढ़ाया गया है: यह सवाल आपके लिए है।
+\item शाखा को \Cut{} से आगे बढ़ाया गया है। इससे दो शाखाएँ बनती हैं: एक में $\sFmla{\True}{!B}$ है,
+  दूसरी में $\sFmla{\False}{!B}$। $\iftag{FOL}{\Sat{M}}{\pSat{v}}{\Gamma}$ है, और या तो $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!B}$ है या $\iftag{FOL}{\Sat/{M}}{\pSat/{v}}{!B}$। इसलिए बाईं और
+  दाईं शाखा में से कोई एक $\iftag{FOL}{\Struct{M}}{\pAssign{v}}$ के हिसाब से खरी उतरती है।
+\end{enumerate}
+\end{proof}
+
+\tagprob{FOL}
+\begin{prob}
+\olref[fol][tab][sou]{thm:tableau-soundness} का सबूत पूरा कीजिए।
+\end{prob}
+\tagendprob
+
+\tagprob{notFOL}
+\begin{prob}
+\olref[pl][tab][sou]{thm:tableau-soundness} का सबूत पूरा कीजिए।
+\end{prob}
+\tagendprob
+
+\begin{cor}
+\ollabel{cor:weak-soundness}
+अगर $\Proves !A$, तो $!A$ \iftag{FOL}{वैलिड}{टॉटोलॉजी} है।
+\end{cor}
+
+\begin{cor}
+\ollabel{cor:entailment-soundness}
+अगर $\Gamma \Proves !A$, तो $\Gamma \Entails !A$।
+\end{cor}
+
+\begin{proof}
+  अगर $\Gamma \Proves !A$ है, तो किन्हीं $!B_1$, \dots, $!B_n \in \Gamma$ के लिए
+  $\{\sFmla{\False}{!A}, \sFmla{\True}{!B_1}, \dots, \sFmla{\True}{!B_n}\}$ का एक बंद
+  !!{tableau} है। \olref{thm:tableau-soundness} से हर \iftag{FOL}{!![obl]{structure}}{!![obl]{valuation}}~$\iftag{FOL}{\Struct{M}}{\pAssign{v}}$ के हिसाब से या तो कम से कम एक $!B_i$ झूठ है, या $!A$
+  सच है। इसलिए अगर $\iftag{FOL}{\Sat{M}}{\pSat{v}}{\Gamma}$, तो $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!A}$ भी।
+\end{proof}
+
+\begin{cor}
+\ollabel{cor:consistency-soundness}
+अगर $\Gamma$ खरा उतर सकता है, तो वह टकराव-मुक्त है।
+\end{cor}
+
+\begin{proof}
+हम इसका कॉन्ट्रापॉज़िटिव (contrapositive) साबित करते हैं: जो टकराव-मुक्त नहीं, वह खरा भी नहीं उतर सकता। मान लीजिए $\Gamma$
+टकराव-मुक्त नहीं है। तब ऐसे $!B_1$, \dots, $!B_n \in \Gamma$ हैं कि $\{\sFmla{\True}{!B_1}, \dots, \sFmla{\True}{!B_n}\}$ का एक बंद !!{tableau} है। \olref{thm:tableau-soundness} से ऐसा कोई $\iftag{FOL}{\Struct{M}}{\pAssign{v}}$ नहीं है कि सारे $i=1$, \dots,~$n$ के लिए $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!B_i}$ हो।
+लेकिन तब $\Gamma$ कहीं खरा नहीं उतर सकता।
+\end{proof}
+
+\end{document}

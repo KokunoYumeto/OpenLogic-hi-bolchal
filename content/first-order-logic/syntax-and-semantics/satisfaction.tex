@@ -1,0 +1,356 @@
+% Part: first-order-logic
+% Chapter: syntax-and-semantics
+% Section: satisfaction
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[hi-bolchal]{fol}{syn}{sat}
+
+\olsection{स्ट्रक्चर में फॉर्मूले का खरा उतरना}
+
+\begin{explain}
+एक तरफ टर्म और !![obl]{formula}s जैसे एक्सप्रेशन हैं, दूसरी तरफ !!{structure}s। इन दोनों को जोड़ने वाली बुनियादी बातें दो
+हैं: टर्म की \emph{!!{value}}, और !![obl]{formula} का \emph{खरा उतरना}। मोटे तौर पर, टर्म की !!{value}
+!![obl]{structure} का एक !!{element} है। अगर टर्म बस एक कॉन्स्टेंट है, तो उसकी !!{value} वह चीज़ है जो !!{structure} उस
+कॉन्स्टेंट को देता है। और अगर वह !![obl]{function}s से बना है, तो उसकी !!{value} का हिसाब कॉन्स्टेंटों की
+!![obl]{value}s से, और उन फंक्शनों से लगाया जाता है जो टर्म के फंक्शन सिंबलों को दिए गए हैं। !!{formula}
+!![obl]{structure} में \emph{खरा उतरता} है, अगर प्रेडिकेट सिंबलों को जो मतलब दिया गया है, उससे !!{formula}
+!![obl]{structure} के डोमेन में सच हो जाता हो। खरा उतरना हम इंडक्शन से तय करते हैं: एटॉमिक !!{formula}s कब खरे उतरते
+हैं, यह तो !!{structure} खुद ही सीधे बता देता है। पेचीदा !!{formula} कब खरा उतरता है, यह हम इससे तय करते हैं कि उसका
+मुख्य ऑपरेटर या क्वांटिफायर कौन-सा है और उसके सीधे !!{subformula}s खरे उतरते हैं या नहीं।
+
+यहाँ क्वांटिफायरों वाले केस में थोड़ा पेच है। क्वांटिफायर वाले !![obl]{formula} के सीधे !![obl]{subformula} में एक
+खुला !!{variable} होता है, और !!{structure}s यह नहीं बताते कि !![obl]{variable}s की !!{value} क्या है। इस मुश्किल से
+निपटने के लिए हम \emph{वेरिएबल असाइनमेंट} भी लाते हैं, और खरा उतरना सिर्फ !![obl]{structure} के हिसाब से तय नहीं करते,
+!!{structure} और !!{variable} असाइनमेंट, दोनों के हिसाब से तय करते हैं।
+\end{explain}
+
+\begin{defn}[वेरिएबल असाइनमेंट]
+!!{structure}~$\Struct{M}$ का \emph{वेरिएबल असाइनमेंट}~$s$ वह फंक्शन है जो हर !![obl]{variable} को~$\Domain M$ का एक
+!!{element} देता है, यानी $s\colon \Var \to \Domain M$।
+\end{defn}
+
+\begin{explain}
+!!{structure} हर !![obl]{constant} को एक !!{value} देता है, और वेरिएबल असाइनमेंट हर वेरिएबल को। लेकिन हम चाहते हैं कि
+इनसे बने टर्म भी !![obl]{domain} के !![obl]{element}s के नाम हों। इसके लिए हम टर्मों की !!{value} इंडक्शन से तय करते
+हैं। !![obl]{constant}s और वेरिएबलों की वैल्यू वही है जो !!{structure} या वेरिएबल असाइनमेंट बताता है। इनसे पेचीदा
+टर्मों की वैल्यू का हिसाब रिकर्सिव ढंग से लगता है, उन फंक्शनों की मदद से जो !!{structure} !![obl]{function}s को देता
+है।
+\end{explain}
+
+\begin{defn}[टर्मों की वैल्यू]
+अगर $t$ भाषा~$\Lang L$ का टर्म है, $\Struct M$ भाषा~$\Lang L$ का !!{structure} है, और $s$
+!![obl]{structure}~$\Struct M$ का !!{variable} असाइनमेंट है, तो \emph{!!{value}}~$\Value{t}{M}[s]$ इस तरह तय होती
+है:
+\begin{enumerate}
+\item \indcase{t}{c}{$\Value{\indfrm}{M}[s] = \Assign{\indcomplex}{M}$।}
+\item \indcase{t}{x}{$\Value{\indfrm}{M}[s] = s(\indcomplex)$।}
+\item \indcase{t}{\Atom{f}{t_1, \ldots, t_n}}{
+\[
+\Value{\indfrm}{M}[s] = \Assign{f}{M}(\Value{t_1}{M}[s], \ldots,
+\Value{t_n}{M}[s]).
+\]}
+\end{enumerate}
+\end{defn}
+
+\begin{defn}[$x$ पर बदला असाइनमेंट]
+मान लीजिए $s$ !!{structure}~$\Struct M$ का !!{variable} असाइनमेंट है। $\Struct M$ का जो !!{variable}
+असाइनमेंट~$s'$ ज़्यादा से ज़्यादा इसी बात में~$s$ से अलग हो कि वह~$x$ को क्या देता है, उसे~$s$ का \emph{$x$ पर बदला
+असाइनमेंट} ($x$-variant) कहते हैं। अगर $s'$ असाइनमेंट~$s$ का $x$ पर बदला असाइनमेंट है, तो हम
+$\varAssign{s'}{s}{x}$ लिखते हैं।
+\end{defn}
+
+\begin{explain}
+ध्यान दीजिए कि असाइनमेंट~$s$ का $x$ पर बदला असाइनमेंट~$x$ को कोई अलग चीज़ दे, यह \emph{ज़रूरी} नहीं है। असल में तो हर असाइनमेंट खुद अपना भी $x$ पर बदला असाइनमेंट गिना जाता है।
+\end{explain}
+
+\begin{defn}
+  अगर $s$ !!{structure}~$\Struct M$ का !!{variable} असाइनमेंट है और $m \in \Domain{M}$, तो
+  असाइनमेंट~$\Subst{s}{m}{x}$ वह वेरिएबल असाइनमेंट है जो इस तरह तय होता है:
+  \[\Subst{s}{m}{x}(y) = \begin{cases}
+    m & \text{अगर } y \ident x\\
+    s(y) & \text{बाकी हर केस में}.
+  \end{cases}\]
+\end{defn}
+
+दूसरे शब्दों में, $\Subst{s}{m}{x}$ असाइनमेंट~$s$ का $x$ पर बदला वह खास असाइनमेंट है जो~$x$ को डोमेन का
+!!{element}~$m$ देता है, और~$x$ के सिवा बाकी सारे !![obl]{variable}s को वही देता है जो $s$ देता है।
+
+\begin{defn}[खरा उतरना]
+\ollabel{defn:satisfaction}
+!!{formula}~$!A$ !!{structure}~$\Struct M$ में !!{variable} असाइनमेंट~$s$ पर खरा उतरता है, सिंबलों में
+$\Sat{M}{!A}[s]$: इसकी रिकर्सिव परिभाषा यह है। (``$\Sat{M}{!A}[s]$ नहीं'' के लिए हम $\Sat/{M}{!A}[s]$ लिखते हैं।)
+\begin{enumerate}
+\tagitem{prvFalse}{
+  \indcase{!A}{\lfalse}{$\Sat/{M}{\indfrm}[s]$।}}{}
+
+\tagitem{prvTrue}{
+  \indcase{!A}{\ltrue}{$\Sat{M}{\indfrm}[s]$।}}{}
+
+\item \indcase{!A}{\Atom{R}{t_1, \dots, t_n}}{$\Sat{M}{\indfrm}[s]$
+  तभी और सिर्फ तभी जब $\langle \Value{t_1}{M}[s], \dots, \Value{t_n}{M}[s] \rangle \in
+  \Assign{R}{M}$।}
+
+\item \indcase{!A}{\eq[t_1][t_2]}{$\Sat{M}{\indfrm}[s]$ तभी और सिर्फ तभी जब
+  $\Value{t_1}{M}[s] = \Value{t_2}{M}[s]$।}
+
+\tagitem{prvNot}{
+  \indcase{!A}{\lnot !B}{$\Sat{M}{\indfrm}[s]$ तभी और सिर्फ तभी जब
+    $\Sat/{M}{!B}[s]$।}}{}
+
+\tagitem{prvAnd}{
+  \indcase{!A}{(!B \land !C)}{$\Sat{M}{\indfrm}[s]$ तभी और सिर्फ तभी जब $\Sat{M}{!B}[s]$
+    और $\Sat{M}{!C}[s]$, दोनों हों।}}{}
+
+\tagitem{prvOr}{
+  \indcase{!A}{(!B \lor !C)}{$\Sat{M}{\indfrm}[s]$ तभी और सिर्फ तभी जब
+    $\Sat{M}{!B}[s]$ या $\Sat{M}{!C}[s]$ (या दोनों)।}}{}
+
+\tagitem{prvIf}{
+  \indcase{!A}{(!B \lif !C)}{$\Sat{M}{\indfrm}[s]$ तभी और सिर्फ तभी जब $\Sat/{M}{!B}[s]$
+    या $\Sat{M}{!C}[s]$ (या दोनों)।}}{}
+
+\tagitem{prvIff}{
+  \indcase{!A}{(!B \liff !C)}{$\Sat{M}{\indfrm}[s]$ तभी और सिर्फ तभी जब या तो
+    $\Sat{M}{!B}[s]$ और $\Sat{M}{!C}[s]$ दोनों हों, या न $\Sat{M}{!B}[s]$ हो,
+    न $\Sat{M}{!C}[s]$।}}{}
+
+\tagitem{prvAll}{
+  \indcase{!A}{\lforall[x][!B]}{$\Sat{M}{\indfrm}[s]$ तभी और सिर्फ तभी जब हर
+    !![obl]{element}~$m \in \Domain M$ के लिए $\Sat{M}{!B}[\Subst{s}{m}{x}]$ हो।}}{}
+
+\tagitem{prvEx}{
+  \indcase{!A}{\lexists[x][!B]}{$\Sat{M}{\indfrm}[s]$ तभी और सिर्फ तभी जब कम से कम
+  एक !![obl]{element}~$m \in \Domain M$ के लिए $\Sat{M}{!B}[\Subst{s}{m}{x}]$ हो।}}{}
+\end{enumerate}
+\end{defn}
+
+\begin{explain}
+वेरिएबल असाइनमेंट की अहमियत \iftag{notprvEx,notprvAll}{आखिरी केस}{आखिरी दो केसों} में
+है।\iftag{prvAll}{ $\lforall[x][!B(x)]$ के खरे उतरने की परिभाषा हम यह नहीं दे सकते: ``हर $m \in
+\Domain{M}$ के लिए $\Sat{M}{!B(m)}$''।}{}\iftag{prvEx}{ $\lexists[x][!B(x)]$ के खरे उतरने की परिभाषा हम
+यह नहीं दे सकते: ``कम से कम एक $m \in \Domain{M}$ के लिए $\Sat{M}{!B(m)}$''।}{} वजह यह है कि $m \in \Domain M$
+भाषा का सिंबल नहीं है, इसलिए $!B(m)$~कोई !!{formula} नहीं है (यानी $\Subst{!B}{m}{x}$ का कोई मतलब तय ही नहीं है)।
+हम यह भी नहीं मान सकते कि~$\Struct{M}$ के हर !![obl]{element} का नाम बनने के लिए !!{constant}s या टर्म मौजूद हैं,
+क्योंकि !![obl]{structure}s की परिभाषा में ऐसी कोई शर्त नहीं है। स्टैंडर्ड भाषा में !![obl]{constant}s का सेट
+!!{denumerable} है। इसलिए अगर $\Domain{M}$ !!{enumerable} न हो, तो हर चीज़ को नाम देने भर के !!{constant}s भी
+नहीं हैं।
+
+यह मुश्किल हम !!{variable} असाइनमेंट लाकर हल करते हैं, जिनसे वेरिएबल सीधे डोमेन के !![obl]{element}s से जुड़ जाते
+हैं। तब हम, जैसे, यह नहीं कहते कि
+\iftag{prvEx}{$\lexists[x][!B(x)]$}{$\lforall[x][!B(x)]$} स्ट्रक्चर~$\Struct M$ में तभी और सिर्फ तभी खरा उतरता है
+जब \iftag{prvEx}{कम से कम एक $m \in \Domain{M}$ के लिए}{हर $m \in \Domain{M}$ के लिए} $\Sat{M}{!B(m)}$ हो। हम
+कहते हैं कि वह~$\Struct M$ में असाइनमेंट~$s$ \emph{पर} तभी और सिर्फ तभी खरा उतरता है जब \iftag{prvEx}{कम से कम
+एक}{हर} $m \in \Domain M$ के लिए $!B(x)$ असाइनमेंट~$\Subst{s}{m}{x}$ पर खरा उतरता हो।
+\end{explain}
+
+\begin{ex}
+मान लीजिए $\Lang{L} = \{a, b, f, R\}$, जहाँ $a$ और $b$ !!{constant}s हैं, $f$~दो जगहों वाला !!{function} है, और
+$R$~दो जगहों वाला !!{predicate}। !!{structure}~$\Struct{M}$ को देखिए, जो इस तरह तय होता है:
+\begin{enumerate}
+\item $\Domain M = \{1, 2, 3, 4\}$
+\item $\Assign{a}{M} = 1$
+\item $\Assign{b}{M} = 2$
+\item $\Assign{f}{M}(x, y) = x+y$, अगर $x+y \le 3$ हो, और बाकी हर केस में $= 3$।
+\item $\Assign{R}{M} = \{\tuple{1, 1}, \tuple{1, 2}, \tuple{2, 3}, \tuple{2, 4}\}$
+\end{enumerate}
+फंक्शन $s(x) = 1$, जो हर !![obl]{variable} को $1 \in \Domain{M}$ देता है,~$\Struct{M}$ का एक वेरिएबल असाइनमेंट है।
+
+तब
+\begin{align*}
+\Value{f(a,b)}{M}[s] & = \Assign{f}{M}(\Value{a}{M}[s], \Value{b}{M}[s]).
+\intertext{$a$ और $b$ !!{constant}s हैं, इसलिए $\Value{a}{M}[s] = \Assign{a}{M} = 1$ और $\Value{b}{M}[s] = \Assign{b}{M} = 2$। तो}
+\Value{f(a,b)}{M}[s] & = \Assign{f}{M}(1, 2) = 1+2 = 3.
+\intertext{$f(f(a,b),a)$ की वैल्यू का हिसाब लगाने के लिए हमें यह देखना होगा:}
+\Value{f(f(a,b),a)}{M}[s] & = \Assign{f}{M}(\Value{f(a, b)}{M}[s],
+\Value{a}{M}[s]) = \Assign{f}{M}(3, 1) = 3,
+\intertext{क्योंकि $3+1 > 3$। और $s(x) = 1$ और $\Value{x}{M}[s] = s(x)$ हैं, इसलिए यह भी सही है:}
+\Value{f(f(a,b),x)}{M}[s] & = \Assign{f}{M}(\Value{f(a, b)}{M}[s],
+\Value{x}{M}[s]) = \Assign{f}{M}(3, 1) = 3,
+\end{align*}
+
+एटॉमिक !!{formula}~$R(t_1, t_2)$ खरा उतरता है, अगर उसके दोनों टर्मों की वैल्युओं का जोड़ा, यानी
+$\tuple{\Value{t_1}{M}[s], \Value{t_2}{M}[s]}$, सेट~$\Assign{R}{M}$ का !!{element} हो। तो, जैसे,
+$\Sat{M}{R(b,f(a,b))}[s]$ सही है, क्योंकि $\tuple{\Value{b}{M}, \Value{f(a,b)}{M}} = \tuple{2, 3} \in
+\Assign{R}{M}$। लेकिन $\Sat/{M}{R(x, f(a,b))}[s]$, क्योंकि $\tuple{1, 3} \notin \Assign{R}{M}$।
+
+जो फॉर्मूला~$!A$ एटॉमिक न हो, वह खरा उतरता है या नहीं, यह पता करने के लिए इंडक्शन वाली परिभाषा का वह केस लगाइए जो
+उसके मुख्य ऑपरेटर के लिए है। जैसे, $R(a, a) \lif (R(b, x) \lor R(x, b))$ का मुख्य ऑपरेटर~$\lif$ है, और
+\begin{align*}
+  & \Sat{M}{R(a, a) \lif (R(b, x) \lor R(x, b))}[s] \text{ तभी और सिर्फ तभी जब }\\
+  & \qquad
+  \Sat/{M}{R(a,a)}[s] \text{ या } \Sat{M}{R(b, x) \lor R(x, b)}[s]
+  \intertext{$\Sat{M}{R(a,a)}[s]$ सही है (क्योंकि $\tuple{1,1} \in \Assign{R}{M}$), इसलिए जवाब अभी तय नहीं हो सकता। पहले हमें पता करना होगा कि $\Sat{M}{R(b, x) \lor R(x, b)}[s]$ है या नहीं:}
+  & \Sat{M}{R(b, x) \lor R(x, b)}[s] \text{ तभी और सिर्फ तभी जब }\\
+  & \qquad \Sat{M}{R(b,x)}[s] \text{ या } \Sat{M}{R(x, b)}[s]
+  \intertext{और ऐसा ही है, क्योंकि $\Sat{M}{R(x, b)}[s]$ सही है ($\tuple{1,2} \in \Assign{R}{M}$ की वजह से)।}
+\end{align*}
+
+याद कीजिए कि~$s$ का $x$ पर बदला असाइनमेंट वह वेरिएबल असाइनमेंट है जो $s$ से ज़्यादा से ज़्यादा इसी बात में अलग हो कि
+वह~$x$ को क्या देता है।~$\Domain{M}$ के हर !![obl]{element} के लिए~$s$ का $x$ पर बदला एक असाइनमेंट है:
+\begin{align*}
+  s_1 & = \Subst{s}{1}{x}, &
+  s_2 & = \Subst{s}{2}{x},\\
+  s_3 & = \Subst{s}{3}{x}, &
+  s_4 & = \Subst{s}{4}{x}.
+\end{align*}
+तो, जैसे, $s_2(x) = 2$ है, और~$x$ के सिवा बाकी सारे वेरिएबलों~$y$ के लिए $s_2(y) = s(y) = 1$।
+स्ट्रक्चर~$\Struct{M}$ के लिए~$s$ के $x$ पर बदले सारे असाइनमेंट यही हैं, क्योंकि $\Domain{M} = \{1, 2, 3, 4\}$। खास
+तौर पर ध्यान दीजिए कि $s_1 = s$ ($s$~हमेशा खुद अपना $x$ पर बदला असाइनमेंट होता है)।
+
+\iftag{prvEx}{``कोई'' वाला !!{formula}~$\lexists[x][!A(x)]$ खरा उतरता है या नहीं, यह पता करने के लिए हमें
+  देखना होगा कि कम से कम एक $m \in \Domain M$ के लिए $\Sat{M}{!A(x)}[\Subst{s}{m}{x}]$ है या नहीं। तो
+  \[
+  \Sat{M}{\lexists[x][(R(b,x) \lor R(x,b))]}[s],
+  \]
+  क्योंकि $\Sat{M}{R(b,x) \lor R(x, b)}[\Subst{s}{1}{x}]$ सही है
+  ($\Subst{s}{3}{x}$ से भी काम चल जाता)। लेकिन
+  \[
+  \Sat/{M}{\lexists[x][(R(b,x) \land R(x,b))]}[s]
+  \]
+  क्योंकि $m \in \Domain{M}$ चाहे कोई भी चुनें, $\Sat/{M}{R(b,x) \land R(x,b)}[\Subst{s}{m}{x}]$।}{}
+
+\iftag{prvAll}{``हर'' वाला !!{formula}~$\lforall[x][!A(x)]$ खरा उतरता है या नहीं, यह पता करने के लिए हमें
+  देखना होगा कि हर $m \in \Domain M$ के लिए $\Sat{M}{!A(x)}[\Subst{s}{m}{x}]$ है या नहीं। तो
+  \[
+  \Sat{M}{\lforall[x][(R(x,a) \lif R(a,x))]}[s],
+  \]
+  क्योंकि हर $m \in \Domain M$ के लिए $\Sat{M}{R(x,a) \lif R(a,x)}[\Subst{s}{m}{x}]$ सही है। $m = 1$ हो,
+  तो $\Sat{M}{R(a,x)}[\Subst{s}{1}{x}]$, इसलिए कंडीशनल का दूसरा हिस्सा (consequent) सच है। और $m = 2$, $3$ या~$4$ हो,
+  तो $\Sat/{M}{R(x,a)}[\Subst{s}{m}{x}]$, इसलिए उसका पहला हिस्सा (antecedent) झूठ है।
+  लेकिन
+  \[
+  \Sat/{M}{\lforall[x][(R(a,x) \lif R(x,a))]}[s]
+  \]
+  क्योंकि $\Sat/{M}{R(a,x) \lif R(x,a)}[\Subst{s}{2}{x}]$ (इसकी वजह यह है कि
+  $\Sat{M}{R(a, x)}[\Subst{s}{2}{x}]$ और $\Sat/{M}{R(x,
+  a)}[\Subst{s}{2}{x}]$)।}{}
+
+\iftag{defEx}{``कोई'' वाला !!{formula}~$\lexists[x][!A(x)]$ खरा उतरता है या नहीं, यह पता करने के लिए हमें
+  देखना होगा कि $\Sat{M}{\lnot \lforall[x][\lnot !A(x)]}[s]$ है या नहीं। जैसे,
+  \[
+  \Sat{M}{\lexists[x][(R(b,x) \lor R(x,b))]}[s].
+  \]
+  पहले तो $\Sat{M}{R(b,x) \lor R(x, b)}[\Subst{s}{1}{x}]$
+  ($\Subst{s}{3}{x}$ से भी काम चल जाता)। तो
+  $\Sat/{M}{\lnot(R(b,x) \lor R(x,b))}[\Subst{s}{1}{x}]$, इस तरह
+  $\Sat/{M}{\lforall[x][\lnot(R(b,x) \lor R(x,b))]}[s]$, और
+  इसलिए $\Sat{M}{\lnot\lforall[x][\lnot(R(b,x) \lor
+  R(x,b))]}[s]$। दूसरी तरफ,
+  \[
+  \Sat/{M}{\lexists[x][(R(b,x) \land R(x,b))]}[s].
+  \]
+  ऐसा इसलिए कि $\Sat{M}{\lforall[x][\lnot(R(b,x) \land
+  R(x,b))]}[s]$ सही है, क्योंकि ऐसा कोई $m \in \Domain M$ नहीं है जिसके लिए $\Sat{M}{R(b,x) \land
+  R(x,b)}[\Subst{s}{m}{x}]$ हो। इन उदाहरणों से आपने शायद भाँप लिया होगा कि
+  $\Sat{M}{\lexists[x][!A(x)]}[s]$ तभी और सिर्फ तभी जब कम से कम एक $m \in \Domain
+  M$ के लिए $\Sat{M}{!A(x)}[\Subst{s}{m}{x}]$ हो।}{}
+
+\iftag{defAll}{``हर'' वाला !!{formula}~$\lforall[x][!A(x)]$ खरा उतरता है या नहीं, यह पता करने के लिए हमें
+  देखना होगा कि $\Sat{M}{\lnot\lexists[x][\lnot !A(x)]}[s]$ है या नहीं। जैसे,
+  \[
+  \Sat{M}{\lforall[x][(R(x,a) \lif R(a,x))]}[s],
+  \]
+  पहले तो हर $m \in \Domain M$ के लिए $\Sat{M}{R(x,a) \lif R(a,x)}[\Subst{s}{m}{x}]$ सही है
+  ($\Sat{M}{R(a,x)}[\Subst{s}{1}{x}]$, और $m = 2$, $3$ या~$4$ के लिए
+  $\Sat/{M}{R(x,a)}[\Subst{s}{m}{x}]$)।
+  इस तरह ऐसा कोई $m \in \Domain M$ नहीं है जिसके लिए
+  $\Sat{M}{\lnot(R(x,a) \lif R(a,x))}[\Subst{s}{m}{x}]$ हो, और इसलिए
+  $\Sat/{M}{\lexists[x][\lnot(R(x,a) \lif R(a,x))]}[s]$। इसलिए $\Sat{M}{\lnot\lexists[x][\lnot(R(x,a) \lif R(a,x))]}[s]$। दूसरी तरफ,
+  \[
+  \Sat/{M}{\lforall[x][(R(a,x) \lif R(x,a))]}[s],
+  \]
+  क्योंकि $\Sat/{M}{R(a,x) \lif R(x,a)}[\Subst{s}{2}{x}]$, और इसलिए
+  $\Sat{M}{\lexists[x][\lnot(R(a,x) \lif R(x,a))]}[s]$। इन उदाहरणों से आपने शायद भाँप लिया होगा कि
+  $\Sat{M}{\lforall[x][!A(x)]}[s]$ तभी और सिर्फ तभी जब हर $m \in \Domain
+  M$ के लिए $\Sat{M}{!A(x)}[\Subst{s}{m}{x}]$ हो।}{}
+
+इससे पेचीदा उदाहरण के लिए यह फॉर्मूला देखिए:
+\[
+\lforall[x][(R(a,x) \lif \lexists[y][R(x,y)])].
+\]
+$\Sat/{M}{R(a,x)}[\Subst{s}{3}{x}]$ और $\Sat/{M}{R(a,x)}[\Subst{s}{4}{x}]$ हैं। इसलिए ऐसे दिलचस्प केस, जिनमें हमें
+कंडीशनल के दूसरे हिस्से की फिक्र करनी पड़े, सिर्फ $m = 1$ और $m = 2$ हैं। क्या
+$\Sat{M}{\lexists[y][R(x,y)]}[\Subst{s}{1}{x}]$ सही है? है, अगर ऐसा कम से कम एक $n \in \Domain M$ हो कि
+$\Sat{M}{R(x,y)}[\Subst{\Subst{s}{1}{x}}{n}{y}]$। असल में अगर हम $n = 1$ लें, तो
+$\Subst{\Subst{s}{1}{x}}{n}{y} = \Subst{s}{1}{y} = s$। और $s(x) = 1$, $s(y) = 1$, और $\tuple{1,1} \in
+\Assign{R}{M}$, इसलिए जवाब है: हाँ।
+
+$\Sat{M}{\lexists[y][R(x,y)]}[\Subst{s}{2}{x}]$ है या नहीं, यह पता करने के लिए हमें !!{variable} असाइनमेंट
+$\Subst{\Subst{s}{2}{x}}{n}{y}$ देखने होंगे। यहाँ $n = 1$ के लिए यह असाइनमेंट~$s_2 = \Subst{s}{2}{x}$ है, जिस पर
+$R(x,y)$ खरा नहीं उतरता ($s_2(x) = 2$, $s_2(y) = 1$, और $\tuple{2,1}\notin \Assign{R}{M}$)। लेकिन
+$\Subst{\Subst{s}{2}{x}}{3}{y} = \Subst{s_2}{3}{y}$ को देखिए। $\Sat{M}{R(x,y)}[\Subst{s_2}{3}{y}]$ सही है,
+क्योंकि $\tuple{2,3} \in \Assign{R}{M}$, और इसलिए $\Sat{M}{\lexists[y][R(x,y)]}[s_2]$।
+
+तो हर $m \in \Domain M$ के लिए या तो $\Sat/{M}{R(a,x)}[\Subst{s}{m}{x}]$ है (अगर $m = 3$, $4$), या
+$\Sat{M}{\lexists[y][R(x,y)]}[\Subst{s}{m}{x}]$ (अगर $m = 1$, $2$)। इसलिए
+\[
+\Sat{M}{\lforall[x][(R(a,x) \lif \lexists[y][R(x,y)])]}[s].
+\]
+दूसरी तरफ,
+\[
+\Sat/{M}{\lexists[x][(R(a,x) \land \lforall[y][R(x,y)])]}[s].
+\]
+$\Sat{M}{R(a,x)}[\Subst{s}{m}{x}]$ सिर्फ $m = 1$ और $m = 2$ के लिए सही है। लेकिन~$m$ की इन दोनों वैल्युओं में से हर एक
+के लिए अपना कोई $n \in \Domain M$ है जिसके लिए $\Sat/{M}{R(x,y)}[\Subst{\Subst{s}{m}{x}}{n}{y}]$: जैसे, $m=1$ हो
+तो $n=4$, और $m=2$ हो तो $n=1$। नतीजा यह कि $m = 1$ और $m = 2$ के लिए
+$\Sat/{M}{\lforall[y][R(x,y)]}[\Subst{s}{m}{x}]$। कुल मिलाकर, ऐसा कोई $m \in \Domain M$ नहीं है जिसके लिए
+$\Sat{M}{R(a,x) \land \lforall[y][R(x,y)]}[\Subst{s}{m}{x}]$ हो।
+\end{ex}
+
+\iftag{defEx}{
+\begin{prop}\ollabel{prop:sat-ex}
+$\Sat{M}{\lexists[x][!B(x)]}[s]$ तभी और सिर्फ तभी जब $s$ का $x$ पर बदला ऐसा कोई असाइनमेंट $s'$ हो
+    कि $\Sat{M}{!B(x)}[s']$।
+\end{prop}
+
+\begin{proof}
+  इसका सबूत आप पर छोड़ते हैं।
+\end{proof}
+}{}
+
+\tagprob{defEx}
+\begin{prob}
+  \olref[fol][syn][sat]{prop:sat-ex} साबित कीजिए।
+\end{prob}
+\tagendprob
+
+\iftag{defAll}{
+\begin{prop}\ollabel{prop:sat-all}
+$\Sat{M}{\lforall[x][!B(x)]}[s]$ तभी और सिर्फ तभी जब $s$ के $x$ पर बदले हर असाइनमेंट~$s'$ के लिए
+  $\Sat{M}{!B(x)}[s']$ हो।
+\end{prop}
+
+\begin{proof}
+  इसका सबूत आप खुद दीजिए।
+\end{proof}
+}{}
+
+\tagprob{defAll}
+\begin{prob}
+  \olref[fol][syn][sat]{prop:sat-all} साबित कीजिए।
+\end{prob}
+\tagendprob
+
+\begin{prob}
+मान लीजिए $\Lang L = \{c, f, A\}$, जिसमें एक !!{constant} है, एक जगह वाला एक !!{function}, और दो जगहों वाला एक
+!!{predicate}। और मान लीजिए !!{structure}~$\Struct{M}$ यह है:
+\begin{enumerate}
+\item $\Domain M = \{1, 2, 3\}$
+\item $\Assign{c}{M} = 3$
+\item $\Assign{f}{M}(1) = 2, \Assign{f}{M}(2) = 3, \Assign{f}{M}(3) = 2$
+\item $\Assign{A}{M} = \{\tuple{1, 2}, \tuple{2, 3}, \tuple{3, 3}\}$
+\end{enumerate}
+(a) मान लीजिए सारे !![obl]{variable}s~$v$ के लिए $s(v) = 1$। पता कीजिए कि यह सही है या नहीं:
+\[
+\Sat{M}{\lexists[x][(A(f(z), c) \lif \lforall[y][(A(y, x) \lor A(f(y),
+      x))])]}[s]
+\]
+समझाइए कि क्यों, या क्यों नहीं।
+
+(b) कोई दूसरा स्ट्रक्चर और !!{variable} असाइनमेंट दीजिए जिसमें यह !!{formula} खरा न उतरता हो।
+\end{prob}
+
+\end{document}

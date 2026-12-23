@@ -1,0 +1,140 @@
+% Part: model-theory
+% Chapter: models-of-arithmetic
+% Section: standard-models
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[hi-bolchal]{mod}{mar}{stm}
+\olsection{अंकगणित के स्टैंडर्ड मॉडल}
+
+ज़ाहिर है, अंकगणित की भाषा~$\Lang{L_A}$ नंबरों की बात करने के लिए बनी है, और नंबरों में भी नेचुरल नंबरों की। इसलिए वह एक खास स्टैंडर्ड
+मॉडल~$\Struct{N}$ सबसे अलग है: हम उसी के बारे में बात करना चाहते हैं। लेकिन लॉजिक में अक्सर हमें सिर्फ बनावट वाले गुणों से मतलब होता
+है, और जो दो !!{structure}s आइसोमॉर्फिक हों, उनमें ये गुण एक ही होते हैं। तो हम थोड़ा दिल बड़ा कर सकते हैं, और जो भी
+!!{structure}~$\Struct{N}$ के साथ आइसोमॉर्फिक हो, उसे ``स्टैंडर्ड'' मान सकते हैं।
+
+\begin{defn}
+$\Lang{L_A}$ का कोई !!{structure} \emph{स्टैंडर्ड} है, अगर वह~$\Struct{N}$ के साथ आइसोमॉर्फिक हो।
+\end{defn}
+
+\begin{prop}
+\ollabel{prop:standard-domain} अगर !!{structure}~$\Struct{M}$ स्टैंडर्ड है, तो उसका डोमेन स्टैंडर्ड न्यूमरलों की वैल्युओं का सेट
+है, यानी
+\[
+\Domain{M} = \Setabs{\Value{\num{n}}{M}}{n \in \Nat}
+\]
+\end{prop}
+
+\begin{proof}
+ज़ाहिर है, हर $\Value{\num{n}}{M} \in \Domain{M}$ है। हमें बस इतना दिखाना है कि हर $x \in \Domain{M}$ किसी न किसी~$n$ के लिए
+$\Value{\num{n}}{M}$ के बराबर है। $\Struct{M}$ स्टैंडर्ड है, इसलिए वह~$\Struct{N}$ के साथ आइसोमॉर्फिक है। मान लीजिए $g\colon
+\Nat \to \Domain{M}$ एक आइसोमॉर्फिज़्म है। तब $g(n) = g(\Value{\num{n}}{N}) = \Value{\num{n}}{M}$। लेकिन $g$
+!!{surjective} है, इसलिए हर $x \in \Domain{M}$ के लिए ऐसा कोई~$n \in \Nat$ है कि $g(n) = x$।
+\end{proof}
+
+\begin{explain}
+अगर $\Lang{L_A}$ का स्ट्रक्चर~$\Struct{M}$ स्टैंडर्ड है, तो उसके !![obl]{domain} के हर सदस्य का नाम कोई स्टैंडर्ड न्यूमरल है: $\num{0}$, $\num{1}$, $\num{2}$, \dots, यानी
+टर्म $\Obj{0}$, $\Obj{0}'$, $\Obj{0}''$, वगैरह। ज़ाहिर है, इसका मतलब यह नहीं कि $\Domain{M}$ के !!{element}s खुद ही नंबर
+\emph{हैं}। बस इतना कि हम उनकी तरफ वैसे ही इशारा कर सकते हैं जैसे~$\Domain{N}$ में नंबरों की तरफ करते हैं।
+\end{explain}
+
+\begin{prob}
+दिखाइए कि \olref[mod][mar][stm]{prop:standard-domain} उल्टी दिशा में झूठ है। यानी $\Domain{M} =
+\Setabs{\Value{\num{n}}{M}}{n \in \Nat}$ वाले ऐसे !![obl]{structure}~$\Struct{M}$ का एक उदाहरण दीजिए जो~$\Struct{N}$ के
+साथ आइसोमॉर्फिक न हो।
+\end{prob}
+
+\begin{prop}
+\ollabel{prop:thq-standard}
+अगर $\Sat{M}{\Th{Q}}$ है, और $\Domain{M} = \Setabs{\Value{\num{n}}{M}}{n \in \Nat}$ है, तो $\Struct{M}$ स्टैंडर्ड है।
+\end{prop}
+
+\begin{proof}
+हमें दिखाना है कि $\Struct{M}$ स्ट्रक्चर~$\Struct{N}$ के साथ आइसोमॉर्फिक है। वह फंक्शन $g\colon \Nat \to \Domain{M}$ देखिए
+जिसमें $g(n) = \Value{\num{n}}{M}$ है। हमने जो माना है, उससे $g$ !!{surjective} है। वह !!{injective} भी है: जब भी $n \neq m$
+हो, तब $\Th{Q} \Proves \eq/[\num{n}][\num{m}]$ है। और $\Sat{M}{\Th{Q}}$ है, इसलिए जब भी $n \neq m$ हो, तब
+$\Sat{M}{\eq/[\num{n}][\num{m}]}$। तो अगर $n \neq m$ है, तो $\Value{\num{n}}{M} \neq \Value{\num{m}}{M}$, यानी $g(n)
+\neq g(m)$।
+
+हमें यह भी जाँचना है कि $g$ एक आइसोमॉर्फिज़्म है।
+\begin{enumerate}
+\item $\Assign{\Obj{0}}{N} = 0$ है, इसलिए $g(\Assign{\Obj{0}}{N}) = g(0)$ है।~$g$ की परिभाषा से $g(0) =
+  \Value{\num{0}}{M}$। लेकिन $\num{0}$ तो बस $\Obj{0}$ ही है। और जो टर्म !!{constant} हो, उसकी
+  वैल्यू वही चीज़ है जो !!{structure} उस !![obl]{constant} को देता है, यानी
+  $\Value{\Obj{0}}{M} = \Assign{\Obj{0}}{M}$। तो हमें
+  $g(\Assign{\Obj{0}}{N}) = \Assign{\Obj{0}}{M}$ मिलता है, जो चाहिए था।
+\item $g(\Assign{\prime}{N}(n)) = g(n+1)$ है, क्योंकि $\Struct{N}$ में $\prime$ का मतलब~$\Nat$ पर अगला नंबर
+  देने वाला फंक्शन है। फिर~$g$ की परिभाषा से $g(n+1) = \Value{\num{n+1}}{M}$। लेकिन $\num{n+1}$ वही
+  टर्म है जो $\num{n}'$, इसलिए $\Value{\num{n+1}}{M} =
+  \Value{\num{n}'}{M}$। टर्म की वैल्यू की परिभाषा से यह
+  $= \Assign{\prime}{M}(\Value{\num{n}}{M})$ है। और
+    $\Value{\num{n}}{M} = g(n)$ है, इसलिए हमें $g(\Assign{\prime}{N}(n)) =
+  \Assign{\prime}{M}(g(n))$ मिलता है।
+\item $g(\Assign{+}{N}(n,m)) = g(n+m)$ है, क्योंकि $\Struct{N}$ में $+$ का मतलब~$\Nat$ पर जोड़ का फंक्शन है।
+  फिर~$g$ की परिभाषा से $g(n+m) = \Value{\num{n+m}}{M}$। लेकिन $\Th{Q} \Proves
+  \num{n+m} = (\num{n} + \num{m})$, इसलिए $\Value{\num{n+m}}{M} =
+  \Value{\num{n}+\num{m}}{M}$। टर्म की वैल्यू की परिभाषा से यह $=
+  \Assign{+}{M}(\Value{\num{n}}{M},\Value{\num{m}}{M})$ है। और
+    $\Value{\num{n}}{M} = g(n)$ और $\Value{\num{m}}{M} = g(m)$ हैं, इसलिए हमें
+    $g(\Assign{+}{N}(n, m)) = \Assign{+}{M}(g(n), g(m))$ मिलता है।
+\item $g(\Assign{\times}{N}(n, m)) = \Assign{\times}{M}(g(n), g(m))$:
+  यह आप खुद दिखाइए।
+\item $\tuple{n,m} \in \Assign{<}{N}$ तभी और सिर्फ तभी जब $n < m$। अगर $n < m$ है, तो
+  $\Th{Q} \Proves \num{n} < \num{m}$, और $\Sat{M}{\num{n} <
+  \num{m}}$ भी। इसलिए $\tuple{\Value{\num{n}}{M}, \Value{\num{m}}{M}} \in
+  \Assign{<}{M}$, यानी $\tuple{g(n), g(m)} \in \Assign{<}{M}$। अगर $n
+  \not< m$ है, तो $\Th{Q} \Proves \lnot \num{n} < \num{m}$, और इसलिए
+  $\Sat/{M}{\num{n} < \num{m}}$। तब पहले की तरह
+  $\tuple{g(n), g(m)} \notin \Assign{<}{M}$। दोनों को मिलाकर हमें यह मिलता है:
+  $\tuple{n,m} \in \Assign{<}{N}$ तभी और सिर्फ तभी जब $\tuple{g(n), g(m)} \in
+  \Assign{<}{M}$।
+\end{enumerate}
+\end{proof}
+
+\begin{explain}
+$\Nat$ से $\Lang{L_A}$ के किसी भी दूसरे !![obl]{structure}~$\Struct{M}$ के डोमेन पर ले जाने वाला जो फंक्शन सबसे पहले सूझता है,
+वह~$g$ ही है। आखिर ऐसे हर $\Struct{M}$ में वे !!{element}s होते ही हैं जिनके नाम $\num{0}$, $\num{1}$, $\num{2}$, वगैरह हैं।
+तो यह चौंकाने वाली बात नहीं है: अगर $\num{n}$ के बारे में कम से कम कुछ बुनियादी वाक्य $\Struct{M}$ में भी वैसे ही सच हों जैसे~$\Struct{N}$ में,
+और $g$ वन-वन और ऑनटू भी हो, तो $g$ एक आइसोमॉर्फिज़्म बन जाता है। सच तो यह है कि अगर $\Domain{M}$ में सिर्फ वही !!{element}s हों जिनके नाम $\num{n}$ हैं, और उनके सिवा
+कोई नहीं, तो आइसोमॉर्फिज़्म अकेला यही है।
+\end{explain}
+
+\begin{prop}
+\ollabel{prop:thq-unique-iso} अगर $\Struct{M}$ स्टैंडर्ड है, तो $\Struct{N}$ से~$\Struct{M}$ पर अकेला आइसोमॉर्फिज़्म वही $g$ है
+जो \olref{prop:thq-standard} के सबूत में था।
+\end{prop}
+
+\begin{proof}
+मान लीजिए $h\colon \Nat \to \Domain{M}$ स्ट्रक्चर $\Struct{N}$ और~$\Struct{M}$ के बीच एक आइसोमॉर्फिज़्म है। हम~$n$ पर इंडक्शन
+से दिखाते हैं कि $g = h$ है। अगर $n = 0$ है, तो~$g$ की परिभाषा से $g(0) = \Assign{\Obj{0}}{M}$। लेकिन $h$ आइसोमॉर्फिज़्म है,
+इसलिए $h(0) = h(\Assign{\Obj{0}}{N}) =\Assign{\Obj{0}}{M}$। तो $g(0) = h(0)$।
+
+अब $n+1$ वाला केस देखिए। हमें यह मिलता है:
+\begin{align*}
+  g(n+1) & = \Value{\num{n+1}}{M} \text{ $g$ की परिभाषा से}\\
+  & = \Value{\num{n}'}{M} \text{ क्योंकि $\num{n+1}\ident \num{n}'$}\\
+  & = \Assign{\prime}{M}(\Value{\num{n}}{M}) 
+    \text{ $\Value{t'}{M}$ की परिभाषा से}\\
+  & = \Assign{\prime}{M}(g(n))  \text{ $g$ की परिभाषा से}\\
+  & = \Assign{\prime}{M}(h(n)) \text{ इंडक्शन के असंपशन से}\\
+  & = h(\Assign{\prime}{N}(n)) \text{ क्योंकि $h$ आइसोमॉर्फिज़्म है}\\
+  & = h(n+1)
+\end{align*}
+\end{proof}
+
+\begin{explain}
+हर !!{denumerable} सेट~$M$ के लिए $\Nat$ और $M$ के बीच एक !!{bijection} होता है। इसलिए ऐसा हर सेट~$M$ किसी स्टैंडर्ड
+मॉडल~$\Struct{M}$ का !!{domain} बन सकता है। असल में, एक बार आपने $\Assign{\Obj{0}}{M}$ के लिए कोई चीज़ $z \in M$ चुन ली और
+$\Assign{\prime}{M}$ के लिए कोई ठीक बैठने वाला फंक्शन $s$, तो $+$, $\times$ और $<$ के मतलब अपने आप तय हो जाते हैं। स्टैंडर्ड
+मॉडल में~$\Assign{\prime}{M}$ की जगह वही फंक्शन~$s\colon M \to M \setminus \{z\}$ ठीक बैठते हैं जो !!{injective} भी हों और
+!!{surjective} भी। $s$ की रेंज में~$z$ नहीं हो सकता, वरना $\lforall[x][\eq/[\Obj 0][x']]$ झूठ हो जाता। लेकिन वह
+!!{sentence}~$\Struct{N}$ में सच है, इसलिए उसे $\Struct{M}$ में भी सच होना पड़ेगा। फंक्शन~$s$ को !!{injective} होना पड़ेगा,
+क्योंकि~$\Struct{N}$ में अगला नंबर देने वाला फंक्शन~$\Assign{\prime}{N}$ वन-वन है, और यह बात कि $\Assign{\prime}{N}$ वन-वन है,
+एक ऐसे !![obl]{sentence} से कही जा सकती है जो~$\Struct{N}$ में सच है। और उसे !!{surjective} होना पड़ेगा, क्योंकि नहीं तो कोई $x \in M \setminus
+\{z\}$ ऐसा होता जो~$s$ के डोमेन में न हो। यानी !!{sentence} $\lforall[x][(\eq[x][\Obj 0] \lor
+\lexists[y][\eq[y'][x]])]$ स्ट्रक्चर~$\Struct{M}$ में झूठ होता, जबकि~$\Struct{N}$ में वह सच है।
+\end{explain}
+
+
+\end{document}

@@ -1,0 +1,114 @@
+% Part:sets-functions-relations
+% Chapter: size-of-sets
+% Section: enumerations-alt
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[hi-bolchal]{sfr}{siz}{enm-alt}
+
+\olsection{लिस्ट और \usetoken{S}{enumerable} सेट}
+
+\begin{editorial}
+  इस हिस्से में लिस्ट की परिभाषा $\Nat$ (या उसके शुरू के हिस्सों) के साथ बाइजेक्शन है, जैसा सेट थ्योरी में होता है।
+  इसलिए यह \olref[enm]{sec} की परिभाषाओं से थोड़ा टकराता है, और वहाँ के सारे उदाहरण यहाँ दोहराए गए हैं। यह उस हिस्से से
+  थोड़ा ज़्यादा कसा हुआ भी है।
+\end{editorial}
+
+फाइनाइट सेट को हम बस उसके !![obl]{element}s की लिस्ट देकर बता सकते हैं। जब हम किसी सेट की परिभाषा ऐसे देते हैं, तो यही
+करते हैं:
+\[
+  A = \{a_1, a_2, \ldots, a_n\}.
+\]
+मान लें कि !!{element}s $a_1$, \dots, $a_n$ सब अलग-अलग हैं, तो इससे हमें $A$ और पहले $n$ नेचुरल नंबरों $0$,
+\dots, $n-1$ के बीच एक !!{bijection} मिल जाता है। दूसरी तरफ, हर फाइनाइट सेट के !![obl]{element}s की गिनती फाइनाइट होती है,
+इसलिए हर फाइनाइट सेट की ऐसी जोड़ी बनाई जा सकती है। दूसरे शब्दों में, अगर $A$ फाइनाइट है, तो $A$ और $\{0, \dots,
+n-1\}$ के बीच एक !!{bijection} है, जिसमें $n$ सेट~$A$ के !![obl]{element}s की गिनती है।
+
+अगर हम कुछ किस्म के अनंत सेटों को भी आने दें, तो कुछ अनंत सेटों की भी लिस्ट बनने देंगे। इसे ठीक-ठीक ऐसे कह सकते हैं:
+किसी अनंत सेट की लिस्ट का मतलब है उस सेट और पूरे~$\Nat$ के बीच एक !!{bijection}।
+
+\begin{defn}[लिस्ट, सेट थ्योरी वाली]
+सेट $A$ की \emph{लिस्ट} ऐसा !!{bijection} है जिसकी रेंज $A$ हो, और जिसका डोमेन या तो नेचुरल नंबरों
+का शुरू का कोई सेट $\{0, 1, \ldots, n\}$ हो {या} नेचुरल नंबरों का पूरा सेट~$\Nat$।
+\end{defn}
+
+\begin{explain}
+\emph{लिस्ट} शब्द के इस इस्तेमाल के पीछे एक सहज-सी सोच है। यह कहना कि हमने सेट $A$ की लिस्ट बना ली, असल में यह
+कहना है कि ऐसा एक !!{bijection} $f$ है जिसके सहारे हम सेट $A$ के सदस्यों को एक-एक करके गिन सकते हैं। $0$वाँ सदस्य
+$f(0)$ है, 1ला $f(1)$ है, \ldots\ $n$वाँ $f(n)$ है, \ldots।\footnote{जी हाँ, हम $0$ से गिनते हैं। ज़ाहिर है,
+हम~$1$ से भी शुरू कर सकते थे। उससे कोई बड़ा फर्क न पड़ता। बस~$\Nat$ की जगह~$\PosInt$ रखना पड़ता।} इसके पीछे की सोच
+शायद इस अगली परिभाषा से और भी साफ हो जाए:
+\end{explain}
+
+\begin{defn}
+  \ollabel{defn:enumerable}
+  सेट~$A$ तभी और सिर्फ तभी !!{enumerable} है जब या तो $A = \emptyset$ हो या~$A$ की कोई लिस्ट हो। हम $A$ को तभी और
+  सिर्फ तभी !!{nonenumerable} कहते हैं जब $A$ !!{enumerable} न हो।
+\end{defn}
+
+\begin{explain}
+तो सेट तभी और सिर्फ तभी !!{enumerable} है जब वह खाली हो, या उसके !![obl]{element}s को किसी लिस्ट के सहारे एक-एक करके गिना
+जा सके।
+\end{explain}
+
+\begin{ex}
+नेचुरल नंबरों की लिस्ट बनाने वाला एक फंक्शन तो वही है जो इनपुट को ज्यों का त्यों लौटा देता है: $\Id{\Nat} \colon
+\Nat \to \Nat$, जिसमें $\Id{\Nat}(n) = n$ है। \emph{पॉज़िटिव} नेचुरल नंबरों $\Nat^+ = \Nat \setminus \{0\}$
+की लिस्ट बनाने वाला एक फंक्शन $g(n) = n + 1$ है, यानी ``अगला'' फंक्शन।
+\end{ex}
+
+\begin{prob}
+दिखाइए कि सेट $A$ तभी और सिर्फ तभी !!{enumerable} है जब या तो $A = \emptyset$ हो या कोई !!{surjection} $f\colon
+\Nat \to A$ हो। दिखाइए कि $A$ तभी और सिर्फ तभी !!{enumerable} है जब कोई !!{injection} $g\colon A \to \Nat$ हो।
+\end{prob}
+
+\begin{ex}
+फंक्शन $f\colon \Nat \to \Nat$ और $g \colon \Nat \to \Nat$ ये हैं:
+\begin{align*}
+  f(n) & = 2n \text{ और}\\
+  g(n) & = 2n+1
+\end{align*}
+पहले से सम नेचुरल नंबरों की लिस्ट बनती है, और दूसरे से विषम नेचुरल नंबरों की। लेकिन इन दोनों में से कोई भी
+!!{surjective} नहीं है, इसलिए कोई भी $\Nat$ की लिस्ट नहीं है।
+\end{ex}
+
+\begin{prob}
+वर्गों $1$, $4$, $9$, $16$, \dots\ की लिस्ट की परिभाषा दीजिए।
+\end{prob}
+
+\begin{ex}
+मान लीजिए $\lceil x \rceil$ \emph{सीलिंग} फंक्शन (ceiling) है, जो $x$ को ऊपर की तरफ सबसे पास के पूर्णांक तक ले
+जाता है। तब फंक्शन $f \colon \Nat \to \Int$, जिसमें
+\[
+  f(n) = (-1)^{n} \left\lceil\tfrac{n}{2}\right\rceil
+\]
+है, पूर्णांकों के सेट~$\Int$ की लिस्ट ऐसे बनाता है:
+\[
+\begin{array}{c c c c c c c c}
+f(0) & f(1) & f(2) & f(3) & f(4) & f(5) & f(6) & \dots \\ \\
+\big\lceil \tfrac{0}{2} \big\rceil & -\big\lceil \tfrac{1}{2}\big\rceil &  \big\lceil \tfrac{2}{2} \big\rceil & -\big\lceil \tfrac{3}{2} \big\rceil & \big\lceil \tfrac{4}{2} \big\rceil  & -\big\lceil \tfrac{5}{2}\big\rceil & \big\lceil \tfrac{6}{2} \big\rceil & \dots \\ \\
+0 & -1 & 1 & -2 & 2 & -3 & 3& \dots
+\end{array}
+\]
+देखिए कि $f$ पॉज़िटिव और नेगेटिव पूर्णांकों के बीच इधर-उधर ``फुदकते'' हुए $\Int$ के सदस्य कैसे देता जाता है। $f$ की
+परिभाषा टुकड़ों में भी दी जा सकती है:
+\[
+f(n) = \begin{cases}
+  \frac{n}{2} & \text{अगर $n$ सम हो}\\
+  -\frac{n+1}{2} & \text{अगर $n$ विषम हो}
+  \end{cases}
+\]
+\end{ex}
+
+\begin{prob}
+दिखाइए कि अगर $A$ और $B$ !!{enumerable} हैं, तो $A \cup B$ भी है।
+\end{prob}
+
+\begin{prob}
+$n$ पर इंडक्शन से दिखाइए कि अगर $A_1$, $A_2$, \dots, $A_n$ सब !!{enumerable} हैं, तो $A_1 \cup \dots \cup
+A_n$ भी है।
+\end{prob}
+
+\end{document}

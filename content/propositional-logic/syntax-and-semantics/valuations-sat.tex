@@ -1,0 +1,192 @@
+% Part: propositional-logic
+% Chapter: syntax-and-semantics
+% Section: valuations-sat
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[hi-bolchal]{pl}{syn}{val}
+
+\olsection{वैल्यूएशन और खरा उतरना}
+
+\begin{defn}[वैल्यूएशन]
+मान लीजिए $\{\True, \False\}$ सच-झूठ की दो वैल्युओं का सेट है: ``सच'' और ``झूठ''। भाषा $\Lang{L_0}$ का
+\emph{!!{valuation}} एक ऐसा फंक्शन~$\pAssign{v}$ है जो भाषा के हर !![obl]{propositional variable} को $\True$ या
+$\False$ में से एक वैल्यू देता है, यानी $\pAssign{v} \colon \PVar \to \{\True, \False \}$।
+\end{defn}
+
+\begin{defn}
+  कोई !!{valuation}~$\pAssign{v}$ दिया हो, तो उससे हर फॉर्मूले को वैल्यू देने वाला फंक्शन (evaluation function)
+  $\pValue{v} \colon \Frm[L_0] \to \{\True, \False \}$ मिलता है, जो इंडक्शन से इस तरह तय होता है:
+  \begin{align*}
+    \iftag{prvFalse}{\pValue{v}(\lfalse) & = \False; \\}{}
+    \iftag{prvTrue}{\pValue{v}(\ltrue) & = \True; \\}{}
+    \pValue{v}(\Obj p_n) & = \pAssign{v}(\Obj p_n); \\
+    \iftag{prvNot}{\pValue{v}(\lnot !A) & = \begin{cases}
+        \True & \text{अगर } \pValue{v}(!A) = \False;\\
+        \False & \text{बाकी हर केस में।}
+      \end{cases} \\ }{}
+    \iftag{prvAnd}{\pValue{v}(!A \land !B) & = \begin{cases}
+        \True &
+        \text{अगर $\pValue{v}(!A) = \True$ और $\pValue{v}(!B) = \True$;}\\
+        \False &
+        \text{अगर $\pValue{v}(!A) = \False$ या $\pValue{v}(!B) = \False$}.
+      \end{cases}\\}{}
+    \iftag{prvOr}{\pValue{v}(!A \lor !B) & = \begin{cases}
+        \True &
+        \text{अगर $\pValue{v}(!A) = \True$ या $\pValue{v}(!B) = \True$;}\\
+        \False &
+        \text{अगर $\pValue{v}(!A) = \False$ और $\pValue{v}(!B) = \False$}.
+      \end{cases}\\}{}
+    \iftag{prvIf}{\pValue{v}(!A \lif !B) & = \begin{cases}
+        \True &
+        \text{अगर $\pValue{v}(!A) = \False$ या $\pValue{v}(!B) = \True$;}\\
+        \False &
+        \text{अगर $\pValue{v}(!A) = \True$ और $\pValue{v}(!B) = \False$}.
+      \end{cases}\\}{}
+    \iftag{prvIff}{\pValue{v}(!A \liff !B) & = \begin{cases}
+        \True &
+        \text{अगर $\pValue{v}(!A) = \pValue{v}(!B)$;}\\
+        \False &
+        \text{अगर $\pValue{v}(!A) \neq \pValue{v}(!B)$}.
+      \end{cases}}{}
+\end{align*}
+\end{defn}
+
+\begin{explain}
+परिभाषा के ये केस इन सच-झूठ की टेबलों (truth table) से मेल खाते हैं:
+\begin{center}
+\iftag{prvNot}{
+  \begin{tabular}{|c||c|} \hline
+    $!A$ & $ \lnot !A$ \\
+    \hline \hline
+    $\True$ & $\False$ \\
+    $\False$ & $\True$ \\
+    \hline
+  \end{tabular}
+}{}
+\iftag{prvAnd}{
+  \begin{tabular}{|cc||c|} \hline
+    $!A$ & $!B$ & $!A \land !B$ \\
+    \hline \hline
+    $\True$ & $\True$ & $\True$ \\
+    $\True$ & $\False$ & $\False$ \\
+    $\False$ & $\True$ & $\False$ \\
+    $\False$ & $\False$ & $\False$ \\
+    \hline
+  \end{tabular}
+}{}
+\iftag{prvOr}{
+  \begin{tabular}{|cc||c|} \hline
+    $!A$ & $!B$ & $!A \lor !B$ \\
+    \hline \hline
+    $\True$ & $\True$ & $\True$ \\
+    $\True$ & $\False$ & $\True$ \\
+    $\False$ & $\True$ & $\True$ \\
+    $\False$ & $\False$ & $\False$ \\
+    \hline
+  \end{tabular}
+}{}
+\iftag{notprvNot,notprvAnd,notprvOr,notprvIf}{}{\\[1em]}
+\iftag{prvIf}{
+  \begin{tabular}{|cc||c|} \hline
+    $!A$ & $!B$ & $!A \lif !B$ \\
+    \hline \hline
+    $\True$ & $\True$ & $\True$ \\
+    $\True$ & $\False$ & $\False$ \\
+    $\False$ & $\True$ & $\True$ \\
+    $\False$ & $\False$ & $\True$ \\
+    \hline
+  \end{tabular}
+}{}
+\iftag{prvIff}{
+  \begin{tabular}{|cc||c|} \hline
+    $!A$ & $!B$ & $!A \liff !B$ \\
+    \hline \hline
+    $\True$ & $\True$ & $\True$ \\
+    $\True$ & $\False$ & $\False$ \\
+    $\False$ & $\True$ & $\False$ \\
+    $\False$ & $\False$ & $\True$ \\
+    \hline
+  \end{tabular}
+}{}
+\end{center}
+\end{explain}
+
+\begin{prob}
+सोचिए कि $\Lang{L_0}$ में हम तीन जगहों वाला एक ऑपरेटर $\diamondsuit$ जोड़ दें, जिसकी वैल्यू इस तरह तय होती है:
+\begin{gather*}
+  \pValue{v}(\diamondsuit( !A , !B , !C ) ) = \begin{cases}
+    \pValue{v}( !B ) &
+    \text{अगर $\pValue{v}(!A) = \True$;}\\
+    \pValue{v}( !C ) &
+    \text{अगर $\pValue{v}(!A) = \False $}.
+  \end{cases}
+\end{gather*}
+इस ऑपरेटर की सच-झूठ की टेबल लिखिए।
+\end{prob}
+
+\begin{thm}[फॉर्मूले की वैल्यू उसी के वेरिएबलों से तय होती है]
+\ollabel{thm:LocalDetermination} मान लीजिए $\pAssign{v_1}$ और $\pAssign{v_2}$ ऐसे !!{valuation}s हैं जो $!A$ में
+आने वाले !![obl]{propositional variable}s पर एकमत हैं (local determination), यानी जब भी $\Obj p_n$ फॉर्मूले~$!A$
+में आता हो, तब $\pAssign{v_1}(\Obj p_n) = \pAssign{v_2}(\Obj p_n)$। तब $\pValue{v_1}$ और $\pValue{v_2}$ खुद~$!A$
+पर भी एकमत हैं, यानी $\pValue{v_1}(!A) = \pValue{v_2}(!A)$।
+\end{thm}
+
+\begin{proof}
+$!A$ पर इंडक्शन से।
+\end{proof}
+
+\begin{defn}[खरा उतरना]
+\ollabel{defn:satisfaction} \emph{!!{formula}~$!A$ किसी
+  !![obl]{valuation}~$\pAssign{v}$ पर खरा उतरता है}, $\pSat{v}{!A}$: यह बात हम इंडक्शन से इस तरह तय कर सकते हैं।
+  (``$\pSat{v}{!A}$ नहीं'' के लिए हम $\pSat/{v}{!A}$ लिखते हैं।)
+\begin{enumerate}
+\tagitem{prvFalse}{
+  \indcase{!A}{\lfalse}{$\pSat/{v}{\indfrm}$।}}{}
+
+\tagitem{prvTrue}{
+  \indcase{!A}{\ltrue}{$\pSat{v}{\indfrm}$।}}{}
+
+\item \indcase{!A}{\Obj p_i}{$\pSat{v}{\indfrm}$
+  तभी और सिर्फ तभी जब $\pAssign{v}(\Obj p_i) = \True$।}
+
+\tagitem{prvNot}{
+  \indcase{!A}{\lnot !B}{$\pSat{v}{\indfrm}$ तभी और सिर्फ तभी जब
+    $\pSat/{v}{!B}$।}}{}
+
+\tagitem{prvAnd}{
+  \indcase{!A}{(!B \land !C)}{$\pSat{v}{\indfrm}$ तभी और सिर्फ तभी जब $\pSat{v}{!B}$
+    और $\pSat{v}{!C}$, दोनों हों।}}{}
+
+\tagitem{prvOr}{
+  \indcase{!A}{(!B \lor !C)}{$\pSat{v}{\indfrm}$ तभी और सिर्फ तभी जब
+    $\pSat{v}{!B}$ या $\pSat{v}{!C}$ (या दोनों)।}}{}
+
+\tagitem{prvIf}{
+  \indcase{!A}{(!B \lif !C)}{$\pSat{v}{\indfrm}$ तभी और सिर्फ तभी जब $\pSat/{v}{!B}$
+    या $\pSat{v}{!C}$ (या दोनों)।}}{}
+
+\tagitem{prvIff}{
+  \indcase{!A}{(!B \liff !C)}{$\pSat{v}{\indfrm}$ तभी और सिर्फ तभी जब या तो
+    $\pSat{v}{!B}$ और $\pSat{v}{!C}$ दोनों हों, या न $\pSat{v}{!B}$ हो,
+    न $\pSat{v}{!C}$।}}{}
+\end{enumerate}
+अगर $\Gamma$ !![obl]{formula}s का सेट है, तो $\pSat{v}{\Gamma}$ तभी और सिर्फ तभी जब हर~$!A \in \Gamma$ के लिए
+$\pSat{v}{!A}$ हो।
+\end{defn}
+
+\begin{prop}\ollabel{prop:sat-value}
+  $\pSat{v}{!A}$ तभी और सिर्फ तभी जब $\pValue{v}(!A) = \True$।
+\end{prop}
+
+\begin{proof}
+  $!A$ पर इंडक्शन से।
+\end{proof}
+
+\begin{prob}
+  \olref[pl][syn][val]{prop:sat-value} साबित कीजिए।
+\end{prob}
+
+\end{document}

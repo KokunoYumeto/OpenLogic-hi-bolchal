@@ -1,0 +1,127 @@
+% Part: lambda-calculus
+% Chapter: introduction
+% Section: primitive-recursion
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[hi-bolchal]{lam}{int}{pr}
+\olsection{\usetoken{S}{lambda definable} फंक्शन प्रिमिटिव रिकर्शन के तहत बंद हैं}
+
+प्रिमिटिव रिकर्शन पर आकर आखिरकार हमें थोड़ी मेहनत करनी पड़ेगी। हम टुकड़ों में आगे बढ़ेंगे। पहले की तरह मान लेते
+हैं कि हमारे पास ऐसे टर्म $G$ और $H$ पहले से हैं जिनसे इसी क्रम में फंक्शन $g$ और~$h$ लैम्ब्डा में लिखे जाते हैं। अब हमें ऐसा टर्म $H$ चाहिए जिससे यह फंक्शन~$f$ लैम्ब्डा में लिखा जाए:
+\begin{align*}
+f(0, \vec z) & = g(\vec z) \\
+f(x+1, \vec z) & = h(z, f(x,\vec z), \vec z).
+\end{align*}
+तो लैम्ब्डा टर्म $G'$ और~$H'$ कोई भी दिए हों, ऐसा टर्म~$F$ ढूँढना काफी है कि
+\begin{align*}
+F(\num{0}, \vec z) & \equiv G(\vec z) \\
+F(\overline{n+1}, \vec z) & \equiv H(\num{n}, F(\num{n}, \vec z), \vec z)
+\end{align*}
+और यह हर नेचुरल नंबर~$n$ के लिए सही हो। $G'$ और~$H'$ से फंक्शन $g$ और~$h$ लैम्ब्डा में लिखे जाते हैं, इसलिए जब भी
+हम $\vec z$ की जगह न्यूमरल $\num{\vec m}$ डालेंगे, तो $F(\num{n+1}, \num{\vec m})$ नॉर्मल फॉर्म तक पहुँचकर सही
+जवाब ही देगा।
+
+लेकिन इसके लिए तो ऐसा टर्म~$F$ ढूँढना काफी है जिसके लिए यह सही हो:
+\begin{align*}
+F(\num 0) & \equiv G \\
+F(\overline {n+1}) & \equiv H(\num{n},F(\num{n}))
+\intertext{और यह हर नेचुरल नंबर $n$ के लिए सही हो। यहाँ}
+G & = \lambd[\vec z][G'(\vec z)] \text{ और}\\
+H(u,v) & = \lambd[\vec z][H'(u,v(u,\vec z),\vec z)].
+\end{align*}
+दूसरे शब्दों में, लैम्ब्डा की थोड़ी-सी चालाकी से हमें बाकी पैरामीटरों $\vec z$ की चिंता नहीं करनी पड़ती: वे बस
+लैम्ब्डा नोटेशन में समा जाते हैं।
+
+टर्म $F$ बनाने से पहले हमें क्रम वाले जोड़ों से काम लेने का कोई इंतज़ाम चाहिए। वह इंतज़ाम अगला लेमा करता है।
+
+\begin{lem}
+ऐसा एक लैम्ब्डा टर्म $D$ है कि लैम्ब्डा टर्मों $M$ और~$N$ के हर जोड़े के लिए $D(M,N)(\num{0}) \red M$ और
+$D(M,N)(\num{1}) \red N$।
+\end{lem}
+
+\begin{proof}
+पहले लैम्ब्डा टर्म $K$ की परिभाषा ऐसे दीजिए:
+\[
+K(y) = \lambd[x][y].
+\]
+यानी $K$ टर्म $\lambd[y][\lambd[x][y]]$ है। दूसरी तरह से देखें, तो हर $M$ के लिए $K(M)$ एक कॉन्स्टेंट फंक्शन
+(constant function) है: इनपुट कोई भी हो, वह~$M$ ही लौटाता है।
+
+अब $D(x,y,z)$ की परिभाषा ऐसे दीजिए: $D(x,y,z) = z (K(y))x$। तब हमें मिलता है
+\begin{align*}
+D(M,N,\num 0) & \red \num 0 (K(N)) M \red M \text{ और}\\
+D(M,N,\num 1) & \red \num 1 (K(N)) M \red K(N) M \red N,
+\end{align*}
+और यही चाहिए था।
+\end{proof}
+
+सोच यह है कि $D(M,N)$ जोड़े $\tuple{M, N}$ का काम करता है। और अगर मान लें कि $P$ ऐसे किसी जोड़े का काम कर रहा है,
+तो $P(\num 0)$ और $P(\num 1)$ से हमें उसका बायाँ और दायाँ सदस्य मिलता है। आगे हम इन्हें $(P)_0$ और $(P)_1$ ही लिखेंगे।
+
+\begin{lem}
+!!{lambda definable} फंक्शन प्रिमिटिव रिकर्शन के तहत बंद हैं।
+\end{lem}
+
+\begin{proof}
+हमें दिखाना है कि टर्म $G$ और $H$ कोई भी दिए हों, हम ऐसा टर्म $F$ ढूँढ सकते हैं कि
+\begin{align*}
+F(\num{0}) & \equiv G \\
+F(\num{n+1}) & \equiv H(\num{n}, F(\num{n}))
+\end{align*}
+और यह हर नेचुरल नंबर~$n$ के लिए सही हो। मोटे तौर पर तरकीब यह है कि न्यूमरलों से दोहराने का काम लेकर \emph{जोड़ों} का
+यह सीक्वेंस बनाया जाए:
+\[
+\tuple{\num 0, F(\num 0)}, \tuple{\num 1, F(\num 1)}, \dots,
+\]
+ध्यान दीजिए कि पहला जोड़ा बस $\tuple{\num 0, G}$ है। अगर जोड़ा $\tuple{\num{n}, F(\num{n})}$ मिल चुका हो, तो अगला
+जोड़ा $\tuple{\num{n+1}, F(\num{n+1})}$ और $\tuple{\num{n+1}, H(\num{n}, F(\num{n}))}$ इक्विवेलेंट होने चाहिए। हम
+ऐसा लैम्ब्डा टर्म~$T$ बनाएँगे जो यह एक कदम पूरा कर दे।
+
+अब पूरा ब्योरा। $T(u)$ की परिभाषा यह है:
+\[
+T(u) = \tuple{S((u)_0), H((u)_0,(u)_1)}.
+\]
+अब यह आसानी से जाँचा जा सकता है कि हर नंबर~$n$ के लिए
+\[
+T(\tuple{\num{n}, M}) \red \tuple{\num{n+1}, H(\num{n}, M)}.
+\]
+जैसा ऊपर कहा था, $G$ और $H$ दिए हों, तो~$F(u)$ की परिभाषा ऐसे दीजिए:
+\[
+F(u) = (u(T,\tuple{\num 0, G}))_1.
+\]
+दूसरे शब्दों में, इनपुट~$\num{n}$ मिलने पर $F$ जोड़े $\tuple{\num 0, G}$ पर $T$ को $n$ बार लगाता है, और फिर दूसरा
+सदस्य लौटा देता है। शुरू में हमारे पास ये हैं:
+\begin{enumerate}
+\item $\num{0} (T, \tuple{\num 0, G}) \equiv \tuple{\num{0}, G}$
+\item $F(\num{0}) \equiv G$
+\end{enumerate}
+$n$ पर इंडक्शन से हम दिखा सकते हैं कि हर नेचुरल नंबर के लिए ये दोनों बातें सही हैं:
+\begin{enumerate}
+\item $\num{n+1}(T, \tuple{\num{0}, G}) \equiv \tuple{\num{n+1}, F(\num{n+1})}$
+\item $F(\num{n+1}) \equiv H(\num{n}, F(\num{n}))$
+\end{enumerate}
+दूसरी बात के लिए:
+\begin{align*}
+F(\num{n+1}) & \red (\num{n+1}(T, \tuple{\num 0, G}))_1 \\
+& \equiv (T(\num{n} (T, \tuple{\num 0, G})))_1 \\
+& \equiv (T(\tuple{\num{n}, F(\num{n})}))_1 \\
+& \equiv (\tuple{\num{n+1}, H(\num{n}, F(\num{n}))})_1 \\
+& \equiv H(\num{n}, F(\num{n})).
+\end{align*}
+यहाँ आखिर से दूसरी लाइन में हमने इंडक्शन का असंपशन लगाया है। पहली बात के लिए:
+\begin{align*}
+\num{n+1} (T, \tuple{\num 0, G}) &
+\equiv T(\num{n} (T, \tuple{\num 0, G})) \\
+& \equiv T( \tuple{\num{n}, F(\num{n})}) \\
+& \equiv \tuple{\num{n+1}, H(\num{n}, F(\num{n}))} \\
+& \equiv \tuple{\num{n+1}, F(\num{n+1})}.
+\end{align*}
+यहाँ आखिरी लाइन में हमने दूसरी बात लगाई है। तो हमने दिखा दिया कि $F(\num 0) \equiv G$, और हर $n$ के लिए $F(\num
+{n+1}) \equiv H(\num n, F(\num{n}))$। हमें ठीक यही चाहिए था।
+\end{proof}
+
+\end{document}
+

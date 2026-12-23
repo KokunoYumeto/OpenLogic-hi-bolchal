@@ -1,0 +1,107 @@
+% Part: many-valued-logic
+% Chapter: three-valued-logics
+% Section: goedel
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[hi-bolchal]{mvl}{thr}{god}
+
+\olsection{ग्योडेल लॉजिक}
+
+कुर्ट ग्योडेल ने $n$ वैल्युओं वाले लॉजिकों का एक सीक्वेंस दिया। इनमें से हर एक में वे सारे !!{formula}s आते हैं जो
+इंट्यूशनिस्टिक लॉजिक में वैलिड हैं, और हर एक क्लासिकल लॉजिक के अंदर ही रहता है। इनमें पहला दिलचस्प लॉजिक यह है:
+
+\begin{defn}\ollabel{defn:goedel}
+\emph{$3$ वैल्युओं वाले ग्योडेल लॉजिक}~$\LogGod$ का मैट्रिक्स यह है:
+\begin{enumerate}
+  \item प्रपोज़िशनल लॉजिक की आम भाषा $\Lang L_0$, जिसमें
+  $\lfalse$, $\lnot$, $\land$, $\lor$, $\lif$ हैं।
+  \item सच-झूठ की वैल्युओं का सेट $V = \{\True, \Undef, \False\}$।
+  \item सच गिनी जाने वाली वैल्यू सिर्फ $\True$ है, यानी $V^+ = \{\True\}$।
+  \item $\lfalse$ के लिए $\tf{\lfalse} = \False$। बाकी ऑपरेटरों के लिए सच-झूठ के फंक्शन इन टेबलों से मिलते हैं:
+  \begin{center}
+    \begin{tabular}{c|c} 
+      $\tf{\lnot}[\LogGod]$ & \\ 
+      \hline  
+      $\True$ & $\False$ \\ 
+      $\Undef$ & $\False$ \\
+      $\False$ & $\True$ 
+    \end{tabular}
+    \quad
+    \begin{tabular}{c|ccc} 
+      $\tf{\land}[\LogGod]$ & $\True$ & $\Undef$ & $\False$ \\ 
+      \hline 
+      $\True$ & $\True$ & $\Undef$ & $\False$ \\ 
+      $\Undef$ & $\Undef$ & $\Undef$ & $\False$\\ 
+      $\False$ & $\False$ & $\False$ & $\False$ 
+    \end{tabular}
+    \\[2ex]
+    \begin{tabular}{c|ccc} 
+      $\tf{\lor}[\LogGod]$ & $\True$ & $\Undef$ & $\False$ \\ 
+      \hline 
+      $\True$ & $\True$ & $\True$ & $\True$ \\ 
+      $\Undef$ & $\True$ & $\Undef$ & $\Undef$ \\
+      $\False$ & $\True$ & $\Undef$ & $\False$ 
+    \end{tabular}
+    \quad
+    \begin{tabular}{c|ccc} 
+      $\tf{\lif}[\LogGod]$ & $\True$ & $\Undef$ & $\False$ \\ 
+      \hline 
+      $\True$ & $\True$ & $\Undef$ & $\False$ \\ 
+      $\Undef$ & $\True$ & $\True$ & $\False$  \\ 
+      $\False$ & $\True$ & $\True$ & $\True$ 
+    \end{tabular}
+  \end{center}
+\end{enumerate}
+\end{defn}
+
+आप देखेंगे कि $\land$ और~$\lor$ की टेबलें वही हैं जो लुकासिएविच लॉजिक और मज़बूत क्लेनी लॉजिक में हैं, लेकिन $\lnot$
+और~$\lif$ की टेबलें तीनों में अलग हैं। ग्योडेल लॉजिक में $\tf{\lnot}(\Undef) = \False$। लुकासिएविच लॉजिक और क्लेनी लॉजिक
+से उलट, यहाँ $\tf{\lif}(\Undef, \False) = \False$; और क्लेनी लॉजिक से उलट (लेकिन लुकासिएविच लॉजिक की तरह),
+$\tf{\lif}(\Undef, \Undef) = \True$।
+
+ऊपर इंट्यूशनिस्टिक लॉजिक से जिस रिश्ते की तरफ इशारा किया था, उससे ही अंदाज़ा हो जाता है कि $\LogGod[3]$ इंट्यूशनिस्टिक
+लॉजिक के करीब है। इंट्यूशनिस्टिक लॉजिक की सारी सच्ची बातें~$\LogGod[3]$ में टॉटोलॉजी हैं, और क्लासिकल लॉजिक की
+बहुत-सी टॉटोलॉजी जो इंट्यूशनिस्टिक लॉजिक में वैलिड नहीं हैं,~$\LogGod[3]$ में भी टॉटोलॉजी नहीं हैं। जैसे, ये टॉटोलॉजी
+नहीं हैं:
+\begin{align*}
+  & p \lor \lnot p && (p \lif q) \lif (\lnot p \lor q) \\
+  & \lnot\lnot p \lif p && \lnot(\lnot p \land \lnot q) \lif (p \lor q) \\
+  & ((p \lif q) \lif p) \lif p && \lnot(p \lif q) \lif (p \land \lnot q)
+\end{align*}
+लेकिन ऐसा नहीं है कि $\LogGod[3]$ की हर टॉटोलॉजी इंट्यूशनिस्टिक लॉजिक में वैलिड हो; जैसे, $\lnot\lnot p \lor \lnot p$ और $(p \lif q) \lor (q \lif p)$ वहाँ वैलिड नहीं हैं।
+
+\begin{prob}
+  सच-झूठ की टेबलें देकर दिखाइए कि ये~$\LogGod[3]$ की टॉटोलॉजी हैं:
+  \begin{align*}
+    & \lnot\lnot p \lor \lnot p\\
+    & (p \lif q) \lor (q \lif p) \\
+    & \lnot(p \land q) \lif (\lnot p \lor \lnot q) \\
+    & (p \lif q) \lor (q \lif r) \lor (r \lif s)
+  \end{align*}
+\end{prob}
+
+\begin{prob}
+  सच-झूठ की टेबलें देकर दिखाइए कि ये~$\LogGod[3]$ की टॉटोलॉजी नहीं हैं:
+  \begin{align*}
+    & (p \lif q) \lif (\lnot p \lor q) \\
+    & \lnot(\lnot p \land \lnot q) \lif (p \lor q) \\
+    & ((p \lif q) \lif p) \lif p \\
+    & \lnot(p \lif q) \lif (p \land \lnot q)
+  \end{align*}
+\end{prob}
+
+\begin{prob}
+  इनमें से कौन-सी बातें ग्योडेल लॉजिक में सही हैं? हर एक के लिए सच-झूठ की टेबल दीजिए।
+  \begin{enumerate}
+    \item $p, p \lif q \Entails q$
+    \item $p \lor q, \lnot p \Entails q$
+    \item $p \land q \Entails p$
+    \item $p \Entails p \land p$
+    \item $p \Entails p \lor q$
+  \end{enumerate}
+\end{prob}
+
+\end{document}

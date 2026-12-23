@@ -1,0 +1,152 @@
+% Part: lambda-calculus
+% Chapter: lambda-definability
+% Section: fixpoints
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[hi-bolchal]{lam}{ldf}{fp}
+
+\olsection{फिक्स्ड पॉइंट}
+
+मान लीजिए हम फैक्टोरियल फंक्शन (factorial function) की रिकर्सिव परिभाषा देना चाहते हैं, यानी ऐसा टर्म $\fn{Fac}$
+चाहते हैं जिसमें यह गुण हो:
+\[
+\fn{Fac} \ident \lambd[n][\fn{IsZero}\, n\, \num 1 (\fn{Mult}\, n (\fn{Fac}(\fn{Pred} \, n)))]
+\]
+मतलब, अगर $n = 0$, तो $n$ का फैक्टोरियल $1$ है, और नहीं तो $n-1$ के फैक्टोरियल का $n$ गुना। ज़ाहिर है, टर्म
+$\fn{Fac}$ की परिभाषा इस तरह नहीं दी जा सकती, क्योंकि खुद $\fn{Fac}$ दाईं तरफ भी बैठा है। अपनी ही तरफ इशारा करने
+वाली ऐसी रिकर्सिव परिभाषाएँ लैम्ब्डा कैलकुलस का हिस्सा नहीं हैं। जब हम किसी टर्म की परिभाषा ऐसे देते हैं, जैसे
+\[
+\fn{Mult} \ident \lambd[ab][a (\fn{Add}\, b) 0]
+\]
+तो दाईं तरफ सिर्फ वे टर्म आते हैं जो पहले ही तय हो चुके हैं, जैसे $\fn{Add}$। $\fn{Add}$ को हम हमेशा हटा सकते हैं:
+उसकी जगह वह टर्म रख दीजिए जिससे उसकी परिभाषा दी गई थी। तब $\fn{Mult}$ एक प्योर लैम्ब्डा टर्म बन जाएगा। और अगर खुद
+$\fn{Add}$ में भी ऐसे नाम वाले टर्म हों (जैसे $\fn{Add}'$ में हैं), तो यही सिलसिला आगे चलाते जाएँ, आखिर में प्योर
+लैम्ब्डा टर्म मिल ही जाएगा।
+
+लेकिन $\fn{Fac}$ की ऊपर वाली परिभाषा जैसी रिकर्सिव परिभाषाओं में ऐसा नहीं होता। अगर हम दाईं तरफ वाले $\fn{Fac}$ की
+जगह खुद $\fn{Fac}$ की परिभाषा रख दें, तो यह मिलता है:
+\begin{align*}
+  \fn{Fac} & \ident \lambd[n][\fn{IsZero}\, n\, \num{1}] \\
+    & \qquad (\fn{Mult}\, n
+  ((\lambd[n][\fn{IsZero} \, n \, \num 1\, (\fn{Mult}\, n\, (\fn{Fac}
+    (\fn{Pred}\, n)))]) (\fn{Pred}\, n)))
+\end{align*}
+और दाईं तरफ के $\fn{Fac}$ से पीछा अब भी नहीं छूटा। साफ है कि इसे दोहराते जाएँ, तो परिभाषा लंबी ही होती जाएगी, और प्योर लैम्ब्डा टर्म कभी हाथ नहीं लगेगा। इस तरह फैक्टोरियल की (या किसी भी रिकर्सिव फंक्शन की) परिभाषा देने का यह
+तरीका चल नहीं सकता।
+
+फिर भी यह रिकर्सिव परिभाषा हमें एक बात तो बताती है: अगर $f$ फैक्टोरियल फंक्शन का टर्म होता, तो टर्म
+\[
+\fn{Fac}' \ident \lambd[g][\lambd[n][\fn{IsZero} \, n \, \num 1\, (\fn{Mult} \, n\, (g (\fn{Pred} n)))]]
+\]
+को $f$ पर लगाने से जो मिलता है, यानी $\fn{Fac}'\,f$, वह भी फैक्टोरियल फंक्शन का ही टर्म होता। यानी अगर हम
+$\fn{Fac}'$ को ऐसा फंक्शन मानें जो एक फंक्शन लेता है और एक फंक्शन लौटाता है, तो $\fn{Fac'}\, f$ की वैल्यू बस~$f$ ही
+है, बशर्ते $f$ फैक्टोरियल हो। जिस फंक्शन~$f$ में यह गुण हो कि $\fn{Fac}' \, f \equal[\beta] f$, उसे $\fn{Fac}'$ का
+\emph{फिक्स्ड पॉइंट} (fixpoint) कहते हैं। तो फैक्टोरियल $\fn{Fac}'$ का एक फिक्स्ड पॉइंट है।
+
+लैम्ब्डा कैलकुलस में ऐसे टर्म हैं जो किसी दिए हुए टर्म का फिक्स्ड पॉइंट निकाल देते हैं, और इनकी मदद से $\fn{Fac}'$
+जैसे टर्म से फैक्टोरियल की परिभाषा बनाई जा सकती है।
+
+\begin{defn}
+  \ollabel{defn:Turing-Y}
+  \emph{Y-कॉम्बिनेटर} (Y-combinator) यह टर्म है:
+  \[
+  Y \ident (\lambd[ux][x(uux)])(\lambd[ux][x(uux)]).
+  \]
+\end{defn}
+
+\begin{thm}
+  $Y$ में यह गुण है कि हर टर्म $g$ के लिए $Yg \red g(Yg)$। इसलिए $Yg$ हमेशा~$g$ का एक फिक्स्ड पॉइंट होता है।
+\end{thm}
+
+\begin{proof}
+  $(\lambd[ux][x(uux)])$ को छोटे में~$U$ लिखते हैं, ताकि $Y \ident UU$ हो। तब
+  \begin{align*}
+    Y g &\ident (\lambd[ux][x(uux)])U\,g \\
+    &\red (\lambd[x][x(UUx)])g\\
+    & \red g(UUg) \ident g(Yg).
+  \end{align*}
+  $g(Yg)$ और $Yg$ दोनों रिड्यूस होकर $g(Yg)$ बनते हैं, इसलिए $g(Yg) \equal[\beta] Yg$, और इस तरह $Yg$ टर्म~$g$ का एक
+  फिक्स्ड पॉइंट है।
+\end{proof}
+
+ज़ाहिर है, $Yg$ एक रेडेक्स है, इसलिए यह रिडक्शन बिना रुके चलता रह सकता है:
+\begin{align*}
+  Y g &\red g (Y g) \\
+    &\red g (g (Y g)) \\
+    &\red g(g (g (Y g)))\\
+    &\ldots
+\end{align*}
+तो हम $Yg$ को ऐसे समझ सकते हैं जैसे $g$ को खुद पर अनंत बार लगा दिया गया हो। उस पर~$g$ को एक बार और लगाएँ, तो यूँ
+समझिए कि हमने कुछ नया नहीं किया; $g$~को $Yg$ पर अनंत बार लगाकर उस पर~$g$ को एक बार और लगाना भी तो $g$~को~$Yg$ पर
+अनंत बार लगाना ही है।
+
+ध्यान दीजिए कि~$Yg$ से शुरू होने वाले $\beta$-रिडक्शन के कदमों का ऊपर वाला सीक्वेंस अनंत है। तो अगर हम $Yg$ को किसी
+टर्म पर लगाएँ, यानी $(Yg)N$ को देखें, तो वह टर्म भी रिड्यूस होकर अनंत अलग-अलग टर्म बन सकता है, जैसे $(g(Yg))N$,
+$(g(g(Yg)))N$, \dots। फिर भी यह मुमकिन है कि रिडक्शन के कदमों का कोई \emph{दूसरा} सीक्वेंस किसी नॉर्मल फॉर्म पर जाकर
+रुक जाए।
+
+फैक्टोरियल को ही लीजिए। $\fn{Fac}$ की जगह $Y\, \fn{Fac}'$ रखिए (यानी $\fn{Fac'}$ का एक फिक्स्ड पॉइंट)। तब:
+\begin{align*}
+  \fn{Fac}\,\num 3
+  &\red Y\, \fn{Fac}' \, \num 3 \\
+  &\red \fn{Fac}' (Y \,\fn{Fac}') \, \num 3 \\
+  &\ident (\lambd[x][\lambd[n][\fn{IsZero} \, n\, \num 1\,
+      (\fn{Mult}\, n\, (x (\fn{Pred}\, n)))]]) \, \fn{Fac} \, \num 3\\
+  & \red \fn{IsZero} \, \num 3\, \num 1\,
+      (\fn{Mult}\, \num 3\, (\fn{Fac} (\fn{Pred}\, \num 3))) \\
+  &\red  \fn{Mult}\, \num 3 \, (\fn{Fac} \, \num 2).
+  \intertext{इसी तरह,}
+  \fn{Fac}\,\num 2
+  &\red  \fn{Mult}\, \num 2 \, (\fn{Fac} \, \num 1) \\
+  \fn{Fac}\,\num 1
+  &\red  \fn{Mult}\, \num 1 \, (\fn{Fac} \, \num 0)
+  \intertext{लेकिन}
+  \fn{Fac}\,\num 0
+  &\red \fn{Fac}' (Y \,\fn{Fac}') \, \num 0 \\
+  &\ident (\lambd[x][\lambd[n][\fn{IsZero} \, n\, \num 1\,
+      (\fn{Mult}\, n\, (x (\fn{Pred}\, n)))]]) \, \fn{Fac} \, \num 0\\
+  & \red \fn{IsZero} \, \num 0\, \num 1\,
+      (\fn{Mult}\, \num 0\, (\fn{Fac} (\fn{Pred}\, \num 0))).\\
+  &\red \num 1.
+  \intertext{तो सब मिलाकर}
+  \fn{Fac}\,\num 3
+  &\red  \fn{Mult}\, \num 3 \,
+  (\fn{Mult} \, \num 2\, (\fn{Mult} \, \num 1\, \num 1)).
+\end{align*}
+
+जो बात $\fn{Fac'}$ के लिए सही है, वही हर रिकर्सिव परिभाषा के लिए भी सही है। मान लीजिए हमारे पास एक रिकर्सिव समीकरण है:
+\begin{align*}
+g\,x_1\dots x_n & \equal[\beta] N
+\intertext{जहाँ $N$ में~$g$ और $x_1$, \dots,~$x_n$ आ सकते हैं। तब हमेशा एक ऐसा टर्म~$G \ident (Y \lambd[g][\lambd[x_1\dots x_n][N]])$ होता है कि}
+G\,x_1 \dots x_n & \equal[\beta] \Subst{N}{G}{g}.
+\intertext{क्योंकि फिक्स्ड पॉइंट वाली थ्योरम से}
+G \ident (Y \lambd[g][\lambd[x_1\dots x_n][N]]) & \red \lambd[g][\lambd[x_1\dots x_n][N]](Y \lambd[g][\lambd[x_1\dots x_n][N]])\\
+& \ident (\lambd[g][\lambd[x_1\dots x_n][N]])\,G
+\intertext{और इसलिए}
+G\,x_1 \dots x_n 
+& \red (\lambd[g][\lambd[x_1\dots x_n][N]])\,G\,x_1\dots x_n\\
+& \red (\lambd[x_1\dots x_n][\Subst{N}{G}{g}])\,x_1\dots x_n\\
+  & \red \Subst{N}{G}{g}.
+\end{align*}
+
+\olref{defn:Turing-Y} वाला $Y$ कॉम्बिनेटर एलन ट्यूरिंग का है। अलॉन्ज़ो चर्च ने उसका एक दूसरा रूप सुझाया था, जिसे
+हम~$Y_C$ कहेंगे:
+\[
+Y_C \ident \lambd[g][(\lambd[x][g(xx)])(\lambd[x][g(xx)])].
+\]
+चर्च का कॉम्बिनेटर ट्यूरिंग वाले से थोड़ा कमज़ोर है: उसके लिए $Y_C g \equal[\beta] g(Y_C g)$ तो सही है, लेकिन $Y_C g
+\bred g(Y_C g)$ सही नहीं है। मान लीजिए $V$ टर्म $\lambd[x][g(xx)]$ है, ताकि $Y_C \ident \lambd[g][VV]$ हो। तब
+\begin{align*}
+  VV & \ident (\lambd[x][g(xx)])V \red g(VV)
+  \text{ और इसलिए}\\
+  Y_C g & \ident (\lambd[g][VV])g \red VV \red g(VV), \text{ लेकिन साथ ही}\\
+  g(Y_C g) & \ident g((\lambd[g][VV])g) \red g(VV).
+\end{align*}
+दूसरे शब्दों में, $Y_C g$ और $g(Y_C g)$ दोनों रिड्यूस होकर एक ही टर्म $g(VV)$ बनते हैं; इसलिए $Y_C g \equal[\beta]
+g(Y_C g)$। इस्तेमाल के लिए अक्सर इतना ही काफी होता है।
+
+\end{document}
+

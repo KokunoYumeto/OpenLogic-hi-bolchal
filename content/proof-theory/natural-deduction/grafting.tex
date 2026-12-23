@@ -1,0 +1,64 @@
+% Part: proof-theory
+% Chapter: natural-deduction
+% Section: grafting
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[hi-bolchal]{pt}{nat}{gra}
+
+\olsection{एक डेरिवेशन पर दूसरे की कलम लगाना}
+
+\Log{N1c} और~\Log{N1i} के !!^{proof}s असंपशनों~$!B$ से !![obl]{formula}s~$!A$ के !!{proof}s हैं। मान लीजिए $!B$ का भी अपना !!a{proof} है। तब~$!B$ के !![obl]{proof} को~$!B$ से $!A$ के !![obl]{proof} के साथ कैसे जोड़ें कि~$!A$ का ऐसा !!a{proof} मिल जाए
+जिसमें असंपशन~$!B$ काम में न आए?
+
+एक तरीका यह है कि~\Intro{\lif} लगाकर~$!A$ के !![obl]{proof} से असंपशन~$!B$ हटा दें। इससे~$!B \lif !A$ का जो !!{proof} मिले, उसे~$!B$ के !![obl]{proof} के साथ जोड़ दें, और हमें यह मिलता है:
+\[
+\AxiomC{$\Discharge{!B}{x}$}
+\DeduceC{$!A$}
+\DischargeRule{\Intro{\lif}}{x}
+\UnaryInfC{$!B \lif !C$}
+\AxiomC{}
+\DeduceC{$!B$}
+\RightLabel{\Elim{\lif}}
+\BinaryInfC{$!A$}
+\DisplayProof
+\]
+यह सीधा तो है, लेकिन कुछ भद्दा भी: $\lif$ को लाया ही क्यों जाए, अगर उसे तुरंत हटा ही देना है? $!B \lif !A$ से होकर जाने वाले इस तरह के ``चक्कर'' (detour) से बचने का कोई रास्ता होना चाहिए। (ऐसे चक्करों से हमेशा बचा जा सकता है: असल में नॉर्मल फॉर्म तक लाने की
+थ्योरम यही कहती है।)
+
+यहाँ \Log{N1c} और~\Log{N1i} में हम इससे सचमुच काफी आसानी से बच सकते हैं: असंपशनों~$!B^x$ की जगह हम बस~$!B$ का पूरा का पूरा !!{proof} रख सकते हैं। कुछ !![obl]{proof}s के असंपशनों पर दूसरे !![obl]{proof}s की यह ``कलम लगाना'' (grafting) बड़े काम की चीज़
+है, इसलिए इसे हम एक परिभाषा में दर्ज कर लेते हैं।
+
+\begin{defn}
+मान लीजिए $\delta_1$ चालू असंपशन~$!B^x$ से~$!A$ का \Log{N1c}-!!{proof} (या \Log{N1i}-!!{proof}) है, और !![obl]{formula}~$!B$ का एक
+\Log{N1c}-!!{proof} (\Log{N1i}-!!{proof}) $\delta_2$ है। तब~$\delta_1$ में~$!B^x$ जहाँ-जहाँ !!{undischarged} है, वहाँ~$\delta_2$ रख देने से जो बनता है, वह
+$\Subst{\delta_1}{\delta_2}{!B^x}$ है।
+\end{defn}
+
+अगर $\delta_1$ और $\delta_2$ के असंपशनों में दो अलग-अलग !![obl]{formula}s पर एक ही लेबल न लगा हो, और~$\delta_2$ के किसी चालू असंपशन में~$\delta_1$ का कोई आइगनवेरिएबल न हो, तो $\Subst{\delta_1}{\delta_2}{!B^x}$ एक सही !!{proof} होता है, और
+उसके चालू असंपशन $\delta_1$ और~$\delta_2$ के चालू असंपशनों को मिलाकर बनते हैं। !![obl]{proof}s की कलम लगाते समय ये शर्तें आम तौर पर पूरी होंगी। पहली तब पूरी होती है जब $\delta_1$ और
+$\delta_2$ किसी बड़े !![obl]{proof} के सब-डेरिवेशन हों। और अगर दूसरी पूरी न हो, तो हम~$\delta_1$ के आइगनवेरिएबलों के नाम बदल सकते हैं, ताकि वह पूरी हो जाए।
+
+\Log{N2c} और~\Log{N2i} के लिए भी ऐसी ही एक परिभाषा है।
+
+\begin{defn}
+मान लीजिए सीक्वेंट~$x:!B, \Gamma_1 \Sequent !A$ का एक \Log{N2c}-!!{proof} (या \Log{N2i}-!!{proof}) $\delta_1$ है, और सीक्वेंट~$\Gamma_2 \Sequent !B$ का एक
+\Log{N1c}-!!{proof} (\Log{N1i}-!!{proof}) $\delta_2$ है। तब $\Subst{\delta_1}{\delta_2}{x:!B}$ वह है जो इस तरह बनता है:~$\delta_1$ में हर एक्सियम $x:!B \Sequent !B$ की जगह~$\delta_2$ रख दीजिए, और ऐसे एक्सियमों के नीचे के हर सीक्वेंट के कॉन्टेक्स्ट में
+$\Gamma_2$ जोड़ दीजिए।
+\end{defn}
+
+\begin{prop}
+अगर $\delta_1 \Proves x:!B, \Gamma_1 \Sequent
+!A$ और $\delta_2 \Proves \Gamma_2 \Sequent !B$, तो
+$\Subst{\delta_1}{\delta_2}{x:!B} \Proves \Gamma_1, \Gamma_2 \Sequent
+!A$, बशर्ते~$\delta_1$ का कोई भी आइगनवेरिएबल~$\Gamma_2$ में न आता हो।
+\end{prop}
+
+
+\begin{proof}
+  $\pheight{\delta}$ पर इंडक्शन से।
+\end{proof}
+
+\end{document}

@@ -1,0 +1,28 @@
+% Part: propositional-logic
+% Chapter: propositional-logic 
+% Section: soundness
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[hi-bolchal]{pl}{prp}{snd}
+
+\olsection{साउंडनेस: प्रपोज़िशनल लॉजिक भरोसेमंद है}
+
+\begin{thm}[साउंडनेस] 
+\ollabel{thm:soundness} 
+अगर $\Gamma\Proves!A$, तो $\Gamma \Entails !A$।
+\end{thm}
+
+\begin{proof} 
+थ्योरमों पर इंडक्शन से। अगर $!A$ एक्सियम है, तो $\Entails !A$, और तब $\Gamma \Entails!A$ तो है ही। इसी तरह अगर $!A \in
+\Gamma$, तो $\Gamma \Entails!A$। अगले कदम के लिए मान लीजिए कि $!A$ \emph{मोडस पोनेंस} से $!C$ और $!C\lif!A$ से मिला है;
+और इंडक्शन का असंपशन यह है कि $!C\lif !A$ और $!C$ के लिए थ्योरम सही है। अब जो चाहिए, वह \olref[sem]{prop:semanticalfacts} की तीसरी बात से निकल आता है।
+\end{proof}
+
+\begin{cor} 
+अगर $\Gamma$ खरा उतर सकता है, तो $\Gamma$ टकराव-मुक्त है। इसलिए प्रपोज़िशनल लॉजिक टकराव-मुक्त है।
+\end{cor}
+
+\end{document}
