@@ -15,7 +15,7 @@
 \iftag{prvDiamond}{$\Diamond$}{} को सँभालें। जैसे,~$\Log{K}$ के लिए हमारे पास
 \Log{LK} है, और साथ में:
 \[
-  \iftag{prvBox}{\iftag{prvDiamond}{
+  \iftag{prvBox}{\iftag{prvDiamond}{%
     \Axiom$\Gamma \fCenter \Delta, !A$
     \RightLabel{$\Box$}
     \UnaryInf$\Box\Gamma \fCenter \Diamond\Delta, \Box!A$
@@ -25,12 +25,12 @@
     \RightLabel{$\Diamond$}
     \UnaryInf$\Diamond!A, \Box\Gamma \fCenter \Diamond\Delta$
     \DisplayProof
-}{
+}{%
 \Axiom$\Gamma \fCenter !A$
 \RightLabel{$\Box$}
 \UnaryInf$\Box\Gamma \fCenter \Box!A$
 \DisplayProof
-}}{
+}}{%
   \Axiom$!A \fCenter \Delta$
   \RightLabel{$\Diamond$}
   \UnaryInf$\Diamond!A \fCenter \Diamond\Delta$

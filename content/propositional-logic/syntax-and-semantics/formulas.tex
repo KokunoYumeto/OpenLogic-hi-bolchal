@@ -22,11 +22,11 @@
 \tagitem{prvTrue}{!!{truth} का प्रपोज़िशनल कॉन्स्टेंट~$\ltrue$।}{}
 \item लॉजिक के ऑपरेटर:
   \startycommalist
-  \iftag{prvNot}{\ycomma $\lnot$ (नेगेशन, negation)}{}
-  \iftag{prvAnd}{\ycomma $\land$ (और, conjunction)}{}
-  \iftag{prvOr}{\ycomma $\lor$ (या, disjunction)}{}
-  \iftag{prvIf}{\ycomma $\lif$ (!!{conditional}, conditional)}{}
-  \iftag{prvIff}{\ycomma $\liff$ (!!{biconditional}, biconditional)}{}
+  \iftag{prvNot}{\ycomma $\lnot$ (नेगेशन, negation)}{}%
+  \iftag{prvAnd}{\ycomma $\land$ (और, conjunction)}{}%
+  \iftag{prvOr}{\ycomma $\lor$ (या, disjunction)}{}%
+  \iftag{prvIf}{\ycomma $\lif$ (!!{conditional}, conditional)}{}%
+  \iftag{prvIff}{\ycomma $\liff$ (!!{biconditional}, biconditional)}{}%
 \item विराम के निशान: (, ) और कॉमा।
 \end{enumerate}
 
@@ -36,13 +36,13 @@
 ऊपर जो बुनियादी (primitive) ऑपरेटर बताए गए, उनके अलावा हम ये सिंबल भी इस्तेमाल करते हैं, जो
 \emph{परिभाषा से} (defined) बने हैं:
 \startycommalist
-  \iftag{defNot}{\ycomma $\lnot$ (नेगेशन, negation)}{}
-  \iftag{defAnd}{\ycomma $\land$ (और, conjunction)}{}
-  \iftag{defOr}{\ycomma $\lor$ (या, disjunction)}{}
-  \iftag{defIf}{\ycomma $\lif$ (!!{conditional}, conditional)}{}
-  \iftag{defIff}{\ycomma $\liff$ (!!{biconditional}, biconditional)}{}
-  \iftag{defFalse}{\ycomma $\lfalse$ (!!{falsity})}{}
-  \iftag{defTrue}{\ycomma $\ltrue$ (!!{truth})}{}।}{}
+  \iftag{defNot}{\ycomma $\lnot$ (नेगेशन, negation)}{}%
+  \iftag{defAnd}{\ycomma $\land$ (और, conjunction)}{}%
+  \iftag{defOr}{\ycomma $\lor$ (या, disjunction)}{}%
+  \iftag{defIf}{\ycomma $\lif$ (!!{conditional}, conditional)}{}%
+  \iftag{defIff}{\ycomma $\liff$ (!!{biconditional}, biconditional)}{}%
+  \iftag{defFalse}{\ycomma $\lfalse$ (!!{falsity})}{}%
+  \iftag{defTrue}{\ycomma $\ltrue$ (!!{truth})}{}।}{}%
 
 \begin{tagblock}{defNot,defOr,defAnd,defIf,defIff,defTrue,defFalse}
 \begin{explain}
@@ -92,8 +92,8 @@ $\cdot$ या $\&$। ``कंडीशनल'' या ``इम्प्लि�
 \begin{explain}
 !![obl]{formula}s की यह परिभाषा एक \emph{इंडक्शन वाली परिभाषा} (inductive definition) है। असल में हम
 !![obl]{formula}s का सेट अनंत चरणों (stage) में बनाते हैं। पहले चरण में हम सारे एटॉमिक फॉर्मूलों को फॉर्मूला ठहरा
-देते हैं। परिभाषा के शुरू के केस यही कहते हैं, यानी \iftag{prvTrue}{$\ltrue$, }{}
-\iftag{prvFalse}{$\lfalse$, }{}
+देते हैं। परिभाषा के शुरू के केस यही कहते हैं, यानी \iftag{prvTrue}{$\ltrue$, }{}%
+\iftag{prvFalse}{$\lfalse$, }{}%
 $\Obj p_i$ वाले केस। तो ``एटॉमिक !!{formula}'' (atomic formula) का मतलब हुआ: इस शक्ल का कोई भी !!{formula}।
 
 परिभाषा के बाकी केस इस बात के नियम हैं कि जो !!{formula}s बन चुके हैं, उनसे नए !!{formula}s कैसे बनें। दूसरे चरण में

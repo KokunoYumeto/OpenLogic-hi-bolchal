@@ -45,21 +45,21 @@
 
 \begin{defn}
   अगर $s$ !!{structure}~$\Struct M$ के लिए एक !!{variable} असाइनमेंट है और $m \in \Domain{M}$ है, तो~$\Subst{s}{m}{x}$ वह !!{variable} असाइनमेंट है जिसकी परिभाषा यह है:
-  \[\Subst{s}{m}{y} = \begin{cases}
+  \[\Subst{s}{m}{x}(y) = \begin{cases}
     m & \text{अगर } y \ident x\\
     s(y) & \text{नहीं तो},
   \end{cases}\]
   अगर $X$ एक $n$ जगहों वाला रिलेशन !!{variable} है और $M \subseteq
   \Domain{M}^n$ है, तो $\Subst{s}{M}{X}$ वह !!{variable} असाइनमेंट है जिसकी परिभाषा यह है:
-  \[\Subst{s}{M}{y} = \begin{cases}
-    M & \text{अगर } y \ident X\\
-    s(y) & \text{नहीं तो}. 
+  \[\Subst{s}{M}{X}(Y) = \begin{cases}
+    M & \text{अगर } Y \ident X\\
+    s(Y) & \text{नहीं तो}. 
   \end{cases}\]
   अगर $u$ एक $n$ जगहों वाला फंक्शन !!{variable} है और $f\colon \Domain{M}^n
   \to \Domain{M}$ है, तो $\Subst{s}{f}{u}$ वह !!{variable} असाइनमेंट है जिसकी परिभाषा यह है:
-  \[\Subst{s}{f}{y} = \begin{cases}
-    f & \text{अगर } y \ident u\\
-    s(y) & \text{नहीं तो}.
+  \[\Subst{s}{f}{u}(v) = \begin{cases}
+    f & \text{अगर } v \ident u\\
+    s(v) & \text{नहीं तो}.
   \end{cases}\]
   तीनों बार $y$ कोई भी !!{variable} हो सकता है, फर्स्ट-ऑर्डर या सेकंड-ऑर्डर।
 \end{defn}
@@ -86,10 +86,10 @@
 
 \begin{ex}
   !![obl]{formula} $\lforall[z][(\Atom{X}{z} \liff \lnot
-    \Atom{Y}{z})]$ को देखिए। इसमें सेकंड-ऑर्डर क्वांटिफायर एक भी नहीं है, लेकिन सेकंड-ऑर्डर !!{variable}s $X$ और~$Y$ हैं (यहाँ दोनों एक जगह वाले माने गए हैं)। इससे मिलता-जुलता फर्स्ट-ऑर्डर !!{sentence} $\lforall[z][(\Atom{P}{z} \liff \lnot \Atom{R}{z})]$ कहता है कि जिस चीज़ पर~$P$ लागू है, उस पर~$R$ लागू नहीं है, और जिस पर~$P$ लागू नहीं है, उस पर~$R$ लागू है। !![obl]{structure} में
+    \Atom{Y}{z})]$ को देखिए। इसमें सेकंड-ऑर्डर क्वांटिफायर एक भी नहीं है, लेकिन सेकंड-ऑर्डर !!{variable}s $X$ और~$Y$ हैं (यहाँ दोनों एक जगह वाले माने गए हैं)। इससे मिलता-जुलता फर्स्ट-ऑर्डर !!{sentence} $\lforall[z][(\Atom{P}{z} \liff \lnot \Atom{R}{z})]$ कहता है कि हर चीज़ पर~$P$ तभी और सिर्फ तभी लागू है जब उस पर~$R$ लागू नहीं है। !![obl]{structure} में
   किसी !![obl]{predicate}~$P$ का मतलब~$\Assign{P}{M}$ से मिलता है। लेकिन $X$ और~$Y$ जैसे सेकंड-ऑर्डर !![obl]{variable}s का मतलब खुद !![obl]{structure} से नहीं, !!{variable} असाइनमेंट से मिलता है। यह सेकंड-ऑर्डर !!{formula} !!a{sentence} नहीं है (इसमें खुले !!{variable}s $X$ और~$Y$ हैं), इसलिए इसका खरा उतरना !![obl]{structure}~$\Struct{M}$ और !!{variable} असाइनमेंट~$s$, दोनों को साथ लेकर ही तय होता है।
 
-  $\Sat{M}{\lforall[z][(\Atom{X}{z} \liff \lnot \Atom{Y}{z})]}[s]$ तब सही है जब~$s(X)$ के !!{element}s~$s(Y)$ के !!{element}s न हों, और जो~$s(X)$ के !!{element}s नहीं हैं वे~$s(Y)$ के हों, यानी तभी और सिर्फ तभी जब $s(Y) = \Domain{M} \setminus s(X)$। उदाहरण के लिए $\Domain{M} = \{1, 2, 3\}$ लीजिए। यहाँ न कोई !!{predicate} है, न !!{function}, न !!{constant}, इसलिए~$\Struct{M}$ के डोमेन के अलावा और किसी चीज़ से मतलब नहीं। अब
+  $\Sat{M}{\lforall[z][(\Atom{X}{z} \liff \lnot \Atom{Y}{z})]}[s]$ तभी और सिर्फ तभी सही है जब हर चीज़~$s(X)$ और~$s(Y)$ में से ठीक एक में हो, यानी तभी और सिर्फ तभी जब $s(Y) = \Domain{M} \setminus s(X)$। उदाहरण के लिए $\Domain{M} = \{1, 2, 3\}$ लीजिए। यहाँ न कोई !!{predicate} है, न !!{function}, न !!{constant}, इसलिए~$\Struct{M}$ के डोमेन के अलावा और किसी चीज़ से मतलब नहीं। अब
   $s_1(X) = \{1, 2\}$ और $s_1(Y) = \{3\}$ हो, तो $\Sat{M}{\lforall[z][(\Atom{X}{z}
       \liff \lnot \Atom{Y}{z})]}[s_1]$।
 
@@ -130,8 +130,8 @@
 \begin{prob}
   दिखाइए कि सेकंड-ऑर्डर लॉजिक में $\lforall$ और~$\lif$ से बाकी ऑपरेटरों की परिभाषा दी जा सकती है:
   \begin{enumerate}
-    \item साबित कीजिए कि सेकंड-ऑर्डर लॉजिक में $!A \land !B$ और $\lforall[X][(!A \lif (!B \lif \lforall[x][X(x)])\lif
-    \lforall[x][X(x)])]$ एक ही बात हैं।
+    \item साबित कीजिए कि सेकंड-ऑर्डर लॉजिक में $!A \land !B$ और $\lforall[X][((!A \lif (!B \lif \lforall[x][X(x)])) \lif
+    \lforall[x][X(x)])]$ एक ही बात हैं। यहाँ~$X$ एक जगह वाला रिलेशन वेरिएबल है जो न~$!A$ में खुला आता है, न~$!B$ में।
     \item सिर्फ $\lforall$ और $\lif$ से बना ऐसा एक सेकंड-ऑर्डर फॉर्मूला ढूँढिए जो वही बात कहे जो $!A \lor !B$ कहता है।
   \end{enumerate}
 \end{prob}

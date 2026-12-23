@@ -159,44 +159,44 @@
       लॉजिक & $R$ कैसा है \dots & नियम\\
       \hline
       $\Log{T} = \Log{KT}$ & रिफ्लेक्सिव & $\Box$,
-      \iftag{prvBox}{T$\Box$}{}
-      \iftag{notprvBox,notprvDiamond}{}{, }
+      \iftag{prvBox}{T$\Box$}{}%
+      \iftag{notprvBox,notprvDiamond}{}{, }%
       \iftag{prvDiamond}{T$\Diamond$}{}
       \\ \hline
       $\Log{D} = \Log{KD}$ & सीरियल & $\Box$,
-      \iftag{prvBox}{
+      \iftag{prvBox}{%
         \iftag{prvDiamond}{D}{D$\Box$}}{D$\Diamond$}
       \\ \hline
       $\Log{K4}$ & ट्रांज़िटिव & $\Box$,
-      \iftag{prvBox}{4$\Box$}{}
-      \iftag{notprvBox,notprvDiamond}{}{, }
+      \iftag{prvBox}{4$\Box$}{}%
+      \iftag{notprvBox,notprvDiamond}{}{, }%
       \iftag{prvDiamond}{4$\Diamond$}{}
       \\ \hline
       $\Log{B} = \Log{KTB}$ & रिफ्लेक्सिव, & $\Box$,
-      \iftag{prvBox}{T$\Box$}{}
-      \iftag{notprvBox,notprvDiamond}{}{, }
+      \iftag{prvBox}{T$\Box$}{}%
+      \iftag{notprvBox,notprvDiamond}{}{, }%
       \iftag{prvDiamond}{T$\Diamond$}{}\\
       & सिमेट्रिक &
-      \iftag{prvBox}{B$\Box$}{}
-      \iftag{notprvBox,notprvDiamond}{}{, }
+      \iftag{prvBox}{B$\Box$}{}%
+      \iftag{notprvBox,notprvDiamond}{}{, }%
       \iftag{prvDiamond}{B$\Diamond$}{}
       \\ \hline
       $\Log{S4} = \Log{KT4}$ & रिफ्लेक्सिव, & $\Box$,
-      \iftag{prvBox}{T$\Box$}{}
-      \iftag{notprvBox,notprvDiamond}{}{, }
+      \iftag{prvBox}{T$\Box$}{}%
+      \iftag{notprvBox,notprvDiamond}{}{, }%
       \iftag{prvDiamond}{T$\Diamond$}{}\\
       & ट्रांज़िटिव &
-      \iftag{prvBox}{4$\Box$}{}
-      \iftag{notprvBox,notprvDiamond}{}{, }
+      \iftag{prvBox}{4$\Box$}{}%
+      \iftag{notprvBox,notprvDiamond}{}{, }%
       \iftag{prvDiamond}{4$\Diamond$}{}
       \\ \hline
       $\Log{S5} = \Log{KT5}$ & रिफ्लेक्सिव, & $\Box$,
-      \iftag{prvBox}{T$\Box$}{}
-      \iftag{notprvBox,notprvDiamond}{}{, }
+      \iftag{prvBox}{T$\Box$}{}%
+      \iftag{notprvBox,notprvDiamond}{}{, }%
       \iftag{prvDiamond}{T$\Diamond$}{}\\
       & ट्रांज़िटिव, &
-      \iftag{prvBox}{5$\Box$}{}
-      \iftag{notprvBox,notprvDiamond}{}{, }
+      \iftag{prvBox}{5$\Box$}{}%
+      \iftag{notprvBox,notprvDiamond}{}{, }%
       \iftag{prvDiamond}{5$\Diamond$}{}\\
       &  यूक्लिडियन &
       \\ \hline
@@ -281,7 +281,7 @@
 \Log{S5} का सीक्वेंट कैलकुलस \Cut{} नियम के बिना कुछ नतीजे छोड़ देता है। जैसे, \iftag{prvBox}{$\Diamond\Box !A \lif !A$}{$!A \lif
 \Box\Diamond !A$}~$\Log{S5}$ में वैलिड तो है, लेकिन~\Cut{} के बिना उसका कोई डेरिवेशन नहीं है। \Cut{} से काम लें, तो यह !!{derivation} बनता है:
 \begin{prooftree}
-\iftag{prvBox}{\iftag{prvDiamond}{
+\iftag{prvBox}{\iftag{prvDiamond}{%
 \Axiom$\Box !A \fCenter \Box!A$
 \RightLabel{5$\Diamond$}
 \UnaryInf$\Diamond\Box!A \fCenter \Box!A$
@@ -293,7 +293,7 @@
 \BinaryInf$\Diamond\Box!A \fCenter !A$
 \RightLabel{\RightR{\lif}}
 \UnaryInf$\fCenter \Diamond\Box!A \lif !A$
-}{
+}{%
 \Axiom$\Box !A \fCenter \Box!A$
 \RightLabel{\RightR{\lnot}}
 \UnaryInf$\fCenter \Box!A, \lnot\Box!A$
@@ -311,7 +311,7 @@
 \UnaryInf$\lnot\Box\lnot\Box!A \fCenter !A$
 \RightLabel{\RightR{\lif}}
 \UnaryInf$\fCenter \lnot\Box\lnot\Box!A \lif !A$
-}}{
+}}{%
 \Axiom$!A \fCenter !A$
 \RightLabel{T$\Diamond$}
 \UnaryInf$!A \fCenter \Diamond!A$

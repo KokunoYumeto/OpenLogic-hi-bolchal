@@ -76,13 +76,13 @@ $\le$ फॉर्मूले से बताया जा सकता है
 \[
 !B(x, Y) \ident Y(x) \land \lforall[y][(Y(y) \lif Y(y'))]
 \]
-ज़ाहिर है, सेट $Y \subseteq \Nat$ पर $!B(\num n, Y)$ तभी और सिर्फ तभी खरा उतरता है जब $\Setabs{m}{n \le m} \subseteq Y$ हो। इसलिए $!A_\le(x, y)$ को हम यह मान सकते हैं: $!A_\le(x, y) \ident
+अगर सेट $Y \subseteq \Nat$ पर $!B(\num n, Y)$ खरा उतरता है, तो $\Setabs{m}{n \le m} \subseteq Y$ है। और खुद $\Setabs{m}{n \le m}$ पर भी $!B(\num n, Y)$ खरा उतरता है। इसलिए $!A_\le(x, y)$ को हम यह मान सकते हैं: $!A_\le(x, y) \ident
 \lforall[Y][(!B(x, Y) \lif Y(y))]$।
 
 जोड़ भी फॉर्मूले से बताया जा सकता है। यह देखने के लिए ध्यान दीजिए कि $k+l=m$ तभी और सिर्फ तभी होता है जब ऐसा एक फंक्शन $u$ हो कि $u(0)=k$ हो, हर $n$ के लिए $u(n')=u(n)'$ हो, और $m = u(l)$ हो। इसी के सहारे हम जोड़ को $\Th{PA^{2\dagger}}$ में इस फॉर्मूले से बता सकते हैं:
 \[
-!A_+(x,y,z) \ident \lexists[u][(u(\Obj 0)=x \land \lforall[w][u(x')=u
- (x)'] \land u(y)=z)]
+!A_+(x,y,z) \ident \lexists[u][(u(\Obj 0)=x \land \lforall[w][u(w')=u
+ (w)'] \land u(y)=z)]
 \] 
 अब इतना तो साफ ही है कि $\Sat{N}{!A_+(\num k, \num l, \num m)}$ तभी और सिर्फ तभी जब $k+l=m$।
 \end{proof}

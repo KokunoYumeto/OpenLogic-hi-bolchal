@@ -17,7 +17,7 @@ $!A \Sequent !A$ की शक्ल का हर सीक्वेंट ए�
 और}{ऑपरेटर~$\Box$}}{ऑपरेटर}\iftag{prvDiamond}{~$\Diamond$}{} के लिए हमारे पास
 \iftag{notprvBox,notprvDiamond}{यह नियम और है}{ये नियम और हैं}:
 \[
-  \iftag{prvBox}{\iftag{prvDiamond}{
+  \iftag{prvBox}{\iftag{prvDiamond}{%
     \Axiom$\Gamma \fCenter \Delta, !A$
     \RightLabel{$\Box$}
     \UnaryInf$\Box\Gamma \fCenter \Diamond\Delta, \Box!A$
@@ -27,12 +27,12 @@ $!A \Sequent !A$ की शक्ल का हर सीक्वेंट ए�
     \RightLabel{$\Diamond$}
     \UnaryInf$\Diamond!A, \Box\Gamma \fCenter \Diamond\Delta$
     \DisplayProof
-}{
+}{%
 \Axiom$\Gamma \fCenter !A$
 \RightLabel{$\Box$}
 \UnaryInf$\Box\Gamma \fCenter \Box!A$
 \DisplayProof
-}}{
+}}{%
   \Axiom$!A \fCenter \Delta$
   \RightLabel{$\Diamond$}
   \UnaryInf$\Diamond!A \fCenter \Diamond\Delta$
@@ -44,9 +44,9 @@ $!A \Sequent !A$ की शक्ल का हर सीक्वेंट ए�
 }{}}{}\iftag{prvDiamond}{$\Diamond\Delta$ !![obl]{formula}s का वह
 सीक्वेंस है जो~$\Delta$ के हर !![obl]{formula} के आगे $\Diamond$ लगाने
 से~$\Delta$ से बनता है}{}। \iftag{notprvDiamond}{$\Box$ नियम के आधार की दाईं तरफ
-ज़्यादा से ज़्यादा एक !!{formula}~$!A$ हो सकता है। }{}
+ज़्यादा से ज़्यादा एक !!{formula}~$!A$ हो सकता है। }{}%
 \iftag{notprvBox}{$\Diamond$ नियम के आधार की बाईं तरफ
-ज़्यादा से ज़्यादा एक !!{formula}~$!A$ हो सकता है। }{}
+ज़्यादा से ज़्यादा एक !!{formula}~$!A$ हो सकता है। }{}%
 \iftag{prvBox}{$\Gamma$\iftag{prvDiamond}{~और~}{}}{}\iftag{prvDiamond}{$\Delta$}{}
 खाली भी हो सकते हैं; तब निष्कर्ष के सीक्वेंट का उनसे मेल खाता हिस्सा, यानी
 \iftag{prvBox}{$\Box\Gamma$\iftag{prvDiamond}{~या~}{}}{}\iftag{prvDiamond}{$\Diamond\Delta$}{},

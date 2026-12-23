@@ -29,12 +29,12 @@
 \begin{enumerate}
 \item लॉजिक के ऑपरेटर:
   \startycommalist
-  \iftag{prvNot}{\ycomma $\lnot$ (नेगेशन)}{}
-  \iftag{prvAnd}{\ycomma $\land$ (और)}{}
-  \iftag{prvOr}{\ycomma $\lor$ (या)}{}
-  \iftag{prvIf}{\ycomma $\lif$ (!!{conditional})}{}
-  \iftag{prvIff}{\ycomma $\liff$ (!!{biconditional})}{}
-  \iftag{prvAll}{\ycomma $\lforall$ (``हर'' वाला क्वांटिफायर, universal quantifier)}{}
+  \iftag{prvNot}{\ycomma $\lnot$ (नेगेशन)}{}%
+  \iftag{prvAnd}{\ycomma $\land$ (और)}{}%
+  \iftag{prvOr}{\ycomma $\lor$ (या)}{}%
+  \iftag{prvIf}{\ycomma $\lif$ (!!{conditional})}{}%
+  \iftag{prvIff}{\ycomma $\liff$ (!!{biconditional})}{}%
+  \iftag{prvAll}{\ycomma $\lforall$ (``हर'' वाला क्वांटिफायर, universal quantifier)}{}%
   \iftag{prvEx}{\ycomma $\lexists$ (``कोई'' वाला क्वांटिफायर, existential quantifier)}{}।
 \tagitem{prvFalse}{!!{falsity} का प्रपोज़िशनल कॉन्स्टेंट~$\lfalse$।}{}
 \tagitem{prvTrue}{!!{truth} का प्रपोज़िशनल कॉन्स्टेंट~$\ltrue$।}{}
@@ -80,15 +80,15 @@ $\times$ असल में $\Obj f^2_1$।
 \iftag{notprvEx,notprvAll}{क्वांटिफायर}{क्वांटिफायरों} के अलावा हम ये सिंबल भी इस्तेमाल करते हैं, जो \emph{परिभाषा से}
 बने हैं:
 \startycommalist
-  \iftag{defNot}{\ycomma $\lnot$ (नेगेशन)}{}
-  \iftag{defAnd}{\ycomma $\land$ (और)}{}
-  \iftag{defOr}{\ycomma $\lor$ (या)}{}
-  \iftag{defIf}{\ycomma $\lif$ (!!{conditional})}{}
-  \iftag{defIff}{\ycomma $\liff$ (!!{biconditional})}{}
-  \iftag{defAll}{\ycomma $\lforall$ (``हर'' वाला क्वांटिफायर, universal quantifier)}{}
-  \iftag{defEx}{\ycomma $\lexists$ (``कोई'' वाला क्वांटिफायर, existential quantifier)}{}
-  \iftag{defFalse}{\ycomma !!{falsity}~$\lfalse$}{}
-  \iftag{defTrue}{\ycomma !!{truth}~$\ltrue$}{}।}{}
+  \iftag{defNot}{\ycomma $\lnot$ (नेगेशन)}{}%
+  \iftag{defAnd}{\ycomma $\land$ (और)}{}%
+  \iftag{defOr}{\ycomma $\lor$ (या)}{}%
+  \iftag{defIf}{\ycomma $\lif$ (!!{conditional})}{}%
+  \iftag{defIff}{\ycomma $\liff$ (!!{biconditional})}{}%
+  \iftag{defAll}{\ycomma $\lforall$ (``हर'' वाला क्वांटिफायर, universal quantifier)}{}%
+  \iftag{defEx}{\ycomma $\lexists$ (``कोई'' वाला क्वांटिफायर, existential quantifier)}{}%
+  \iftag{defFalse}{\ycomma !!{falsity}~$\lfalse$}{}%
+  \iftag{defTrue}{\ycomma !!{truth}~$\ltrue$}{}।}{}%
 
 \begin{tagblock}{defNot,defOr,defAnd,defIf,defIff,defTrue,defFalse,defEx,defAll}
 \begin{explain}
@@ -124,8 +124,8 @@ x)$, $(Ex)$, $\Sigma x$, $\bigvee_x$।
 बन जाती है जिसमें वह सब कहा जा सकता है जो पूरी भाषा में (expressively complete)।
 
 हो सकता है आप दो और !![obl]{operator}s को जानते हों: शेफर स्ट्रोक~$|$ (जिसका नाम हेनरी शेफर के नाम पर है), और पियर्स का
-तीर~$\downarrow$, जिसे क्वाइन का डैगर भी कहते हैं। आम तौर पर पहले को ``दोनों एक साथ नहीं'' (nand) पढ़ते हैं। दूसरे को
-``दोनों में से एक भी नहीं'' (nor) पढ़ते हैं। इन मतलबों के साथ दोनों में से कोई एक ही काफी है: अकेले उसी से सच-झूठ का हर फंक्शन बन
+तीर~$\downarrow$, जिसे क्वाइन का डैगर भी कहते हैं। आम तौर पर पहले को ``दोनों एक साथ नहीं'' (nand) पढ़ते हैं, और दूसरे
+को ``दोनों में से एक भी नहीं'' (nor)। इन मतलबों के साथ दोनों में से कोई एक ही काफी है: अकेले उसी से सच-झूठ का हर फंक्शन बन
 जाता है।
 \end{explain}
 

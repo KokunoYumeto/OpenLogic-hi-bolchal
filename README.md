@@ -4,7 +4,7 @@
 
 पूरी किताब यहाँ है: हर परिभाषा, हर थ्योरम, हर सबूत, हर उदाहरण और हर सवाल, उन्हीं फॉर्मूलों के साथ। लॉजिक के अपने शब्द रास्ते में आते जाते हैं: पहले बात, फिर उसका नाम।
 
-**[पूरी किताब डाउनलोड कीजिए (PDF)](https://github.com/KokunoYumeto/OpenLogic-hi-bolchal/releases/latest/download/open-logic-complete-hi-bolchal.pdf)** (1,062 पेज) · [EPUB](https://github.com/KokunoYumeto/OpenLogic-hi-bolchal/releases/latest/download/open-logic-complete-hi-bolchal.epub)
+**[पूरी किताब डाउनलोड कीजिए (PDF)](https://github.com/KokunoYumeto/OpenLogic-hi-bolchal/releases/latest/download/open-logic-complete-hi-bolchal.pdf)** (1,063 पेज) · [EPUB](https://github.com/KokunoYumeto/OpenLogic-hi-bolchal/releases/latest/download/open-logic-complete-hi-bolchal.epub)
 
 हर अध्याय शुरू करने से पहले पढ़ने के लिए एक पन्ना भी है: उसके पीछे सवाल क्या है, जवाब कोई क्यों जानना चाहेगा, और बात कहाँ जाकर उलझती है। इन्हें [यहाँ पढ़िए](pehle/README.md), या [छोटी किताब (PDF)](https://github.com/KokunoYumeto/OpenLogic-hi-bolchal/releases/latest/download/shuru-karne-se-pehle-hi-bolchal.pdf) की शक्ल में डाउनलोड कीजिए। ये पन्ने किताब के साथ रखे हैं; किताब के लेखकों ने इन्हें नहीं लिखा है।
 
@@ -78,12 +78,13 @@ latexmk -r ../../../latexmkrc completeness
 - अनुवाद, सीधे अंग्रेज़ी से, दिसंबर 2026: Claude Opus 5.6 (Anthropic, effort extra high)।
 - क्लास और किताबों की हिंदी से उदाहरण और शब्द ढूँढना: Claude Opus 5.6 (Anthropic, effort high)।
 - अंग्रेज़ी के साथ रखकर, एक-एक वाक्य का मिलान: Claude Opus 5.6 (Anthropic, effort extra high)।
+- जहाँ लेखक खुद पढ़ने वाले से बात करते हैं, उन जगहों को अंग्रेज़ी के साथ रखकर एक बार और पढ़ना: Claude Opus 5.6 (Anthropic, effort extra high)।
 - नमूने का अध्याय, सारे हिस्सों को जोड़ना, टाइपसेटिंग और जाँच: Claude Opus 5.6 (Anthropic, effort max)।
 - टाइपसेटिंग की फाइलें औपचारिक हिंदी वाले एडिशन से चली हैं: GPT-5.6 Sol (OpenAI, reasoning effort ultra) और Claude Opus 5.5 (Anthropic, effort max)।
 - [शुरू करने से पहले](pehle/README.md) वाले पन्ने, दिसंबर 2026: Claude Opus 5.6 (Anthropic, effort extra high और max)। इन पर किसी का कोई हक नहीं है (CC0 1.0)।
 - तालमेल: Floris Alderliefste।
 
-अंग्रेज़ी टेक्स्ट का जो रूप यहाँ है, वह revision `8d13b509` है।
+अंग्रेज़ी टेक्स्ट का जो रूप यहाँ है, वह revision `dd0d6454` है।
 
 लाइसेंस: [क्रिएटिव कॉमन्स एट्रिब्यूशन 4.0 इंटरनेशनल](https://creativecommons.org/licenses/by/4.0/deed.hi)। [तस्वीरों](https://github.com/OpenLogicProject/photos) की अपनी शर्तें हैं; वे किताब के आखिर में लिखी हैं। फॉन्ट SIL Open Font License के तहत हैं (`fonts/OFL.txt`)।
 
