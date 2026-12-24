@@ -4,7 +4,7 @@
 
 पूरी किताब यहाँ है: हर परिभाषा, हर थ्योरम, हर सबूत, हर उदाहरण और हर सवाल, उन्हीं फॉर्मूलों के साथ। लॉजिक के अपने शब्द रास्ते में आते जाते हैं: पहले बात, फिर उसका नाम।
 
-**[पूरी किताब डाउनलोड कीजिए (PDF)](https://github.com/KokunoYumeto/OpenLogic-hi-bolchal/releases/latest/download/open-logic-complete-hi-bolchal.pdf)** (1,063 पेज) · [EPUB](https://github.com/KokunoYumeto/OpenLogic-hi-bolchal/releases/latest/download/open-logic-complete-hi-bolchal.epub)
+**[पूरी किताब डाउनलोड कीजिए (PDF)](https://github.com/KokunoYumeto/OpenLogic-hi-bolchal/releases/latest/download/open-logic-complete-hi-bolchal.pdf)** (1,062 पेज) · [EPUB](https://github.com/KokunoYumeto/OpenLogic-hi-bolchal/releases/latest/download/open-logic-complete-hi-bolchal.epub)
 
 हर अध्याय शुरू करने से पहले पढ़ने के लिए एक पन्ना भी है: उसके पीछे सवाल क्या है, जवाब कोई क्यों जानना चाहेगा, और बात कहाँ जाकर उलझती है। इन्हें [यहाँ पढ़िए](pehle/README.md), या [छोटी किताब (PDF)](https://github.com/KokunoYumeto/OpenLogic-hi-bolchal/releases/latest/download/shuru-karne-se-pehle-hi-bolchal.pdf) की शक्ल में डाउनलोड कीजिए। ये पन्ने किताब के साथ रखे हैं; किताब के लेखकों ने इन्हें नहीं लिखा है।
 
